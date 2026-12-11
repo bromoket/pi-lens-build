@@ -1,6 +1,6 @@
 {
   "upstream": "apmantza/pi-lens",
   "commit": "8a71e3ae4d6f2e32b7a6e0e0d9e96644fc3e8471",
-  "built": "2026-12-11T15:02:42Z",
+  "built": "2026-12-11T15:08:51Z",
   "how": "npm run build:dist; strip-dev-deps-for-pack --strip; bun pm pack --ignore-scripts"
 }
