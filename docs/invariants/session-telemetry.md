@@ -1,0 +1,182 @@
+<important if="touching session, telemetry, and delivery rules">
+
+### Session, telemetry, and delivery
+
+- Registry root ownership (#3849): each holder's record in a pid entry's
+  `projectRootHolders` lists exactly the roots THAT holder registered (`host`
+  for `registerInstance`, a per-activation id for a declined secondary). Only
+  its own `deregisterInstanceRoot`, whole-entry removal, or cap eviction ends
+  a record; a root stays while any record lists it. No anonymous counts; one
+  settle (`settleRootHolders`) for every writer; `getInstanceRoots` reads.
+- Session state is owned by the stable session identity and activation owner.
+  Detached callbacks resolve live emitters at delivery time and pair them with
+  their own activation context. Never use a process-global latest session.
+- Process-global bridge dependencies and the quiet-window turn-summary holder
+  bind only from a live primary `SessionScope`; `clients/process-bridge.ts`
+  accepts only a strictly newer scope ticket, so a concurrent secondary or
+  stale activation cannot rebind a held bridge/task to its runtime (#4258).
+- Session degradation uses the ledger's bounded once/count APIs and resets at
+  the correct primary session boundary. `SessionStartClassification`
+  (`clients/session-lifecycle.ts`): `primary` and `sequential-replacement`
+  (resume and reload) both run the full start and reset; only
+  `concurrent-secondary` skips the reset, since a subagent reset tears down the
+  primary's warm state. `secondary` belongs to the shutdown classification. A process-lifetime latch cannot store a
+  session fact without an explicit reset.
+- Turn state is the turn's session's (#3613): `RuntimeCoordinator.beginTurn`
+  takes the ctx's stable session id and moves the coordinator's counters,
+  write-order turn and change window only for its own session, and per-turn
+  warnings are partitioned by the session that recorded them. Every
+  producer and reader passes that id (`tool_result`, a partial apply's
+  pipeline, `turn_end`). The read guard is the turn's session's too (#4942,
+  the half of #3613 this paragraph used to leave open):
+  `RuntimeCoordinator.readGuardFor(sessionId)` answers with the coordinator's
+  own guard for a turn with no session id of its own, and with a guard of its
+  own, built on first use and dropped at its shutdown or at the coordinator's
+  own reset, for a concurrent secondary. It keys that guard by the opaque owner
+  the inline blockers use
+  (#4921, `recordSession`), so an edit is judged by the reads and writes of
+  the session that edits. The coordinator's own guard is the primary's only
+  while the ctx's stable session id equals the pinned telemetry id
+  (`setSessionLifecycle`); a start that cannot read its id would leave the
+  primary's turns on a foreign guard, where a primary `/tree` no longer
+  filters their reads (a hypothesis, reproduced only as a composite probe,
+  #4955 review F3).
+  A read or write reported through the mutation or
+  read bridge is credited to the coordinator's guard, even when the
+  mutation entry names a session (`BridgeMutationEntry.sessionId` routes
+  only the turn state and the change log, #4955 review F11). A concurrent
+  secondary keeps its own turn-end worklist: an id-keyed partition of
+  `turn-state.json` (`sessions[<id>]`, reserved at its turn start by
+  `ensureSecondaryTurnStatePartition`), which only its own turn end reads
+  and clears (#4435). State `turn_end` parks
+  in a scope cell for a later turn lives on the activation's own scope
+  (`TurnEndDeps.sessionScope`, passed by `index.ts`), never on
+  `runtime.sessionScope`, which is the primary's during a secondary's turn
+  (#4154: the late dead-code scan). A turn-end drain or write-back is fenced
+  by the scope that owns the store, taken at entry (#4161, #4168 round 3):
+  the coordinator's for the coordinator and module stores a secondary
+  shares, the activation's for its own scope cell. One store never answers
+  to two scopes, and a secondary's end fences only its cell.
+- The project worklist (`turn-state.json`) is owner-keyed (#5987,
+  `formal/turn-state-worklist`). Its owner is the writing session's stable id:
+  the pi session id, or `mcp-<pid>` for an MCP server. The envelope is the
+  worklist of the owner that holds it. Any other live writer keeps its own
+  `sessions[<id>]` partition, which it uses from its first write until its own
+  clear. Each turn end reads and clears only its own worklist. The envelope
+  owner's clear leaves every partition in place. An owner whose process ended
+  loses its envelope to the next writer or turn end, which starts from no
+  files. Its partition goes once its last write is 30 minutes old; a live
+  owner's partition never ages out. An owner lives while its process does
+  (its pid is this process, or another pid found alive), whatever its kind
+  and however long since its last write. A pi primary that leaves with its own
+  partition pending marks it, and its in-process successor takes those files
+  at turn_start into the worklist it holds. The owner's next write drops the
+  mark, so a resumed session keeps its partition. A pi id that holds the
+  envelope has no other worklist: the claim that hands it the envelope folds
+  its own partition in, and its writes, its turn end and its clear all take
+  the envelope (#5994 r4). A turn end selects its worklist
+  from one read of the file. A cold `pi-lens-analyze` process registers
+  nothing.
+- The project's session-start guidance record (`session-start-guidance`) is
+  stamped with the writing session's id (#5792), the coordinator's
+  `telemetrySessionId`: only a full start writes it, and a declined
+  concurrent secondary never does. The `context` hook takes it only for the
+  session whose id it carries; any other request leaves it untouched and
+  writes one `session-start-guidance-addressed-elsewhere` ledger record per
+  owner. A record with no stamp (written before #5792) is the coordinator's.
+  The cache's 30-minute age bound refuses an untaken record, and one record
+  per project is overwritten by the next full start.
+- The project's one turn-end record (`turn-end-findings`'s
+  `content`) is addressed (#4943): the composer stamps `deliverTo` with its
+  turn's session, a commit-gate rewrite of the content leaves it out so the
+  record's owner (`sessionId`) is the addressee, and the `context` hook
+  consumes only a record addressed to its own session (the composer's id
+  expression); any other request leaves it untouched and writes one
+  `turn-end-delivery-addressed-elsewhere` ledger record per addressee. A
+  record with neither field goes to whoever asks. The sibling
+  `test-runner-findings` slot is read with the same id
+  (`deliveryEligible.sessionId`): a concurrent secondary never pins the
+  coordinator id. The MCP host stages to one address shared by every server
+  process (`MCP_DELIVERY_ADDRESS`) and reads as that address, with its
+  coordinator id, reassigned at each session start, for a record whose rewrite
+  left only the owner: a restarted server still delivers what the last one
+  staged, and neither its Stop pass nor its acknowledge takes a pi session's
+  message. The exception is a record a commit-gate rewrite replaced: it holds
+  only the owner id, so a server whose id was reassigned since (a restart, or
+  a later `pilens_session_start`) skips it and leaves it in place (accepted
+  residual, #4973).
+- Each addressee also has its own turn-end delivery slot (#5999 S1,
+  `clients/turn-end-deliveries.ts`, `cache/turn-end-deliveries.json`): its
+  last staged message, whole (one-shot advisories included), and its
+  last-delivery signature, which the duplicate check and the read-only early
+  return read. Only the addressee's own turn end and request put a message
+  there or take it, under the `durable-store` lock, so a message another
+  session's turn end replaced in the record still reaches its session's next
+  request. The one other writer is the commit gate: a blocker that leaves its
+  owner's part of the record (fixed, marked, its file gone) also leaves the
+  owner's waiting message, a test failure that passed leaves every waiting
+  message, and the rest of the message stays (`settleGuardRecord`, the one way
+  a gate writer changes a record whose blockers it judged). A turn end writes its slot, then the record.
+  The slot owns the message: a reader is told its slot's text whole, then each
+  paragraph a record addressed to it has and the slot lacks, and settles both.
+  No write time and no `deliverTo` decides between them, so a gate rewrite,
+  which holds blockers alone, never takes the message's place. Text the slot
+  already dropped and the record still holds is told once more. A slot
+  write that fails (a lock held past 500 ms, a full disk, an unreadable file)
+  holds in that process until its next write, so it never takes a message
+  twice, while at most 16 slots wait for a failed write. A gate retirement
+  whose write fails is held only for a message this process already holds;
+  for any other, the next request can tell the resolved blocker once, with
+  its `turn-end-delivery-slot-lost` record. If the process dies first, a
+  message it took is delivered once more,
+  and a message it staged has only the record: it is lost if another session's
+  turn end replaces that one unread, as before #5999 (accepted gap,
+  `Open6075CrashForgets`).
+  A message leaves when it is taken, when a session that does not hold the
+  primary registration shuts down, 30 minutes after it was staged
+  (`DEFAULT_MAX_AGE_MS`), or past the 16 most recently written slots. An
+  unread message the window or the cap drops leaves one
+  `turn-end-delivery-slot-lost` ledger record, and so does, once per
+  addressee, a store that cannot be written. A damaged part of one slot is
+  dropped alone with an `own-store-unreadable` record; a file that is no
+  store at all is left as it is, and each process then keeps its own
+  messages in memory. Modelled by
+  `formal/session-lifecycle/TurnEndDelivery.tla`. pi-lens 4.6.0 and older
+  read and write the record alone, whose shape is unchanged, so an older
+  process in the same project cannot take a newer session's message but
+  still loses its own when the record is replaced.
+- Every session-scope hand-off decision leaves one `latency.log` row per
+  lifecycle event, never one per occurrence in a loop (#3873):
+  `session_handoff_slot`, `session_handoff_adopt`, `session_store_action`
+  (a store's `restore` returns its `StoreCarry`, items in and kept),
+  `session_scope_transition` (`end`, `demote`) and `session_end_fence_rollup`.
+  `docs/pi-lens-monitor.md` lists the fields; a new session store or hand-off
+  branch adds its row there in the same change.
+- Logger writes use `createNdjsonLogger`; flush before reading a log. Redact at
+  the sink. New failure records preserve the discriminating file/tool/record
+  identity and retain dropped counts.
+- `memory_sample` remains one bounded latency record. Its heap, external,
+  worker-isolate, tree-sitter, and word-index fields are latest-value or O(1)
+  reads; sampler assembly time is recorded in `samplerDurationMs`.
+- Delivery surfaces are registered in `clients/finding-delivery-gate.ts`.
+  Every model-facing diagnostic, blocker, advisory, widget, nudge, and snapshot
+  either passes the shared freshness/disposition gate or carries an explicit
+  bounded age label.
+- The dispatcher coverage notice (`buildCoverageNotice`) latches once per
+  session (`coverageNoticeSeen`) for the pi push surface; pull surfaces
+  (`pilens_analyze`, including its warm PostToolUse hook route) pass
+  `dedupeCoverageNotice: false` so every call carries the notice and the push
+  latch stays untouched (#3791). The warm hook deliberately repeats the notice
+  on every edit, matching its cold hook route. A primary off in
+  `lsp.disabledServers` gets one "disabled in config" note per server per
+  session instead of the per-file notice.
+- `pilens:files:touched` publishers are `clients/pipeline.ts` and
+  `clients/runtime-agent-end.ts`; `clients/agent-nudge.ts` is the subscriber.
+  `clients/lsp-mutation.ts` has an optional callback but is not a publisher until
+  it is wired. Update this bullet for any publisher or subscriber change; no
+  test enforces the list.
+- Deferred work has a bounded queue, wall budget, abort path, carry-forward
+  identity, and honest partial/deferred delivery. It never publishes a false
+  clean result after cutting work.
+
+</important>
