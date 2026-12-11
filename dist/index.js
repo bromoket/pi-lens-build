@@ -58353,9 +58353,7 @@ async function pullDiagnosticSource(state9, filePath, budgetMs, identifier, abor
       for (const [relatedUri, related] of Object.entries(report.relatedDocuments)) {
         const relatedPath = uriToPath(relatedUri);
         const relatedNormalized = normalizeMapKey(relatedPath);
-        const held = pulledAnswer(state9, relatedNormalized, identifier);
-        const heldUnder = held && state9.answeredUnder?.get(held);
-        if (reportCarriesNothing(related ?? {}) && (heldUnder ?? 0) > (statusAtSend?.revision ?? 0)) {
+        if (reportCarriesNothing(related ?? {}) && !pullAnswerIsSettled(state9, statusAtSend)) {
           continue;
         }
         if (related?.kind === "unchanged") {
@@ -60299,7 +60297,7 @@ async function createLSPClient(options) {
           ...state9.pushDiagnostics.keys(),
           ...state9.documentPullDiagnostics.keys()
         ])
-      ].map((filePath) => process.platform === "win32" ? filePath.replace(/\//g, "\\") : filePath);
+      ];
     },
     pruneDiagnostics(predicate) {
       let removed = 0;
@@ -60308,6 +60306,8 @@ async function createLSPClient(options) {
         ...state9.documentPullDiagnostics.keys()
       ]);
       for (const key2 of keys) {
+        if (state9.pendingDiagnostics.has(key2))
+          continue;
         const diags = getMergedDiagnosticsForPath(state9, key2);
         const ts = diagnosticsPublishedAtForPath(state9, key2) ?? 0;
         if (!predicate(key2, ts, diags))
@@ -69250,8 +69250,12 @@ function verdictRunnerIds(result) {
 }
 function verdictSourceIds(result) {
   const verdict = new Set(verdictRunnerIds(result));
+  const editScoped = new Set(result.editScopedRunnerIds);
   return [
-    ...new Set((result.latencyReport?.runners ?? []).flatMap((runner) => verdict.has(runner.runnerId) ? [runner.runnerId, ...runner.answeredServerIds ?? []] : []))
+    ...new Set((result.latencyReport?.runners ?? []).flatMap((runner) => [
+      ...verdict.has(runner.runnerId) ? [runner.runnerId] : [],
+      ...editScoped.has(runner.runnerId) ? [] : runner.answeredServerIds ?? []
+    ]))
   ].filter((source) => !(result.stillObserved ?? []).some((d) => d.tool === source));
 }
 var unchecked, recordedUnchecked, IN_FLIGHT_REASON, NO_ANALYZER_REASON, NO_SERVER_REASON, noPrimaryCheckerReason, RUNNER_SKIP_REASONS, VERDICT_SKIP_REASONS, TOOL_UNUSABLE_SKIP_REASONS, SKIP_REASON_PHRASE, NOT_APPLICABLE_SKIP_REASONS, RUNNER_CLAIM_SOURCES, BLOCKING_DIAGNOSTICS_FAILURE_KIND;
@@ -69286,7 +69290,8 @@ var init_types = __esm({
       "probe-incomplete",
       "probe-rejected",
       "trust-refused",
-      "runtime-missing"
+      "runtime-missing",
+      "outside-project-root"
     ];
     VERDICT_SKIP_REASONS = [
       "no-files-matched",
@@ -69323,7 +69328,8 @@ var init_types = __esm({
       // tool itself, so the phrase does not say the tool was found.
       "probe-rejected": "a binary it runs was found but rejected its version probe",
       "trust-refused": "the project's own binary was refused (pi project trust is not granted)",
-      "runtime-missing": "a runtime it needs is not installed"
+      "runtime-missing": "a runtime it needs is not installed",
+      "outside-project-root": "the file is outside this session's project and no language server was asked"
     };
     NOT_APPLICABLE_SKIP_REASONS = [
       "no-files-matched",
@@ -91730,6 +91736,9 @@ function dropExcludedServers(answer, excludeServerIds) {
     diagnostics: answer.diagnostics.filter((d) => kept(d.serverId ?? findAuxiliaryProfileForSource(d.source)?.serverId)),
     ...answer.unconfirmedServerIds !== void 0 && {
       unconfirmedServerIds: answer.unconfirmedServerIds.filter(kept)
+    },
+    ...answer.answeredServerIds !== void 0 && {
+      answeredServerIds: answer.answeredServerIds.filter(kept)
     }
   };
 }
@@ -92212,18 +92221,19 @@ var init_document_drift = __esm({
           batch.push(key2);
         }
         const stats = await Promise.all(batch.map(async (key2) => {
+          const seen = this.synced.get(key2);
           try {
-            return { key: key2, stat: await stat7(key2) };
+            return { key: key2, seen, stat: await stat7(key2) };
           } catch {
-            return { key: key2, stat: void 0 };
+            return { key: key2, seen, stat: void 0 };
           }
         }));
         let candidates = 0;
         let vanished = 0;
         const drifted = [];
         for (const entry of stats) {
-          const record6 = this.synced.get(entry.key);
-          if (!record6)
+          const record6 = entry.seen;
+          if (!record6 || this.synced.get(entry.key) !== record6)
             continue;
           if (!entry.stat) {
             this.synced.delete(entry.key);
@@ -92338,6 +92348,8 @@ var init_document_drift = __esm({
           try {
             content = await read(key2);
           } catch {
+            if (this.synced.get(key2) !== record6)
+              continue;
             this.synced.delete(key2);
             vanished += 1;
             continue;
@@ -95171,16 +95183,23 @@ async function serveRequest(req) {
       // as an explicit enumerable field (same doctrine as `inconclusive`) —
       // without it, an incumbent-served empty result from a silent-on-clean
       // server is indistinguishable from "never answered" on the far side.
-      ...touched?.confirmation === "confirmed" ? { confirmation: "confirmed" } : {},
-      // #1470: a PARTIAL touch crosses the socket as itself rather than as a
-      // missing key. Omitting it would still fail closed on the far side, but it
-      // would be indistinguishable from an old incumbent that never sent the
-      // field — and the whole point of narrowing is that the reader can tell
-      // which coverage is real.
-      ...coverageGap2.length > 0 ? {
-        confirmation: "partial",
+      // #1470: a PARTIAL touch crosses as itself, so the reader can tell which
+      // coverage is real. #6105: only the touch's own word says so. A primary
+      // that gives no diagnostics leaves a coverage gap and no confirmation.
+      ...touched?.confirmation !== void 0 && {
+        confirmation: touched.confirmation
+      },
+      ...coverageGap2.length > 0 && {
         unconfirmedServerIds: [...coverageGap2]
-      } : {}
+      },
+      // #6105: the auxiliaries that answered these bytes judge their own
+      // recorded blockers on the reader's side too.
+      ...touched?.answeredServerIds !== void 0 && {
+        answeredServerIds: touched.answeredServerIds
+      },
+      ...touched?.skipReason !== void 0 && {
+        skipReason: touched.skipReason
+      }
     }
   };
 }
@@ -100766,6 +100785,11 @@ var init_lsp = __esm({
               ...answer.unconfirmedServerIds !== void 0 && {
                 unconfirmedServerIds: answer.unconfirmedServerIds
               },
+              // #6105: the incumbent declined the file, so this sweep reads
+              // the decline as it reads its own.
+              ...answer.skipReason !== void 0 && {
+                skipReason: answer.skipReason
+              },
               // #5030: the incumbent's content binding, read below as a local
               // touch's is. An incumbent that sends none reads as not current.
               binding: warmAnswerBinding(answer)
@@ -101092,16 +101116,15 @@ var init_lsp = __esm({
         const now = Date.now();
         for (const [_key, client] of this.state.clients) {
           const trackedPaths = client.getTrackedDiagnosticPaths();
-          const existingPaths = /* @__PURE__ */ new Set();
+          const missingPaths = /* @__PURE__ */ new Set();
           await Promise.all(trackedPaths.map(async (filePath) => {
             try {
               await nodeFs5.promises.access(filePath);
-              existingPaths.add(filePath);
             } catch {
+              missingPaths.add(filePath);
             }
-            return true;
           }));
-          client.pruneDiagnostics((filePath, ts) => !existingPaths.has(filePath) || now - ts > CASCADE_DIAGNOSTICS_TTL_MS);
+          client.pruneDiagnostics((filePath, ts) => missingPaths.has(filePath) && !nodeFs5.existsSync(filePath) || now - ts > CASCADE_DIAGNOSTICS_TTL_MS);
           if (excludeServerIds?.has(client.serverId))
             continue;
           const clientDiags = client.getAllDiagnostics();
@@ -115790,6 +115813,12 @@ var init_lsp2 = __esm({
             ...answer.unconfirmedServerIds !== void 0 && {
               unconfirmedServerIds: answer.unconfirmedServerIds
             },
+            ...answer.answeredServerIds !== void 0 && {
+              answeredServerIds: answer.answeredServerIds
+            },
+            ...answer.skipReason === "outside-project-root" && {
+              skipReason: "outside-project-root"
+            },
             // #5030: the incumbent's content binding, so a stale-bound answer
             // takes the same withholding below as a local one. An incumbent
             // that sends none reads as not current (`warmAnswerBinding`).
@@ -115804,6 +115833,8 @@ var init_lsp2 = __esm({
             source: "dispatch-lsp-runner",
             readStamp
           });
+          if (touched?.skipReason === "outside-project-root")
+            return skipped("outside-project-root");
           if (touched === void 0) {
             lspClientReady = false;
           } else {
@@ -115924,11 +115955,12 @@ var init_lsp2 = __esm({
               ...answered
             };
           }
-          if (primaryAnswerStale) {
+          if (!primaryAnswered) {
             return {
               status: "skipped",
               diagnostics: [],
-              semantic: "none"
+              semantic: "none",
+              ...answered
             };
           }
           return {
@@ -116003,12 +116035,11 @@ var init_lsp2 = __esm({
           // primary's own recorded blockers when the primary did not answer. A
           // `failed` run with its own findings is `hasUsableResult`, so without
           // this flag it would retire them (the inverse cell of the state table),
-          // and a settled collect-later run would too. `inconclusive` is the
-          // touch's own positive evidence that a primary deadline lapsed or no
-          // primary was acquired — a touch that says neither keeps the pre-#5008
-          // reading (a diagnostics-unsupported primary, an incumbent built before the
-          // confirmation field), which is today's behaviour.
-          ...diagnosticsInconclusive && { inconclusive: true },
+          // and a settled collect-later run would too. #6105: the proof is the
+          // primary's own answer, as on the empty returns above: a lapsed deadline,
+          // a primary never acquired and one that gives no diagnostics all lack it.
+          // The servers in `answeredServerIds` still judge their own blockers.
+          ...!primaryAnswered && { inconclusive: true },
           ...inconclusiveReason !== void 0 && { inconclusiveReason },
           ...unconfirmedServerIds.length > 0 && {
             unconfirmedServerIds: [...unconfirmedServerIds]
@@ -121374,11 +121405,12 @@ function cascadeReconcilableLspErrors(rawDiags, neighborPath) {
   return convertLspDiagnostics(demoteEnvironmentGapDiagnostics([...rawDiags], { filePath: neighborPath }).filter((d) => d.severity === 1 && !findAuxiliaryProfileForSource(d.source)).slice(0, MAX_PER_FILE), neighborPath);
 }
 function readInconclusive(rawDiags) {
-  return rawDiags?.inconclusive === true;
+  return !touchCompletedConfirmationPolicy(rawDiags);
 }
 function readInconclusiveAttribution(rawDiags) {
   const wrapper = rawDiags;
   return {
+    ...wrapper?.skipReason && { skipReason: wrapper.skipReason },
     ...wrapper?.inconclusiveServerIds?.length && {
       inconclusiveServerIds: [...wrapper.inconclusiveServerIds]
     },
@@ -123177,7 +123209,7 @@ var init_integration = __esm({
 });
 
 // dist/clients/gradle-ktfmt-style.js
-import { existsSync as existsSync55 } from "node:fs";
+import { existsSync as existsSync56 } from "node:fs";
 import * as os35 from "node:os";
 import * as path183 from "node:path";
 function styleFromKtfmtBlockBody(body) {
@@ -123302,7 +123334,7 @@ async function resolveKtfmtGradleStyle(filePath, homeDir = os35.homedir()) {
   for (const gradleDir of walkUpDirs(path183.dirname(realpathOrResolve(filePath)), {
     homeDir
   })) {
-    if (!KTFMT_GRADLE_ROOT_FILES.some((marker) => existsSync55(path183.join(gradleDir, marker))))
+    if (!KTFMT_GRADLE_ROOT_FILES.some((marker) => existsSync56(path183.join(gradleDir, marker))))
       continue;
     const styles = await stylesForGradleDir(gradleDir);
     const style = hop === 0 ? styles.own : styles.descendants;
@@ -123361,7 +123393,7 @@ var init_gradle_ktfmt_style = __esm({
 });
 
 // dist/clients/php-cs-fixer-config.js
-import { existsSync as existsSync56 } from "node:fs";
+import { existsSync as existsSync57 } from "node:fs";
 import * as path184 from "node:path";
 function resolvePhpCsFixerConfig(filePath) {
   const absolute = path184.resolve(filePath);
@@ -123369,7 +123401,7 @@ function resolvePhpCsFixerConfig(filePath) {
     cwd: path184.parse(absolute).root,
     allowHomeMarker: true
   }).cwd;
-  return PHP_CS_FIXER_CONFIG_NAMES.map((name2) => path184.join(startDir, name2)).find(existsSync56);
+  return PHP_CS_FIXER_CONFIG_NAMES.map((name2) => path184.join(startDir, name2)).find(existsSync57);
 }
 var PHP_CS_FIXER_CONFIG_NAMES;
 var init_php_cs_fixer_config = __esm({
@@ -131216,9 +131248,10 @@ var init_runtime_coordinator = __esm({
         if (!existing?.diagnostics || run.sha256 === void 0 || existing.recordedHash !== run.sha256 || existing.recordedAtMs === void 0 || run.markedAtMs < (existing.rewrittenAtMs ?? existing.recordedAtMs))
           return 0;
         const unconfirmed = new Set(run.unconfirmedServerIds);
+        const answered = new Set(run.answeredServerIds);
         const { kept, retired } = retainRecordedFindings(existing.diagnostics, run.observed, {
           positionOf: (d) => d.positionStale ? ANY_POSITION : d.line,
-          keepUnobserved: (d) => d.runnerId !== run.runnerId || d.serverId !== void 0 && unconfirmed.has(d.serverId)
+          keepUnobserved: (d) => d.runnerId !== run.runnerId || d.serverId !== void 0 && unconfirmed.has(d.serverId) || run.answeredServerIds !== void 0 && (d.serverId === void 0 || !answered.has(d.serverId))
         });
         if (retired.length === 0)
           return 0;
@@ -135529,7 +135562,7 @@ function recordDeferredRunnerBlockers(runtime2, pending4, survivors, bytes) {
 }
 function retireSettledRunnerBlockers(runtime2, pending4, verdict) {
   const result = pending4.result;
-  if (!result || reachedNoVerdict(result) || result.coveredBy !== void 0 && result.skipReason === "covered-by-primary")
+  if (!result || reachedNoVerdict(result) && !result.answeredServerIds?.length || result.coveredBy !== void 0 && result.skipReason === "covered-by-primary")
     return 0;
   const bytes = readBytes(pending4.filePath);
   const reported = [
@@ -135548,6 +135581,9 @@ function retireSettledRunnerBlockers(runtime2, pending4, verdict) {
     ],
     markedAtMs: pending4.markedAtMs,
     sha256: bytes ? hashContentBytes(bytes) : void 0,
+    ...reachedNoVerdict(result) && {
+      answeredServerIds: result.answeredServerIds
+    },
     ...result.unconfirmedServerIds !== void 0 && {
       unconfirmedServerIds: result.unconfirmedServerIds
     }
@@ -143063,7 +143099,7 @@ var init_scanner = __esm({
 });
 
 // dist/clients/mcp/review.js
-import { existsSync as existsSync72 } from "node:fs";
+import { existsSync as existsSync73 } from "node:fs";
 import { join as join129 } from "node:path";
 function resolveRebuildScript(serverFilePath) {
   return toPosix(serverFilePath).includes("/dist/") ? "build:dist" : "build";
@@ -143102,7 +143138,7 @@ async function analyzeFileFresh(workerPath, file, cwd, options = {}, timeoutMs =
 }
 function canRebuildPiLens(repoRoot) {
   const inNodeModules = /(^|[\\/])node_modules([\\/]|$)/i.test(repoRoot);
-  return !inNodeModules && existsSync72(join129(repoRoot, "tsconfig.dist.json"));
+  return !inNodeModules && existsSync73(join129(repoRoot, "tsconfig.dist.json"));
 }
 async function runRebuild(repoRoot, script, timeoutMs = 3e5) {
   const start = Date.now();
@@ -159202,6 +159238,9 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
           // pre-#1470 handling, unchanged.
           unconfirmedServerIds: answer2.unconfirmedServerIds ?? [],
           diagnosticsUnsupportedServerIds: [],
+          ...answer2.skipReason !== void 0 && {
+            skipReason: answer2.skipReason
+          },
           content,
           ...attached.response.projectIdentity !== void 0 && {
             projectIdentity: attached.response.projectIdentity
@@ -159698,6 +159737,9 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
       const why = describeUnavailableReason(primaryId, rootFallback);
       return why ? `${primaryUnavailable} ${why}.` : primaryUnavailable;
     }
+    if (skipReason !== void 0) {
+      return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${SKIP_REASON_PHRASE[skipReason]}. NOT the same as 0 diagnostics.`;
+    }
     if (diagnosticsUnsupportedServerIds.length > 0) {
       return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 a custom server with no pull provider has not published diagnostics yet. NOT the same as 0 diagnostics; it is checked again once the server publishes.`;
     }
@@ -159833,6 +159875,8 @@ function tallyConfirmation(results) {
         notChecked.push(serverNotReadyText(result.serverNotReady));
       else if (result.unanswered)
         notChecked.push(NO_ANSWER_REASON);
+      else if (result.skipReason)
+        notChecked.push(SKIP_REASON_PHRASE[result.skipReason]);
       else if (result.timedOut)
         timedOut += 1;
       if (result.primaryUnavailable !== void 0) {
@@ -159912,7 +159956,7 @@ function inconclusiveBatchResult(file, reason) {
   };
 }
 function batchOutcomeReason(result) {
-  return result.tooLargeReason ?? // #4322: a file only auxiliaries answered for names its language server.
+  return result.tooLargeReason ?? (result.skipReason !== void 0 ? SKIP_REASON_PHRASE[result.skipReason] : void 0) ?? // #4322: a file only auxiliaries answered for names its language server.
   result.primaryUnavailable ?? // #5258: only an inconclusive file carries the no-answer wording; an
   // unsupported or unavailable one keeps its specific reason below.
   (result.outcome === "inconclusive" ? result.inconclusiveReason : void 0) ?? result.error ?? result.unavailable;

@@ -2,11 +2,11 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   GovulncheckClient
-} from "../chunk-IOYA3IU4.js";
+} from "../chunk-36TWIGOT.js";
 import {
   GitleaksClient,
   classifyAndFilterFindings
-} from "../chunk-IOKKH2YL.js";
+} from "../chunk-JU6VA3SQ.js";
 import {
   DEAD_CODE_DELTA_MAX_SHOWN,
   deadCodeIssueCount,
@@ -14,11 +14,11 @@ import {
   deadCodeIssues,
   formatDeadCodeDelta,
   stableFindingKey
-} from "../chunk-7Q5SALVQ.js";
+} from "../chunk-XKF2VHWQ.js";
 import {
   clearFormatterCache,
   projectFormatterChoice
-} from "../chunk-5AKVHOBG.js";
+} from "../chunk-WUTFEIWU.js";
 import {
   findNearestProjectRoot,
   isStartupScanVerdictFresh,
@@ -125,7 +125,7 @@ import {
   settleCascadePendingAfterWrite,
   stampLineHashes,
   unconfirmedBlockerNote
-} from "../chunk-H5JWPRDO.js";
+} from "../chunk-C47P62NP.js";
 import {
   isTestRoleCollateral
 } from "../chunk-AQUBTCFV.js";
@@ -137,16 +137,16 @@ import {
   TrivyClient,
   existingDependencyManifests,
   trivyEvidenceFiles
-} from "../chunk-4UTCFDTB.js";
-import "../chunk-4KXHZNIL.js";
-import "../chunk-VX6OKK4Y.js";
+} from "../chunk-TV3QQTS4.js";
+import "../chunk-PT3FK5EI.js";
+import "../chunk-IPXIQ6IE.js";
 import "../chunk-KUUM7ART.js";
-import "../chunk-UTMOC527.js";
+import "../chunk-TMOIWFAX.js";
 import {
   resetRustAvailability
 } from "../chunk-77N55UEO.js";
 import "../chunk-HBANFTM5.js";
-import "../chunk-A5GDCJRV.js";
+import "../chunk-FC3KAUJW.js";
 import {
   projectAutofixChoice,
   projectLintChoice,
@@ -154,7 +154,7 @@ import {
   resetLanguagePolicyCache,
   resolveManagedToolClient,
   shouldAutoInstallTool
-} from "../chunk-XX23L5EP.js";
+} from "../chunk-FHUWCUO6.js";
 import "../chunk-AHGFSQLQ.js";
 import "../chunk-6WZN45PG.js";
 import "../chunk-ENJI6RLW.js";
@@ -165,7 +165,7 @@ import {
   formatReviewGraphRevisionDriftNote,
   publishReviewGraphFileIr,
   reviewGraphIrContentHash
-} from "../chunk-RGZR6MPU.js";
+} from "../chunk-3VH6AMUF.js";
 import {
   buildSymbolId
 } from "../chunk-3MED75HT.js";
@@ -242,7 +242,7 @@ import {
   tryWarmAttachedDiagnostics,
   widgetDiagnosticUri,
   writeOrderToken
-} from "../chunk-UXJN3MQ2.js";
+} from "../chunk-MAFUI3OL.js";
 import {
   resetObservedRunnerLatency
 } from "../chunk-VBLIMXHI.js";
@@ -294,7 +294,7 @@ import {
   touchCoverageGap,
   warmAnswerBinding,
   writeSourceFile
-} from "../chunk-PF5QIJ42.js";
+} from "../chunk-V6POXKJW.js";
 import {
   ANY_POSITION,
   crossLaneKey,
@@ -356,7 +356,7 @@ import {
   resolveLspCwdForFile,
   shouldInitializeSessionRoot,
   yieldsToProject
-} from "../chunk-JMMDIXLI.js";
+} from "../chunk-3LOENRRA.js";
 import {
   PROJECT_VENV_DIR_NAMES,
   PYTHON_DECLARATION_CONCURRENCY,
@@ -459,13 +459,14 @@ import {
 } from "../chunk-EJ74IC2X.js";
 import {
   NO_SERVER_REASON,
+  SKIP_REASON_PHRASE,
   cleanVerdict,
   findingsResult,
   hasUsableResult,
   reachedNoVerdict,
   semanticFor,
   verdictUncheckedReason
-} from "../chunk-HEVLOC6C.js";
+} from "../chunk-2WPMOT7X.js";
 import {
   resolveRunnerPath,
   toRunnerDisplayPath
@@ -479,7 +480,7 @@ import "../chunk-IJYGIDF4.js";
 import {
   resetResolvedPathCache,
   resetZizmorTokenAvailability
-} from "../chunk-ONCN76KV.js";
+} from "../chunk-C4V2AACE.js";
 import {
   readFileContent,
   resolveToolCwd
@@ -3483,12 +3484,12 @@ async function buildBootstrapClients() {
     }
   }
   const [ruffClient, biomeClient, knipClient, todoScanner, jscpdClient, depChecker, testRunnerClient, complexityClient, goClient, govulncheckClient, gitleaksClient, trivyClient, opengrepClient, rustClient, agentBehaviorClient2, deadCodeClients] = await Promise.all([
-    load("ruff", async () => new (await import("../chunk-EP6YFBVD.js")).RuffClient()),
-    load("biome", async () => new (await import("../chunk-XQSV5YN6.js")).BiomeClient()),
-    load("knip", async () => new (await import("../chunk-AEDUJIT3.js")).KnipClient()),
+    load("ruff", async () => new (await import("../chunk-7N6AIGS4.js")).RuffClient()),
+    load("biome", async () => new (await import("../chunk-MV5PIOEO.js")).BiomeClient()),
+    load("knip", async () => new (await import("../chunk-YYNDOMUF.js")).KnipClient()),
     load("todo", async () => new (await import("../chunk-YQ2RP344.js")).TodoScanner()),
-    load("jscpd", async () => new (await import("../chunk-4AXIEQ5F.js")).JscpdClient()),
-    load("dependency-checker", async () => new (await import("../chunk-JF5SIU5I.js")).DependencyChecker()),
+    load("jscpd", async () => new (await import("../chunk-LPGSSFTF.js")).JscpdClient()),
+    load("dependency-checker", async () => new (await import("../chunk-3EPKGEKK.js")).DependencyChecker()),
     load("test-runner", async () => new (await import("../chunk-2ZOCC6ZS.js")).TestRunnerClient()),
     load("complexity", async () => new (await import("../chunk-LOVSW33Q.js")).ComplexityClient()),
     // The process-wide singleton, NOT a fresh instance (#2455 fix round 4,
@@ -3497,14 +3498,14 @@ async function buildBootstrapClients() {
     // second instance here meant the reset never reached the surface a
     // user actually sees.
     load("go", async () => (await import("../chunk-NCAFP3IU.js")).goClient),
-    load("govulncheck", async () => new (await import("../chunk-3DG4NC6J.js")).GovulncheckClient()),
-    load("gitleaks", async () => new (await import("../chunk-BCSCEZYL.js")).GitleaksClient()),
-    load("trivy", async () => new (await import("../chunk-4OA7Q7RD.js")).TrivyClient()),
-    load("opengrep", async () => new (await import("../chunk-QYM52KS4.js")).OpengrepClient()),
+    load("govulncheck", async () => new (await import("../chunk-FX7MYPVN.js")).GovulncheckClient()),
+    load("gitleaks", async () => new (await import("../chunk-P6MZGEQX.js")).GitleaksClient()),
+    load("trivy", async () => new (await import("../chunk-ELPV255U.js")).TrivyClient()),
+    load("opengrep", async () => new (await import("../chunk-DIGKCONO.js")).OpengrepClient()),
     // The process-wide singleton, for the same reason as "go" above.
     load("rust", async () => (await import("../chunk-A5F3BFRP.js")).rustClient),
     load("agent-behavior", async () => (await import("../chunk-FTKQPUG2.js")).agentBehaviorClient),
-    loadList("dead-code", async () => (await import("../chunk-GQPJMVE7.js")).getDeadCodeClients())
+    loadList("dead-code", async () => (await import("../chunk-ZQAHDBIU.js")).getDeadCodeClients())
   ]);
   if (failures.length > 0)
     await logBootstrapFailures(failures);
@@ -3590,7 +3591,7 @@ function resetAnalyzerBootstrapSessionState() {
 }
 
 // dist/clients/formatters-lazy.js
-var lazyFormatters = createLazyImport(() => import("../chunk-UU7XEZ4R.js"));
+var lazyFormatters = createLazyImport(() => import("../chunk-AS5VAGAH.js"));
 function warmFormatters() {
   return lazyFormatters.get();
 }
@@ -5102,9 +5103,10 @@ var RuntimeCoordinator = class {
     if (!existing?.diagnostics || run.sha256 === void 0 || existing.recordedHash !== run.sha256 || existing.recordedAtMs === void 0 || run.markedAtMs < (existing.rewrittenAtMs ?? existing.recordedAtMs))
       return 0;
     const unconfirmed = new Set(run.unconfirmedServerIds);
+    const answered = new Set(run.answeredServerIds);
     const { kept, retired } = retainRecordedFindings(existing.diagnostics, run.observed, {
       positionOf: (d) => d.positionStale ? ANY_POSITION : d.line,
-      keepUnobserved: (d) => d.runnerId !== run.runnerId || d.serverId !== void 0 && unconfirmed.has(d.serverId)
+      keepUnobserved: (d) => d.runnerId !== run.runnerId || d.serverId !== void 0 && unconfirmed.has(d.serverId) || run.answeredServerIds !== void 0 && (d.serverId === void 0 || !answered.has(d.serverId))
     });
     if (retired.length === 0)
       return 0;
@@ -7013,7 +7015,7 @@ function scheduleManagedToolRefresh(dbg, rulePack) {
     managedToolRefreshTimer = void 0;
     void (async () => {
       try {
-        const refresh = await import("../chunk-ET6ZJVGD.js");
+        const refresh = await import("../chunk-3VAZURDS.js");
         const outcome = await refresh.runManagedToolRefresh(void 0, {
           rulePack
         });
@@ -7547,7 +7549,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   let callGraphIdentity;
   const callGraphTask = runTask("call-graph", async () => {
     const { FactStore: FactStore2 } = await import("../chunk-SE7RBVVJ.js");
-    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-HX3BTWYV.js");
+    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-GUSQHOOT.js");
     const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-OR5SSUKQ.js");
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
@@ -9440,7 +9442,7 @@ function recordDeferredRunnerBlockers(runtime, pending2, survivors, bytes) {
 }
 function retireSettledRunnerBlockers(runtime, pending2, verdict) {
   const result = pending2.result;
-  if (!result || reachedNoVerdict(result) || result.coveredBy !== void 0 && result.skipReason === "covered-by-primary")
+  if (!result || reachedNoVerdict(result) && !result.answeredServerIds?.length || result.coveredBy !== void 0 && result.skipReason === "covered-by-primary")
     return 0;
   const bytes = readBytes(pending2.filePath);
   const reported = [
@@ -9459,6 +9461,9 @@ function retireSettledRunnerBlockers(runtime, pending2, verdict) {
     ],
     markedAtMs: pending2.markedAtMs,
     sha256: bytes ? hashContentBytes(bytes) : void 0,
+    ...reachedNoVerdict(result) && {
+      answeredServerIds: result.answeredServerIds
+    },
     ...result.unconfirmedServerIds !== void 0 && {
       unconfirmedServerIds: result.unconfirmedServerIds
     }
@@ -16315,7 +16320,7 @@ async function moduleReport(file, cwd, options) {
   let callGraphIdentity;
   let revisionDriftNote;
   try {
-    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-HX3BTWYV.js");
+    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-GUSQHOOT.js");
     graph = getCachedReviewGraph(cwd);
     graphFileCap = getReviewGraphSizeSkipVerdict(cwd)?.maxFileCount;
     const drift = graph ? getReviewGraphRevisionDrift(cwd) : void 0;
@@ -17487,7 +17492,7 @@ function triggerBackgroundGraphBuild(cwd, deps) {
 async function projectReport(cwd, options) {
   const limit = clampLimit(options?.limit);
   const focusTerms = normalizeFocus(options?.focus);
-  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-HX3BTWYV.js");
+  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-GUSQHOOT.js");
   let graph;
   try {
     graph = getCachedReviewGraph(cwd);
@@ -18246,7 +18251,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
     warmLease.release();
   }
   const hits = results.map(toSymbolSearchHit);
-  const { getCachedReviewGraph } = await import("../chunk-HX3BTWYV.js");
+  const { getCachedReviewGraph } = await import("../chunk-GUSQHOOT.js");
   const graph = getCachedReviewGraph(cwd);
   if (graph)
     annotateSymbolSearchHitsWithGraph(hits, centrality, graph);
@@ -21509,6 +21514,9 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
           // pre-#1470 handling, unchanged.
           unconfirmedServerIds: answer2.unconfirmedServerIds ?? [],
           diagnosticsUnsupportedServerIds: [],
+          ...answer2.skipReason !== void 0 && {
+            skipReason: answer2.skipReason
+          },
           content,
           ...attached.response.projectIdentity !== void 0 && {
             projectIdentity: attached.response.projectIdentity
@@ -22005,6 +22013,9 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
       const why = describeUnavailableReason(primaryId, rootFallback);
       return why ? `${primaryUnavailable} ${why}.` : primaryUnavailable;
     }
+    if (skipReason !== void 0) {
+      return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${SKIP_REASON_PHRASE[skipReason]}. NOT the same as 0 diagnostics.`;
+    }
     if (diagnosticsUnsupportedServerIds.length > 0) {
       return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 a custom server with no pull provider has not published diagnostics yet. NOT the same as 0 diagnostics; it is checked again once the server publishes.`;
     }
@@ -22140,6 +22151,8 @@ function tallyConfirmation(results) {
         notChecked.push(serverNotReadyText(result.serverNotReady));
       else if (result.unanswered)
         notChecked.push(NO_ANSWER_REASON);
+      else if (result.skipReason)
+        notChecked.push(SKIP_REASON_PHRASE[result.skipReason]);
       else if (result.timedOut)
         timedOut += 1;
       if (result.primaryUnavailable !== void 0) {
@@ -22219,7 +22232,7 @@ function inconclusiveBatchResult(file, reason) {
   };
 }
 function batchOutcomeReason(result) {
-  return result.tooLargeReason ?? // #4322: a file only auxiliaries answered for names its language server.
+  return result.tooLargeReason ?? (result.skipReason !== void 0 ? SKIP_REASON_PHRASE[result.skipReason] : void 0) ?? // #4322: a file only auxiliaries answered for names its language server.
   result.primaryUnavailable ?? // #5258: only an inconclusive file carries the no-answer wording; an
   // unsupported or unavailable one keeps its specific reason below.
   (result.outcome === "inconclusive" ? result.inconclusiveReason : void 0) ?? result.error ?? result.unavailable;
