@@ -5503,6 +5503,7 @@ var init_degradation_ledger = __esm({
       "data_dir_migrated",
       // #3498: a queued registry removal that landed is the retry working; the
       // `instance-registry-deregister-queued` beside it is the line that stands out.
+      "instance-registry-child-removal-deferred",
       "instance-registry-deregister-landed",
       // #3813: a part the cap cut was kept pending for the next turn, which is
       // the cap and its re-offer working together; the agent's message carries
@@ -6050,7 +6051,7 @@ var init_lens_flag_registry = __esm({
       },
       {
         name: "lens-retain-injections",
-        description: "Re-send each request's injected findings unchanged, at the same place, in every later request of the session, so an exact-prefix prompt cache (a local llama.cpp or Qwen server) keeps the whole conversation. Each retained block is labelled a snapshot; findings are still delivered once (#4743). Default off, except on when unset for anthropic-messages and claude-bridge models (#5770, #5931) and for locally served models: pi's llama.cpp provider, or a base URL on this machine or its own network (#5852). contextInjection.retain=false in ~/.pi-lens/config.json opts out there, and true turns it on for every model.",
+        description: "Re-send each request's injected findings unchanged, at the same place, in every later request of the session, so an exact-prefix prompt cache (a local llama.cpp or Qwen server) keeps the whole conversation. Each retained block is labelled a snapshot; findings are still delivered once (#4743). Default off, except on when unset for anthropic-messages and claude-bridge models (#5770, #5931), for locally served models: pi's llama.cpp provider, or a base URL on this machine or its own network (#5852), and once the session's provider has served a cached prompt for the current model, read from its own usage records (#6109). contextInjection.retain=false in ~/.pi-lens/config.json opts out there, and true turns it on for every model.",
         configKey: "contextInjection.retain",
         negated: false,
         default: false,
@@ -6583,7 +6584,7 @@ async function readAdoptedProjectTrust(root, shutdownSignal) {
     return "untrusted";
   }
 }
-var trustState, installRefusalWarnings, INSTALL_REFUSAL_WARNING_CAP, trustGeneration, loadProjectTrustSdk;
+var UNTRUSTED_PROJECT_NOTICE, trustState, installRefusalWarnings, INSTALL_REFUSAL_WARNING_CAP, trustGeneration, loadProjectTrustSdk;
 var init_project_trust = __esm({
   "dist/clients/project-trust.js"() {
     "use strict";
@@ -6591,6 +6592,7 @@ var init_project_trust = __esm({
     init_hook_budgets();
     init_extension_log();
     init_degradation_ledger();
+    UNTRUSTED_PROJECT_NOTICE = "pi-lens: pi has not trusted this project, so some checks are off: language servers (no type errors), the project's own linters and formatters, and tool installs. The built-in tree-sitter and ast-grep checks may still run, unless you turned one off. A file reported as unchecked is not clean. Run /trust, or start a headless run with --approve.";
     trustState = "unknown";
     installRefusalWarnings = /* @__PURE__ */ new Set();
     INSTALL_REFUSAL_WARNING_CAP = 200;
@@ -10377,6 +10379,9 @@ function holdsChildren() {
 function endHeldChildren() {
   return cell2().ledger?.end() ?? true;
 }
+function settleOwnedChildRows() {
+  return cell2().ledger?.settleOwnedRows() ?? Promise.resolve();
+}
 function releaseWhenGroupGone(pid, release2) {
   const ledger = cell2().ledger;
   if (ledger)
@@ -13134,12 +13139,12 @@ async function withInstanceRegistryLock(target, op, waitMs = LOCK_WAIT_MS) {
   recordLockTimeout(target);
   return void 0;
 }
-function withInstanceRegistryLockSync(target, op) {
+function withInstanceRegistryLockSync(target, op, deadlineAt = Date.now() + LOCK_WAIT_MS) {
   if (ownAsyncHolds().count > 0) {
     recordOwnHold(target);
     return void 0;
   }
-  const deadline = Date.now() + LOCK_WAIT_MS;
+  const deadline = deadlineAt;
   while (Date.now() <= deadline) {
     const hold = tryAcquire(target);
     if (hold === "failed")
@@ -13248,14 +13253,17 @@ import * as path17 from "node:path";
 function registryPath() {
   return path17.join(getGlobalPiLensDir(), "instances.json");
 }
-function startReadOptions() {
-  return {
+function processStartForRegistry(childPid) {
+  if (exitRemovalState().quitDeadline !== void 0)
+    return Promise.resolve(childPid === void 0 ? ownProcessStartIfKnown() : void 0);
+  const options = {
     timeoutMs: BACKSTOP_SCAN_TIMEOUT_MS,
     onTimeout: (child) => terminateScannerChild(child, {
       kind: "orphan-backstop-scanner-escalated",
       timeoutMs: BACKSTOP_SCAN_TIMEOUT_MS
     })
   };
+  return childPid === void 0 ? ownProcessStart(options) : readProcessStart(childPid, options);
 }
 function isOwnEntry(entry, selfStart) {
   return entry.pid === process.pid && (entry.processStart === void 0 || entry.processStart === selfStart);
@@ -13408,11 +13416,12 @@ async function registerInstanceNow(projectRoot, generation) {
   if (!registrationIsCurrent(generation, normalizedRoot))
     return;
   rememberRegistrationRoot(projectRoot);
+  exitRemovalState().quitDeadline = void 0;
   armExitRemoval();
   const pid = process.pid;
   const now = (/* @__PURE__ */ new Date()).toISOString();
   const identity = isSubagentSession() ? getSubagentIdentity() : void 0;
-  const selfStart = await ownProcessStart(startReadOptions());
+  const selfStart = await processStartForRegistry();
   const subagent = identity ? {
     marker: identity.marker,
     agentType: identity.agentName,
@@ -13459,7 +13468,7 @@ async function registerInstanceRootNow(projectRoot, holder) {
   if (!isInstanceRegistryEnabled())
     return;
   const normalizedRoot = normalizeFilePath(projectRoot);
-  const selfStart = await ownProcessStart(startReadOptions());
+  const selfStart = await processStartForRegistry();
   await withInstanceRegistryLock(registryPath(), async () => {
     const file = await readRegistryAsync();
     const idx = file.instances.findIndex((entry) => isOwnEntry(entry, selfStart));
@@ -13492,7 +13501,7 @@ async function updateHeartbeatNow(patch) {
   if (!isInstanceRegistryEnabled())
     return;
   const pid = process.pid;
-  const selfStart = await ownProcessStart(startReadOptions());
+  const selfStart = await processStartForRegistry();
   let missing = false;
   await withInstanceRegistryLock(registryPath(), async () => {
     const file = await readRegistryAsync();
@@ -13582,8 +13591,8 @@ async function recordLspChildNow(entry, generation, missingHost) {
   const pid = process.pid;
   const now = (/* @__PURE__ */ new Date()).toISOString();
   const [selfStart, childStart] = await Promise.all([
-    ownProcessStart(startReadOptions()),
-    entry.processStart === void 0 ? readProcessStart(entry.pid, startReadOptions()) : Promise.resolve(entry.processStart)
+    processStartForRegistry(),
+    entry.processStart === void 0 ? processStartForRegistry(entry.pid) : Promise.resolve(entry.processStart)
   ]);
   const childEntry = {
     pid: entry.pid,
@@ -13654,12 +13663,20 @@ async function recordLspChildNow(entry, generation, missingHost) {
   }, (file) => file.instances.some((instance) => isOwnEntry(instance, selfStart) && instance.lspChildren.some((child) => child.pid === entry.pid)));
 }
 function removeLspChild(pid, expectedMarker) {
+  if (exitRemovalState().quitDeadline !== void 0) {
+    incrementDegradationCount({
+      kind: "instance-registry-child-removal-deferred",
+      subject: String(process.pid),
+      reason: "quit retains child evidence until whole-host exit removal"
+    });
+    return Promise.resolve();
+  }
   return queueRegistryMutation(() => removeLspChildNow(pid, expectedMarker));
 }
 async function removeLspChildNow(pid, expectedMarker) {
   if (!isInstanceRegistryEnabled() || !registryFileExists())
     return;
-  const selfStart = await ownProcessStart(startReadOptions());
+  const selfStart = await processStartForRegistry();
   await withInstanceRegistryLock(registryPath(), async () => {
     const file = await readRegistryAsync();
     const idx = file.instances.findIndex((inst) => isOwnEntry(inst, selfStart));
@@ -13689,8 +13706,10 @@ function deregisterInstance(options = {}) {
   registrationGeneration().bump();
   if (!isInstanceRegistryEnabled())
     return;
-  if (options.processExiting && holdsChildren())
+  if (options.processExiting) {
+    exitRemovalState().quitDeadline = options.deadlineAt;
     return;
+  }
   const selfStart = ownProcessStartIfKnown();
   const removed = withInstanceRegistryLockSync(registryPath(), () => {
     const next = withoutOwnEntry(readRegistrySync(), selfStart);
@@ -13707,30 +13726,76 @@ function deregisterInstance(options = {}) {
   });
   void queueRegistryMutation(deregisterInstanceAfterHolder);
 }
+function exitRemovalState() {
+  return getProcessSingleton(EXIT_REMOVAL_FAMILY, EXIT_REMOVAL_VERSION, () => ({
+    target: void 0,
+    armed: false,
+    quitDeadline: void 0
+  }));
+}
 function armExitRemoval() {
-  const state9 = getProcessSingleton(EXIT_REMOVAL_FAMILY, EXIT_REMOVAL_VERSION, () => ({ target: void 0, armed: false }));
+  const state9 = exitRemovalState();
   state9.target = registryPath();
   if (state9.armed)
     return;
   state9.armed = true;
-  process.once("exit", (code) => {
+  process.prependOnceListener("exit", (code) => {
     if (state9.target)
-      removeOwnEntryAtExit(state9.target, code);
+      removeOwnEntryAtExit(state9.target, code, state9.quitDeadline);
   });
 }
-function removeOwnEntryAtExit(target, code) {
+function removeOwnEntryAtExit(target, code, deadlineAt) {
   if (!endHeldChildren() || code !== 0 || !fs12.existsSync(target))
     return;
+  if (deadlineAt !== void 0 && Date.now() >= deadlineAt) {
+    recordDegradationOnce({
+      kind: "instance-registry-quit-removal-deferred",
+      subject: String(process.pid),
+      reason: "quit deadline exhausted; retained the host row for the next session",
+      metadata: { cause: "deadline" }
+    });
+    return;
+  }
   const selfStart = ownProcessStartIfKnown();
   withInstanceRegistryLockSync(target, () => {
-    const next = withoutOwnEntry(readRegistrySync(target), selfStart);
+    const file = readRegistrySync(target);
+    const next = withoutOwnEntry(file, selfStart);
     if (next)
       writeRegistrySync(next, target);
+    else if (file.instances.some((entry) => entry.pid === process.pid)) {
+      recordDegradationOnce({
+        kind: "instance-registry-quit-removal-deferred",
+        subject: String(process.pid),
+        reason: "cached identity could not prove row ownership; retained recovery evidence",
+        metadata: { cause: "identity" }
+      });
+    }
     return true;
+  }, deadlineAt);
+}
+async function settleRegistryWritesBeforeExit() {
+  const deadlineAt = exitRemovalState().quitDeadline;
+  const work = settleOwnedChildRows().then(() => queueRegistryMutation(async () => {
+    if (deadlineAt !== void 0 && !holdsChildren())
+      removeOwnEntryAtExit(registryPath(), 0, deadlineAt);
+  })).then(() => true);
+  const settled = deadlineAt === void 0 ? await withDeadline(work, { ms: EXIT_SETTLE_MS, onTimeout: "undefined" }) : await bounded(work, {
+    ms: deadlineAt - Date.now(),
+    signal: void 0,
+    hook: "session_shutdown",
+    label: "instance-registry"
   });
+  if (settled === true)
+    return true;
+  recordDegradationOnce({
+    kind: "instance-registry-exit-settle-timeout",
+    subject: String(process.pid),
+    reason: `queued registry writes still pending at the exit deadline; this process's entry may outlive it`
+  });
+  return false;
 }
 async function deregisterInstanceAfterHolder() {
-  const selfStart = await ownProcessStart(startReadOptions());
+  const selfStart = await processStartForRegistry();
   await withInstanceRegistryLock(registryPath(), async () => {
     const next = withoutOwnEntry(await readRegistryAsync(), selfStart);
     if (next)
@@ -13800,7 +13865,7 @@ async function deregisterInstanceRootNow(projectRoot, holder, generation) {
   if (!isInstanceRegistryEnabled())
     return;
   const normalizedRoot = normalizeFilePath(projectRoot);
-  const selfStart = await ownProcessStart(startReadOptions());
+  const selfStart = await processStartForRegistry();
   await withInstanceRegistryLock(registryPath(), async () => {
     const next = planRootRemoval(await readRegistryAsync(), normalizedRoot, holder, selfStart, generation);
     if (next)
@@ -13888,7 +13953,7 @@ async function pruneDeadInstances(dead) {
 async function prunePids(dead) {
   await pruneDeadInstances(dead);
 }
-var _enabledCache, REGISTRY_WRITE_RETRIES, INSTANCE_ROOT_CAP, HOST_ROOT_HOLDER, ROOT_HOLDER_CAP, REGISTRATION_INTENT_FAMILY, REGISTRATION_INTENT_VERSION, REGISTRATION_GENERATION_FAMILY, REGISTRATION_GENERATION_VERSION, EXIT_REMOVAL_FAMILY, EXIT_REMOVAL_VERSION, ROOT_REMOVAL_REASONS;
+var _enabledCache, REGISTRY_WRITE_RETRIES, INSTANCE_ROOT_CAP, HOST_ROOT_HOLDER, ROOT_HOLDER_CAP, REGISTRATION_INTENT_FAMILY, REGISTRATION_INTENT_VERSION, REGISTRATION_GENERATION_FAMILY, REGISTRATION_GENERATION_VERSION, EXIT_REMOVAL_FAMILY, EXIT_REMOVAL_VERSION, EXIT_SETTLE_MS, ROOT_REMOVAL_REASONS;
 var init_instance_registry = __esm({
   "dist/clients/instance-registry.js"() {
     "use strict";
@@ -13919,7 +13984,8 @@ var init_instance_registry = __esm({
       remove: removeLspChild
     });
     EXIT_REMOVAL_FAMILY = "instance-registry.exit-removal";
-    EXIT_REMOVAL_VERSION = 1;
+    EXIT_REMOVAL_VERSION = 2;
+    EXIT_SETTLE_MS = 2e3;
     ROOT_REMOVAL_REASONS = {
       kept: "holder left; another holder keeps the root",
       freed: "last holder left; root freed",
@@ -48863,7 +48929,10 @@ function resolveTouchVerdict(input) {
     }
   };
 }
-function primaryUnavailableCause(serverIds, disabledServerIds, fallbackServerIds = []) {
+function primaryUnavailableCause(serverIds, disabledServerIds, fallbackServerIds = [], trustRefusedServerIds = /* @__PURE__ */ new Set()) {
+  const wasRefused = (id) => trustRefusedServerIds.has(id);
+  if (serverIds.some(wasRefused))
+    return serverIds.every(wasRefused) ? "trustRefused" : "eitherTrust";
   const disabled = new Set(disabledServerIds);
   if (disabled.size === 0)
     return "unstarted";
@@ -48876,7 +48945,9 @@ function combinePrimaryUnavailableCauses(causes) {
   const distinct = new Set(causes);
   if (distinct.size === 0)
     return void 0;
-  return distinct.size === 1 ? [...distinct][0] : "either";
+  if (distinct.size === 1)
+    return [...distinct][0];
+  return distinct.has("trustRefused") || distinct.has("eitherTrust") ? "eitherTrust" : "either";
 }
 function touchCoverageGap(result) {
   return result?.unconfirmedServerIds ?? [];
@@ -48969,9 +49040,11 @@ var init_diagnostic_binding = __esm({
     };
     PRIMARY_UNAVAILABLE_CAUSE = {
       unstarted: "it could not be started, or was still starting",
+      trustRefused: "it was refused because the project is not trusted",
       disabled: "it is disabled in config by lsp.disabledServers",
       disabledFallback: "it is disabled in config by lsp.disabledServers, and its fallback could not be started, or was still starting",
-      either: "it could not be started, was still starting, or is disabled in config by lsp.disabledServers"
+      either: "it could not be started, was still starting, or is disabled in config by lsp.disabledServers",
+      eitherTrust: "it was refused because the project is not trusted, could not be started, was still starting, or is disabled in config by lsp.disabledServers"
     };
     DISK_BINDING_MEMO_MAX = 4096;
   }
@@ -51129,22 +51202,66 @@ var init_strategies = __esm({
       // nothing has measured its pull retry, so this entry moves the one field
       // that was measured and no other (pinned in
       // tests/clients/lsp/server-strategies.test.ts).
-      // fsharp/expert/vue deliberately have NO entry: the same two runs show
+      // expert/vue deliberately have NO entry: the same two runs show
       // `touched=0` at BOTH 1500 and 8000, so the budget is not what stops them
       // publishing and an 8000 entry would buy nothing while costing every
-      // uncapped production call 6.5 extra seconds. fsharp's cause was the
-      // missing `AutomaticWorkspaceInit` option (#5904, fixed by #5916), and
-      // expert's a project that boots after the cold call (#3405); both gate
-      // rows poll to a readiness deadline instead (`lspGateReadiness` in
+      // uncapped production call 6.5 extra seconds. Expert's cause is a project
+      // that boots after the cold call (#3405); its gate row polls to a
+      // readiness deadline instead (`lspGateReadiness` in
       // `scripts/smoke-tools.mjs`). A probe that wants a long window sets
       // `PI_LENS_LSP_DIAGNOSTICS_MAX_WAIT_MS` — a flat harness override that
-      // needs no production budget.
+      // needs no production budget. fsharp had no entry for the same reason
+      // until #5916 sent `AutomaticWorkspaceInit` (#5904); it has one now, below.
       csharp: {
         seedFirstPush: false,
         pullRetryBudgetMs: 250,
         debounceMs: 150,
         aggregateWaitMs: 6e3,
         expectSemanticSecondPush: false
+      },
+      // fsautocomplete (#6050) loads the project and type-checks it after
+      // `initialize` returns, so the publish for a seeded FS0001 lands inside the
+      // touch's wait, past the 1500 default: the first F# check of a session read
+      // `inconclusive` and the second, 0.34 s later, `confirmed`. MEASURED with
+      // the option #5916 sends in force, fsautocomplete 0.87.0, a cold .fsproj
+      // touch. A host with the budget lifted to 30 s, spawn end to publish:
+      // 1.95 to 2.20 s (five runs), 1.90 to 2.22 s (five runs on two cores). The
+      // CI runner is slower. Tool-smoke A/B on the same fixture, restore to the
+      // end of the cold touch (spawn + publish; spawn alone is 1.8 to 2.9 s):
+      //   * 1500 (no row): `[fsharp] touched=0` on four nights (runs
+      //     48390639786, 48655704336, 48693170792, 48709031128), 3.3 to 4.0 s.
+      //   * 3000: run 48730841117 → `touched=0`, 5.63 s, the wait expired.
+      //   * 8000: runs 48733870091, 48733881224, 48733891821 → `touched=1`, 6.55,
+      //     5.27 and 5.14 s; the gate row 5.97, 4.84 and 4.96 s.
+      // So the publish is past 3000 ms and at most 6.55 - 1.83 = 4.72 s after the
+      // wait starts (the smallest spawn overhead the 1500 runs leave).
+      // Raw numbers: tests/fixtures/lsp-wait-measurements/fsharp-6050.json,
+      // pinned by tests/clients/lsp/server-strategies.test.ts. 5000 clears that
+      // 4.72 s bound by 6 percent and the estimate at the measured spawn (about
+      // 3.9 s) by 1.3 x. It is a ceiling, not a delay: a touch that publishes
+      // returns at once. It is paid in full when fsautocomplete never publishes
+      // for an uncapped call (+3.5 s over the default, under the tool-smoke
+      // gate's 8000 ms ceiling), and by a capped one up to its cap: the per-edit
+      // runner's 2500 ms cap can still end a cold per-edit touch before the publish.
+      // A budget for the first touch of a session only has no seam:
+      // `workspaceIndexing` exists only inside one sweep, a per-edit or
+      // single-file touch always counts as a first touch.
+      // This number alone does not help a script (`.fsx`), loose or beside a
+      // project: on every open and edit fsautocomplete first publishes the set it
+      // already holds, `[]` for a script it has not checked, so the cold touch
+      // ends on that `[]` at any budget. The real set follows 0.7 to 1.2 s later
+      // on a cold server, then `fsharp/documentAnalyzed` with the URI and version
+      // (five runs a cell, fsharp-script-6050.json beside the file above).
+      // Every other field is DEFAULT_STRATEGY's on purpose: nothing measured
+      // fsautocomplete's pull retry or debounce, so this entry moves the one field
+      // that was.
+      fsharp: {
+        seedFirstPush: false,
+        pullRetryBudgetMs: 250,
+        debounceMs: 150,
+        aggregateWaitMs: 5e3,
+        expectSemanticSecondPush: false,
+        emptyUntilAnalyzed: "fsharp/documentAnalyzed"
       },
       // deno (the typescript alternate) is a PULL server (`mode=pull`,
       // docs/lsp-capability-matrix.md) that answers every cold touch, but the
@@ -51264,6 +51381,10 @@ var init_strategies = __esm({
       emptyFirstPublish: {
         keep: "inherit",
         why: "Holds the empty pre-index first publish (#3310); dropping it reads that empty as clean."
+      },
+      emptyUntilAnalyzed: {
+        keep: "inherit",
+        why: "Holds an empty publish until the server says it analyzed that version (#6050); dropping it reads an early empty as clean."
       },
       diagnosticsFence: {
         keep: "inherit",
@@ -57297,7 +57418,13 @@ function pullSourceDiagnostics(state9, normalizedPath, identifier) {
 function storePullSourceDiagnostics(state9, normalizedPath, identifier, diagnostics) {
   const sources = pullSourcesFor(state9, normalizedPath);
   sources.set(identifier ?? BARE_PULL_SOURCE, diagnostics);
-  state9.documentPullDiagnostics.set(normalizedPath, mergeDiagnosticLists(...sources.values()));
+  storePullUnion(state9, normalizedPath, sources);
+}
+function storePullUnion(state9, normalizedPath, sources, stamp2) {
+  const merged = mergeDiagnosticLists(...sources.values());
+  state9.documentPullDiagnostics.set(normalizedPath, merged);
+  if (stamp2 !== void 0)
+    state9.pullAnswerVersions?.set(merged, stamp2);
 }
 function pullGenerationFor(state9, normalizedPath) {
   return state9.pullGenerations?.get(normalizedPath) ?? 0;
@@ -57310,7 +57437,8 @@ function bumpPullGeneration(state9, normalizedPath) {
 function claimPullRequestSequence(state9, sourceKey2) {
   if (!state9.pullRequestSequences)
     state9.pullRequestSequences = /* @__PURE__ */ new Map();
-  const next = (state9.pullRequestSequences.get(sourceKey2) ?? 0) + 1;
+  const next = (state9.lastPullRequestSequence ?? 0) + 1;
+  state9.lastPullRequestSequence = next;
   state9.pullRequestSequences.set(sourceKey2, next);
   return next;
 }
@@ -57328,10 +57456,15 @@ function retirePullSource(state9, identifier) {
     }
   }
   for (const [normalizedPath, sources] of state9.documentPullDiagnosticsBySource ?? []) {
-    if (!sources.delete(identifier))
-      continue;
-    state9.documentPullDiagnostics.set(normalizedPath, mergeDiagnosticLists(...sources.values()));
-    bumpDiagnosticsVersion(state9, normalizedPath);
+    const retired = sources.get(identifier);
+    sources.delete(identifier);
+    if (retired?.length) {
+      const previous = state9.documentPullDiagnostics.get(normalizedPath);
+      const stamp2 = previous && state9.pullAnswerVersions?.get(previous);
+      storePullUnion(state9, normalizedPath, sources, stamp2);
+    }
+    if (retired)
+      bumpDiagnosticsVersion(state9, normalizedPath);
     state9.diagnosticEmitter.emit("diagnostics", normalizedPath);
   }
 }
@@ -57505,6 +57638,7 @@ function holdEmptyEchoOfOwnNotice(state9, normalizedPath, diagnosticCount, docVe
   return true;
 }
 function invalidatePullStateForPath(state9, normalizedPath) {
+  state9.documentPullRequestedPaths?.delete(normalizedPath);
   state9.documentPullDiagnostics?.delete(normalizedPath);
   state9.documentPullDiagnosticTimestamps?.delete(normalizedPath);
   for (const key2 of pullSourceKeysForPath(state9, normalizedPath)) {
@@ -57519,7 +57653,7 @@ function clearDiagnosticsForPath(state9, normalizedPath) {
   state9.pushDiagnostics?.delete(normalizedPath);
   const pending4 = state9.pendingDiagnostics?.get(normalizedPath);
   if (pending4) {
-    clearTimeout(pending4);
+    clearTimeout(pending4.timer);
     countPublication(state9, normalizedPath);
   }
   state9.pendingDiagnostics?.delete(normalizedPath);
@@ -57529,6 +57663,7 @@ function clearDiagnosticsForPath(state9, normalizedPath) {
   state9.ownNoticeEchoes?.delete(normalizedPath);
   state9.diagnosticBindings?.delete(normalizedPath);
   state9.diagnosticsVersionsByPath?.delete(normalizedPath);
+  state9.analyzedVersions?.delete(normalizedPath);
   invalidatePullStateForPath(state9, normalizedPath);
   legacy.diagnostics?.delete(normalizedPath);
   legacy.diagnosticTimestamps?.delete(normalizedPath);
@@ -57974,9 +58109,9 @@ function setupIncomingHandlers(state9, initialization, onDiagnosticsPublished) {
         countPublication(state9, normalizedPath);
         return;
       }
-      const olderTimer = state9.pendingDiagnostics.get(normalizedPath);
-      if (olderTimer) {
-        clearTimeout(olderTimer);
+      const olderReceipt = state9.pendingDiagnostics.get(normalizedPath);
+      if (olderReceipt) {
+        clearTimeout(olderReceipt.timer);
         state9.pendingDiagnostics.delete(normalizedPath);
         countPublication(state9, normalizedPath);
       }
@@ -57992,11 +58127,12 @@ function setupIncomingHandlers(state9, initialization, onDiagnosticsPublished) {
       return;
     }
     logSequence(false, "publication", 0);
-    const existingTimer = state9.pendingDiagnostics.get(normalizedPath);
-    if (existingTimer) {
-      clearTimeout(existingTimer);
+    const existingReceipt = state9.pendingDiagnostics.get(normalizedPath);
+    if (existingReceipt) {
+      clearTimeout(existingReceipt.timer);
       countPublication(state9, normalizedPath);
     }
+    state9.analyzedVersions?.delete(normalizedPath);
     const timer = setTimeout(() => {
       state9.pendingDiagnostics.delete(normalizedPath);
       if (isSupersededPush()) {
@@ -58024,8 +58160,26 @@ function setupIncomingHandlers(state9, initialization, onDiagnosticsPublished) {
       state9.diagnosticEmitter.emit("diagnostics", normalizedPath);
       logSequence(true, "quiet-window", Date.now() - publishReceivedAt);
     }, strategy.debounceMs);
-    state9.pendingDiagnostics.set(normalizedPath, timer);
+    state9.pendingDiagnostics.set(normalizedPath, {
+      timer,
+      hasEligibleFinding: () => newDiags.length > 0 && !isSupersededPush()
+    });
   });
+  const analyzedNotification = getStrategy(state9.serverId, state9.launchVariant).emptyUntilAnalyzed;
+  if (analyzedNotification) {
+    state9.connection.onNotification(analyzedNotification, (params) => {
+      const uri = params?.textDocument?.uri;
+      const analyzed = params?.textDocument?.version;
+      if (typeof uri !== "string" || typeof analyzed !== "number")
+        return;
+      const normalizedPath = normalizeMapKey(uriToPath(uri));
+      if (state9.documentVersions.get(normalizedPath) !== analyzed)
+        return;
+      state9.analyzedVersions ??= /* @__PURE__ */ new Map();
+      state9.analyzedVersions.set(normalizedPath, analyzed);
+      state9.diagnosticEmitter.emit("diagnostics", normalizedPath);
+    });
+  }
   state9.connection.onRequest("workspace/workspaceFolders", () => [
     { name: "workspace", uri: pathToUri(state9.root) }
   ]);
@@ -58239,7 +58393,8 @@ async function clientRequestPullDiagnostics(state9, filePath, budgetMs = PULL_RE
       await pullDiagnosticSource(state9, filePath, budgetMs, void 0, abortSignal)
     ]);
   }
-  const attempts = sources.map((identifier) => pullDiagnosticSource(state9, filePath, budgetMs, identifier, abortSignal));
+  const round = { remaining: sources.length, full: false };
+  const attempts = sources.map((identifier) => pullDiagnosticSource(state9, filePath, budgetMs, identifier, abortSignal, round));
   const settled = await raceToCompletion(attempts, (results) => results.some((r) => r.status === "found" && r.primaryCount > 0), {
     // No graceMs: finalize the instant a source answers for this file.
     // The per-request `withDeadline` inside each attempt is the real bound;
@@ -58263,12 +58418,35 @@ function aggregatePullOutcomes(state9, filePath, outcomes) {
   }
   return outcomes.some((o) => o.status === "clean") ? { status: "clean" } : { status: "unavailable" };
 }
-async function pullDiagnosticSource(state9, filePath, budgetMs, identifier, abortSignal) {
+function confirmPullAnswer(state9, normalizedPath, full, round) {
+  if (round) {
+    round.remaining--;
+    round.full ||= full !== void 0;
+  }
+  const complete = round ? round.remaining === 0 && round.full && allPullSourcesCurrent(state9, normalizedPath) : full?.length === 0;
+  const answer = complete ? state9.documentPullDiagnostics.get(normalizedPath) : full;
+  if (!answer || !complete && answer.length === 0)
+    return;
+  bumpDiagnosticsVersion(state9, normalizedPath);
+  state9.diagnosticBindings.set(normalizedPath, {
+    contentHash: state9.documentContentHashes.get(normalizedPath)?.hash
+  });
+  state9.pullAnswerVersions ??= /* @__PURE__ */ new WeakMap();
+  state9.pullAnswerVersions.set(answer, state9.diagnosticsVersion);
+  if (!complete)
+    return;
+  for (const slice of pullSourcesFor(state9, normalizedPath).values()) {
+    if (slice.length > 0)
+      state9.pullAnswerVersions.set(slice, state9.diagnosticsVersion);
+  }
+}
+async function pullDiagnosticSource(state9, filePath, budgetMs, identifier, abortSignal, round) {
   if (!isClientAlive(state9))
     return { status: "unavailable" };
   if (abortSignal?.aborted)
     return { status: "unavailable" };
   const normalizedPath = normalizeMapKey(filePath);
+  (state9.documentPullRequestedPaths ??= /* @__PURE__ */ new Set()).add(normalizedPath);
   if (budgetMs < PULL_MIN_USABLE_BUDGET_MS) {
     emitBounded("lsp_pull_skipped_budget_exhausted", `${state9.serverId}::${pullSourceKey(normalizedPath, identifier)}`, {
       type: "phase",
@@ -58324,7 +58502,6 @@ async function pullDiagnosticSource(state9, filePath, budgetMs, identifier, abor
       const answer = pulledAnswer(state9, answered, identifier);
       noteAnsweredUnder(state9, answer, statusAtSend?.revision);
     };
-    const sentHash = state9.documentContentHashes.get(normalizedPath)?.hash;
     if (pullGenerationFor(state9, normalizedPath) !== generation || !isNewestPullRequest(state9, sourceKey2, requestSequence)) {
       return { status: "unavailable" };
     }
@@ -58332,23 +58509,8 @@ async function pullDiagnosticSource(state9, filePath, budgetMs, identifier, abor
       noteReadinessGate(state9);
       return { status: "unavailable" };
     }
-    let primaryCount;
-    if (report.kind === "unchanged") {
-      primaryCount = pullSourceDiagnostics(state9, normalizedPath, identifier).length;
-    } else {
-      const primaryItems = normalizeLspDiagnostics(report.items ?? []);
-      storePullSourceDiagnostics(state9, normalizedPath, identifier, primaryItems);
-      bumpDiagnosticsVersion(state9, normalizedPath);
-      state9.diagnosticBindings.set(normalizedPath, { contentHash: sentHash });
-      primaryCount = primaryItems.length;
-    }
-    dateAnswer(normalizedPath);
-    let totalCount = primaryCount;
-    if (report.resultId !== void 0) {
-      state9.pullResultIds.set(sourceKey2, report.resultId);
-    } else {
-      state9.pullResultIds.delete(sourceKey2);
-    }
+    const full = report.kind === "unchanged" ? void 0 : normalizeLspDiagnostics(report.items ?? []);
+    let relatedCount = 0;
     if (report.relatedDocuments) {
       for (const [relatedUri, related] of Object.entries(report.relatedDocuments)) {
         const relatedPath = uriToPath(relatedUri);
@@ -58357,12 +58519,12 @@ async function pullDiagnosticSource(state9, filePath, budgetMs, identifier, abor
           continue;
         }
         if (related?.kind === "unchanged") {
-          totalCount += pullSourceDiagnostics(state9, relatedNormalized, identifier).length;
+          relatedCount += pullSourceDiagnostics(state9, relatedNormalized, identifier).length;
         } else {
           const relatedItems = normalizeLspDiagnostics(related?.items ?? []);
           storePullSourceDiagnostics(state9, relatedNormalized, identifier, relatedItems);
           state9.diagnosticBindings.delete(relatedNormalized);
-          totalCount += relatedItems.length;
+          relatedCount += relatedItems.length;
         }
         dateAnswer(relatedNormalized);
         if (related?.resultId !== void 0) {
@@ -58370,8 +58532,19 @@ async function pullDiagnosticSource(state9, filePath, budgetMs, identifier, abor
         }
       }
     }
+    if (full)
+      storePullSourceDiagnostics(state9, normalizedPath, identifier, full);
+    const primaryCount = full?.length ?? pullSourceDiagnostics(state9, normalizedPath, identifier).length;
+    dateAnswer(normalizedPath);
+    if (report.resultId !== void 0) {
+      state9.pullResultIds.set(sourceKey2, report.resultId);
+    } else {
+      state9.pullResultIds.delete(sourceKey2);
+    }
+    confirmPullAnswer(state9, normalizedPath, full, round);
     state9.documentPullOutcome = "answered";
     state9.diagnosticEmitter.emit("diagnostics", normalizedPath);
+    const totalCount = primaryCount + relatedCount;
     return totalCount > 0 ? { status: "found", count: totalCount, primaryCount } : { status: "clean" };
   } catch (err) {
     if (isPullTimeoutError(err, effectiveTimeoutMs)) {
@@ -58692,10 +58865,27 @@ function serverNotReady(state9) {
 function emptyAnswerStands(state9, given) {
   return !serverNotReady(state9) && (given ?? 1) === (state9.serverStatus?.revision ?? 1);
 }
+function storedVersionAwaitsAnalysis(state9, normalizedPath) {
+  if (!getStrategy(state9.serverId, state9.launchVariant).emptyUntilAnalyzed)
+    return false;
+  const stored = state9.diagnosticDocVersions?.get(normalizedPath);
+  return stored === void 0 || state9.analyzedVersions?.get(normalizedPath) !== stored || state9.pendingDiagnostics.has(normalizedPath);
+}
 function storedAnswerStands(state9, normalizedPath) {
-  const stands = (answer) => emptyAnswerStands(state9, answer && state9.answeredUnder?.get(answer));
+  const push = state9.pushDiagnostics?.get(normalizedPath);
+  return (
+    // #6110: a partial empty push cannot replace a requested pull.
+    push !== void 0 && (!state9.documentPullRequestedPaths?.has(normalizedPath) || push.length > 0 || state9.workspaceDiagnosticsSupport.mode !== "pull" || getStrategy(state9.serverId, state9.launchVariant).seedFirstPush) && emptyAnswerStands(state9, state9.answeredUnder?.get(push)) && !storedVersionAwaitsAnalysis(state9, normalizedPath) || allPullSourcesCurrent(state9, normalizedPath) || getMergedDiagnosticsForPath(state9, normalizedPath).length > 0
+  );
+}
+function allPullSourcesCurrent(state9, normalizedPath) {
   const sources = state9.documentPullDiagnosticsBySource?.get(normalizedPath);
-  return stands(state9.pushDiagnostics?.get(normalizedPath)) || !!sources?.size && [...sources.values()].every(stands) || getMergedDiagnosticsForPath(state9, normalizedPath).length > 0;
+  if (!sources?.size)
+    return false;
+  return pullDiagnosticSources(state9).every((id) => {
+    const answer = sources.get(id ?? BARE_PULL_SOURCE);
+    return answer !== void 0 && emptyAnswerStands(state9, state9.answeredUnder?.get(answer));
+  });
 }
 function noteAnsweredUnder(state9, answer, given) {
   if (answer)
@@ -58788,10 +58978,9 @@ function noteReadinessGate(state9) {
 async function clientWaitForDiagnostics(state9, filePath, timeoutMs, options = {}) {
   const normalizedPath = normalizeMapKey(filePath);
   const callerSignal = "abortSignal" in options ? options.abortSignal : getAmbientAbortSignal();
-  const enterAgain = (deadlineAt) => clientWaitForDiagnostics(state9, filePath, Math.max(0, deadlineAt - Date.now()), { ...options, abortSignal: callerSignal, pushDeadlineAt: deadlineAt });
+  const enterAgain = (deadlineAt2) => clientWaitForDiagnostics(state9, filePath, Math.max(0, deadlineAt2 - Date.now()), { ...options, abortSignal: callerSignal, pushDeadlineAt: deadlineAt2 });
   const minVersion = options.minVersion;
   const pullSettleSource = options.pullSettleSource ?? "pull";
-  const hasFreshDiagnostics = () => minVersion === void 0 || diagnosticsVersionForPath(state9, normalizedPath) > minVersion;
   const isVersionStale = () => {
     const cachedVersion = state9.diagnosticDocVersions?.get(normalizedPath);
     if (cachedVersion === void 0)
@@ -58799,6 +58988,27 @@ async function clientWaitForDiagnostics(state9, filePath, timeoutMs, options = {
     const currentVersion = state9.documentVersions?.get(normalizedPath);
     return currentVersion !== void 0 && cachedVersion < currentVersion;
   };
+  const versionsMatch = () => (minVersion === void 0 || diagnosticsVersionForPath(state9, normalizedPath) > minVersion) && !isVersionStale();
+  const pullBaseline = minVersion ?? state9.diagnosticsVersion;
+  const fresh = (answer) => (state9.pullAnswerVersions?.get(answer) ?? 0) > pullBaseline;
+  const freshPullAnswer = () => {
+    const union = state9.documentPullDiagnostics.get(normalizedPath);
+    if (!union)
+      return void 0;
+    if (union.length === 0)
+      return fresh(union) && allPullSourcesCurrent(state9, normalizedPath) ? union : void 0;
+    for (const slice of state9.documentPullDiagnosticsBySource?.get(normalizedPath)?.values() ?? []) {
+      if (slice.length > 0 && fresh(slice))
+        return slice;
+    }
+    return void 0;
+  };
+  const laterReceiptPending = () => state9.pendingDiagnostics.has(normalizedPath);
+  const settlePull = (startedAt) => {
+    logTypeScriptPullSettle(state9, normalizedPath, Date.now() - startedAt, pullSettleSource);
+    return "answered";
+  };
+  let deferredPull;
   if (state9.workspaceDiagnosticsSupport.mode === "pull") {
     const pullSettleStartedAt = Date.now();
     const pullDeadlineAt = pullSettleStartedAt + timeoutMs;
@@ -58807,11 +59017,9 @@ async function clientWaitForDiagnostics(state9, filePath, timeoutMs, options = {
     if (firstPull === PULL_UNSETTLED)
       return unansweredPullOutcome();
     let outcome = firstPull;
-    if (outcome.status === "found") {
-      logTypeScriptPullSettle(state9, normalizedPath, Date.now() - pullSettleStartedAt, pullSettleSource);
-      return "answered";
-    }
-    let sawClean = outcome.status === "clean";
+    if (outcome.status === "found")
+      return settlePull(pullSettleStartedAt);
+    let cleanGeneration = outcome.status === "clean" ? pullGenerationFor(state9, normalizedPath) : void 0;
     const heldUnder = state9.serverStatus?.revision;
     const strategy = getStrategy(state9.serverId, state9.launchVariant);
     const retryBudgetMs = strategy.pullRetryBudgetMs > 0 ? Math.min(timeoutMs, strategy.pullRetryBudgetMs) : 0;
@@ -58822,36 +59030,50 @@ async function clientWaitForDiagnostics(state9, filePath, timeoutMs, options = {
     state9.workspaceDiagnosticsSupport.mode === "pull" && Date.now() - startedAt < retryBudgetMs && !callerSignal?.aborted) {
       const remainingMs = retryBudgetMs - (Date.now() - startedAt);
       await new Promise((resolve157) => setTimeout(resolve157, Math.min(PULL_DIAGNOSTICS_RETRY_INTERVAL_MS, remainingMs)));
-      outcome = await clientRequestPullDiagnostics(state9, filePath, Math.max(0, retryBudgetMs - (Date.now() - startedAt)), callerSignal);
+      const retryRemainingMs = retryBudgetMs - (Date.now() - startedAt);
+      if (retryRemainingMs < PULL_MIN_USABLE_BUDGET_MS)
+        continue;
+      outcome = await clientRequestPullDiagnostics(state9, filePath, retryRemainingMs, callerSignal);
       if (outcome.status === "clean")
-        sawClean = true;
+        cleanGeneration = pullGenerationFor(state9, normalizedPath);
     }
+    const sawClean = cleanGeneration === pullGenerationFor(state9, normalizedPath) && (state9.documentPullDiagnosticsBySource?.has(normalizedPath) ? allPullSourcesCurrent(state9, normalizedPath) : state9.documentPullDiagnostics.has(normalizedPath) && pullDiagnosticSources(state9).length === 1);
     if (!emptyAnswerStands(state9, heldUnder) && !storedAnswerStands(state9, normalizedPath)) {
       noteReadinessGate(state9);
       return enterAgain(pullDeadlineAt);
     }
-    if (!sawClean && outcome.status !== "found" && callerSignal?.aborted) {
+    if (outcome.status === "found" || sawClean)
+      return settlePull(pullSettleStartedAt);
+    if (callerSignal?.aborted)
       return unansweredPullOutcome();
-    }
-    if (options.pullOnly) {
-      const answered = outcome.status === "found" || sawClean;
-      if (answered) {
-        logTypeScriptPullSettle(state9, normalizedPath, Date.now() - pullSettleStartedAt, pullSettleSource);
+    const pending4 = laterReceiptPending();
+    if (options.pullOnly || pending4) {
+      const replacement = freshPullAnswer();
+      if (pending4 && replacement?.length === 0) {
+        deferredPull = {
+          startedAt: pullSettleStartedAt,
+          deadlineAt: pullDeadlineAt
+        };
+      } else if (options.pullOnly) {
+        return replacement ? settlePull(pullSettleStartedAt) : unansweredPullOutcome();
       }
-      return answered ? "answered" : unansweredPullOutcome();
-    }
-    if (outcome.status === "found" || sawClean) {
-      logTypeScriptPullSettle(state9, normalizedPath, Date.now() - pullSettleStartedAt, pullSettleSource);
-      return "answered";
     }
   }
-  const laterReceiptPending = () => state9.pendingDiagnostics.has(normalizedPath);
-  const storedAnswerSettles = () => hasFreshDiagnostics() && !isVersionStale() && (getMergedDiagnosticsForPath(state9, normalizedPath).length > 0 || minVersion !== void 0 && state9.diagnosticDocVersions?.has(normalizedPath) === true);
-  if (storedAnswerSettles() && !laterReceiptPending()) {
+  const readyAtArm = deferredPull !== void 0 || versionsMatch() && (getMergedDiagnosticsForPath(state9, normalizedPath).length > 0 || minVersion !== void 0 && state9.diagnosticDocVersions?.has(normalizedPath) === true || freshPullAnswer() !== void 0);
+  if (readyAtArm && !laterReceiptPending())
     return "answered";
-  }
-  const answerStored = () => hasFreshDiagnostics() && !isVersionStale() && storedAnswerStands(state9, normalizedPath) && (state9.pushDiagnostics.has(normalizedPath) || state9.documentPullDiagnostics.has(normalizedPath));
-  const pushBudgetMs = options.pushDeadlineAt === void 0 ? timeoutMs : Math.max(0, options.pushDeadlineAt - Date.now());
+  const answerStored = () => {
+    if (deferredPull && options.pullOnly)
+      return freshPullAnswer() !== void 0;
+    return versionsMatch() && storedAnswerStands(state9, normalizedPath) && (state9.pushDiagnostics.has(normalizedPath) || !!state9.documentPullDiagnostics.get(normalizedPath)?.length || freshPullAnswer() !== void 0);
+  };
+  const answerCanSettle = () => {
+    if (laterReceiptPending() && (deferredPull || freshPullAnswer()?.length === 0))
+      return false;
+    return answerStored();
+  };
+  const deadlineAt = deferredPull?.deadlineAt ?? options.pushDeadlineAt;
+  const pushBudgetMs = deadlineAt === void 0 ? timeoutMs : Math.max(0, deadlineAt - Date.now());
   const pushDeadlineAt = Date.now() + pushBudgetMs;
   const settled = await new Promise((resolve157) => {
     if (!isClientAlive(state9)) {
@@ -58859,7 +59081,7 @@ async function clientWaitForDiagnostics(state9, filePath, timeoutMs, options = {
       return;
     }
     let debounceTimer;
-    let settleDeferred = storedAnswerSettles();
+    let settleDeferred = readyAtArm;
     const cancelSignal = combineAbortSignals(options.cancelSignal, callerSignal);
     const finish = (outcome = "answered") => {
       if (readinessBlockOf(state9)?.reason === "server-load-failed")
@@ -58869,6 +59091,7 @@ async function clientWaitForDiagnostics(state9, filePath, timeoutMs, options = {
       state9.diagnosticEmitter.off("diagnostics", onDiagnostics);
       state9.diagnosticEmitter.off(PENDING_RECEIPT_DROPPED, onReceiptDropped);
       state9.diagnosticEmitter.off(PULL_REGISTERED, onPullRegistered);
+      state9.diagnosticEmitter.off(SERVER_STATUS_CHANGED, finishAfterFailedLoad);
       clearTimeout(timeout);
       cancelSignal?.removeEventListener("abort", onAborted);
       state9.pendingPushWaits.delete(shutdownCancel);
@@ -58881,10 +59104,14 @@ async function clientWaitForDiagnostics(state9, filePath, timeoutMs, options = {
       finish("client-died");
     };
     state9.pendingPushWaits.add(shutdownCancel);
+    const finishAfterFailedLoad = () => {
+      if (deferredPull && readinessBlockOf(state9)?.reason === "server-load-failed" && !answerStored() && (options.pullOnly || !state9.pendingDiagnostics.get(normalizedPath)?.hasEligibleFinding()))
+        finish("deadline-expired");
+    };
     const onDiagnostics = (fp) => {
       if (normalizeMapKey(fp) !== normalizedPath)
         return;
-      if (!hasFreshDiagnostics() || isVersionStale())
+      if (!versionsMatch())
         return;
       if (debounceTimer)
         clearTimeout(debounceTimer);
@@ -58898,22 +59125,37 @@ async function clientWaitForDiagnostics(state9, filePath, timeoutMs, options = {
           settleDeferred = true;
           return;
         }
-        if (!answerStored())
-          return;
-        finish();
+        if (answerCanSettle())
+          finish();
+        else
+          finishAfterFailedLoad();
       }, remaining);
     };
     const onReceiptDropped = (fp) => {
       if (normalizeMapKey(fp) !== normalizedPath)
         return;
-      if (settleDeferred && answerStored())
+      if (settleDeferred && answerCanSettle())
         finish();
+      else
+        finishAfterFailedLoad();
     };
     const onPullRegistered = () => finish(PULL_REGISTERED);
+    if (deferredPull)
+      state9.diagnosticEmitter.on(SERVER_STATUS_CHANGED, finishAfterFailedLoad);
     state9.diagnosticEmitter.on("diagnostics", onDiagnostics);
     state9.diagnosticEmitter.on(PENDING_RECEIPT_DROPPED, onReceiptDropped);
     state9.diagnosticEmitter.on(PULL_REGISTERED, onPullRegistered);
-    const timeout = setTimeout(() => finish(answerStored() ? "answered" : "deadline-expired"), pushBudgetMs);
+    const timeout = setTimeout(() => {
+      const answered = answerCanSettle();
+      if (!answered && state9.pushDiagnostics.has(normalizedPath) && !laterReceiptPending() && storedVersionAwaitsAnalysis(state9, normalizedPath))
+        recordDegradationOnce({
+          kind: "lsp-empty-publish-not-analyzed",
+          subject: state9.serverId,
+          reason: "the server published an empty set and never said it analyzed the file, so the check reads unconfirmed",
+          metadata: { filePath: normalizedPath }
+        });
+      finish(answered ? "answered" : "deadline-expired");
+    }, pushBudgetMs);
     if (cancelSignal) {
       if (cancelSignal.aborted)
         onAborted();
@@ -58921,6 +59163,8 @@ async function clientWaitForDiagnostics(state9, filePath, timeoutMs, options = {
         cancelSignal.addEventListener("abort", onAborted, { once: true });
     }
   });
+  if (deferredPull && options.pullOnly && settled === "answered")
+    return settlePull(deferredPull.startedAt);
   return settled === PULL_REGISTERED ? enterAgain(pushDeadlineAt) : settled;
 }
 function documentUri(state9, filePath, normalizedPath = normalizeMapKey(filePath)) {
@@ -59511,7 +59755,7 @@ async function closeDocumentOnce(state9, filePath, normalizedPath, retainFinding
   else {
     const pending4 = state9.pendingDiagnostics?.get(normalizedPath);
     if (pending4) {
-      clearTimeout(pending4);
+      clearTimeout(pending4.timer);
       countPublication(state9, normalizedPath);
     }
     state9.pendingDiagnostics?.delete(normalizedPath);
@@ -59541,7 +59785,7 @@ async function clientShutdownOnce(state9, options) {
   state9.shutdownRequested = true;
   state9.isConnected = false;
   state9.isDestroyed = true;
-  for (const timer of state9.pendingDiagnostics.values()) {
+  for (const { timer } of state9.pendingDiagnostics.values()) {
     clearTimeout(timer);
   }
   state9.pendingDiagnostics.clear();
@@ -93229,19 +93473,21 @@ var init_client_registry = __esm({
           });
           return void 0;
         }
+        const reuse = (client) => {
+          this.unavailableLogged.delete(key2);
+          this.clientLastUsedAt.set(key2, Date.now());
+          this.scheduleIdleEviction(key2, server);
+          if (!this.warmStartLogged.has(key2)) {
+            logSessionStart(`lsp warm-start ${server.id}: reused root=${root} file=${filePath}`);
+            this.warmStartLogged.add(key2);
+          }
+          onOutcome?.("warm-reuse");
+          return { client, info: server };
+        };
         const existing = this.clients.get(key2);
         if (existing) {
-          if (existing.isAlive()) {
-            this.unavailableLogged.delete(key2);
-            this.clientLastUsedAt.set(key2, Date.now());
-            this.scheduleIdleEviction(key2, server);
-            if (!this.warmStartLogged.has(key2)) {
-              logSessionStart(`lsp warm-start ${server.id}: reused root=${root} file=${filePath}`);
-              this.warmStartLogged.add(key2);
-            }
-            onOutcome?.("warm-reuse");
-            return { client: existing, info: server };
-          }
+          if (existing.isAlive())
+            return reuse(existing);
           const spawnedAt = this.clientSpawnedAt.get(key2);
           const wasIntentional = existing.wasShutdownIntentional();
           const exitedAt = existing.getExitedAt();
@@ -93334,6 +93580,9 @@ var init_client_registry = __esm({
               return { promise: raced, startedSpawn: false };
             if (this.checkDestroyed())
               return void 0;
+            const published = this.clients.get(key2);
+            if (published?.isAlive())
+              return { warm: reuse(published) };
             if (!await this.makeCapacityForClient(key2))
               return void 0;
             const promise = this.spawnClient(server, root, key2, filePath, allowInstall);
@@ -93342,13 +93591,15 @@ var init_client_registry = __esm({
           });
           if (!started)
             return void 0;
+          if (started.warm)
+            return started.warm;
           spawnPromise = started.promise;
           startedSpawn = started.startedSpawn;
         }
         onSpawnInFlight?.(server.id);
         try {
           const spawned = await spawnPromise;
-          onOutcome?.(spawned ? startedSpawn ? "cold-spawn" : "cold-spawn-joined" : this.lastSpawnVerdict.get(key2) === "failed" ? startedSpawn ? "spawn-failure" : "spawn-failure-joined" : "declined");
+          onOutcome?.(spawned ? startedSpawn ? "cold-spawn" : "cold-spawn-joined" : this.lastSpawnVerdict.get(key2) === "trust-refused" ? "trust-refused" : this.lastSpawnVerdict.get(key2) === "failed" ? startedSpawn ? "spawn-failure" : "spawn-failure-joined" : "declined");
           return spawned;
         } catch (err) {
           onOutcome?.("spawn-failure");
@@ -93385,22 +93636,24 @@ var init_client_registry = __esm({
       }
       async spawnClient(server, root, key2, filePath, allowInstall) {
         const adopted = this.analysisRootModeForFile(filePath) === "adopted";
+        let refusalTrust;
         try {
           if (server.executesProjectCode === true) {
+            refusalTrust = adopted ? await this.trustForAdoptedRoot(root) : getProjectTrustState();
             refuseUntrustedLspExecution({
               kind: "project-code-server",
               serverId: server.id,
               root
-            }, adopted ? await this.trustForAdoptedRoot(root) : void 0);
+            }, refusalTrust);
           }
         } catch (error) {
           logSessionStart(`lsp spawn ${server.id}: refused \u2014 ${error instanceof Error ? error.message : String(error)}`);
-          this.noteSpawnVerdict(key2, "failed");
+          this.noteSpawnVerdict(key2, refusalTrust === "untrusted" ? "trust-refused" : "failed");
           return void 0;
         }
         if (server.trustAllowed !== true && !isLspSpawnAllowedByTrust()) {
           logSessionStart(`lsp spawn ${server.id}: refused \u2014 ${projectTrustDenialReason()}`);
-          this.noteSpawnVerdict(key2, "declined");
+          this.noteSpawnVerdict(key2, "trust-refused");
           return void 0;
         }
         if (await declinesProjectlessRoot(server, root)) {
@@ -95446,7 +95699,7 @@ function readTsserverSyncGraceMs() {
     return 300;
   return Math.min(parsed, MAX_TIMER_DELAY_MS);
 }
-function unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath) {
+function unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath, trustRefusedServerIds = /* @__PURE__ */ new Set()) {
   const { disabledServerIds, fallbackServerIds } = disabledPrimaries(filePath);
   const standIns = new Set(fallbackServerIds);
   const acquired = /* @__PURE__ */ new Set();
@@ -95467,7 +95720,7 @@ function unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath) {
   return {
     serverIds,
     disabledServerIds,
-    cause: primaryUnavailableCause(serverIds, disabledServerIds, fallbackServerIds)
+    cause: primaryUnavailableCause(serverIds, disabledServerIds, fallbackServerIds, trustRefusedServerIds)
   };
 }
 function mergeLspDiagnostics(diagnostics) {
@@ -95643,6 +95896,8 @@ var init_lsp = __esm({
     SWEEP_REASON_FOR_CAUSE = {
       unstarted: "primary_unavailable",
       either: "primary_unavailable",
+      trustRefused: "primary_trust_refused",
+      eitherTrust: "primary_trust_mixed",
       disabled: "primary_disabled",
       disabledFallback: "primary_disabled_fallback"
     };
@@ -96883,7 +97138,7 @@ var init_lsp = __esm({
        * Get or create LSP client for a file
        * Prevents duplicate client creation via in-flight promise tracking
        */
-      async getClientForFile(filePath, maxWaitMs, hardCapMs, resolvedRoots, waitSkipReasons) {
+      async getClientForFile(filePath, maxWaitMs, hardCapMs, resolvedRoots, waitSkipReasons, trustRefusedServerIds) {
         if (this.checkDestroyed())
           return void 0;
         const servers = getServersForFileWithConfig(filePath).filter((s) => !isAuxiliary(s));
@@ -96962,6 +97217,8 @@ var init_lsp = __esm({
               });
               return spawned;
             }
+            if (acquisition.outcome === "trust-refused")
+              trustRefusedServerIds?.add(server.id);
             if (acquisition.outcome === "spawn-failure" || acquisition.outcome === "spawn-failure-joined") {
               if (erroredServerId === void 0) {
                 erroredServerId = server.id;
@@ -97102,7 +97359,7 @@ var init_lsp = __esm({
        * aggregate diagnostics pass must not launch them beside a working preferred
        * server merely because it requested `clientScope: "all"`.
        */
-      async getClientsForFile(filePath, excludeServerIds, resolvedRoots, auxiliaryRoots, syncOnly = false) {
+      async getClientsForFile(filePath, excludeServerIds, resolvedRoots, auxiliaryRoots, syncOnly = false, trustRefusedServerIds) {
         const allServers = syncOnly ? this.serversWithLiveReaderRoots(filePath) : aggregateServersForFile(filePath);
         const servers = excludeServerIds && excludeServerIds.size > 0 ? allServers.filter((s) => !excludeServerIds.has(s.id)) : allServers;
         if (servers.length === 0)
@@ -97118,7 +97375,10 @@ var init_lsp = __esm({
         const acquisitions = /* @__PURE__ */ new Map();
         const acquire = (server) => {
           serverCountAttempted += 1;
-          return this.clientRegistry.ensureClientForServer(filePath, server, resolvedRoots);
+          return this.clientRegistry.ensureClientForServer(filePath, server, resolvedRoots, void 0, (outcome) => {
+            if (outcome === "trust-refused")
+              trustRefusedServerIds?.add(server.id);
+          });
         };
         for (const { server } of rootedServers) {
           const preferred = server.fallbackFor ? acquisitions.get(server.fallbackFor) : void 0;
@@ -97890,6 +98150,7 @@ var init_lsp = __esm({
         const resolvedPrimaryRoots = /* @__PURE__ */ new Map();
         const attemptedAuxiliaryRoots = /* @__PURE__ */ new Map();
         const waitSkipReasons = /* @__PURE__ */ new Set();
+        const trustRefusedServerIds = /* @__PURE__ */ new Set();
         const coldAuxiliaryServerIds = /* @__PURE__ */ new Set();
         const clientsInheritedByTouch = new Set(this.state.clients.values());
         const noteColdAuxiliary = (serverId, outcome) => {
@@ -97900,13 +98161,13 @@ var init_lsp = __esm({
         let spawned;
         let serverCountAttempted;
         if (useAllClients) {
-          const result = await this.getClientsForFile(filePath, options.excludeServerIds, resolvedPrimaryRoots, attemptedAuxiliaryRoots, diagnosticsMode === "none");
+          const result = await this.getClientsForFile(filePath, options.excludeServerIds, resolvedPrimaryRoots, attemptedAuxiliaryRoots, diagnosticsMode === "none", trustRefusedServerIds);
           spawned = result.clients;
           serverCountAttempted = result.serverCountAttempted;
         } else if (clientScope === "with-auxiliary") {
           const auxStartedAt = Date.now();
           const [entry, aux] = await Promise.all([
-            this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons),
+            this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds),
             this.getAuxiliaryClientsForFile(filePath, new Set(options.auxiliaryServerIds ?? []), noteColdAuxiliary, options.maxClientWaitMs, void 0, options.hook)
           ]);
           const auxDurationMs = Date.now() - auxStartedAt;
@@ -97928,13 +98189,13 @@ var init_lsp = __esm({
           spawned = entry ? [entry, ...aux] : aux;
           serverCountAttempted = spawned.length;
         } else {
-          const entry = await this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons);
+          const entry = await this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds);
           spawned = entry ? [entry] : [];
           serverCountAttempted = spawned.length > 0 ? 1 : getServersForFileWithConfig(filePath).length > 0 ? 1 : 0;
         }
         if (spawned.length === 0) {
           const failureKind = this.isSpawnInFlight(filePath, resolvedPrimaryRoots) ? "spawn_in_flight_budget_elapsed" : "no_clients_none_spawning";
-          const unanswered2 = diagnosticsMode === "none" ? void 0 : unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath);
+          const unanswered2 = diagnosticsMode === "none" ? void 0 : unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath, trustRefusedServerIds);
           const disabledPrimaryServerIds = unanswered2?.disabledServerIds ?? [];
           logLatency({
             type: "phase",
@@ -97957,7 +98218,7 @@ var init_lsp = __esm({
               candidates: this.describeTouchCandidates(filePath, resolvedPrimaryRoots, attemptedAuxiliaryRoots)
             }
           });
-          if (unanswered2 !== void 0 && (disabledPrimaryServerIds.length > 0 || options.nameUnansweredPrimaries === true && unanswered2.serverIds.length > 0)) {
+          if (unanswered2 !== void 0 && (disabledPrimaryServerIds.length > 0 || trustRefusedServerIds.size > 0 || options.nameUnansweredPrimaries === true && unanswered2.serverIds.length > 0)) {
             return {
               diags: [],
               ...resolveTouchVerdict({
@@ -97972,7 +98233,7 @@ var init_lsp = __esm({
           }
           return;
         }
-        const unanswered = unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath);
+        const unanswered = unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath, trustRefusedServerIds);
         const unavailablePrimaryServerIds = unanswered.serverIds;
         const leaseKeys = await this.clientRegistry.acquireClientLeases(spawned, filePath);
         if (!leaseKeys) {
@@ -99393,7 +99654,8 @@ var init_lsp = __esm({
         const startedAt = Date.now();
         const candidateServerIds = aggregateServersForFile(filePath).flatMap((s) => excludeServerIds?.has(s.id) ? [] : [s.id]);
         const resolvedPrimaryRoots = /* @__PURE__ */ new Map();
-        const { clients: spawned, serverCountAttempted } = await this.getClientsForFile(filePath, excludeServerIds, resolvedPrimaryRoots);
+        const trustRefusedServerIds = /* @__PURE__ */ new Set();
+        const { clients: spawned, serverCountAttempted } = await this.getClientsForFile(filePath, excludeServerIds, resolvedPrimaryRoots, void 0, false, trustRefusedServerIds);
         if (spawned.length === 0) {
           const stored = this.lastKnownDiagnostics.get(normalizedPath);
           const notCandidates = /* @__PURE__ */ new Set();
@@ -99404,7 +99666,7 @@ var init_lsp = __esm({
           }
           const stale = stored && dropExcludedServers({ diagnostics: stored }, notCandidates).diagnostics;
           const failureKind2 = stale?.length ? "no_clients_stale" : "no_clients";
-          const unanswered2 = unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath);
+          const unanswered2 = unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath, trustRefusedServerIds);
           const unavailablePrimaryServerIds2 = unanswered2.serverIds;
           this.lastDiagnosticsHealth.set(normalizedPath, {
             health: failureKind2,
@@ -99513,7 +99775,7 @@ var init_lsp = __esm({
         }
         const rawCount = perServerFull.reduce((sum, entry) => sum + entry.diagnosticCount, 0);
         const serversWithDiagnostics = perServerFull.filter((entry) => entry.diagnosticCount > 0).length;
-        const unanswered = unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath);
+        const unanswered = unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath, trustRefusedServerIds);
         const unavailablePrimaryServerIds = unanswered.serverIds;
         const timedOut = answeredCount === 0;
         const partialTimeout = answeredCount > 0 && answeredCount < spawned.length;
@@ -100480,6 +100742,7 @@ var init_lsp = __esm({
           }
           return cold;
         };
+        let trustRefusedCause;
         const runWarmupTouch = async (attempt) => {
           if (options.signal?.aborted)
             return;
@@ -100520,10 +100783,12 @@ var init_lsp = __esm({
             // `warmupAttempt` doc on `LSPTouchFileOptions`.
             warmupAttempt: attempt
           });
-          await untilAborted(withDeadline(warmupAttempt, {
+          const warmed = await untilAborted(withDeadline(warmupAttempt, {
             ms: timeoutMs,
             onTimeout: "undefined"
           }), options.signal);
+          const stated = warmed?.primaryUnavailableCause;
+          trustRefusedCause = stated === "trustRefused" || stated === "eitherTrust" ? stated : void 0;
           const coldServerIds = stillColdServerIds();
           logLatency({
             type: "phase",
@@ -100542,7 +100807,7 @@ var init_lsp = __esm({
         await runWarmupTouch(1);
         let failedServerIds = stillColdServerIds();
         const warmedClients = keys.map((key2) => key2 === void 0 ? void 0 : this.state.clients.get(key2));
-        if (failedServerIds.length > 0 && !options.signal?.aborted) {
+        if (failedServerIds.length > 0 && trustRefusedCause === void 0 && !options.signal?.aborted) {
           const backoffMs2 = warmupRetryBackoffMs();
           if (backoffMs2 > 0) {
             await untilAborted(new Promise((resolve157) => {
@@ -100556,7 +100821,7 @@ var init_lsp = __esm({
           }
         }
         const abandoned = options.signal?.aborted === true || getAmbientAbortSignal()?.aborted === true;
-        if (failedServerIds.length > 0 && !abandoned) {
+        if (failedServerIds.length > 0 && !abandoned && trustRefusedCause === void 0) {
           for (let i = 0; i < servers.length; i++) {
             const key2 = keys[i];
             if (key2 !== void 0 && failedServerIds.includes(servers[i].id) && this.state.clients.get(key2) === warmedClients[i]) {
@@ -100564,7 +100829,11 @@ var init_lsp = __esm({
             }
           }
         }
-        return { performedWarmup: true, failedServerIds };
+        return {
+          performedWarmup: true,
+          failedServerIds,
+          ...trustRefusedCause !== void 0 && { trustRefusedCause }
+        };
       }
       /**
        * Actively scan every LSP-supported source file under a project root.
@@ -100935,7 +101204,7 @@ var init_lsp = __esm({
                     diagnostics: [],
                     count: 0,
                     timedOut: true,
-                    unconfirmedReason: SWEEP_REASON_FOR_CAUSE[primaryUnavailableCause([...warmup.failedServerIds, ...disabledServerIds], disabledServerIds, fallbackServerIds)],
+                    unconfirmedReason: SWEEP_REASON_FOR_CAUSE[warmup.trustRefusedCause ?? primaryUnavailableCause([...warmup.failedServerIds, ...disabledServerIds], disabledServerIds, fallbackServerIds)],
                     skippedWarmupFailure: true
                   });
                   timedOutFiles += 1;
@@ -115929,7 +116198,14 @@ var init_lsp2 = __esm({
             ...answeredServerIds.length > 0 && {
               answeredServerIds: [...answeredServerIds]
             },
-            ...primaryUnavailable
+            ...primaryUnavailable,
+            // #6098: every primary was refused by project trust. The skip states
+            // its reason, so the coverage notice names it instead of the generic
+            // "missing, timed out, or failed" sentence. A mix keeps the generic
+            // notice: the cause on the row still names the refusal.
+            ...primaryUnavailable?.primaryUnavailableCause === "trustRefused" && {
+              skipReason: "trust-refused"
+            }
           };
         }
         const answered = answeredServerIds.length > 0 && {
@@ -134830,6 +135106,8 @@ function renderSessionStartGuidance(options = {}) {
     lines.push("Key tools (see each tool's own description for args):");
     lines.push(...bullets);
   }
+  if (options.projectTrustNotice)
+    lines.push(options.projectTrustNotice);
   return [lines.join("\n")];
 }
 async function handleSessionStart(deps) {
@@ -135177,6 +135455,12 @@ async function handleSessionStart(deps) {
     });
     logHostReadyDelay(deps, cwd);
     emitSmellsSessionStartLine(dbg2, sessionStartMs);
+    if (deps.projectTrustNotice && runtime2.isCurrentSession(sessionGenerationAtStart)) {
+      cacheManager2.writeCache("session-start-guidance", {
+        content: deps.projectTrustNotice,
+        sessionId: runtime2.telemetrySessionId
+      }, cwd);
+    }
     return;
   }
   const tools = [];
@@ -135307,7 +135591,8 @@ async function handleSessionStart(deps) {
   dbg2(`session_start tools: ${tools.join(", ")}`);
   const agentStartupGuidance = renderSessionStartGuidance({
     disabledToolNames: deps.disabledToolNames,
-    requirePreExistingFixes: deps.globalConfig?.contextInjection?.requirePreExistingFixes
+    requirePreExistingFixes: deps.globalConfig?.contextInjection?.requirePreExistingFixes,
+    projectTrustNotice: deps.projectTrustNotice
   });
   runtime2.projectRulesScan = scanProjectRules(analysisRoot);
   saveRuntimeProjectSnapshot({
@@ -151990,6 +152275,7 @@ init_bootstrap();
 init_analysis_root();
 init_degradation_ledger();
 init_file_kinds();
+init_file_role();
 init_file_utils();
 init_git_guard();
 import * as nodeFs16 from "node:fs";
@@ -153091,6 +153377,7 @@ import * as path213 from "node:path";
 init_opaque_mutation_scan();
 init_path_utils();
 init_file_kinds();
+init_file_role();
 init_finding_delivery_gate();
 init_analysis_root();
 init_bash_file_access();
@@ -154574,9 +154861,11 @@ function refreshCachedExports(runtime2, filePath) {
   }
   try {
     const freshContent = nodeFs15.readFileSync(filePath, "utf-8");
+    const writtenIsTest = isTestFileName(filePath);
     for (const match2 of freshContent.matchAll(exportRe)) {
       const name2 = match2[1];
-      if (!runtime2.cachedExports.has(name2)) {
+      const existing = runtime2.cachedExports.get(name2);
+      if (existing === void 0 || !writtenIsTest && isTestFileName(existing)) {
         runtime2.cachedExports.set(name2, filePath);
       }
     }
@@ -157574,7 +157863,7 @@ async function handleToolCallImpl(deps) {
       }
     }
   }
-  if (isWriteOrEdit && runtime2.cachedExports.size > 0) {
+  if (isWriteOrEdit && runtime2.cachedExports.size > 0 && !(filePath && isTestFileName(filePath))) {
     const newContent = getNewContentFromToolCall(event);
     if (newContent) {
       const dupeWarnings = [];
@@ -157593,7 +157882,7 @@ async function handleToolCallImpl(deps) {
       for (const match2 of newContent.matchAll(exportRe)) {
         const name2 = match2[1];
         const existingFile = runtime2.cachedExports.get(name2);
-        if (existingFile && !pathsEqual(existingFile, filePath) && !currentFileExports?.has(name2)) {
+        if (existingFile && !isTestFileName(existingFile) && !pathsEqual(existingFile, filePath) && !currentFileExports?.has(name2)) {
           dupeWarnings.push(`\`${name2}\` already exists in ${path215.relative(runtime2.projectRoot, existingFile)}`);
         }
       }
@@ -161398,6 +161687,8 @@ var UNCONFIRMED_REASON_SENTENCE = {
   outside_project_root: "the file is outside every initialized session project root, so no language server was asked",
   // #4403: the per-file note's wording, one sentence per cause.
   primary_unavailable: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.unstarted})`,
+  primary_trust_refused: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.trustRefused})`,
+  primary_trust_mixed: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.eitherTrust})`,
   primary_disabled: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.disabled})`,
   primary_disabled_fallback: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.disabledFallback})`
 };
@@ -161410,6 +161701,8 @@ var UNCONFIRMED_REASON_COUNT_LABEL = {
   binding_mismatch: "stale binding",
   outside_project_root: "outside project root",
   primary_unavailable: "no primary started",
+  primary_trust_refused: "primary refused, project not trusted",
+  primary_trust_mixed: "primary refused (project not trusted) or not started",
   primary_disabled: "primary disabled in config",
   primary_disabled_fallback: "primary disabled, fallback did not answer"
 };
@@ -161964,7 +162257,7 @@ ${withheldText}`
   const unconfirmedByReason = tallyUnconfirmedReasons(unconfirmedLspResults, mismatchedLspResults);
   const lspServerBreakdown = tallyLspByPrimaryServer(confirmedLspResults, unconfirmedLspResults);
   const serverBreakdownClause = lspServerBreakdown.size > 1 ? ` \u2014 by server: ${formatLspServerBreakdown(lspServerBreakdown)}.` : "";
-  const retryClause = [...unconfirmedByReason.keys()].every((reason) => reason === "primary_disabled") ? "" : "; re-run mode=full to retry them";
+  const retryClause = [...unconfirmedByReason.keys()].every((reason) => reason === "primary_disabled" || reason === "primary_trust_refused") ? "" : "; re-run mode=full to retry them";
   const unconfirmedLspNote = unconfirmedLspResults.length > 0 ? `
 
 \u26A0 LSP sweep: ${confirmedLspResults.length} file(s) confirmed via LSP, ${unconfirmedLspResults.length} unconfirmed (${formatUnconfirmedReasonClause(unconfirmedByReason)})${serverBreakdownClause} \u2014 NOT the same as 0 diagnostics for: ${unconfirmedLspResults.slice(0, 20).map((result2) => result2.filePath).join(", ")}${unconfirmedLspResults.length > 20 ? ", \u2026" : ""}. These files' LSP contribution is excluded from this result${retryClause} (they may still show findings above from cached/project-runner state).` : "";
@@ -167092,6 +167385,7 @@ function identityEvidence(value) {
   const truncated = normalized2.length > MAX_LOGGED_IDENTITY_CHARS;
   return {
     display: normalized2.slice(0, MAX_LOGGED_IDENTITY_CHARS),
+    full: normalized2,
     hash: createHash19("sha256").update(normalized2).digest("hex"),
     status: truncated ? "truncated" : "complete"
   };
@@ -167689,6 +167983,9 @@ function logCacheUsage(message, dbg2, context) {
     const currentModel = responseModel.hash !== void 0 ? responseModel : safeMessageField("model");
     const modelProviderEvidenceAvailable = Boolean(currentProvider.hash && currentModel.hash && state9.lastProviderIdentityHash && state9.lastModelIdentityHash);
     const modelProviderChanged = Boolean(modelProviderEvidenceAvailable && (currentProvider.hash !== state9.lastProviderIdentityHash || currentModel.hash !== state9.lastModelIdentityHash));
+    const cacheEvidenceKey = providerCacheEvidenceKey(currentProvider.full, safeMessageField("model").full);
+    if (cacheEvidenceKey && providerServedFromCache(cacheRead, cacheRead === void 0 && !malformedProviderUsageFields.includes("cacheRead"), cacheWriteEvidence.value))
+      recordProviderCacheHit(state9, cacheEvidenceKey);
     const estimatedNewTokens = estimateTokens2(state9.injectedCharsSinceLastUsage + state9.newTranscriptCharsSinceLastUsage);
     const stableSessionIdentity = sessionKey(context?.sessionId) !== NO_SESSION_KEY;
     const shrank = promptShrank({
@@ -167990,6 +168287,42 @@ function observeCachePrefix(messages, turnIndex, sessionId, sessionRole, dbg2) {
     return "empty";
   }
 }
+var MAX_PROVIDER_CACHE_EVIDENCE = 8;
+function fullIdentity(value) {
+  if (typeof value !== "string")
+    return void 0;
+  const normalized2 = value.trim();
+  return normalized2 ? normalized2 : void 0;
+}
+function providerCacheEvidenceKey(provider, model) {
+  const fullProvider = fullIdentity(provider);
+  const fullModel = fullIdentity(model);
+  if (!fullProvider || !fullModel)
+    return void 0;
+  return `${fullProvider}\0${fullModel}`;
+}
+function providerServedFromCache(cacheRead, cacheReadAbsent, cacheWrite) {
+  if ((cacheRead ?? 0) > 0)
+    return true;
+  return cacheReadAbsent && (cacheWrite ?? 0) > 0;
+}
+function recordProviderCacheHit(state9, evidenceKey) {
+  const hits = [...state9.providerCacheHits ?? []];
+  const known = hits.indexOf(evidenceKey);
+  if (known >= 0)
+    hits.splice(known, 1);
+  hits.push(evidenceKey);
+  if (hits.length > MAX_PROVIDER_CACHE_EVIDENCE)
+    hits.splice(0, hits.length - MAX_PROVIDER_CACHE_EVIDENCE);
+  state9.providerCacheHits = hits;
+}
+function observedProviderCacheHit(sessionId, provider, model, sessionRole) {
+  const evidence = providerCacheEvidenceKey(provider, model);
+  if (!evidence)
+    return false;
+  const key2 = sessionLookupKey(sessionId, sessionRole);
+  return cacheCellOf(key2, false)?.attribution?.providerCacheHits?.includes(evidence) ?? false;
+}
 function clearCachePrefixSession(sessionId, sessionRole) {
   const key2 = sessionLookupKey(sessionId, sessionRole);
   const cell3 = cacheCellOf(key2, false);
@@ -168075,19 +168408,21 @@ function isLocalEndpoint(baseUrl) {
   const [a, b] = prefix2;
   return a === 127 || a === 10 || a === 172 && b >= 16 && b <= 31 || a === 192 && b === 168 || a === 169 && b === 254;
 }
-function retainDefaultRule(model) {
+function retainDefaultRule(model, observedCacheHit) {
   if (typeof model?.api === "string" && RETAIN_DEFAULT_APIS.has(model.api))
     return "api";
   if (typeof model?.provider === "string" && LOCAL_PROVIDERS.has(model.provider))
     return "local-provider";
   if (isLocalEndpoint(model?.baseUrl))
     return "local-endpoint";
+  if (observedCacheHit)
+    return "observed-cache";
   return void 0;
 }
-function resolveRetainInjections(setting, model, sessionId) {
+function resolveRetainInjections(setting, model, sessionId, observedCacheHit) {
   if (setting.source !== "default")
     return Boolean(setting.value);
-  const rule = retainDefaultRule(model);
+  const rule = retainDefaultRule(model, observedCacheHit);
   if (!rule)
     return false;
   if (claimPhaseOncePerSession("context_injection_retain_default", `${sessionId ?? "<none>"}:${rule}`))
@@ -169804,6 +170139,9 @@ ${degradationLines.join("\n")}` : "";
       if (trustState2 === "untrusted") {
         dbg("session_start: untrusted project \u2014 tool auto-install and LSP spawns are disabled for this session");
       }
+      const projectTrustNotice = trustState2 === "untrusted" ? UNTRUSTED_PROJECT_NOTICE : void 0;
+      if (projectTrustNotice !== void 0)
+        notifyUi(ctx, projectTrustNotice, "warning");
       const stableSessionId2 = (() => {
         try {
           return ctx?.sessionManager?.getSessionId?.();
@@ -169943,6 +170281,7 @@ ${degradationLines.join("\n")}` : "";
         handlerEnteredAt,
         globalConfig,
         projectConfig: loadPiLensProjectConfig(runtime.projectRoot),
+        projectTrustNotice,
         // #2967: the session-start orientation renders from the set the
         // registration predicate actually loaded, never a constant.
         disabledToolNames: disabledTools,
@@ -170772,18 +171111,17 @@ ${degradationLines.join("\n")}` : "";
         });
       }
       const shutdownBudgetKey = shutdownReason === "quit" ? "session_shutdown_quit" : "session_shutdown";
-      const ndjsonDrain = bounded(flushAllNdjsonWriters(), {
-        ms: HOOK_WALL_BUDGET_MS[shutdownBudgetKey],
-        signal: void 0,
-        hook: "session_shutdown",
-        label: "ndjson-writers"
-      });
+      const shutdownDeadline = Date.now() + HOOK_WALL_BUDGET_MS[shutdownBudgetKey];
+      const ndjsonDrain = flushAllNdjsonWriters();
       const switchesSessionFile = typeof shutdownEvent?.targetSessionFile === "string" && shutdownEvent.targetSessionFile.length > 0;
       if (switchesSessionFile || shutdownReason === "quit" || shutdownReason === void 0) {
         endSituationalToolTelemetry();
       }
       cancelLSPIdleReset();
-      deregisterInstance({ processExiting: shutdownReason === "quit" });
+      deregisterInstance({
+        processExiting: shutdownReason === "quit",
+        deadlineAt: shutdownDeadline
+      });
       markAnalyzerBootstrapShutdown();
       resetLSPService({
         fast: true,
@@ -170795,7 +171133,12 @@ ${degradationLines.join("\n")}` : "";
       emitVerifiedPathAttributionRollup(runtime.projectRoot);
       emitConcurrentSessionBindRollupAtSessionEnd(runtime.projectRoot);
       dumpActiveHandles("session_shutdown");
-      return ndjsonDrain;
+      return bounded(shutdownReason === "quit" ? Promise.all([settleRegistryWritesBeforeExit(), ndjsonDrain]).then(() => void 0) : ndjsonDrain, {
+        ms: shutdownDeadline - Date.now(),
+        signal: void 0,
+        hook: "session_shutdown",
+        label: "ndjson-writers"
+      });
     } finally {
       if (isLastLiveMember)
         retireOwnScope(shutdownReason, stableSessionId2, shutdownScope);
@@ -170891,7 +171234,8 @@ ${injectedText}` : injectedText;
         logContextObservation(existingMessages, "none", []);
         return;
       }
-      const retainInjections = resolveRetainInjections(resolvePiLensFlagWithSource("lens-retain-injections", pi.getFlag("lens-retain-injections"), globalConfig, loadPiLensProjectConfig(runtime.projectRoot)), ctx.model, prefixSessionId);
+      const hostIdentity = readHostModelIdentity(ctx);
+      const retainInjections = resolveRetainInjections(resolvePiLensFlagWithSource("lens-retain-injections", pi.getFlag("lens-retain-injections"), globalConfig, loadPiLensProjectConfig(runtime.projectRoot)), ctx.model, prefixSessionId, observedProviderCacheHit(prefixSessionId, hostIdentity.provider, hostIdentity.model, sessionRole));
       const ledger = retainInjections ? injectionLedger : void 0;
       const rebuilt = ledger?.rebuild(prefixSessionId, existingMessages, appendToUserPromptContent, (message, level) => notifyUi(ctx, message, level));
       const base = rebuilt?.messages ?? existingMessages;
