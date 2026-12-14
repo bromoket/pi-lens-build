@@ -70090,7 +70090,7 @@ function createAvailabilityChecker(command, windowsExt = "", versionArgs = ["--v
     cacheByCwd.set(key2, created);
     return created;
   }
-  function noteDecision(cache3, resolvedCwd, verdict, publishes) {
+  function noteDecision(cache3, resolvedCwd, verdict, publishes, budgetMs) {
     let retryAfterMs;
     if (publishes) {
       cache3.elapsedMs = verdict.elapsedMs;
@@ -70129,10 +70129,10 @@ function createAvailabilityChecker(command, windowsExt = "", versionArgs = ["--v
         hostStallMs: verdict.hostStallMs
       },
       ...retryAfterMs !== void 0 && { retryAfterMs },
-      budgetMs: options.probeTimeout ?? 5e3
+      budgetMs
     }, resolvedCwd);
   }
-  async function isAvailableAsync(cwd) {
+  async function isAvailableAsync(cwd, outerDeadlineAt) {
     ensureCurrentGeneration();
     const resolvedCwd = cwd || process.cwd();
     const cache3 = getCache(resolvedCwd);
@@ -70161,7 +70161,11 @@ function createAvailabilityChecker(command, windowsExt = "", versionArgs = ["--v
       cache3.latch.reset();
     const promiseGeneration = checkerGeneration;
     let promise;
-    const note = (verdict) => noteDecision(cache3, resolvedCwd, verdict, inFlightByCwd.get(key2)?.promise === promise);
+    const selectedProbeBudgetMs = options.probeTimeout ?? (cache3.latch.getOutcome() === null ? FIRST_USE_PROBE_BUDGET_MS : DEFAULT_PROBE_BUDGET_MS);
+    const probeBudgetMs = outerDeadlineAt === void 0 ? selectedProbeBudgetMs : Math.min(selectedProbeBudgetMs, Math.max(0, outerDeadlineAt - Date.now()));
+    let enforcedProbeBudgetMs2 = probeBudgetMs;
+    let probeDeadlineAt = outerDeadlineAt;
+    const note = (verdict) => noteDecision(cache3, resolvedCwd, verdict, inFlightByCwd.get(key2)?.promise === promise, enforcedProbeBudgetMs2);
     promise = (async () => {
       const fastPath = await options.fastPath?.(resolvedCwd);
       if (fastPath) {
@@ -70240,27 +70244,31 @@ function createAvailabilityChecker(command, windowsExt = "", versionArgs = ["--v
         let hostStallMs;
         let probeJoined = false;
         try {
-          const shared = checkerProbeFlights.run(`checker:${command}|${versionArgs.join("|")}|${key2}|${trustGeneration2}|${checkerFlightGeneration}|${windowsExt}|${cmd}|${JSON.stringify(Object.entries(env ?? {}).sort(([a], [b]) => compareOrdinal(a, b)))}`, () => (
-            // A bare PATH-only probe goes through the cwd-less probe seam
-            // (#2894): nothing it answers is read out of a project.
-            options.pathOnly ? probeToolAsync(cmd, versionArgs, {
-              timeout: options.probeTimeout ?? 5e3,
+          const shared = checkerProbeFlights.run(`checker:${command}|${versionArgs.join("|")}|${key2}|${trustGeneration2}|${checkerFlightGeneration}|${windowsExt}|${cmd}|${JSON.stringify(Object.entries(env ?? {}).sort(([a], [b]) => compareOrdinal(a, b)))}`, async () => {
+            const deadlineAt = probeDeadlineAt ?? Date.now() + probeBudgetMs;
+            const remainingMs = Math.max(0, Math.min(probeBudgetMs, deadlineAt - Date.now()));
+            const result2 = options.pathOnly ? await probeToolAsync(cmd, versionArgs, {
+              timeout: remainingMs,
               ...env !== void 0 && { env },
               input: ""
-            }) : safeSpawnAsync(cmd, versionArgs, {
-              timeout: options.probeTimeout ?? 5e3,
+            }) : await safeSpawnAsync(cmd, versionArgs, {
+              timeout: remainingMs,
               cwd: resolvedCwd,
               env,
               input: ""
-            })
-          ));
+            });
+            return { result: result2, budgetMs: remainingMs, deadlineAt };
+          });
           probeJoined = shared.joined;
-          result = await shared.promise;
+          const flight = await shared.promise;
+          enforcedProbeBudgetMs2 = flight.budgetMs;
+          probeDeadlineAt ??= flight.deadlineAt;
+          result = flight.result;
         } finally {
           hostStallMs = stallSampler.stop();
         }
         const elapsedMs = Date.now() - startedAt;
-        recordAvailabilityProbeOverrun(command, resolvedCwd, elapsedMs, options.probeTimeout ?? 5e3, result.failure);
+        recordAvailabilityProbeOverrun(command, resolvedCwd, elapsedMs, enforcedProbeBudgetMs2, result.failure);
         if (!result.error && (options.acceptProbeResult?.(result) ?? result.status === 0)) {
           note({
             available: true,
@@ -70670,7 +70678,7 @@ function resolveAvailableOrInstall(checker, toolId, cwd) {
   byTool.set(toolId, promise);
   return promise;
 }
-var managedBinaryVerdicts, managedVerifyInFlight, MANAGED_VERIFY_TIMEOUT_MS, MANAGED_VERIFY_COOLDOWN_MS, MANAGED_VERIFY_COOLDOWN_MAX_MS, REJECTED_OUTPUT_CHARS, installAttemptsByCwd, resolveInstallInFlightByCwd, correctedAvailabilityByCwd, latchedUnavailableByCwd, availabilityGeneration, getDispatchAvailabilityGeneration, checkerProbeFlights, cwdProbeFlights, toolBinaryCheckers, UNPROBED_VERDICT;
+var managedBinaryVerdicts, managedVerifyInFlight, MANAGED_VERIFY_TIMEOUT_MS, MANAGED_VERIFY_COOLDOWN_MS, MANAGED_VERIFY_COOLDOWN_MAX_MS, REJECTED_OUTPUT_CHARS, DEFAULT_PROBE_BUDGET_MS, FIRST_USE_PROBE_BUDGET_MS, installAttemptsByCwd, resolveInstallInFlightByCwd, correctedAvailabilityByCwd, latchedUnavailableByCwd, availabilityGeneration, getDispatchAvailabilityGeneration, checkerProbeFlights, cwdProbeFlights, toolBinaryCheckers, UNPROBED_VERDICT;
 var init_runner_helpers = __esm({
   "dist/clients/dispatch/runners/utils/runner-helpers.js"() {
     "use strict";
@@ -70705,6 +70713,8 @@ var init_runner_helpers = __esm({
     MANAGED_VERIFY_COOLDOWN_MS = 6e4;
     MANAGED_VERIFY_COOLDOWN_MAX_MS = 15 * 6e4;
     REJECTED_OUTPUT_CHARS = 2e3;
+    DEFAULT_PROBE_BUDGET_MS = 5e3;
+    FIRST_USE_PROBE_BUDGET_MS = 8e3;
     installAttemptsByCwd = new PathKeyedMap(normalizeMapKey);
     resolveInstallInFlightByCwd = new PathKeyedMap(normalizeEphemeralMapKey);
     correctedAvailabilityByCwd = new PathKeyedMap(normalizeMapKey);
@@ -83524,6 +83534,7 @@ var init_complexity_client = __esm({
 // dist/clients/dispatch/runners/utils/candidate-probe.js
 import * as fs83 from "node:fs";
 async function probeAvailabilityCandidates(candidates, probeArgs, timeoutMs) {
+  const deadlineAt = Date.now() + timeoutMs;
   let sawTransient = false;
   let transientCause = "probe-timeout";
   let hostStallMs = 0;
@@ -83550,8 +83561,9 @@ async function probeAvailabilityCandidates(candidates, probeArgs, timeoutMs) {
       let result;
       let stallMs;
       try {
+        const remainingMs = Math.max(0, deadlineAt - Date.now());
         result = await probeToolAsync(candidate, probeArgs, {
-          timeout: timeoutMs
+          timeout: remainingMs
         });
       } finally {
         stallMs = sampler.stop();
@@ -83603,30 +83615,43 @@ function createToolchainAvailability(config) {
   let sweepTransientCause = "probe-timeout";
   let sweepHostStallMs = 0;
   let sweepEvidence;
+  let sweepBudgetMs = config.budgetMs;
   const ensureFlight = createSingleFlight({
     generation: toolchainGenerations.current
   });
-  async function findPath() {
+  async function findPathWithBudget() {
     if (toolPath)
-      return toolPath;
+      return { foundPath: toolPath, budgetMs: sweepBudgetMs };
     const paths = process.platform === "win32" ? config.windowsPaths : config.unixPaths;
+    const probeBudgetMs = availabilityLatch.getOutcome() === null ? FIRST_USE_TOOLCHAIN_PROBE_BUDGET_MS : config.budgetMs;
     const handle = toolchainGenerations.capture();
-    const shared = toolchainProbeFlights.run(`toolchain:${config.tool}|${config.probeArgs.join("|")}|${config.windowsPaths.join("|")}|${config.unixPaths.join("|")}`, () => probeAvailabilityCandidates(paths, config.probeArgs, config.budgetMs));
-    const sweep = await shared.promise;
+    const shared = toolchainProbeFlights.run(`toolchain:${config.tool}|${config.probeArgs.join("|")}|${config.windowsPaths.join("|")}|${config.unixPaths.join("|")}`, async () => ({
+      result: await probeAvailabilityCandidates(paths, config.probeArgs, probeBudgetMs),
+      budgetMs: probeBudgetMs
+    }));
+    const flight = await shared.promise;
+    const sweep = flight.result;
     handle.guardedWrite(`findPath:${config.tool}`, () => {
       sweepSawTransient = sweep.sawTransient;
       sweepTransientCause = sweep.transientCause;
       sweepHostStallMs = sweep.hostStallMs;
       sweepEvidence = sweep.evidence;
+      sweepBudgetMs = flight.budgetMs;
       if (sweep.foundPath)
         toolPath = sweep.foundPath;
     });
-    return sweep.foundPath;
+    return { foundPath: sweep.foundPath, budgetMs: flight.budgetMs };
+  }
+  async function findPath() {
+    const { foundPath } = await findPathWithBudget();
+    return foundPath;
   }
   async function resolveAvailability() {
     const startedAt = Date.now();
     const handle = toolchainGenerations.capture();
-    const resolvedPath = await findPath();
+    const sweep = await findPathWithBudget();
+    const resolvedPath = sweep.foundPath;
+    const decisionBudgetMs = sweep.budgetMs;
     const found = resolvedPath !== null;
     const superseded = !handle.isCurrent();
     if (found) {
@@ -83640,7 +83665,7 @@ function createToolchainAvailability(config) {
         elapsedMs: Date.now() - startedAt,
         latched: !superseded,
         hostStallMs: sweepHostStallMs,
-        budgetMs: config.budgetMs,
+        budgetMs: decisionBudgetMs,
         classifiedBy: "probe",
         ...sweepEvidence !== void 0 && { evidence: sweepEvidence }
       });
@@ -83658,7 +83683,7 @@ function createToolchainAvailability(config) {
       latched: !superseded && outcome !== "transient",
       hostStallMs: sweepHostStallMs,
       ...retryAfterMs > 0 && { retryAfterMs },
-      budgetMs: config.budgetMs,
+      budgetMs: decisionBudgetMs,
       // Derived from the sweep's own candidate probes, and carrying what the
       // last of them returned (#1500).
       classifiedBy: "probe",
@@ -83679,7 +83704,7 @@ function createToolchainAvailability(config) {
   }
   return { findPath, isAvailable: isAvailable2, reset };
 }
-var toolchainGenerations, toolchainProbeFlights;
+var toolchainGenerations, toolchainProbeFlights, FIRST_USE_TOOLCHAIN_PROBE_BUDGET_MS;
 var init_toolchain_availability = __esm({
   "dist/clients/dispatch/runners/utils/toolchain-availability.js"() {
     "use strict";
@@ -83690,6 +83715,7 @@ var init_toolchain_availability = __esm({
     init_single_flight();
     toolchainGenerations = createGenerationSource("toolchain-availability");
     toolchainProbeFlights = createAvailabilityProbeFlight({ generation: toolchainGenerations.current });
+    FIRST_USE_TOOLCHAIN_PROBE_BUDGET_MS = 8e3;
   }
 });
 
@@ -112687,9 +112713,10 @@ function getGccLikeCandidates(absPath) {
   return [];
 }
 async function resolveCompiler(absPath, cwd) {
+  const availabilityDeadlineAt = Date.now() + HOOK_WALL_BUDGET_MS.tool_result_edit;
   for (const candidate of getGccLikeCandidates(absPath)) {
     const checker = compilerCheckers[candidate.key];
-    if (await checker.isAvailableAsync(cwd)) {
+    if (await checker.isAvailableAsync(cwd, availabilityDeadlineAt)) {
       const command = checker.getCommand(cwd) ?? candidate.key;
       return { command, args: candidate.args, flavor: "gcc" };
     }
@@ -112703,7 +112730,10 @@ async function resolveCompiler(absPath, cwd) {
       flavor: "msvc"
     };
   }
-  const clProbe = await probeToolAsync("cl", [], { timeout: 5e3 });
+  const clProbe = await probeToolAsync("cl", [], {
+    timeout: 5e3,
+    deadlineAt: availabilityDeadlineAt
+  });
   if (!clProbe.error && clProbe.status !== null) {
     return {
       command: "cl",
@@ -112779,6 +112809,7 @@ var init_cpp_check = __esm({
     init_tool_cwd();
     init_priorities();
     init_runner_helpers();
+    init_hook_budgets();
     init_tool_failure();
     compilerCheckers = {
       clang: createAvailabilityChecker("clang", ".exe"),
@@ -113517,6 +113548,7 @@ var init_dart_analyze = __esm({
     init_tool_failure();
     init_priorities();
     init_types();
+    init_hook_budgets();
     dart = createAvailabilityChecker("dart", ".exe");
     flutter = createAvailabilityChecker("flutter", ".bat");
     DART_FIXABLE_RULES = /* @__PURE__ */ new Set([
@@ -113609,8 +113641,9 @@ var init_dart_analyze = __esm({
       async run(ctx) {
         const cwd = resolveRunnerCwd(ctx, "dart-analyze");
         const absPath = path145.resolve(cwd, ctx.filePath);
-        const dartAvailable = await dart.isAvailableAsync(cwd);
-        const flutterAvailable = !dartAvailable && await flutter.isAvailableAsync(cwd);
+        const availabilityDeadlineAt = Date.now() + HOOK_WALL_BUDGET_MS.tool_result_edit;
+        const dartAvailable = await dart.isAvailableAsync(cwd, availabilityDeadlineAt);
+        const flutterAvailable = !dartAvailable && await flutter.isAvailableAsync(cwd, availabilityDeadlineAt);
         if (!dartAvailable && !flutterAvailable) {
           return toolAbsentSkip(cwd, { checker: dart });
         }
@@ -114178,6 +114211,7 @@ var init_elixir_check = __esm({
     init_safe_spawn();
     init_tool_cwd();
     init_tool_config_presence();
+    init_hook_budgets();
     init_priorities();
     init_runner_helpers();
     init_tool_failure();
@@ -114195,11 +114229,12 @@ var init_elixir_check = __esm({
         const absPath = path148.resolve(cwd, ctx.filePath);
         let command;
         let args = [];
+        const availabilityDeadlineAt = Date.now() + HOOK_WALL_BUDGET_MS.tool_result_edit;
         const mixProject = hasToolConfig("mix", cwd);
-        if (mixProject && await mix.isAvailableAsync(cwd)) {
+        if (mixProject && await mix.isAvailableAsync(cwd, availabilityDeadlineAt)) {
           command = "mix";
           args = ["compile", "--warnings-as-errors"];
-        } else if (await elixirc.isAvailableAsync(cwd)) {
+        } else if (await elixirc.isAvailableAsync(cwd, availabilityDeadlineAt)) {
           const outDir = path148.join(getProjectDataDir(cwd), "elixir-check");
           fs111.mkdirSync(outDir, { recursive: true });
           command = "elixirc";
@@ -117380,6 +117415,9 @@ ${result.stderr ?? ""}`;
 // dist/clients/dispatch/runners/psscriptanalyzer.js
 import * as fs114 from "node:fs/promises";
 import * as path166 from "node:path";
+function enforcedProbeBudgetMs(availabilityDeadlineAt) {
+  return Math.max(0, Math.min(PS_TIMEOUT_MS, availabilityDeadlineAt - Date.now()));
+}
 function spawnPs(cmd, args, options) {
   const { timeoutMs = PS_TIMEOUT_MS, cwd } = options;
   return safeSpawnAsync(cmd, args, {
@@ -117388,7 +117426,7 @@ function spawnPs(cmd, args, options) {
     resourceLabel: "psscriptanalyzer"
   });
 }
-function notePsDecision(latch, tool, verdict) {
+function notePsDecision(latch, tool, budgetMs, verdict) {
   let retryAfterMs;
   if (verdict.available) {
     latch.noteAvailable();
@@ -117407,7 +117445,7 @@ function notePsDecision(latch, tool, verdict) {
     classifiedBy: "probe",
     hostStallMs: verdict.hostStallMs,
     ...retryAfterMs !== void 0 && { retryAfterMs },
-    budgetMs: PS_TIMEOUT_MS
+    budgetMs
   });
 }
 function resetPsScriptAnalyzerAvailability() {
@@ -117416,25 +117454,31 @@ function resetPsScriptAnalyzerAvailability() {
   psExecLatchByCmd.clear();
   psCmd = null;
 }
-async function resolvePowerShellCmd() {
+async function resolvePowerShellCmd(availabilityDeadlineAt) {
   const memo = psCmdLatch.read();
   if (memo !== null)
     return memo ? psCmd : null;
+  const searchBudgetMs = Math.min(PS_CMD_CANDIDATES.length * PS_TIMEOUT_MS, Math.max(0, availabilityDeadlineAt - Date.now()));
   let transient = null;
   let rejected2 = null;
   let elapsedTotalMs = 0;
   let stallTotalMs = 0;
-  for (const candidate of ["pwsh", "powershell"]) {
+  for (const candidate of PS_CMD_CANDIDATES) {
     const sampler = startHostStallSampler();
     const startedAt = Date.now();
-    const result = await probeToolAsync(candidate, ["-NoProfile", "-NonInteractive", "-Command", "exit 0"], { timeout: PS_TIMEOUT_MS, resourceLabel: "psscriptanalyzer" });
+    const probeBudgetMs = enforcedProbeBudgetMs(availabilityDeadlineAt);
+    const result = await probeToolAsync(candidate, ["-NoProfile", "-NonInteractive", "-Command", "exit 0"], {
+      timeout: PS_TIMEOUT_MS,
+      deadlineAt: availabilityDeadlineAt,
+      resourceLabel: "psscriptanalyzer"
+    });
     const hostStallMs = sampler.stop();
     const elapsedMs = Date.now() - startedAt;
     elapsedTotalMs += elapsedMs;
     stallTotalMs += hostStallMs;
     if (!result.error && result.status === 0) {
       psCmd = candidate;
-      notePsDecision(psCmdLatch, "powershell", {
+      notePsDecision(psCmdLatch, "powershell", probeBudgetMs, {
         available: true,
         elapsedMs,
         hostStallMs
@@ -117452,7 +117496,7 @@ async function resolvePowerShellCmd() {
     outcome: "missing",
     cause: "not-found"
   };
-  notePsDecision(psCmdLatch, "powershell", {
+  notePsDecision(psCmdLatch, "powershell", searchBudgetMs, {
     available: false,
     outcome: verdict.outcome,
     cause: verdict.cause,
@@ -117472,7 +117516,7 @@ function moduleVerdict(cmd) {
     retryAtMs: latch?.getRetryAtMs() ?? 0
   };
 }
-async function checkModuleAvailable(cmd) {
+async function checkModuleAvailable(cmd, availabilityDeadlineAt) {
   let latch = psAnalyzerLatchByCmd.get(cmd);
   if (!latch) {
     latch = createAvailabilityLatch();
@@ -117483,16 +117527,21 @@ async function checkModuleAvailable(cmd) {
     return memo;
   const sampler = startHostStallSampler();
   const startedAt = Date.now();
+  const probeBudgetMs = enforcedProbeBudgetMs(availabilityDeadlineAt);
   const result = await probeToolAsync(cmd, [
     "-NoProfile",
     "-NonInteractive",
     "-Command",
     "if (Get-Module -ListAvailable PSScriptAnalyzer) { exit 0 } else { exit 1 }"
-  ], { timeout: PS_TIMEOUT_MS, resourceLabel: "psscriptanalyzer" });
+  ], {
+    timeout: PS_TIMEOUT_MS,
+    deadlineAt: availabilityDeadlineAt,
+    resourceLabel: "psscriptanalyzer"
+  });
   const hostStallMs = sampler.stop();
   const elapsedMs = Date.now() - startedAt;
   if (!result.error && result.status === 0) {
-    notePsDecision(latch, "psscriptanalyzer", {
+    notePsDecision(latch, "psscriptanalyzer", probeBudgetMs, {
       available: true,
       elapsedMs,
       hostStallMs
@@ -117509,7 +117558,7 @@ async function checkModuleAvailable(cmd) {
     outcome = "transient";
     cause = "probe-rejected";
   }
-  notePsDecision(latch, "psscriptanalyzer", {
+  notePsDecision(latch, "psscriptanalyzer", probeBudgetMs, {
     available: false,
     outcome,
     cause,
@@ -117549,12 +117598,13 @@ function parsePSAnalyzerOutput(raw, filePath) {
     };
   });
 }
-var PS_SCRIPT, PS_TIMEOUT_MS, psCmdLatch, psAnalyzerLatchByCmd, psExecLatchByCmd, psCmd, psScriptAnalyzerRunner, psscriptanalyzer_default;
+var PS_SCRIPT, PS_TIMEOUT_MS, PS_CMD_CANDIDATES, psCmdLatch, psAnalyzerLatchByCmd, psExecLatchByCmd, psCmd, psScriptAnalyzerRunner, psscriptanalyzer_default;
 var init_psscriptanalyzer = __esm({
   "dist/clients/dispatch/runners/psscriptanalyzer.js"() {
     "use strict";
     init_runner_helpers();
     init_degradation_ledger();
+    init_hook_budgets();
     init_safe_spawn();
     init_scanner_temp_root();
     init_tool_probe();
@@ -117571,6 +117621,7 @@ if ($results.Count -eq 0) { Write-Output '[]'; exit 0 }
 $results | ConvertTo-Json -Depth 3 -Compress
 `.trim();
     PS_TIMEOUT_MS = 3e4;
+    PS_CMD_CANDIDATES = ["pwsh", "powershell"];
     psCmdLatch = createAvailabilityLatch();
     psAnalyzerLatchByCmd = /* @__PURE__ */ new Map();
     psExecLatchByCmd = /* @__PURE__ */ new Map();
@@ -117581,10 +117632,11 @@ $results | ConvertTo-Json -Depth 3 -Compress
       priority: PRIORITY.GENERAL_ANALYSIS,
       skipTestFiles: false,
       async run(ctx) {
-        const cmd = await resolvePowerShellCmd();
+        const availabilityDeadlineAt = Date.now() + HOOK_WALL_BUDGET_MS.tool_result_edit;
+        const cmd = await resolvePowerShellCmd(availabilityDeadlineAt);
         if (!cmd)
           return toolAbsentSkip(ctx.cwd);
-        if (!await checkModuleAvailable(cmd)) {
+        if (!await checkModuleAvailable(cmd, availabilityDeadlineAt)) {
           return toolAbsentSkip(ctx.cwd, { verdict: moduleVerdict(cmd) });
         }
         let execLatch = psExecLatchByCmd.get(cmd);
@@ -117619,7 +117671,7 @@ $results | ConvertTo-Json -Depth 3 -Compress
               outcome = "transient";
               cause = "probe-rejected";
             }
-            notePsDecision(execLatch, "psscriptanalyzer-exec", {
+            notePsDecision(execLatch, "psscriptanalyzer-exec", PS_TIMEOUT_MS, {
               available: false,
               outcome,
               cause,
@@ -117645,7 +117697,7 @@ $results | ConvertTo-Json -Depth 3 -Compress
               outcome = "transient";
               cause = "probe-rejected";
             }
-            notePsDecision(execLatch, "psscriptanalyzer-exec", {
+            notePsDecision(execLatch, "psscriptanalyzer-exec", PS_TIMEOUT_MS, {
               available: false,
               outcome,
               cause,
@@ -117660,7 +117712,7 @@ $results | ConvertTo-Json -Depth 3 -Compress
             return faultSkip("rejected-invocation");
           }
           if (execLatch.read() === null) {
-            notePsDecision(execLatch, "psscriptanalyzer-exec", {
+            notePsDecision(execLatch, "psscriptanalyzer-exec", PS_TIMEOUT_MS, {
               available: true,
               elapsedMs,
               hostStallMs
@@ -118545,6 +118597,7 @@ var init_fish_indent = __esm({
     init_safe_spawn();
     init_tool_cwd();
     init_degradation_ledger();
+    init_hook_budgets();
     init_priorities();
     init_types();
     init_runner_helpers();
@@ -118561,10 +118614,11 @@ var init_fish_indent = __esm({
       skipTestFiles: false,
       async run(ctx) {
         const cwd = resolveRunnerCwd(ctx, "fish-indent");
-        const cmd = ctx.analysisRootMode === "adopted" ? resolveAdoptedRootCommand("fish_indent", ctx, cwd) : await fishIndent.isAvailableAsync(cwd) ? fishIndent.getCommand(cwd) : null;
+        const availabilityDeadlineAt = Date.now() + HOOK_WALL_BUDGET_MS.tool_result_edit;
+        const cmd = ctx.analysisRootMode === "adopted" ? resolveAdoptedRootCommand("fish_indent", ctx, cwd) : await fishIndent.isAvailableAsync(cwd, availabilityDeadlineAt) ? fishIndent.getCommand(cwd) : null;
         if (!cmd)
           return toolAbsentSkip(cwd, { checker: fishIndent });
-        const fishCmd = ctx.analysisRootMode === "adopted" ? resolveAdoptedRootCommand("fish", ctx, cwd) : await fish.isAvailableAsync(cwd) ? fish.getCommand(cwd) : null;
+        const fishCmd = ctx.analysisRootMode === "adopted" ? resolveAdoptedRootCommand("fish", ctx, cwd) : await fish.isAvailableAsync(cwd, availabilityDeadlineAt) ? fish.getCommand(cwd) : null;
         if (fishCmd) {
           const syntax = await safeSpawnAsync(fishCmd, ["--no-config", "--no-execute", ctx.filePath], { timeout: 1e4, cwd });
           const parsed = parseToolRun(SYNTAX_STEP, {
