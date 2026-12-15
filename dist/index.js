@@ -101546,6 +101546,7 @@ var init_lsp = __esm({
               continue;
             }
             contentCache.set(filePath, content);
+            const contentHash2 = this.hashContent(content);
             const languageId = lspLanguageIdForFile(filePath);
             const preOpenAttempt = withDeadline((async () => {
               const { clients } = await this.getClientsForFile(filePath, sweepExcludedServerIds);
@@ -101556,6 +101557,9 @@ var init_lsp = __esm({
                   if (auxKey && this.auxNotifyBacklogAtCeiling(auxKey, entry)) {
                     continue;
                   }
+                }
+                if (this.shouldSkipNotify(filePath, contentHash2, entry.info.id, entry.client) && (entry.client.getDiagnosticsVersionForPath?.(filePath) ?? 0) > 0) {
+                  continue;
                 }
                 try {
                   const sent = await entry.client.notify.open(filePath, content, languageId);

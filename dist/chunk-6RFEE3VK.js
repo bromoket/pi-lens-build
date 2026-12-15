@@ -60,7 +60,7 @@ import {
   buildOrUpdateGraph,
   clearReviewGraphWorkspaceCache,
   fileContentProvider
-} from "./chunk-WMHJ3LSG.js";
+} from "./chunk-A3BBBWC7.js";
 import {
   MAX_BLOCKING_RULE_COMPLEXITY,
   applyDispositions,
@@ -89,7 +89,7 @@ import {
   trustedCitedOwnerContent,
   tryWarmAttachedCodeActions,
   tryWarmAttachedDiagnostics
-} from "./chunk-AUO7YI7M.js";
+} from "./chunk-KWEM3XQ7.js";
 import {
   COLLECT_LATER_THRESHOLD_MS,
   classifyObservedRunner,

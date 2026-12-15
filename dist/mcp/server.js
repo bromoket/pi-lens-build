@@ -120,7 +120,7 @@ import {
   settleCascadePendingAfterWrite,
   stampLineHashes,
   unconfirmedBlockerNote
-} from "../chunk-VF53265M.js";
+} from "../chunk-6RFEE3VK.js";
 import {
   isTestRoleCollateral
 } from "../chunk-KVJ5BCFM.js";
@@ -160,7 +160,7 @@ import {
   formatReviewGraphRevisionDriftNote,
   publishReviewGraphFileIr,
   reviewGraphIrContentHash
-} from "../chunk-WMHJ3LSG.js";
+} from "../chunk-A3BBBWC7.js";
 import {
   buildSymbolId
 } from "../chunk-3MED75HT.js";
@@ -245,7 +245,7 @@ import {
   tryWarmAttachedDiagnostics,
   widgetDiagnosticUri,
   writeOrderToken
-} from "../chunk-AUO7YI7M.js";
+} from "../chunk-KWEM3XQ7.js";
 import {
   resetObservedRunnerLatency
 } from "../chunk-QHIK5C2U.js";
@@ -7555,7 +7555,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   let callGraphIdentity;
   const callGraphTask = runTask("call-graph", async () => {
     const { FactStore: FactStore2 } = await import("../chunk-UAZAVZ4H.js");
-    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-6WQQCJRR.js");
+    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-VCRDTJFI.js");
     const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-FT7Q553M.js");
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
@@ -16479,7 +16479,7 @@ async function moduleReport(file, cwd, options) {
   let callGraphIdentity;
   let revisionDriftNote;
   try {
-    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-6WQQCJRR.js");
+    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-VCRDTJFI.js");
     graph = getCachedReviewGraph(cwd);
     graphFileCap = getReviewGraphSizeSkipVerdict(cwd)?.maxFileCount;
     const drift = graph ? getReviewGraphRevisionDrift(cwd) : void 0;
@@ -17651,7 +17651,7 @@ function triggerBackgroundGraphBuild(cwd, deps) {
 async function projectReport(cwd, options) {
   const limit = clampLimit(options?.limit);
   const focusTerms = normalizeFocus(options?.focus);
-  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-6WQQCJRR.js");
+  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-VCRDTJFI.js");
   let graph;
   try {
     graph = getCachedReviewGraph(cwd);
@@ -18410,7 +18410,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
     warmLease.release();
   }
   const hits = results.map(toSymbolSearchHit);
-  const { getCachedReviewGraph } = await import("../chunk-6WQQCJRR.js");
+  const { getCachedReviewGraph } = await import("../chunk-VCRDTJFI.js");
   const graph = getCachedReviewGraph(cwd);
   if (graph)
     annotateSymbolSearchHitsWithGraph(hits, centrality, graph);

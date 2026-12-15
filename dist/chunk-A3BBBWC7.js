@@ -7,7 +7,7 @@ import {
 } from "./chunk-PKLB2XJL.js";
 import {
   getLSPService
-} from "./chunk-AUO7YI7M.js";
+} from "./chunk-KWEM3XQ7.js";
 import {
   LspRequestTimeoutError,
   buildReverseDependencyIndexFromGraph,

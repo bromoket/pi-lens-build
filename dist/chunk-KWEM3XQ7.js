@@ -4929,7 +4929,7 @@ function createLazyImport(load) {
 }
 
 // dist/clients/lsp-lazy.js
-var lazyLsp = createLazyImport(() => import("./chunk-4TF7XUQ3.js"));
+var lazyLsp = createLazyImport(() => import("./chunk-GLNEZOFH.js"));
 function warmLspService() {
   return lazyLsp.get();
 }
@@ -10360,6 +10360,7 @@ var LSPService = class _LSPService {
           continue;
         }
         contentCache.set(filePath, content);
+        const contentHash2 = this.hashContent(content);
         const languageId = lspLanguageIdForFile(filePath);
         const preOpenAttempt = withDeadline((async () => {
           const { clients } = await this.getClientsForFile(filePath, sweepExcludedServerIds);
@@ -10370,6 +10371,9 @@ var LSPService = class _LSPService {
               if (auxKey && this.auxNotifyBacklogAtCeiling(auxKey, entry)) {
                 continue;
               }
+            }
+            if (this.shouldSkipNotify(filePath, contentHash2, entry.info.id, entry.client) && (entry.client.getDiagnosticsVersionForPath?.(filePath) ?? 0) > 0) {
+              continue;
             }
             try {
               const sent = await entry.client.notify.open(filePath, content, languageId);
