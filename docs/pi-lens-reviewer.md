@@ -33,6 +33,13 @@ a brief supplies only `lane=<name>`, scope, and the grant.
   *follow-up issue* (p2 or higher only, with its seam group), or *stay
   specific* (with the reason). A missing verdict is a finding (#3622; the
   optional ast-grep assist is #3684).
+- **Seam-owner screen.** For each new decision branch in the diff (a
+  filter, freshness or verdict check, retire/keep rule, resolver,
+  install, or budget), name the owner it calls from the `AGENTS.md`
+  "Seam owners" table, or confirm by grep that the table has no owner
+  for it. A branch that re-derives an owner's rule is a shape-83
+  finding, severity by the drift it allows (#6149 r3, maintainer
+  decision 2026-12-14).
 - **Blind pass.** On the first review of a PR, read no bot output until you write
   your findings (step 6). Bot output is a bot review or review thread, the bot
   record, a bot-written block of the PR body, a bot-authored PR comment, and a
@@ -351,7 +358,7 @@ instead of rebuilding the probe.
   timing on the real path, at a small and a large input (file size, file
   count). A regression the body does not name and justify is a finding (#4344
   r1: replay went from 6 ms to 321 ms; #4368 r1: import extraction took 190 ms
-  at 1.6k lines and 9.2 s at 12k). Read the `Hot-path latency (advisory)` job
+  at 1.6k lines and 9.2 s at 12k). Read the `Hot-path latency` job
   summary on the head (#4363) first; it covers `session_start`, dispatch and
   replay, and a red there is a finding unless the body justifies it. Green
   means no regression of 1.25x and 5 ms; a "slower, below threshold" row is
