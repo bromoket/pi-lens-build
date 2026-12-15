@@ -33,7 +33,7 @@ import {
   isZizmorAuditTarget,
   logSessionStart,
   resolveZizmorGitHubToken
-} from "./chunk-ARZKVQW5.js";
+} from "./chunk-Y74KNOXX.js";
 import {
   findToolConfig,
   resolveToolCwd
@@ -1033,7 +1033,7 @@ var probeModule;
 async function resolveJavaRuntimeEnv() {
   if (_cachedEnv?.trustGeneration === getProjectTrustGeneration())
     return _cachedEnv.value;
-  const { toolOnPath } = probeModule ??= await import("./chunk-IC2OAU33.js");
+  const { toolOnPath } = probeModule ??= await import("./chunk-6ZLQEKQL.js");
   const trustGeneration = getProjectTrustGeneration();
   const javaOnPath = await toolOnPath("java");
   if (javaOnPath === true) {
@@ -1131,7 +1131,7 @@ function staleLaunch(generation, subject, proc) {
     return false;
   if (proc?.process) {
     const { process: child, pid } = proc;
-    void import("./chunk-TYODW47T.js").then(({ killProcessTree }) => killProcessTree(child, pid, { fast: true })).catch((cause) => {
+    void import("./chunk-JNNK2INF.js").then(({ killProcessTree }) => killProcessTree(child, pid, { fast: true })).catch((cause) => {
       try {
         child.kill("SIGKILL");
       } catch {
@@ -3256,7 +3256,7 @@ function DenoExcludeRoot(primary, serverId) {
   return async (file) => {
     const denoRoot = await denoDetector(file);
     if (denoRoot) {
-      const { lspServerForcedForFile: lspServerForcedForFile2 } = await import("./chunk-4BD3RJBK.js");
+      const { lspServerForcedForFile: lspServerForcedForFile2 } = await import("./chunk-NUQPKEOP.js");
       if (!lspServerForcedForFile2(serverId, file))
         return LSP_ROOT_DECLINED;
     }

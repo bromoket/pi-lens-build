@@ -2,11 +2,11 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   GovulncheckClient
-} from "../chunk-M2MN3JVW.js";
+} from "../chunk-273ZOZVZ.js";
 import {
   GitleaksClient,
   classifyAndFilterFindings
-} from "../chunk-JTO33O2J.js";
+} from "../chunk-Q5HRNMXY.js";
 import {
   DEAD_CODE_DELTA_MAX_SHOWN,
   deadCodeIssueCount,
@@ -18,7 +18,7 @@ import {
 import {
   clearFormatterCache,
   projectFormatterChoice
-} from "../chunk-TVQXMKTR.js";
+} from "../chunk-7DP4BLDO.js";
 import {
   findNearestProjectRoot,
   isStartupScanVerdictFresh,
@@ -120,7 +120,7 @@ import {
   settleCascadePendingAfterWrite,
   stampLineHashes,
   unconfirmedBlockerNote
-} from "../chunk-4G5MWPXQ.js";
+} from "../chunk-SJC6LLWT.js";
 import {
   isTestRoleCollateral
 } from "../chunk-KVJ5BCFM.js";
@@ -132,8 +132,8 @@ import {
   TrivyClient,
   existingDependencyManifests,
   trivyEvidenceFiles
-} from "../chunk-RYMLAEE2.js";
-import "../chunk-SCXKDZ2F.js";
+} from "../chunk-IIIITE35.js";
+import "../chunk-YXFYU3EJ.js";
 import "../chunk-H3S7JIIU.js";
 import "../chunk-YXBGZOWS.js";
 import "../chunk-7M6Z5ENL.js";
@@ -141,7 +141,7 @@ import {
   resetRustAvailability
 } from "../chunk-MLO4MIST.js";
 import "../chunk-UTYZOBLB.js";
-import "../chunk-K4R442EV.js";
+import "../chunk-S3PJB6N7.js";
 import {
   projectAutofixChoice,
   projectLintChoice,
@@ -149,7 +149,7 @@ import {
   resetLanguagePolicyCache,
   resolveManagedToolClient,
   shouldAutoInstallTool
-} from "../chunk-PRBRCZEH.js";
+} from "../chunk-UJTV3UKE.js";
 import "../chunk-RFKHDJBG.js";
 import "../chunk-PYJP6FRM.js";
 import "../chunk-26IIAWYA.js";
@@ -160,7 +160,7 @@ import {
   formatReviewGraphRevisionDriftNote,
   publishReviewGraphFileIr,
   reviewGraphIrContentHash
-} from "../chunk-CHY3P5GB.js";
+} from "../chunk-LGGSIXV4.js";
 import {
   buildSymbolId
 } from "../chunk-3MED75HT.js";
@@ -245,7 +245,7 @@ import {
   tryWarmAttachedDiagnostics,
   widgetDiagnosticUri,
   writeOrderToken
-} from "../chunk-WGKAXCII.js";
+} from "../chunk-27GSUJRG.js";
 import {
   resetObservedRunnerLatency
 } from "../chunk-QHIK5C2U.js";
@@ -294,11 +294,11 @@ import {
   scopeCell,
   sessionCell,
   summarizeWorkspaceEdit,
-  touchCompletedConfirmationPolicy,
   touchCoverageGap,
+  touchPrimaryAnswered,
   warmAnswerBinding,
   writeSourceFile
-} from "../chunk-VU3KCJUH.js";
+} from "../chunk-2TWP56FO.js";
 import {
   ANY_POSITION,
   crossLaneKey,
@@ -360,7 +360,7 @@ import {
   resolveLspCwdForFile,
   shouldInitializeSessionRoot,
   yieldsToProject
-} from "../chunk-43SYHMJE.js";
+} from "../chunk-QDCXTC6B.js";
 import {
   PROJECT_VENV_DIR_NAMES,
   PYTHON_DECLARATION_CONCURRENCY,
@@ -485,7 +485,7 @@ import "../chunk-IJYGIDF4.js";
 import {
   resetResolvedPathCache,
   resetZizmorTokenAvailability
-} from "../chunk-ARZKVQW5.js";
+} from "../chunk-Y74KNOXX.js";
 import {
   readFileContent,
   resolveToolCwd
@@ -3490,12 +3490,12 @@ async function buildBootstrapClients() {
     }
   }
   const [ruffClient, biomeClient, knipClient, todoScanner, jscpdClient, depChecker, testRunnerClient, complexityClient, goClient, govulncheckClient, gitleaksClient, trivyClient, opengrepClient, rustClient, agentBehaviorClient2, deadCodeClients] = await Promise.all([
-    load("ruff", async () => new (await import("../chunk-3CZ3XGT6.js")).RuffClient()),
-    load("biome", async () => new (await import("../chunk-MVFRHQ22.js")).BiomeClient()),
-    load("knip", async () => new (await import("../chunk-A54VLEXH.js")).KnipClient()),
+    load("ruff", async () => new (await import("../chunk-Z4RCLUUD.js")).RuffClient()),
+    load("biome", async () => new (await import("../chunk-APPQJ5QL.js")).BiomeClient()),
+    load("knip", async () => new (await import("../chunk-57RJHA5J.js")).KnipClient()),
     load("todo", async () => new (await import("../chunk-BM6DSIBT.js")).TodoScanner()),
-    load("jscpd", async () => new (await import("../chunk-HOSDM6BE.js")).JscpdClient()),
-    load("dependency-checker", async () => new (await import("../chunk-PB6U3JIZ.js")).DependencyChecker()),
+    load("jscpd", async () => new (await import("../chunk-E72QC4FK.js")).JscpdClient()),
+    load("dependency-checker", async () => new (await import("../chunk-NGP5D6EM.js")).DependencyChecker()),
     load("test-runner", async () => new (await import("../chunk-NBCZOVBH.js")).TestRunnerClient()),
     load("complexity", async () => new (await import("../chunk-CDVXPDOS.js")).ComplexityClient()),
     // The process-wide singleton, NOT a fresh instance (#2455 fix round 4,
@@ -3504,10 +3504,10 @@ async function buildBootstrapClients() {
     // second instance here meant the reset never reached the surface a
     // user actually sees.
     load("go", async () => (await import("../chunk-OLDUZVWK.js")).goClient),
-    load("govulncheck", async () => new (await import("../chunk-W3IZO6RW.js")).GovulncheckClient()),
-    load("gitleaks", async () => new (await import("../chunk-5MX73QY5.js")).GitleaksClient()),
-    load("trivy", async () => new (await import("../chunk-FJIIGSPB.js")).TrivyClient()),
-    load("opengrep", async () => new (await import("../chunk-FD7JMTHX.js")).OpengrepClient()),
+    load("govulncheck", async () => new (await import("../chunk-MRLDQRER.js")).GovulncheckClient()),
+    load("gitleaks", async () => new (await import("../chunk-OP7MSSIJ.js")).GitleaksClient()),
+    load("trivy", async () => new (await import("../chunk-W2JYLA7E.js")).TrivyClient()),
+    load("opengrep", async () => new (await import("../chunk-Q4MKBJNS.js")).OpengrepClient()),
     // The process-wide singleton, for the same reason as "go" above.
     load("rust", async () => (await import("../chunk-4S5XO7RE.js")).rustClient),
     load("agent-behavior", async () => (await import("../chunk-YO2FVMJN.js")).agentBehaviorClient),
@@ -3597,7 +3597,7 @@ function resetAnalyzerBootstrapSessionState() {
 }
 
 // dist/clients/formatters-lazy.js
-var lazyFormatters = createLazyImport(() => import("../chunk-DDTPRLM6.js"));
+var lazyFormatters = createLazyImport(() => import("../chunk-NGCRXTI3.js"));
 function warmFormatters() {
   return lazyFormatters.get();
 }
@@ -7021,7 +7021,7 @@ function scheduleManagedToolRefresh(dbg, rulePack) {
     managedToolRefreshTimer = void 0;
     void (async () => {
       try {
-        const refresh = await import("../chunk-KKD6BJPU.js");
+        const refresh = await import("../chunk-B26AQGOU.js");
         const outcome = await refresh.runManagedToolRefresh(void 0, {
           rulePack
         });
@@ -7555,7 +7555,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   let callGraphIdentity;
   const callGraphTask = runTask("call-graph", async () => {
     const { FactStore: FactStore2 } = await import("../chunk-UAZAVZ4H.js");
-    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-QQU6ONJ4.js");
+    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-Q7B5S4CQ.js");
     const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-FT7Q553M.js");
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
@@ -10973,7 +10973,9 @@ async function runPersistentReverify(args) {
     } catch {
       touchedResult = void 0;
     }
-    if (touchedResult === void 0 || touchedResult.inconclusive === true || touchedResult.binding?.boundToCurrentDisk === false || touchedResult.skipReason !== void 0 || (touchedResult.diagnosticsUnsupportedServerIds ?? []).length > 0 || !touchCompletedConfirmationPolicy(touchedResult)) {
+    if (touchedResult === void 0 || touchedResult.inconclusive === true || touchedResult.binding?.boundToCurrentDisk === false || touchedResult.skipReason !== void 0 || // #6083: the touch's own verdict folds in the unsupported-primary
+    // case the ids check used to name separately.
+    !touchPrimaryAnswered(touchedResult)) {
       outcomes.push({
         filePath: entry.filePath,
         displayPath: entry.displayPath,
@@ -16477,7 +16479,7 @@ async function moduleReport(file, cwd, options) {
   let callGraphIdentity;
   let revisionDriftNote;
   try {
-    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-QQU6ONJ4.js");
+    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-Q7B5S4CQ.js");
     graph = getCachedReviewGraph(cwd);
     graphFileCap = getReviewGraphSizeSkipVerdict(cwd)?.maxFileCount;
     const drift = graph ? getReviewGraphRevisionDrift(cwd) : void 0;
@@ -17649,7 +17651,7 @@ function triggerBackgroundGraphBuild(cwd, deps) {
 async function projectReport(cwd, options) {
   const limit = clampLimit(options?.limit);
   const focusTerms = normalizeFocus(options?.focus);
-  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-QQU6ONJ4.js");
+  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-Q7B5S4CQ.js");
   let graph;
   try {
     graph = getCachedReviewGraph(cwd);
@@ -18408,7 +18410,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
     warmLease.release();
   }
   const hits = results.map(toSymbolSearchHit);
-  const { getCachedReviewGraph } = await import("../chunk-QQU6ONJ4.js");
+  const { getCachedReviewGraph } = await import("../chunk-Q7B5S4CQ.js");
   const graph = getCachedReviewGraph(cwd);
   if (graph)
     annotateSymbolSearchHitsWithGraph(hits, centrality, graph);
@@ -21629,7 +21631,8 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
         timedOut: false,
         answer: "none",
         unconfirmedServerIds: [],
-        diagnosticsUnsupportedServerIds: [],
+        primaryAnswered: false,
+        primaryDiagnosticsUnsupported: false,
         content,
         tooLargeReason: reason
       };
@@ -21665,12 +21668,16 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
           // judged silence, or on a lapsed wait its gate does not retire
           // (#6026 owns that last path), so a confirmed kind is the
           // incumbent's word, not proof of a publication.
-          answer: touchCompletedConfirmationPolicy(attached.response) ? "trusted" : "none",
+          answer: touchPrimaryAnswered(attached.response) ? "trusted" : "none",
           // #1470: the incumbent's narrowed verdict, carried as an explicit DTO
           // field across the socket. An older incumbent omits it → empty → the
           // pre-#1470 handling, unchanged.
           unconfirmedServerIds: answer2.unconfirmedServerIds ?? [],
-          diagnosticsUnsupportedServerIds: [],
+          // #6083: the incumbent's verdict crosses the socket;
+          // ids never do, so the cause label derives from the
+          // verdict field as the local branch does (F3).
+          primaryAnswered: touchPrimaryAnswered(answer2),
+          primaryDiagnosticsUnsupported: answer2.primaryAnswered === false && answer2.inconclusive !== true,
           ...answer2.skipReason !== void 0 && {
             skipReason: answer2.skipReason
           },
@@ -21712,7 +21719,7 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
     scanRoot
   }) : diagnostics;
   const binding = touched?.binding;
-  const answer = !touchCompletedConfirmationPolicy(touched) ? "none" : serverScope === "primary" || primaryServerId(absPath) !== "typescript" ? "trusted" : "aggregate";
+  const answer = !touchPrimaryAnswered(touched) ? "none" : serverScope === "primary" || primaryServerId(absPath) !== "typescript" ? "trusted" : "aggregate";
   const primaryUnavailable = describePrimaryUnavailable(touched, fallbackHealth);
   const noClientAnswered = fallbackHealth !== void 0 && String(fallbackHealth.health ?? "").startsWith("no_clients");
   return {
@@ -21730,7 +21737,13 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
     // the getDiagnostics fallback never reports one, which is honest — that
     // path claims no confirmation at all.
     unconfirmedServerIds: touchCoverageGap(touched),
-    diagnosticsUnsupportedServerIds: touched?.diagnosticsUnsupportedServerIds ?? [],
+    primaryAnswered: touchPrimaryAnswered(touched),
+    // #6083: the cause label. The producer's unsupported ids, or its
+    // explicit `primaryAnswered: false` on a completed (non-inconclusive)
+    // touch — the warm-shaped touch whose ids never crossed. A touch
+    // that merely carries no confirmation is no-cause: it stays the
+    // `unanswered` read below, whose rows write no footer row.
+    primaryDiagnosticsUnsupported: (touched?.diagnosticsUnsupportedServerIds ?? []).length > 0 || touched?.primaryAnswered === false && touched.inconclusive !== true,
     content,
     binding
   };
@@ -21804,7 +21817,7 @@ async function resolvePrimaryVerdict(file, severity, collected, lspService) {
     diagnostics: raw,
     unanswered
   });
-  if (collected.diagnosticsUnsupportedServerIds.length > 0 || collected.skipReason !== void 0 || collected.primaryUnavailable !== void 0 || // #570: a timed-out priming check is never a confirmed answer; its
+  if (collected.primaryDiagnosticsUnsupported || collected.skipReason !== void 0 || collected.primaryUnavailable !== void 0 || // #570: a timed-out priming check is never a confirmed answer; its
   // rows are shown, and the rendered text names the deadline.
   collected.timedOut) {
     return unproven(false);
@@ -21987,7 +22000,7 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
     }
   }
   const collected = await collectDiagnosticsForFile(file, lspService, cwd, waitMs, serverScope, excludeServerIds);
-  const { timedOut, serverNotReady, unconfirmedServerIds, diagnosticsUnsupportedServerIds, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, primaryUnavailableCause: primaryUnavailableCause2, noClientAnswered, projectIdentity } = collected;
+  const { timedOut, serverNotReady, unconfirmedServerIds, primaryAnswered, primaryDiagnosticsUnsupported, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, primaryUnavailableCause: primaryUnavailableCause2, noClientAnswered, projectIdentity } = collected;
   if (tooLargeReason !== void 0) {
     return { file, diagnostics: [], outcome: "too_large", tooLargeReason };
   }
@@ -22042,7 +22055,7 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
       observedAt: scannedAt
     });
   }
-  if (cacheCtx && scopeKey !== void 0 && confirmation !== "unconfirmed" && diagnosticsUnsupportedServerIds.length === 0 && unconfirmedServerIds.length === 0) {
+  if (cacheCtx && scopeKey !== void 0 && confirmation !== "unconfirmed" && primaryAnswered && !primaryDiagnosticsUnsupported && unconfirmedServerIds.length === 0) {
     const replayable = await demotion.replayable();
     const replayRowOf = /* @__PURE__ */ new Map();
     for (const [index, row] of shownRows.entries()) {
@@ -22093,7 +22106,7 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
   lspService.announceCreatedFiles(goPackageFilesToAnnounce([absPath]), await importTargetsToAnnounce(cwd, [absPath]));
   const observedAt = Date.now();
   const collected = await collectDiagnosticsForFile(absPath, lspService, cwd, waitMs, serverScope, excludeServerIds, true);
-  const { timedOut, serverNotReady, unconfirmedServerIds, diagnosticsUnsupportedServerIds, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, projectIdentity } = collected;
+  const { timedOut, serverNotReady, unconfirmedServerIds, primaryDiagnosticsUnsupported, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, projectIdentity } = collected;
   if (tooLargeReason !== void 0) {
     return {
       content: [{ type: "text", text: tooLargeReason }],
@@ -22173,7 +22186,7 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
     if (skipReason !== void 0) {
       return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${SKIP_REASON_PHRASE[skipReason]}. NOT the same as 0 diagnostics.`;
     }
-    if (diagnosticsUnsupportedServerIds.length > 0) {
+    if (primaryDiagnosticsUnsupported) {
       return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 a custom server with no pull provider has not published diagnostics yet. NOT the same as 0 diagnostics; it is checked again once the server publishes.`;
     }
     if (timedOut && serverNotReady !== void 0) {
@@ -23833,7 +23846,11 @@ var UNCONFIRMED_REASON_SENTENCE = {
   primary_trust_refused: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.trustRefused})`,
   primary_trust_mixed: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.eitherTrust})`,
   primary_disabled: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.disabled})`,
-  primary_disabled_fallback: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.disabledFallback})`
+  primary_disabled_fallback: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.disabledFallback})`,
+  // #6083: the touch completed, but the primary published no diagnostics
+  // for this file — a custom server with no pull provider that has not
+  // published yet. Not a timeout, and not a clean result.
+  primary_no_diagnostics: "the primary language server has not published diagnostics for this file (a custom server with no pull provider publishes none yet, or it gives no diagnostics)"
 };
 var UNCONFIRMED_REASON_COUNT_LABEL = {
   budget: "timed out",
@@ -23847,7 +23864,8 @@ var UNCONFIRMED_REASON_COUNT_LABEL = {
   primary_trust_refused: "primary refused, project not trusted",
   primary_trust_mixed: "primary refused (project not trusted) or not started",
   primary_disabled: "primary disabled in config",
-  primary_disabled_fallback: "primary disabled, fallback did not answer"
+  primary_disabled_fallback: "primary disabled, fallback did not answer",
+  primary_no_diagnostics: "primary published no diagnostics"
 };
 function classifyUnconfirmedReason(result, mismatched) {
   if (mismatched.has(result))

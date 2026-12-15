@@ -25,7 +25,7 @@ import {
   getServersForFileWithConfig,
   getStrategy,
   isAuxiliary
-} from "./chunk-43SYHMJE.js";
+} from "./chunk-QDCXTC6B.js";
 import {
   exceedsLspSyncLimits,
   feedsJsTsGlobalScope,
@@ -7524,6 +7524,11 @@ function touchCoverageGap(result) {
 function touchCompletedConfirmationPolicy(result) {
   return result?.confirmation === "confirmed" || result?.confirmation === "partial";
 }
+function touchPrimaryAnswered(result) {
+  if (typeof result?.primaryAnswered === "boolean")
+    return result.primaryAnswered;
+  return touchCompletedConfirmationPolicy(result);
+}
 function auxiliaryPublicationEvidence({ bindingMatchesContent, baseline, currentPathVersion, raced = true, earlierSendMayAnswer }) {
   return bindingMatchesContent || earlierSendMayAnswer !== true && raced && Number.isFinite(baseline) && currentPathVersion !== void 0 && currentPathVersion > baseline;
 }
@@ -9326,12 +9331,13 @@ function getReverseDepsFromIndex(index, filePath) {
 }
 
 // dist/clients/lsp/workspace-diagnostics-cache.js
-var WORKSPACE_DIAGNOSTICS_CACHE_VERSION = 5;
+var WORKSPACE_DIAGNOSTICS_CACHE_VERSION = 6;
 var RELEASED_OLDER_CACHE_VERSIONS = /* @__PURE__ */ new Set([
   1,
   2,
   3,
-  4
+  4,
+  5
 ]);
 var CACHE_FILE = "lsp-workspace-diagnostics.json";
 function cachePath(cwd) {
@@ -13979,7 +13985,7 @@ export {
   primaryUnavailableCause,
   combinePrimaryUnavailableCauses,
   touchCoverageGap,
-  touchCompletedConfirmationPolicy,
+  touchPrimaryAnswered,
   auxiliaryPublicationEvidence,
   auxiliaryCoverageGap,
   hashDiagnosticContent,

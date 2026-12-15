@@ -40,11 +40,12 @@ import {
   resolveTouchVerdict,
   summarizeWorkspaceEdit,
   touchCoverageGap,
+  touchPrimaryAnswered,
   validateWorkspaceEdit,
   warmAnswerBinding,
   watchedTypeForOpen,
   workspaceFileCreatedAtFor
-} from "./chunk-VU3KCJUH.js";
+} from "./chunk-2TWP56FO.js";
 import {
   displayedMessage,
   findingIdentity,
@@ -92,7 +93,7 @@ import {
   resolveLspServerCwd,
   serverTraits,
   withLspProjectCodePermission
-} from "./chunk-43SYHMJE.js";
+} from "./chunk-QDCXTC6B.js";
 import {
   getAstGrepRuleSources
 } from "./chunk-OTXFBYEV.js";
@@ -130,7 +131,7 @@ import {
 import {
   findLocalZizmorConfig,
   logSessionStart
-} from "./chunk-ARZKVQW5.js";
+} from "./chunk-Y74KNOXX.js";
 import {
   findLocalBinUpwards,
   isProjectLocalBinPath
@@ -4927,7 +4928,7 @@ function createLazyImport(load) {
 }
 
 // dist/clients/lsp-lazy.js
-var lazyLsp = createLazyImport(() => import("./chunk-6QQTBYG3.js"));
+var lazyLsp = createLazyImport(() => import("./chunk-BEWPL2VV.js"));
 function warmLspService() {
   return lazyLsp.get();
 }
@@ -8740,6 +8741,9 @@ var LSPService = class _LSPService {
       } else if (collected !== void 0 && !primaryDiagnosticsUnsupported) {
         result.confirmation = "confirmed";
       }
+      if (collected !== void 0) {
+        result.primaryAnswered = !inconclusive && !primaryDiagnosticsUnsupported;
+      }
       let binding;
       if (collected !== void 0) {
         binding = this.mergeBinding(
@@ -8854,6 +8858,12 @@ var LSPService = class _LSPService {
           // Absent for a non-collecting touch, which claims nothing either way.
           ...result.confirmation !== void 0 && {
             confirmation: result.confirmation
+          },
+          // #6083: the shared primary-answer verdict, beside `confirmation`
+          // so a forensic sweep can tell an unpublished-primary touch
+          // (no confirmation, primaryAnswered:false) from a partial one.
+          ...result.primaryAnswered !== void 0 && {
+            primaryAnswered: result.primaryAnswered
           },
           // R8 (#714): server ids of auxiliaries whose push wait was cut off by
           // the aux grace window (primary settled clean + aux timed out in grace).
@@ -10410,6 +10420,10 @@ var LSPService = class _LSPService {
           ...answer.skipReason !== void 0 && {
             skipReason: answer.skipReason
           },
+          // #6083: the incumbent's shared primary-answer verdict
+          // crosses the socket as an explicit DTO field; an older
+          // incumbent's confirmation stands in for it.
+          primaryAnswered: touchPrimaryAnswered(answer),
           // #5030: the incumbent's content binding, read below as a local
           // touch's is. An incumbent that sends none reads as not current.
           binding: warmAnswerBinding(answer)
@@ -10432,10 +10446,11 @@ var LSPService = class _LSPService {
         const unconfirmedServerIds2 = touchCoverageGap(touchResult);
         const coverageGap = unconfirmedServerIds2.length > 0;
         const declinedOutsideRoot = touchResult?.skipReason === "outside-project-root";
-        const timedOut = touchResult === void 0 || inconclusive || declinedOutsideRoot;
+        const primaryAnswered = touchPrimaryAnswered(touchResult);
+        const timedOut = touchResult === void 0 || inconclusive || declinedOutsideRoot || !primaryAnswered;
         if (timedOut)
           timedOutFiles += 1;
-        const unconfirmedReason = touchResult === void 0 ? "budget" : declinedOutsideRoot ? "outside_project_root" : inconclusive ? touchResult?.inconclusiveReason === "primary-unavailable" ? SWEEP_REASON_FOR_CAUSE[touchResult.primaryUnavailableCause ?? "unstarted"] : "inconclusive" : void 0;
+        const unconfirmedReason = touchResult === void 0 ? "budget" : declinedOutsideRoot ? "outside_project_root" : inconclusive ? touchResult?.inconclusiveReason === "primary-unavailable" ? SWEEP_REASON_FOR_CAUSE[touchResult.primaryUnavailableCause ?? "unstarted"] : "inconclusive" : !primaryAnswered ? "primary_no_diagnostics" : void 0;
         const rawBinding = touchResult?.binding;
         const filteredDiagnostics = diagnostics ? applyAuxiliarySuppressions(diagnostics, content, {
           fileRole: detectFileRole(filePath, content),

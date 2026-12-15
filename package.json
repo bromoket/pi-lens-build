@@ -170,6 +170,9 @@
 		"fsevents@2.3.3": false,
 		"protobufjs@7.6.6": true
 	},
+	"trustedDependencies": [
+		"@ast-grep/cli"
+	],
 	"overrides": {
 		"@stryker-mutator/core": {
 			"minimatch": "$minimatch"
@@ -177,8 +180,5 @@
 		"cross-spawn": "^7.1.2",
 		"qs": "^6.15.4",
 		"undici": "^8.12.2"
-	},
-	"trustedDependencies": [
-		"@ast-grep/cli"
-	]
+	}
 }

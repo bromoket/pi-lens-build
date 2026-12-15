@@ -3,7 +3,7 @@ import {
   discoverManagedTool,
   resolveToolCommandWithInstallFallback,
   toolBinaryVerdict
-} from "./chunk-PRBRCZEH.js";
+} from "./chunk-UJTV3UKE.js";
 import {
   importSpecifiers,
   mapWithConcurrency

@@ -3,10 +3,10 @@ import {
   biomeConfigArgs,
   resolveInstalledToolCommand,
   resolveManagedToolClient
-} from "./chunk-PRBRCZEH.js";
+} from "./chunk-UJTV3UKE.js";
 import "./chunk-MC7L4CDL.js";
 import "./chunk-WTKAGYIQ.js";
-import "./chunk-43SYHMJE.js";
+import "./chunk-QDCXTC6B.js";
 import "./chunk-VIIM7WS6.js";
 import "./chunk-OTXFBYEV.js";
 import "./chunk-CUCRXSIF.js";
@@ -19,7 +19,7 @@ import "./chunk-TWY6JNSQ.js";
 import "./chunk-2BSPY267.js";
 import "./chunk-2BEMIWEW.js";
 import "./chunk-IJYGIDF4.js";
-import "./chunk-ARZKVQW5.js";
+import "./chunk-Y74KNOXX.js";
 import {
   resolveToolCwd
 } from "./chunk-NCU33EQA.js";

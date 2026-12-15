@@ -53,7 +53,7 @@ import {
   verifyNpmPackageEntry,
   verifyToolBinary,
   wasLastResolveTransient
-} from "../chunk-ARZKVQW5.js";
+} from "../chunk-Y74KNOXX.js";
 import "../chunk-NCU33EQA.js";
 import "../chunk-IRNE2B3C.js";
 import "../chunk-G3PMMTF3.js";

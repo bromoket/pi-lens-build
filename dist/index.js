@@ -49173,6 +49173,11 @@ function touchCoverageGap(result) {
 function touchCompletedConfirmationPolicy(result) {
   return result?.confirmation === "confirmed" || result?.confirmation === "partial";
 }
+function touchPrimaryAnswered(result) {
+  if (typeof result?.primaryAnswered === "boolean")
+    return result.primaryAnswered;
+  return touchCompletedConfirmationPolicy(result);
+}
 function auxiliaryPublicationEvidence({ bindingMatchesContent, baseline, currentPathVersion, raced = true, earlierSendMayAnswer }) {
   return bindingMatchesContent || earlierSendMayAnswer !== true && raced && Number.isFinite(baseline) && currentPathVersion !== void 0 && currentPathVersion > baseline;
 }
@@ -57187,12 +57192,13 @@ var init_workspace_diagnostics_cache = __esm({
     init_import_resolvers();
     init_implicit_scope();
     init_diagnostic_binding();
-    WORKSPACE_DIAGNOSTICS_CACHE_VERSION = 5;
+    WORKSPACE_DIAGNOSTICS_CACHE_VERSION = 6;
     RELEASED_OLDER_CACHE_VERSIONS = /* @__PURE__ */ new Set([
       1,
       2,
       3,
-      4
+      4,
+      5
     ]);
     CACHE_FILE = "lsp-workspace-diagnostics.json";
     MAX_REGISTERED_CWDS = 64;
@@ -95954,6 +95960,11 @@ async function serveRequest(req) {
       ...touched?.confirmation !== void 0 && {
         confirmation: touched.confirmation
       },
+      // #6083: the shared primary-answer verdict crosses as its own
+      // enumerable DTO field, like `confirmation` above.
+      ...touched?.primaryAnswered !== void 0 && {
+        primaryAnswered: touched.primaryAnswered
+      },
       ...coverageGap2.length > 0 && {
         unconfirmedServerIds: [...coverageGap2]
       },
@@ -99901,6 +99912,9 @@ var init_lsp = __esm({
           } else if (collected !== void 0 && !primaryDiagnosticsUnsupported) {
             result.confirmation = "confirmed";
           }
+          if (collected !== void 0) {
+            result.primaryAnswered = !inconclusive && !primaryDiagnosticsUnsupported;
+          }
           let binding;
           if (collected !== void 0) {
             binding = this.mergeBinding(
@@ -100015,6 +100029,12 @@ var init_lsp = __esm({
               // Absent for a non-collecting touch, which claims nothing either way.
               ...result.confirmation !== void 0 && {
                 confirmation: result.confirmation
+              },
+              // #6083: the shared primary-answer verdict, beside `confirmation`
+              // so a forensic sweep can tell an unpublished-primary touch
+              // (no confirmation, primaryAnswered:false) from a partial one.
+              ...result.primaryAnswered !== void 0 && {
+                primaryAnswered: result.primaryAnswered
               },
               // R8 (#714): server ids of auxiliaries whose push wait was cut off by
               // the aux grace window (primary settled clean + aux timed out in grace).
@@ -101571,6 +101591,10 @@ var init_lsp = __esm({
               ...answer.skipReason !== void 0 && {
                 skipReason: answer.skipReason
               },
+              // #6083: the incumbent's shared primary-answer verdict
+              // crosses the socket as an explicit DTO field; an older
+              // incumbent's confirmation stands in for it.
+              primaryAnswered: touchPrimaryAnswered(answer),
               // #5030: the incumbent's content binding, read below as a local
               // touch's is. An incumbent that sends none reads as not current.
               binding: warmAnswerBinding(answer)
@@ -101593,10 +101617,11 @@ var init_lsp = __esm({
             const unconfirmedServerIds2 = touchCoverageGap(touchResult);
             const coverageGap2 = unconfirmedServerIds2.length > 0;
             const declinedOutsideRoot = touchResult?.skipReason === "outside-project-root";
-            const timedOut = touchResult === void 0 || inconclusive || declinedOutsideRoot;
+            const primaryAnswered = touchPrimaryAnswered(touchResult);
+            const timedOut = touchResult === void 0 || inconclusive || declinedOutsideRoot || !primaryAnswered;
             if (timedOut)
               timedOutFiles += 1;
-            const unconfirmedReason = touchResult === void 0 ? "budget" : declinedOutsideRoot ? "outside_project_root" : inconclusive ? touchResult?.inconclusiveReason === "primary-unavailable" ? SWEEP_REASON_FOR_CAUSE[touchResult.primaryUnavailableCause ?? "unstarted"] : "inconclusive" : void 0;
+            const unconfirmedReason = touchResult === void 0 ? "budget" : declinedOutsideRoot ? "outside_project_root" : inconclusive ? touchResult?.inconclusiveReason === "primary-unavailable" ? SWEEP_REASON_FOR_CAUSE[touchResult.primaryUnavailableCause ?? "unstarted"] : "inconclusive" : !primaryAnswered ? "primary_no_diagnostics" : void 0;
             const rawBinding = touchResult?.binding;
             const filteredDiagnostics = diagnostics ? applyAuxiliarySuppressions(diagnostics, content, {
               fileRole: detectFileRole(filePath, content),
@@ -116468,6 +116493,10 @@ var init_lsp2 = __esm({
             ...answer.answeredServerIds !== void 0 && {
               answeredServerIds: answer.answeredServerIds
             },
+            // #6083: the incumbent's shared primary-answer verdict
+            // crosses as a DTO field; an older incumbent's
+            // confirmation stands in for it.
+            primaryAnswered: touchPrimaryAnswered(answer),
             ...answer.skipReason === "outside-project-root" && {
               skipReason: "outside-project-root"
             },
@@ -116512,7 +116541,7 @@ var init_lsp2 = __esm({
             deferredServerIds = touched.deferredServerIds ?? [];
             answeredServerIds = touched.answeredServerIds ?? [];
             primaryAnswerStale = readBoundToCurrentDisk(touched) === false;
-            primaryAnswered = touchCompletedConfirmationPolicy(touched) && !primaryAnswerStale;
+            primaryAnswered = touchPrimaryAnswered(touched) && !primaryAnswerStale;
             if (primaryAnswerStale) {
               const namesStaleContributor = diagnosticsInconclusive && touched.inconclusiveReason !== "primary-unavailable";
               const unconfirmed = new Set(unconfirmedServerIds);
@@ -122083,7 +122112,7 @@ function cascadeReconcilableLspErrors(rawDiags, neighborPath) {
   return convertLspDiagnostics(demoteEnvironmentGapDiagnostics([...rawDiags], { filePath: neighborPath }).filter((d) => d.severity === 1 && !findAuxiliaryProfileForSource(d.source)).slice(0, MAX_PER_FILE), neighborPath);
 }
 function readInconclusive(rawDiags) {
-  return !touchCompletedConfirmationPolicy(rawDiags);
+  return !touchPrimaryAnswered(rawDiags);
 }
 function readInconclusiveAttribution(rawDiags) {
   const wrapper = rawDiags;
@@ -139244,7 +139273,9 @@ async function runPersistentReverify(args) {
     } catch {
       touchedResult = void 0;
     }
-    if (touchedResult === void 0 || touchedResult.inconclusive === true || touchedResult.binding?.boundToCurrentDisk === false || touchedResult.skipReason !== void 0 || (touchedResult.diagnosticsUnsupportedServerIds ?? []).length > 0 || !touchCompletedConfirmationPolicy(touchedResult)) {
+    if (touchedResult === void 0 || touchedResult.inconclusive === true || touchedResult.binding?.boundToCurrentDisk === false || touchedResult.skipReason !== void 0 || // #6083: the touch's own verdict folds in the unsupported-primary
+    // case the ids check used to name separately.
+    !touchPrimaryAnswered(touchedResult)) {
       outcomes.push({
         filePath: entry.filePath,
         displayPath: entry.displayPath,
@@ -160032,7 +160063,8 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
         timedOut: false,
         answer: "none",
         unconfirmedServerIds: [],
-        diagnosticsUnsupportedServerIds: [],
+        primaryAnswered: false,
+        primaryDiagnosticsUnsupported: false,
         content,
         tooLargeReason: reason
       };
@@ -160068,12 +160100,16 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
           // judged silence, or on a lapsed wait its gate does not retire
           // (#6026 owns that last path), so a confirmed kind is the
           // incumbent's word, not proof of a publication.
-          answer: touchCompletedConfirmationPolicy(attached.response) ? "trusted" : "none",
+          answer: touchPrimaryAnswered(attached.response) ? "trusted" : "none",
           // #1470: the incumbent's narrowed verdict, carried as an explicit DTO
           // field across the socket. An older incumbent omits it → empty → the
           // pre-#1470 handling, unchanged.
           unconfirmedServerIds: answer2.unconfirmedServerIds ?? [],
-          diagnosticsUnsupportedServerIds: [],
+          // #6083: the incumbent's verdict crosses the socket;
+          // ids never do, so the cause label derives from the
+          // verdict field as the local branch does (F3).
+          primaryAnswered: touchPrimaryAnswered(answer2),
+          primaryDiagnosticsUnsupported: answer2.primaryAnswered === false && answer2.inconclusive !== true,
           ...answer2.skipReason !== void 0 && {
             skipReason: answer2.skipReason
           },
@@ -160115,7 +160151,7 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
     scanRoot
   }) : diagnostics;
   const binding = touched?.binding;
-  const answer = !touchCompletedConfirmationPolicy(touched) ? "none" : serverScope === "primary" || primaryServerId(absPath) !== "typescript" ? "trusted" : "aggregate";
+  const answer = !touchPrimaryAnswered(touched) ? "none" : serverScope === "primary" || primaryServerId(absPath) !== "typescript" ? "trusted" : "aggregate";
   const primaryUnavailable = describePrimaryUnavailable(touched, fallbackHealth);
   const noClientAnswered = fallbackHealth !== void 0 && String(fallbackHealth.health ?? "").startsWith("no_clients");
   return {
@@ -160133,7 +160169,13 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
     // the getDiagnostics fallback never reports one, which is honest — that
     // path claims no confirmation at all.
     unconfirmedServerIds: touchCoverageGap(touched),
-    diagnosticsUnsupportedServerIds: touched?.diagnosticsUnsupportedServerIds ?? [],
+    primaryAnswered: touchPrimaryAnswered(touched),
+    // #6083: the cause label. The producer's unsupported ids, or its
+    // explicit `primaryAnswered: false` on a completed (non-inconclusive)
+    // touch — the warm-shaped touch whose ids never crossed. A touch
+    // that merely carries no confirmation is no-cause: it stays the
+    // `unanswered` read below, whose rows write no footer row.
+    primaryDiagnosticsUnsupported: (touched?.diagnosticsUnsupportedServerIds ?? []).length > 0 || touched?.primaryAnswered === false && touched.inconclusive !== true,
     content,
     binding
   };
@@ -160207,7 +160249,7 @@ async function resolvePrimaryVerdict(file, severity, collected, lspService) {
     diagnostics: raw,
     unanswered
   });
-  if (collected.diagnosticsUnsupportedServerIds.length > 0 || collected.skipReason !== void 0 || collected.primaryUnavailable !== void 0 || // #570: a timed-out priming check is never a confirmed answer; its
+  if (collected.primaryDiagnosticsUnsupported || collected.skipReason !== void 0 || collected.primaryUnavailable !== void 0 || // #570: a timed-out priming check is never a confirmed answer; its
   // rows are shown, and the rendered text names the deadline.
   collected.timedOut) {
     return unproven(false);
@@ -160390,7 +160432,7 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
     }
   }
   const collected = await collectDiagnosticsForFile(file, lspService, cwd, waitMs, serverScope, excludeServerIds);
-  const { timedOut, serverNotReady: serverNotReady2, unconfirmedServerIds, diagnosticsUnsupportedServerIds, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, primaryUnavailableCause: primaryUnavailableCause2, noClientAnswered, projectIdentity } = collected;
+  const { timedOut, serverNotReady: serverNotReady2, unconfirmedServerIds, primaryAnswered, primaryDiagnosticsUnsupported, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, primaryUnavailableCause: primaryUnavailableCause2, noClientAnswered, projectIdentity } = collected;
   if (tooLargeReason !== void 0) {
     return { file, diagnostics: [], outcome: "too_large", tooLargeReason };
   }
@@ -160445,7 +160487,7 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
       observedAt: scannedAt
     });
   }
-  if (cacheCtx && scopeKey !== void 0 && confirmation !== "unconfirmed" && diagnosticsUnsupportedServerIds.length === 0 && unconfirmedServerIds.length === 0) {
+  if (cacheCtx && scopeKey !== void 0 && confirmation !== "unconfirmed" && primaryAnswered && !primaryDiagnosticsUnsupported && unconfirmedServerIds.length === 0) {
     const replayable = await demotion.replayable();
     const replayRowOf = /* @__PURE__ */ new Map();
     for (const [index, row] of shownRows.entries()) {
@@ -160496,7 +160538,7 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
   lspService.announceCreatedFiles(goPackageFilesToAnnounce([absPath]), await importTargetsToAnnounce(cwd, [absPath]));
   const observedAt = Date.now();
   const collected = await collectDiagnosticsForFile(absPath, lspService, cwd, waitMs, serverScope, excludeServerIds, true);
-  const { timedOut, serverNotReady: serverNotReady2, unconfirmedServerIds, diagnosticsUnsupportedServerIds, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, projectIdentity } = collected;
+  const { timedOut, serverNotReady: serverNotReady2, unconfirmedServerIds, primaryDiagnosticsUnsupported, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, projectIdentity } = collected;
   if (tooLargeReason !== void 0) {
     return {
       content: [{ type: "text", text: tooLargeReason }],
@@ -160576,7 +160618,7 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
     if (skipReason !== void 0) {
       return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${SKIP_REASON_PHRASE[skipReason]}. NOT the same as 0 diagnostics.`;
     }
-    if (diagnosticsUnsupportedServerIds.length > 0) {
+    if (primaryDiagnosticsUnsupported) {
       return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 a custom server with no pull provider has not published diagnostics yet. NOT the same as 0 diagnostics; it is checked again once the server publishes.`;
     }
     if (timedOut && serverNotReady2 !== void 0) {
@@ -162237,7 +162279,11 @@ var UNCONFIRMED_REASON_SENTENCE = {
   primary_trust_refused: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.trustRefused})`,
   primary_trust_mixed: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.eitherTrust})`,
   primary_disabled: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.disabled})`,
-  primary_disabled_fallback: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.disabledFallback})`
+  primary_disabled_fallback: `no primary language server answered (${PRIMARY_UNAVAILABLE_CAUSE.disabledFallback})`,
+  // #6083: the touch completed, but the primary published no diagnostics
+  // for this file — a custom server with no pull provider that has not
+  // published yet. Not a timeout, and not a clean result.
+  primary_no_diagnostics: "the primary language server has not published diagnostics for this file (a custom server with no pull provider publishes none yet, or it gives no diagnostics)"
 };
 var UNCONFIRMED_REASON_COUNT_LABEL = {
   budget: "timed out",
@@ -162251,7 +162297,8 @@ var UNCONFIRMED_REASON_COUNT_LABEL = {
   primary_trust_refused: "primary refused, project not trusted",
   primary_trust_mixed: "primary refused (project not trusted) or not started",
   primary_disabled: "primary disabled in config",
-  primary_disabled_fallback: "primary disabled, fallback did not answer"
+  primary_disabled_fallback: "primary disabled, fallback did not answer",
+  primary_no_diagnostics: "primary published no diagnostics"
 };
 function classifyUnconfirmedReason(result, mismatched) {
   if (mismatched.has(result))

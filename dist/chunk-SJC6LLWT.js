@@ -9,7 +9,7 @@ import {
   isTrivyEnabled,
   peekTrivyEnabled,
   resolveSeverityFloor
-} from "./chunk-RYMLAEE2.js";
+} from "./chunk-IIIITE35.js";
 import {
   faultIfCutShort,
   finishParsedRun,
@@ -46,7 +46,7 @@ import {
   ruffConfigArgs,
   toolAbsentSkip,
   toolBinaryVerdict
-} from "./chunk-PRBRCZEH.js";
+} from "./chunk-UJTV3UKE.js";
 import {
   importFactProvider
 } from "./chunk-RFKHDJBG.js";
@@ -60,7 +60,7 @@ import {
   buildOrUpdateGraph,
   clearReviewGraphWorkspaceCache,
   fileContentProvider
-} from "./chunk-CHY3P5GB.js";
+} from "./chunk-LGGSIXV4.js";
 import {
   MAX_BLOCKING_RULE_COMPLEXITY,
   applyDispositions,
@@ -89,7 +89,7 @@ import {
   trustedCitedOwnerContent,
   tryWarmAttachedCodeActions,
   tryWarmAttachedDiagnostics
-} from "./chunk-WGKAXCII.js";
+} from "./chunk-27GSUJRG.js";
 import {
   COLLECT_LATER_THRESHOLD_MS,
   classifyObservedRunner,
@@ -108,10 +108,10 @@ import {
   primaryUnavailableCause,
   readBoundToCurrentDisk,
   recordNapiFallbackCoverage,
-  touchCompletedConfirmationPolicy,
   touchCoverageGap,
+  touchPrimaryAnswered,
   warmAnswerBinding
-} from "./chunk-VU3KCJUH.js";
+} from "./chunk-2TWP56FO.js";
 import {
   ANY_POSITION,
   crossLaneKey,
@@ -150,7 +150,7 @@ import {
   resolveShellFileDialect,
   runnerIdentityPopulated,
   yieldsToProject
-} from "./chunk-43SYHMJE.js";
+} from "./chunk-QDCXTC6B.js";
 import {
   augmentPythonEnvironment,
   describePythonCompileWithheld,
@@ -252,7 +252,7 @@ import {
 } from "./chunk-F4UAKBRH.js";
 import {
   isSpawnableCommand
-} from "./chunk-ARZKVQW5.js";
+} from "./chunk-Y74KNOXX.js";
 import {
   configCeiling,
   findCommandOnPath,
@@ -8215,6 +8215,10 @@ var lspRunner = {
         ...answer.answeredServerIds !== void 0 && {
           answeredServerIds: answer.answeredServerIds
         },
+        // #6083: the incumbent's shared primary-answer verdict
+        // crosses as a DTO field; an older incumbent's
+        // confirmation stands in for it.
+        primaryAnswered: touchPrimaryAnswered(answer),
         ...answer.skipReason === "outside-project-root" && {
           skipReason: "outside-project-root"
         },
@@ -8259,7 +8263,7 @@ var lspRunner = {
         deferredServerIds = touched.deferredServerIds ?? [];
         answeredServerIds = touched.answeredServerIds ?? [];
         primaryAnswerStale = readBoundToCurrentDisk(touched) === false;
-        primaryAnswered = touchCompletedConfirmationPolicy(touched) && !primaryAnswerStale;
+        primaryAnswered = touchPrimaryAnswered(touched) && !primaryAnswerStale;
         if (primaryAnswerStale) {
           const namesStaleContributor = diagnosticsInconclusive && touched.inconclusiveReason !== "primary-unavailable";
           const unconfirmed = new Set(unconfirmedServerIds);
