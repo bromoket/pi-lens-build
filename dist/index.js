@@ -69720,7 +69720,7 @@ function verdictSourceIds(result) {
     ]))
   ].filter((source) => !(result.stillObserved ?? []).some((d) => d.tool === source));
 }
-var unchecked, recordedUnchecked, IN_FLIGHT_REASON, NO_ANALYZER_REASON, NO_SERVER_REASON, noPrimaryCheckerReason, RUNNER_SKIP_REASONS, VERDICT_SKIP_REASONS, TOOL_UNUSABLE_SKIP_REASONS, SKIP_REASON_PHRASE, NOT_APPLICABLE_SKIP_REASONS, RUNNER_CLAIM_SOURCES, BLOCKING_DIAGNOSTICS_FAILURE_KIND;
+var unchecked, recordedUnchecked, IN_FLIGHT_REASON, NO_ANALYZER_REASON, NO_SERVER_REASON, noPrimaryCheckerReason, RUNNER_SKIP_REASONS, VERDICT_SKIP_REASONS, TOOL_UNUSABLE_SKIP_REASONS, SKIP_REASON_PHRASE, NOT_APPLICABLE_SKIP_REASONS, SKIP_FAULT_PHRASE, RUNNER_CLAIM_SOURCES, BLOCKING_DIAGNOSTICS_FAILURE_KIND;
 var init_types = __esm({
   "dist/clients/dispatch/types.js"() {
     "use strict";
@@ -69802,6 +69802,11 @@ var init_types = __esm({
       "not-preferred",
       "not-configured-for-language"
     ];
+    SKIP_FAULT_PHRASE = {
+      "did-not-run": "did not run",
+      "rejected-invocation": "rejected its invocation",
+      "report-missing": "wrote no report"
+    };
     RUNNER_CLAIM_SOURCES = ["declared", "builtin-fact"];
     BLOCKING_DIAGNOSTICS_FAILURE_KIND = "blocking_diagnostics";
   }
@@ -90148,6 +90153,152 @@ var init_diagnostic_dispositions = __esm({
   }
 });
 
+// dist/clients/dispatch/pending-runner-findings.js
+function settledSnapshot(entry) {
+  return {
+    filePath: entry.filePath,
+    cwd: entry.cwd,
+    projectRoot: entry.projectRoot,
+    runnerId: entry.runnerId,
+    markedAtMs: entry.markedAtMs,
+    writeIndex: entry.writeIndex,
+    // #3758/#3813: carry the producer's handle so a requeued snapshot keeps
+    // the scope that owned it, and the gate's peek can fence with it.
+    session: entry.session,
+    sessionId: entry.sessionId,
+    carriedFromTurnKey: entry.carriedFromTurnKey,
+    deliveryReplay: entry.deliveryReplay,
+    result: entry.result
+  };
+}
+function ownedByLiveSession(entry, site) {
+  if (entry.session === void 0)
+    return true;
+  return entry.session.guardedWrite(`${site}:${entry.runnerId}:${entry.filePath}`, () => true) !== void 0;
+}
+function deferRunnerFindings(entry) {
+  const { session, sessionId, ...owned } = entry;
+  if (session !== void 0 && session.guardedWrite(`${entry.runnerId}:${entry.filePath}`, () => true) === void 0) {
+    void entry.promise.catch(() => void 0);
+    return;
+  }
+  const tracked = {
+    ...owned,
+    session,
+    sessionId,
+    settled: false
+  };
+  void tracked.promise.then((result) => {
+    tracked.result = result;
+    tracked.settled = true;
+  }, (error) => {
+    tracked.result = {
+      status: "failed",
+      diagnostics: [],
+      semantic: "warning",
+      failureKind: "exception",
+      failureMessage: String(error).slice(0, 200)
+    };
+    tracked.settled = true;
+  });
+  track(tracked);
+}
+function requeueRunnerFindings(entry) {
+  const { result, ...owned } = entry;
+  track({
+    ...owned,
+    session: entry.session,
+    sessionId: entry.sessionId,
+    promise: Promise.resolve(result),
+    settled: true,
+    result
+  });
+}
+function track(tracked) {
+  pending2.push(tracked);
+  if (pending2.length > MAX_PENDING_RUNNER_FINDINGS) {
+    const evicted = pending2.shift();
+    if (evicted) {
+      incrementDegradationCount({
+        kind: "runner-findings-evicted",
+        subject: `${evicted.runnerId}:${evicted.filePath}`,
+        reason: `pending runner cap ${MAX_PENDING_RUNNER_FINDINGS}`
+      });
+    }
+  }
+}
+async function drainPendingRunnerFindings(maxWaitMs = 2e3, currentSession, currentSessionId, turnKey) {
+  if (pending2.length === 0)
+    return [];
+  const current = pending2.splice(0, pending2.length);
+  const results = [];
+  if (maxWaitMs === 0)
+    await Promise.resolve();
+  if (maxWaitMs > 0 && current.some((entry) => !entry.settled)) {
+    await new Promise((resolve157) => {
+      const timer = setTimeout(resolve157, maxWaitMs);
+      timer.unref?.();
+    });
+  }
+  for (const entry of current) {
+    if (!ownedByLiveSession(entry, "turn-end"))
+      continue;
+    if (currentSessionId !== void 0 && entry.sessionId !== void 0 && entry.sessionId !== currentSessionId) {
+      pending2.push(entry);
+      continue;
+    }
+    if (currentSession !== void 0 && entry.session !== void 0 && entry.session.generation !== currentSession.generation) {
+      pending2.push(entry);
+      continue;
+    }
+    if (entry.settled && entry.result) {
+      results.push(settledSnapshot(entry));
+    } else {
+      if (turnKey !== void 0 && entry.carriedFromTurnKey === void 0)
+        entry.carriedFromTurnKey = turnKey;
+      pending2.push(entry);
+    }
+  }
+  return results;
+}
+function peekSettledRunnerFindings() {
+  return pending2.flatMap((entry) => {
+    if (!entry.settled || !entry.result)
+      return [];
+    if (!ownedByLiveSession(entry, "commit-gate"))
+      return [];
+    return [settledSnapshot(entry)];
+  });
+}
+function isRunnerRecheckQueued(filePath, runnerId) {
+  return pending2.some((entry) => !entry.settled && entry.runnerId === runnerId && pathsEqual(entry.filePath, filePath));
+}
+function dropStaleRunnerFindings(entry) {
+  if (!entry.result)
+    return;
+  incrementDegradationCount({
+    kind: "runner-findings-stale",
+    subject: `${entry.runnerId}:${entry.filePath}`,
+    reason: "completed result was older than the latest file edit"
+  });
+}
+function resetPendingRunnerFindings() {
+  pending2.length = 0;
+}
+function pendingRunnerFindingsSize() {
+  return pending2.length;
+}
+var pending2, MAX_PENDING_RUNNER_FINDINGS;
+var init_pending_runner_findings = __esm({
+  "dist/clients/dispatch/pending-runner-findings.js"() {
+    "use strict";
+    init_degradation_ledger();
+    init_path_utils();
+    pending2 = [];
+    MAX_PENDING_RUNNER_FINDINGS = 50;
+  }
+});
+
 // dist/clients/session-state-store.js
 import { promises as fs96 } from "node:fs";
 import * as path119 from "node:path";
@@ -90337,6 +90488,13 @@ function isBlocking(d) {
     return true;
   return false;
 }
+function classifyDeferredCoverage(reason) {
+  if (reason === IN_FLIGHT_REASON)
+    return "in-flight";
+  if (reason.includes("deferred") && reason.endsWith("(diagnostics are incomplete)"))
+    return "deferred-servers";
+  return void 0;
+}
 function pruneInactiveFileRecords(now = Date.now()) {
   if (files.size <= MAX_INACTIVE_FILE_RECORDS)
     return;
@@ -90524,6 +90682,9 @@ function exportWidgetState() {
         uncheckedReason: rec2.uncheckedReason
       },
       ...rec2.uncheckedInapplicable && { uncheckedInapplicable: true },
+      ...rec2.deferredCoverageOwed !== void 0 && {
+        deferredCoverageOwed: rec2.deferredCoverageOwed
+      },
       touchedAt: rec2.touchedAt
     }))
   };
@@ -90546,6 +90707,7 @@ function importWidgetState(state9) {
   runnerWriteGuard.clear();
   for (const f of state9.files ?? []) {
     const recordTouchedAt = f.touchedAt ?? Date.now();
+    const importedOwed = typeof f.uncheckedReason === "string" ? f.deferredCoverageOwed ?? classifyDeferredCoverage(f.uncheckedReason) : void 0;
     const migratedAllDiagnostics = migrateEntryStamps(f.allDiagnostics, recordTouchedAt);
     files.set(fileMapKey(f.filePath), {
       filePath: f.filePath,
@@ -90564,6 +90726,9 @@ function importWidgetState(state9) {
         uncheckedReason: f.uncheckedReason,
         ...f.uncheckedInapplicable === true && {
           uncheckedInapplicable: true
+        },
+        ...importedOwed !== void 0 && {
+          deferredCoverageOwed: importedOwed
         }
       },
       touchedAt: recordTouchedAt
@@ -90630,12 +90795,18 @@ function recordDiagnostics(filePath, diagnostics, writeIndex, observedAt, unchec
   if (unchecked2 === void 0) {
     delete rec2.uncheckedReason;
     delete rec2.uncheckedInapplicable;
+    delete rec2.deferredCoverageOwed;
   } else {
     rec2.uncheckedReason = unchecked2.reason;
     if (unchecked2.inapplicable)
       rec2.uncheckedInapplicable = true;
     else
       delete rec2.uncheckedInapplicable;
+    const owed = classifyDeferredCoverage(unchecked2.reason);
+    if (owed === void 0)
+      delete rec2.deferredCoverageOwed;
+    else
+      rec2.deferredCoverageOwed = owed;
   }
   commitDiagnostics(rec2, filePath, normalizeDiagnostics(filePath, diagnostics, observedTs), observedTs, key2);
   return true;
@@ -90657,9 +90828,14 @@ function normalizeDiagnostics(filePath, diagnostics, observedTs) {
       // #5788 review F1: only a carried row has the marker.
       ...d.unconfirmedBy !== void 0 && {
         unconfirmedBy: d.unconfirmedBy,
-        ...d.recheckRunning === true && { recheckRunning: true },
-        ...d.serverId !== void 0 && { serverId: d.serverId }
-      }
+        ...isRunnerRecheckQueued(filePath, d.runnerId ?? d.unconfirmedBy) && {
+          recheckRunning: true
+        }
+      },
+      ...d.serverId !== void 0 && { serverId: d.serverId },
+      // #6146 thread 5: the producing runner's identity, so a later
+      // settle of that runner replaces exactly its own rows.
+      ...d.runnerId !== void 0 && { runnerId: d.runnerId }
     };
   });
 }
@@ -90805,6 +90981,89 @@ function reconcileCascadeNeighborLspErrors(filePath, lspErrorDiagnostics, writeI
   const incoming = normalizeDiagnostics(filePath, lspErrorDiagnostics, observedTs);
   const preserved = rec2.allDiagnostics.filter((d) => !isLspErrorEntry(d));
   commitDiagnostics(rec2, filePath, [...incoming, ...preserved], observedTs);
+}
+function recordDeferredRunnerOutcome(filePath, runnerId, diagnostics, writeIndex, unchecked2 = "clear", options = {}) {
+  const key2 = fileMapKey(filePath);
+  if (!diagnosticsWriteGuard.shouldWrite(key2, writeIndex))
+    return false;
+  runnerWriteGuard.shouldWrite(key2, writeIndex);
+  const observedTs = Date.now();
+  const rec2 = getOrCreate(filePath, key2);
+  if (unchecked2 === "clear") {
+    delete rec2.uncheckedReason;
+    delete rec2.uncheckedInapplicable;
+    delete rec2.deferredCoverageOwed;
+  } else if (unchecked2 !== "keep") {
+    rec2.uncheckedReason = unchecked2.reason;
+    delete rec2.uncheckedInapplicable;
+    if (options.owedCoverage !== void 0)
+      rec2.deferredCoverageOwed = options.owedCoverage;
+  }
+  const incoming = normalizeDiagnostics(filePath, diagnostics.map((d) => ({ ...d, runnerId: d.runnerId ?? runnerId })), observedTs);
+  const answered = new Set(options.answeredServerIds ?? []);
+  const unconfirmed = new Set(options.unconfirmedServerIds ?? []);
+  const stillObserved = new Set((options.outOfEditScope ?? []).map((d) => `${foldedFindingIdentity({ ...d, message: d.message ?? "" })}@${d.line ?? "?"}`));
+  const ownsRow = (d) => d.runnerId !== void 0 ? d.runnerId === runnerId : d.tool === runnerId || d.serverId === runnerId;
+  const promotedByRecorded = new Map((options.promotedMatches ?? []).map((m) => [m.recordedKey, m.observedKey]));
+  const incomingQueue = /* @__PURE__ */ new Map();
+  incoming.forEach((d, i) => {
+    const k = `${foldedFindingIdentity(d)}@${d.line ?? "?"}`;
+    const queue = incomingQueue.get(k);
+    if (queue)
+      queue.push(i);
+    else
+      incomingQueue.set(k, [i]);
+  });
+  const preserved = rec2.allDiagnostics.filter((d) => {
+    const k = `${foldedFindingIdentity(d)}@${d.line ?? "?"}`;
+    const promotedObservedKey = promotedByRecorded.get(k);
+    if (promotedObservedKey !== void 0 && isBlocking(d)) {
+      const observedQueue = incomingQueue.get(promotedObservedKey);
+      const candidate = observedQueue?.[0] !== void 0 ? incoming[observedQueue[0]] : void 0;
+      if (candidate && d.serverId && unconfirmed.has(d.serverId) && candidate.serverId !== d.serverId)
+        return true;
+      if (candidate && !isBlocking(candidate)) {
+        candidate.severity = "error";
+        candidate.semantic = "blocking";
+      }
+      observedQueue?.shift();
+      return false;
+    }
+    const queue = incomingQueue.get(k);
+    if (queue !== void 0 && queue.length > 0) {
+      const candidate = incoming[queue[0]];
+      if (d.serverId !== void 0 && unconfirmed.has(d.serverId) && candidate?.serverId !== d.serverId) {
+        return true;
+      }
+      queue.shift();
+      return false;
+    }
+    if (options.replaceRunnerRows === false) {
+      return !(ownsRow(d) && d.serverId !== void 0 && answered.has(d.serverId) && !stillObserved.has(k));
+    }
+    if (!ownsRow(d))
+      return true;
+    if (d.serverId !== void 0 && unconfirmed.has(d.serverId))
+      return true;
+    return stillObserved.has(k);
+  });
+  commitDiagnostics(rec2, filePath, [
+    ...incoming,
+    // D-r7b/r6-F6: preserved rows carry the flag only while the
+    // queue still holds their re-check (every settle path).
+    ...preserved.map((d) => {
+      if (!ownsRow(d))
+        return d;
+      if (options.recheckStillQueued === true)
+        return { ...d, recheckRunning: true };
+      const { recheckRunning: _running, ...row } = d;
+      return row;
+    })
+  ], observedTs, key2, { keepUnfinished: options.finishSnapshot === false });
+  return true;
+}
+function getWidgetDeferredCoverageOwed(filePath) {
+  return files.get(fileMapKey(filePath))?.deferredCoverageOwed;
 }
 function reconcileScanDiagnostics(filePath, diagnostics, confirmed, writeIndex, observedAt, incomplete = false) {
   if (!confirmed)
@@ -91315,9 +91574,14 @@ function formatFileRowVertical(rec2, label, theme) {
   const warnings = rec2.diagnosticCounts.warnings;
   const formatterFailed = hasFailedFormatter(rec2);
   const unproven = isPendingAnalysis(rec2) ? "pending" : rec2.uncheckedReason;
-  const dot = blocking > 0 ? red("\u25CF") : formatterFailed ? red("x") : warnings > 0 || errors > 0 ? yellow("!") : isUncheckedClean(rec2) ? yellow("\u26A0") : unproven !== void 0 ? dim("\xB7") : green("\u2713");
+  const dot = blocking > 0 ? red("\u25CF") : formatterFailed ? red("x") : warnings > 0 || errors > 0 ? yellow("!") : (
+    // D-r7I: pending outranks unchecked here — the row reads
+    // pending while the header count and reason line (fed by
+    // `isUncheckedClean`, finality-blind) still name the reason.
+    isPendingAnalysis(rec2) ? dim("\xB7") : isUncheckedClean(rec2) ? yellow("\u26A0") : unproven !== void 0 ? dim("\xB7") : green("\u2713")
+  );
   const runnerNames = [...rec2.runners.entries()].filter(([, r]) => r.status !== "skipped").map(([id]) => id).join(" ");
-  const counts = errors > 0 ? " " + (blocking > 0 ? red : yellow)(`${errors}E`) + (warnings > 0 ? " " + yellow(`${warnings}W`) : "") : warnings > 0 ? " " + yellow(`${warnings}W`) : isUncheckedClean(rec2) ? " " + yellow("unchecked") : " " + dim(unproven ?? "clean");
+  const counts = errors > 0 ? " " + (blocking > 0 ? red : yellow)(`${errors}E`) + (warnings > 0 ? " " + yellow(`${warnings}W`) : "") : warnings > 0 ? " " + yellow(`${warnings}W`) : isUncheckedClean(rec2) && !isPendingAnalysis(rec2) ? " " + yellow("unchecked") : " " + dim(unproven ?? "clean");
   const changedFormatters = [...rec2.formatters.entries()].filter(([, f]) => f.changed && f.success).map(([name2]) => name2);
   const failedFormatters = [...rec2.formatters.entries()].filter(([, f]) => !f.success && f.outcome !== "unavailable").map(([name2]) => name2);
   const formatMark = (failedFormatters.length > 0 ? red(` fmt-failed:${failedFormatters.join(",")}`) : "") + (changedFormatters.length > 0 ? dim(` fmt:${changedFormatters.join(",")}`) : "");
@@ -91463,7 +91727,7 @@ function hasLiveDiagnostic(rec2) {
   return rec2.diagnostics.length > 0 && (rec2.hasFinalDiagnosticsSnapshot || holdsDrawableFindings(rec2));
 }
 function isUncheckedClean(rec2) {
-  return rec2.uncheckedReason !== void 0 && rec2.uncheckedInapplicable !== true && rec2.hasFinalDiagnosticsSnapshot && classifyFileTier(rec2) === "clean";
+  return rec2.uncheckedReason !== void 0 && rec2.uncheckedInapplicable !== true && classifyFileTier(rec2) === "clean";
 }
 function isPendingAnalysis(rec2) {
   return !rec2.hasFinalDiagnosticsSnapshot;
@@ -91556,6 +91820,7 @@ var init_widget_state = __esm({
     init_diagnostic_dispositions();
     init_degradation_ledger();
     init_types();
+    init_pending_runner_findings();
     init_session_scope();
     init_session_state_store();
     init_diagnostics_publish();
@@ -103216,147 +103481,6 @@ var init_plan = __esm({
       kind,
       toWritePlan(entry)
     ]));
-  }
-});
-
-// dist/clients/dispatch/pending-runner-findings.js
-function settledSnapshot(entry) {
-  return {
-    filePath: entry.filePath,
-    cwd: entry.cwd,
-    projectRoot: entry.projectRoot,
-    runnerId: entry.runnerId,
-    markedAtMs: entry.markedAtMs,
-    writeIndex: entry.writeIndex,
-    // #3758/#3813: carry the producer's handle so a requeued snapshot keeps
-    // the scope that owned it, and the gate's peek can fence with it.
-    session: entry.session,
-    sessionId: entry.sessionId,
-    carriedFromTurnKey: entry.carriedFromTurnKey,
-    result: entry.result
-  };
-}
-function ownedByLiveSession(entry, site) {
-  if (entry.session === void 0)
-    return true;
-  return entry.session.guardedWrite(`${site}:${entry.runnerId}:${entry.filePath}`, () => true) !== void 0;
-}
-function deferRunnerFindings(entry) {
-  const { session, sessionId, ...owned } = entry;
-  if (session !== void 0 && session.guardedWrite(`${entry.runnerId}:${entry.filePath}`, () => true) === void 0) {
-    void entry.promise.catch(() => void 0);
-    return;
-  }
-  const tracked = {
-    ...owned,
-    session,
-    sessionId,
-    settled: false
-  };
-  void tracked.promise.then((result) => {
-    tracked.result = result;
-    tracked.settled = true;
-  }, (error) => {
-    tracked.result = {
-      status: "failed",
-      diagnostics: [],
-      semantic: "warning",
-      failureKind: "exception",
-      failureMessage: String(error).slice(0, 200)
-    };
-    tracked.settled = true;
-  });
-  track(tracked);
-}
-function requeueRunnerFindings(entry) {
-  const { result, ...owned } = entry;
-  track({
-    ...owned,
-    session: entry.session,
-    sessionId: entry.sessionId,
-    promise: Promise.resolve(result),
-    settled: true,
-    result
-  });
-}
-function track(tracked) {
-  pending2.push(tracked);
-  if (pending2.length > MAX_PENDING_RUNNER_FINDINGS) {
-    const evicted = pending2.shift();
-    if (evicted) {
-      incrementDegradationCount({
-        kind: "runner-findings-evicted",
-        subject: `${evicted.runnerId}:${evicted.filePath}`,
-        reason: `pending runner cap ${MAX_PENDING_RUNNER_FINDINGS}`
-      });
-    }
-  }
-}
-async function drainPendingRunnerFindings(maxWaitMs = 2e3, currentSession, currentSessionId, turnKey) {
-  if (pending2.length === 0)
-    return [];
-  const current = pending2.splice(0, pending2.length);
-  const results = [];
-  if (maxWaitMs === 0)
-    await Promise.resolve();
-  if (maxWaitMs > 0 && current.some((entry) => !entry.settled)) {
-    await new Promise((resolve157) => {
-      const timer = setTimeout(resolve157, maxWaitMs);
-      timer.unref?.();
-    });
-  }
-  for (const entry of current) {
-    if (!ownedByLiveSession(entry, "turn-end"))
-      continue;
-    if (currentSessionId !== void 0 && entry.sessionId !== void 0 && entry.sessionId !== currentSessionId) {
-      pending2.push(entry);
-      continue;
-    }
-    if (currentSession !== void 0 && entry.session !== void 0 && entry.session.generation !== currentSession.generation) {
-      pending2.push(entry);
-      continue;
-    }
-    if (entry.settled && entry.result) {
-      results.push(settledSnapshot(entry));
-    } else {
-      if (turnKey !== void 0 && entry.carriedFromTurnKey === void 0)
-        entry.carriedFromTurnKey = turnKey;
-      pending2.push(entry);
-    }
-  }
-  return results;
-}
-function peekSettledRunnerFindings() {
-  return pending2.flatMap((entry) => {
-    if (!entry.settled || !entry.result)
-      return [];
-    if (!ownedByLiveSession(entry, "commit-gate"))
-      return [];
-    return [settledSnapshot(entry)];
-  });
-}
-function dropStaleRunnerFindings(entry) {
-  if (!entry.result)
-    return;
-  incrementDegradationCount({
-    kind: "runner-findings-stale",
-    subject: `${entry.runnerId}:${entry.filePath}`,
-    reason: "completed result was older than the latest file edit"
-  });
-}
-function resetPendingRunnerFindings() {
-  pending2.length = 0;
-}
-function pendingRunnerFindingsSize() {
-  return pending2.length;
-}
-var pending2, MAX_PENDING_RUNNER_FINDINGS;
-var init_pending_runner_findings = __esm({
-  "dist/clients/dispatch/pending-runner-findings.js"() {
-    "use strict";
-    init_degradation_ledger();
-    pending2 = [];
-    MAX_PENDING_RUNNER_FINDINGS = 50;
   }
 });
 
@@ -136063,8 +136187,16 @@ var init_runtime_session = __esm({
 import * as fs136 from "node:fs";
 function judgeDeferredRunnerFindings(pending4, cwd, options = {}) {
   const findings = (pending4.result?.diagnostics ?? []).flatMap((d) => d.runnerFault === true ? [] : [d]);
+  const editedFileFreshness = probeEditedFileFreshness(pending4, cwd);
   if (findings.length === 0) {
-    return { stale: [], live: 0, kept: [], suppressed: 0, bytes: void 0 };
+    return {
+      editedFileFreshness,
+      stale: [],
+      live: 0,
+      kept: [],
+      suppressed: 0,
+      bytes: void 0
+    };
   }
   const { "late-runner-findings": gate3 } = gateFindingsByPathFreshness({
     cwd,
@@ -136079,6 +136211,7 @@ function judgeDeferredRunnerFindings(pending4, cwd, options = {}) {
   });
   if (gate3.live.length === 0) {
     return {
+      editedFileFreshness,
       stale: gate3.stale,
       live: 0,
       kept: [],
@@ -136093,6 +136226,7 @@ function judgeDeferredRunnerFindings(pending4, cwd, options = {}) {
     content: bytes?.toString("utf-8")
   });
   return {
+    editedFileFreshness,
     stale: gate3.stale,
     live: gate3.live.length,
     kept,
@@ -136100,8 +136234,27 @@ function judgeDeferredRunnerFindings(pending4, cwd, options = {}) {
     bytes
   };
 }
+function probeEditedFileFreshness(pending4, cwd) {
+  const probe = { filePath: pending4.filePath };
+  const { probe: gate3 } = gateFindingsByPathFreshness({
+    cwd,
+    quiet: true,
+    sources: {
+      probe: {
+        findings: [probe],
+        scannedAt: pending4.markedAtMs,
+        citedPath: (finding) => finding.filePath
+      }
+    }
+  });
+  if (gate3.live.length > 0)
+    return "live";
+  if (gate3.stale.length > 0)
+    return "stale";
+  return "missing";
+}
 function recordDeferredRunnerBlockers(runtime2, pending4, survivors, bytes) {
-  const blocking = stampLineHashes(withoutLaneCopies(runtime2, pending4, survivors).flatMap((d) => d.semantic === "blocking" ? [{ ...d, runnerId: d.runnerId ?? pending4.runnerId }] : []), bytes?.toString("utf-8"), (d) => !d.filePath || pathsEqual(d.filePath, pending4.filePath));
+  const blocking = stampLineHashes(withoutLaneCopies(pending4, runtime2.getInlineBlockerDiagnostics(pending4.filePath) ?? [], survivors).flatMap((d) => d.semantic === "blocking" ? [{ ...d, runnerId: d.runnerId ?? pending4.runnerId }] : []), bytes?.toString("utf-8"), (d) => !d.filePath || pathsEqual(d.filePath, pending4.filePath));
   if (blocking.length === 0)
     return 0;
   const recorded = runtime2.recordDeferredInlineBlockers(
@@ -136123,43 +136276,84 @@ function recordDeferredRunnerBlockers(runtime2, pending4, survivors, bytes) {
     runtime2.updateGitGuardStatus(false, "");
   return recorded;
 }
-function retireSettledRunnerBlockers(runtime2, pending4, verdict) {
+function settledRunnerObservation(pending4, verdict, recordedRows) {
   const result = pending4.result;
-  if (!result || reachedNoVerdict(result) && !result.answeredServerIds?.length || result.coveredBy !== void 0 && result.skipReason === "covered-by-primary")
-    return 0;
-  const bytes = readBytes(pending4.filePath);
+  const reachedNoVerdictFlag = result ? reachedNoVerdict(result) : false;
+  const coveredByPrimary = result?.coveredBy !== void 0 && result.skipReason === "covered-by-primary";
+  const mayRetire = result !== void 0 && !(reachedNoVerdictFlag && !result.answeredServerIds?.length) && !coveredByPrimary;
+  const outOfEditScope = result?.outOfEditScope ?? [];
   const reported = [
-    ...withoutLaneCopies(runtime2, pending4, [
+    ...withoutLaneCopies(pending4, recordedRows, [
       ...verdict.kept,
       ...verdict.stale.flatMap((d) => pathsEqual(d.filePath, pending4.filePath) ? [d] : [])
     ]),
-    ...result.outOfEditScope ?? []
+    ...outOfEditScope
   ];
-  const stillPromoted = recordedFindingsStillReported((runtime2.getInlineBlockerDiagnostics(pending4.filePath) ?? []).flatMap((d) => d.promotionNote === WARNINGS_AS_ERRORS_PROMOTION_NOTE ? [d] : []), reported, { positionOf: (d) => d.positionStale ? ANY_POSITION : d.line }).map(({ recorded }) => recorded);
-  const retired = runtime2.retireUnobservedRunnerBlockers(pending4.filePath, {
-    runnerId: pending4.runnerId,
+  const promoted = recordedRows.flatMap((d) => d.promotionNote === WARNINGS_AS_ERRORS_PROMOTION_NOTE ? [d] : []);
+  const stillPromotedPairs = recordedFindingsStillReported(promoted, reported, {
+    positionOf: (d) => d.positionStale ? ANY_POSITION : d.line
+  });
+  const stillPromoted = stillPromotedPairs.map(({ recorded }) => recorded);
+  return {
+    mayRetire,
+    reachedNoVerdict: reachedNoVerdictFlag,
+    replaceRunnerRows: mayRetire && !reachedNoVerdictFlag,
     observed: [
       ...reported.flatMap((d) => d.semantic === "blocking" ? [d] : []),
       ...stillPromoted
     ],
+    answeredServerIds: reachedNoVerdictFlag || coveredByPrimary ? result?.answeredServerIds : void 0,
+    unconfirmedServerIds: result?.unconfirmedServerIds,
+    incompleteServerIds: [
+      .../* @__PURE__ */ new Set([
+        ...result?.unconfirmedServerIds ?? [],
+        ...result?.deferredServerIds ?? []
+      ])
+    ],
+    deferredServerIds: [...new Set(result?.deferredServerIds ?? [])],
+    silentServerIds: [
+      ...new Set((result?.unconfirmedServerIds ?? []).flatMap((id) => (result?.deferredServerIds ?? []).includes(id) ? [] : [id]))
+    ],
+    stillPromotedMatches: stillPromotedPairs.map(({ recorded, observed }) => ({
+      recordedKey: `${foldedFindingIdentity({
+        ...recorded,
+        message: recorded.message ?? ""
+      })}@${recorded.line ?? "?"}`,
+      observedKey: `${foldedFindingIdentity({
+        ...observed,
+        message: observed.message ?? ""
+      })}@${observed.line ?? "?"}`
+    })),
+    recheckStillQueued: isRunnerRecheckQueued(pending4.filePath, pending4.runnerId),
+    outOfEditScope
+  };
+}
+function retireSettledRunnerBlockers(runtime2, pending4, verdict, observation) {
+  const obs = observation ?? settledRunnerObservation(pending4, verdict, runtime2.getInlineBlockerDiagnostics(pending4.filePath) ?? []);
+  if (!obs.mayRetire)
+    return 0;
+  const bytes = readBytes(pending4.filePath);
+  const retired = runtime2.retireUnobservedRunnerBlockers(pending4.filePath, {
+    runnerId: pending4.runnerId,
+    observed: obs.observed,
     markedAtMs: pending4.markedAtMs,
     sha256: bytes ? hashContentBytes(bytes) : void 0,
-    ...reachedNoVerdict(result) && {
-      answeredServerIds: result.answeredServerIds
+    ...obs.answeredServerIds !== void 0 && {
+      answeredServerIds: obs.answeredServerIds
     },
-    ...result.unconfirmedServerIds !== void 0 && {
-      unconfirmedServerIds: result.unconfirmedServerIds
+    ...obs.unconfirmedServerIds !== void 0 && {
+      unconfirmedServerIds: obs.unconfirmedServerIds
     }
   });
   if (retired > 0)
     runtime2.updateGitGuardStatus(false, "");
   return retired;
 }
-function withoutLaneCopies(runtime2, pending4, findings) {
+function withoutLaneCopies(pending4, recordedRows, findings) {
   const lane = pending4.result?.coveredBy;
   if (lane === void 0)
     return findings;
-  const standsFor = laneCopyStandsFor((runtime2.getInlineBlockerDiagnostics(pending4.filePath) ?? []).flatMap((d) => d.runnerId === lane.runnerId && (lane.serverId === void 0 || d.serverId === lane.serverId) ? [d] : []));
+  const standsFor = laneCopyStandsFor(recordedRows.flatMap((d) => d.runnerId === lane.runnerId && (lane.serverId === void 0 || d.serverId === lane.serverId) ? [d] : []));
   return findings.flatMap((d) => standsFor(d) ? [] : [d]);
 }
 function readBytes(filePath) {
@@ -139845,6 +140039,52 @@ async function handleTurnEnd(deps) {
   };
   const projectDiagnosticsDelta = [];
   const projectDiagnosticsSources = /* @__PURE__ */ new Set();
+  const skippedCause = (result) => result.skipReason !== void 0 ? SKIP_REASON_PHRASE[result.skipReason] : result.skipFault !== void 0 ? SKIP_FAULT_PHRASE[result.skipFault] : result.primaryUnavailableCause !== void 0 ? PRIMARY_UNAVAILABLE_CAUSE[result.primaryUnavailableCause] : result.inconclusiveReason !== void 0 ? TOUCH_INCONCLUSIVE_REASON_PHRASE[result.inconclusiveReason] : void 0;
+  const recordSettledWidgetOutcome = (pending4, verdict, observation) => {
+    const result = pending4.result;
+    if (!result || verdict.stale.length > 0 && verdict.live === 0)
+      return;
+    if (pending4.deliveryReplay === true)
+      return;
+    if (verdict.editedFileFreshness !== "live")
+      return;
+    const settledUsable = hasUsableResult(result) && result.inconclusive !== true;
+    const owed = getWidgetDeferredCoverageOwed(pending4.filePath);
+    const incompleteIds = observation.incompleteServerIds;
+    const incomplete = settledUsable && incompleteIds.length > 0;
+    const inPrimaryGroup = (() => {
+      if (owed !== "in-flight")
+        return false;
+      const kind = detectFileKind(pending4.filePath);
+      if (kind === void 0)
+        return false;
+      const group = getPrimaryDispatchGroup(kind, !deps.getFlag("no-lsp"));
+      return group?.runnerIds.includes(pending4.runnerId) ?? false;
+    })();
+    const owedOwnership = owed !== void 0 && (owed === "in-flight" ? inPrimaryGroup : pending4.runnerId === "lsp");
+    const establishesCoverage = settledUsable && !incomplete && owedOwnership;
+    const owedPrimaryVerdictSkip = result.status === "skipped" && !observation.reachedNoVerdict && inPrimaryGroup;
+    const cause = result.status === "skipped" ? skippedCause(result) : result.inconclusiveReason !== void 0 ? TOUCH_INCONCLUSIVE_REASON_PHRASE[result.inconclusiveReason] : void 0;
+    const settledReason = result.status === "failed" ? `${pending4.runnerId} failed (${result.failureKind ?? "unknown"})${result.failureMessage ? `: ${result.failureMessage}` : ""}` : result.status === "skipped" ? `${pending4.runnerId} skipped${cause ? `: ${cause}` : ""}` : `${pending4.runnerId} reached no verdict${cause ? `: ${cause}` : ""}`;
+    const incompleteParts = [];
+    if (observation.deferredServerIds.length > 0)
+      incompleteParts.push(`${observation.deferredServerIds.join(", ")} deferred`);
+    if (observation.silentServerIds.length > 0)
+      incompleteParts.push(`${observation.silentServerIds.join(", ")} silent`);
+    const incompleteReason = `${incompleteParts.join(", ")} (diagnostics are incomplete)`;
+    const noVerdictReason = observation.reachedNoVerdict && incompleteParts.length > 0 ? `${settledReason}: ${incompleteReason}` : settledReason;
+    recordDeferredRunnerOutcome(pending4.filePath, pending4.runnerId, verdict.kept, pending4.writeIndex, establishesCoverage ? "clear" : incomplete ? { reason: incompleteReason } : owedPrimaryVerdictSkip ? { reason: settledReason } : result.status === "skipped" && !observation.reachedNoVerdict || settledUsable ? "keep" : owedOwnership ? { reason: noVerdictReason } : "keep", {
+      // Thread 4: row replacement follows the shared observation.
+      replaceRunnerRows: observation.replaceRunnerRows,
+      answeredServerIds: observation.answeredServerIds,
+      unconfirmedServerIds: incompleteIds,
+      outOfEditScope: observation.outOfEditScope,
+      promotedMatches: observation.stillPromotedMatches,
+      recheckStillQueued: observation.recheckStillQueued,
+      ...incomplete && { owedCoverage: "deferred-servers" },
+      finishSnapshot: observation.replaceRunnerRows && !incomplete
+    });
+  };
   const runnerFindingsStart = Date.now();
   const runnerDrainSignal = deps.signal;
   const deliverySessionId = sessionId ?? runtime2.telemetrySessionId;
@@ -139876,7 +140116,6 @@ async function handleTurnEnd(deps) {
     const result = pending4.result;
     if (!result)
       continue;
-    recordRunner(pending4.filePath, pending4.runnerId, result.status, result.diagnostics.length, Date.now() - pending4.markedAtMs, pending4.writeIndex);
     if (result.status === "failed" && !hasUsableResult(result)) {
       runnerFindingsFailed += 1;
       const detail = result.failureMessage ? `: ${result.failureMessage}` : "";
@@ -139886,7 +140125,8 @@ async function handleTurnEnd(deps) {
         onHeld: () => requeueRunnerFindings({
           ...pending4,
           result: { ...result, diagnostics: [] },
-          carriedFromTurnKey: deliveryTurnKey
+          carriedFromTurnKey: deliveryTurnKey,
+          deliveryReplay: true
         })
       });
       const carriedFailure = pending4.carriedFromTurnKey !== void 0 && pending4.carriedFromTurnKey < deliveryTurnKey;
@@ -139902,17 +140142,22 @@ async function handleTurnEnd(deps) {
       dropStaleRunnerFindings(pending4);
       runnerFindingsDropped += 1;
     }
-    runnerBlockersRetired += retireSettledRunnerBlockers(runtime2, pending4, verdict);
+    const observation = settledRunnerObservation(pending4, verdict, runtime2.getInlineBlockerDiagnostics(pending4.filePath) ?? []);
+    runnerBlockersRetired += retireSettledRunnerBlockers(runtime2, pending4, verdict, observation);
+    const skipCause = result.status === "skipped" ? skippedCause(result) : void 0;
+    if (pending4.deliveryReplay !== true && verdict.editedFileFreshness === "live")
+      recordRunner(pending4.filePath, pending4.runnerId, result.status, result.diagnostics.length, Date.now() - pending4.markedAtMs, pending4.writeIndex);
+    recordSettledWidgetOutcome(pending4, verdict, observation);
     if (result.status === "skipped" && !skipNoticedRunners.has(pending4.runnerId)) {
       skipNoticedRunners.add(pending4.runnerId);
-      const skipCause = result.skipReason !== void 0 ? SKIP_REASON_PHRASE[result.skipReason] : result.primaryUnavailableCause !== void 0 ? PRIMARY_UNAVAILABLE_CAUSE[result.primaryUnavailableCause] : result.inconclusiveReason !== void 0 ? TOUCH_INCONCLUSIVE_REASON_PHRASE[result.inconclusiveReason] : void 0;
       const skipNote = `\u23ED\uFE0F Deferred runner ${pending4.runnerId} skipped${skipCause ? `: ${skipCause}` : ""}`;
       deliveryHolds.push({
         part: skipNote,
         onHeld: () => requeueRunnerFindings({
           ...pending4,
           result,
-          carriedFromTurnKey: deliveryTurnKey
+          carriedFromTurnKey: deliveryTurnKey,
+          deliveryReplay: true
         })
       });
       const carriedSkip = pending4.carriedFromTurnKey !== void 0 && pending4.carriedFromTurnKey < deliveryTurnKey;
@@ -139949,7 +140194,8 @@ ${lines.join("\n")}`;
       part: lateRunnerPart,
       onHeld: () => requeueRunnerFindings({
         ...pending4,
-        result: findingsResult(advisoryKept, findingsOnly)
+        result: findingsResult(advisoryKept, findingsOnly),
+        deliveryReplay: true
       })
     });
     advisoryParts.push(lateRunnerPart);
@@ -142894,6 +143140,8 @@ var init_runtime_turn = __esm({
     init_test_runner_client();
     init_test_target_roots();
     init_advisory_provenance();
+    init_file_kinds();
+    init_language_policy();
     init_blocker_freshness();
     init_blocker_past_eof();
     init_capabilities();

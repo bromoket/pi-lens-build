@@ -11,7 +11,7 @@ import {
 } from "../chunk-I4CYTENB.js";
 import {
   verdictUncheckedReason
-} from "../chunk-2WPMOT7X.js";
+} from "../chunk-2BSPY267.js";
 import "../chunk-F4UAKBRH.js";
 import "../chunk-CIA7X2PZ.js";
 import "../chunk-AIR3UDQA.js";
@@ -201,7 +201,7 @@ async function main() {
       process.exit(0);
     let result = await requestWarmAnalyze(cwd, file);
     if (!result) {
-      const { analyzeFile } = await import("../chunk-JOX5TP2D.js");
+      const { analyzeFile } = await import("../chunk-2MUEQMZH.js");
       result = await analyzeFile(file, cwd, {
         flags: withLsp ? {} : { "no-lsp": true },
         record: false

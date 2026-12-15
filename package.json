@@ -1,6 +1,6 @@
 {
 	"name": "pi-lens",
-	"version": "4.6.1",
+	"version": "4.6.2",
 	"type": "module",
 	"description": "Real-time code feedback for pi \u2014 LSP, linters, formatters, type-checking, structural analysis & booboo",
 	"repository": {
@@ -177,5 +177,8 @@
 		"cross-spawn": "^7.1.2",
 		"qs": "^6.15.4",
 		"undici": "^8.12.2"
-	}
+	},
+	"trustedDependencies": [
+		"@ast-grep/cli"
+	]
 }
