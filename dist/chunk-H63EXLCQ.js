@@ -10,10 +10,10 @@ import {
   getManagedToolEnvironment,
   resolveToolCommandWithInstallFallback,
   toolBinaryVerdict
-} from "./chunk-ORPI5GRC.js";
+} from "./chunk-YNTWBGYV.js";
 import "./chunk-MC7L4CDL.js";
 import "./chunk-WTKAGYIQ.js";
-import "./chunk-IR2P5EFQ.js";
+import "./chunk-NVMTQ22X.js";
 import "./chunk-VIIM7WS6.js";
 import "./chunk-OTXFBYEV.js";
 import "./chunk-CUCRXSIF.js";
@@ -28,7 +28,7 @@ import "./chunk-2BEMIWEW.js";
 import "./chunk-IJYGIDF4.js";
 import {
   logSessionStart
-} from "./chunk-DTWL72SQ.js";
+} from "./chunk-WCUYR2O2.js";
 import "./chunk-NCU33EQA.js";
 import {
   findLocalBinUpwards,

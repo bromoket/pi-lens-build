@@ -4306,7 +4306,7 @@ async function stampInstallResolution(toolId) {
     return;
   try {
     const resolutionId = lastInstallResolutionId.get(toolId);
-    const refresh = await import("./chunk-AFNXEKV7.js");
+    const refresh = await import("./chunk-U6EAPUM4.js");
     await refresh.stampManagedToolInstall(toolId, resolutionId);
   } catch {
   }
@@ -4319,7 +4319,7 @@ async function finishInstallAttempt(toolId, ok, startedAt) {
   if (ok) {
     resetSafeSpawnWindowsCommandCache();
     try {
-      const { resetMadgeManagedPathMemo } = await import("./chunk-Q6CHWFVW.js");
+      const { resetMadgeManagedPathMemo } = await import("./chunk-YOLUY2EZ.js");
       resetMadgeManagedPathMemo();
     } catch (err) {
       logSessionStart(`auto-install ${toolId}: madge memo reset failed: ${err.message}`);
@@ -4349,7 +4349,7 @@ async function installTool(toolId, ownsLock) {
           return false;
         const npmPath = await installNpmTool(tool.id, tool.packageName, tool.binaryName, tool.checkArgs, getToolVerificationTimeout(tool), packageEntryVerification(tool), ownsLock);
         if (npmPath !== void 0) {
-          await import("./chunk-AFNXEKV7.js").then((m) => m.stampManagedToolInstalled(tool.id, tool.packageName)).catch(() => {
+          await import("./chunk-U6EAPUM4.js").then((m) => m.stampManagedToolInstalled(tool.id, tool.packageName)).catch(() => {
           });
         }
         return finishInstallAttempt(tool.id, npmPath !== void 0, startedAt);

@@ -33,7 +33,7 @@ import {
   isZizmorAuditTarget,
   logSessionStart,
   resolveZizmorGitHubToken
-} from "./chunk-DTWL72SQ.js";
+} from "./chunk-WCUYR2O2.js";
 import {
   findToolConfig,
   resolveToolCwd
@@ -1033,7 +1033,7 @@ var probeModule;
 async function resolveJavaRuntimeEnv() {
   if (_cachedEnv?.trustGeneration === getProjectTrustGeneration())
     return _cachedEnv.value;
-  const { toolOnPath } = probeModule ??= await import("./chunk-JJQFAQDP.js");
+  const { toolOnPath } = probeModule ??= await import("./chunk-ICL4AON2.js");
   const trustGeneration = getProjectTrustGeneration();
   const javaOnPath = await toolOnPath("java");
   if (javaOnPath === true) {
@@ -1131,7 +1131,7 @@ function staleLaunch(generation, subject, proc) {
     return false;
   if (proc?.process) {
     const { process: child, pid } = proc;
-    void import("./chunk-QUCD24BM.js").then(({ killProcessTree }) => killProcessTree(child, pid, { fast: true })).catch((cause) => {
+    void import("./chunk-G7JTRP53.js").then(({ killProcessTree }) => killProcessTree(child, pid, { fast: true })).catch((cause) => {
       try {
         child.kill("SIGKILL");
       } catch {
@@ -2559,6 +2559,31 @@ var SERVER_DIAGNOSTIC_STRATEGIES = {
     // `did_close` always publishes an empty, version-less set.
     publishesOnClose: true
   },
+  // fallow (dead-code scanner, auxiliary LSP #6173). Push-only. Measured
+  // against fallow-lsp 3.37.0 over raw stdio and through the production
+  // touch seam: it publishes on first open and on `didSave` only, never
+  // on `didChange` (identical, newline-only and semantic changes all
+  // silent for 3 s; close+reopen silent 3.5 s), and a `didSave` publishes
+  // at the current version 577-600 ms later. It advertises the bare-
+  // number sync shape (`textDocumentSync: 1`), which carries no save
+  // options, so `negotiateSaveOptions` honours `changeAnsweredOnSave`
+  // for that shape (sync-kind.ts); a saved touch then sends the save
+  // through the ordinary #3405 path. NOT `rescansOnSave`: fallow's save
+  // publish answers the change's own send, so counting it as additional
+  // leaves a timed-out touch's mark expecting a second publication
+  // that never comes (#6173 r2).
+  // seedFirstPush: the open publish already carries the complete set
+  // (one `unused-export` finding, version 1, in the raw probe).
+  // aggregateWaitMs stays at the 1500 default: the measured save-to-
+  // publish latency fits inside it with margin.
+  fallow: {
+    seedFirstPush: true,
+    pullRetryBudgetMs: 250,
+    debounceMs: 150,
+    aggregateWaitMs: 1500,
+    expectSemanticSecondPush: false,
+    changeAnsweredOnSave: true
+  },
   // marksman (Markdown LSP, #274). Push-based; native binary so the per-file
   // parse is fast, but its value is CROSS-file (broken intra-repo links,
   // missing anchors/heading refs) which needs the workspace index — so the
@@ -2897,6 +2922,10 @@ var OVERRIDE_STRATEGY_FIELDS = {
   rescansOnSave: {
     keep: "inherit",
     why: "Expects the publish a save triggers; at worst the wait times out as unconfirmed."
+  },
+  changeAnsweredOnSave: {
+    keep: "reset",
+    why: "Permission to send a save this binary never advertised, measured on the catalog binary only; the default grants no bare-number exception, and an object-shaped declaration from the override binary is still honored by negotiation itself."
   },
   emptyUntilRulesRefreshed: {
     keep: "inherit",
@@ -3272,7 +3301,7 @@ function DenoExcludeRoot(primary, serverId) {
   return async (file) => {
     const denoRoot = await denoDetector(file);
     if (denoRoot) {
-      const { lspServerForcedForFile: lspServerForcedForFile2 } = await import("./chunk-EAUIRDV3.js");
+      const { lspServerForcedForFile: lspServerForcedForFile2 } = await import("./chunk-VCNJXLX2.js");
       if (!lspServerForcedForFile2(serverId, file))
         return LSP_ROOT_DECLINED;
     }

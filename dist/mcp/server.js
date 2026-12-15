@@ -2,11 +2,11 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   GovulncheckClient
-} from "../chunk-KMFUUTZ2.js";
+} from "../chunk-2K3YKNWE.js";
 import {
   GitleaksClient,
   classifyAndFilterFindings
-} from "../chunk-LOAKHVP2.js";
+} from "../chunk-5EJZNMNS.js";
 import {
   DEAD_CODE_DELTA_MAX_SHOWN,
   deadCodeIssueCount,
@@ -18,7 +18,7 @@ import {
 import {
   clearFormatterCache,
   projectFormatterChoice
-} from "../chunk-2OT5KIKS.js";
+} from "../chunk-JHAVUXAY.js";
 import {
   findNearestProjectRoot,
   isStartupScanVerdictFresh,
@@ -120,7 +120,7 @@ import {
   settleCascadePendingAfterWrite,
   stampLineHashes,
   unconfirmedBlockerNote
-} from "../chunk-6RFEE3VK.js";
+} from "../chunk-F52OLNVO.js";
 import {
   isTestRoleCollateral
 } from "../chunk-KVJ5BCFM.js";
@@ -132,8 +132,8 @@ import {
   TrivyClient,
   existingDependencyManifests,
   trivyEvidenceFiles
-} from "../chunk-IHLNAJYE.js";
-import "../chunk-TVQBYMTB.js";
+} from "../chunk-L7WDD2BX.js";
+import "../chunk-PM3VHRT7.js";
 import "../chunk-H3S7JIIU.js";
 import "../chunk-YXBGZOWS.js";
 import "../chunk-7M6Z5ENL.js";
@@ -141,7 +141,7 @@ import {
   resetRustAvailability
 } from "../chunk-MLO4MIST.js";
 import "../chunk-UTYZOBLB.js";
-import "../chunk-YUIH4GLS.js";
+import "../chunk-6L7CYNTV.js";
 import {
   projectAutofixChoice,
   projectLintChoice,
@@ -149,7 +149,7 @@ import {
   resetLanguagePolicyCache,
   resolveManagedToolClient,
   shouldAutoInstallTool
-} from "../chunk-ORPI5GRC.js";
+} from "../chunk-YNTWBGYV.js";
 import "../chunk-RFKHDJBG.js";
 import "../chunk-PYJP6FRM.js";
 import "../chunk-26IIAWYA.js";
@@ -160,7 +160,7 @@ import {
   formatReviewGraphRevisionDriftNote,
   publishReviewGraphFileIr,
   reviewGraphIrContentHash
-} from "../chunk-A3BBBWC7.js";
+} from "../chunk-65PAX7QU.js";
 import {
   buildSymbolId
 } from "../chunk-3MED75HT.js";
@@ -245,7 +245,7 @@ import {
   tryWarmAttachedDiagnostics,
   widgetDiagnosticUri,
   writeOrderToken
-} from "../chunk-KWEM3XQ7.js";
+} from "../chunk-K5QRZWHB.js";
 import {
   resetObservedRunnerLatency
 } from "../chunk-QHIK5C2U.js";
@@ -298,7 +298,7 @@ import {
   touchPrimaryAnswered,
   warmAnswerBinding,
   writeSourceFile
-} from "../chunk-HD7H64UN.js";
+} from "../chunk-ULYEB2ER.js";
 import {
   ANY_POSITION,
   crossLaneKey,
@@ -360,7 +360,7 @@ import {
   resolveLspCwdForFile,
   shouldInitializeSessionRoot,
   yieldsToProject
-} from "../chunk-IR2P5EFQ.js";
+} from "../chunk-NVMTQ22X.js";
 import {
   PROJECT_VENV_DIR_NAMES,
   PYTHON_DECLARATION_CONCURRENCY,
@@ -485,7 +485,7 @@ import "../chunk-IJYGIDF4.js";
 import {
   resetResolvedPathCache,
   resetZizmorTokenAvailability
-} from "../chunk-DTWL72SQ.js";
+} from "../chunk-WCUYR2O2.js";
 import {
   readFileContent,
   resolveToolCwd
@@ -3490,12 +3490,12 @@ async function buildBootstrapClients() {
     }
   }
   const [ruffClient, biomeClient, knipClient, todoScanner, jscpdClient, depChecker, testRunnerClient, complexityClient, goClient, govulncheckClient, gitleaksClient, trivyClient, opengrepClient, rustClient, agentBehaviorClient2, deadCodeClients] = await Promise.all([
-    load("ruff", async () => new (await import("../chunk-7MKWBSDL.js")).RuffClient()),
-    load("biome", async () => new (await import("../chunk-K7MTUMYR.js")).BiomeClient()),
-    load("knip", async () => new (await import("../chunk-XSVYGU7R.js")).KnipClient()),
+    load("ruff", async () => new (await import("../chunk-6PB4AMDK.js")).RuffClient()),
+    load("biome", async () => new (await import("../chunk-C52IEXP3.js")).BiomeClient()),
+    load("knip", async () => new (await import("../chunk-H63EXLCQ.js")).KnipClient()),
     load("todo", async () => new (await import("../chunk-BM6DSIBT.js")).TodoScanner()),
-    load("jscpd", async () => new (await import("../chunk-AXTWE6PV.js")).JscpdClient()),
-    load("dependency-checker", async () => new (await import("../chunk-Q6CHWFVW.js")).DependencyChecker()),
+    load("jscpd", async () => new (await import("../chunk-27EV7DT6.js")).JscpdClient()),
+    load("dependency-checker", async () => new (await import("../chunk-YOLUY2EZ.js")).DependencyChecker()),
     load("test-runner", async () => new (await import("../chunk-NBCZOVBH.js")).TestRunnerClient()),
     load("complexity", async () => new (await import("../chunk-CDVXPDOS.js")).ComplexityClient()),
     // The process-wide singleton, NOT a fresh instance (#2455 fix round 4,
@@ -3504,10 +3504,10 @@ async function buildBootstrapClients() {
     // second instance here meant the reset never reached the surface a
     // user actually sees.
     load("go", async () => (await import("../chunk-OLDUZVWK.js")).goClient),
-    load("govulncheck", async () => new (await import("../chunk-DSN6BTFG.js")).GovulncheckClient()),
-    load("gitleaks", async () => new (await import("../chunk-DL5NAQZ6.js")).GitleaksClient()),
-    load("trivy", async () => new (await import("../chunk-33HEBA4R.js")).TrivyClient()),
-    load("opengrep", async () => new (await import("../chunk-VGRPO2WR.js")).OpengrepClient()),
+    load("govulncheck", async () => new (await import("../chunk-TDVMKX26.js")).GovulncheckClient()),
+    load("gitleaks", async () => new (await import("../chunk-3NKQTJSF.js")).GitleaksClient()),
+    load("trivy", async () => new (await import("../chunk-4AG5RJLL.js")).TrivyClient()),
+    load("opengrep", async () => new (await import("../chunk-QXSO6ERP.js")).OpengrepClient()),
     // The process-wide singleton, for the same reason as "go" above.
     load("rust", async () => (await import("../chunk-4S5XO7RE.js")).rustClient),
     load("agent-behavior", async () => (await import("../chunk-YO2FVMJN.js")).agentBehaviorClient),
@@ -3597,7 +3597,7 @@ function resetAnalyzerBootstrapSessionState() {
 }
 
 // dist/clients/formatters-lazy.js
-var lazyFormatters = createLazyImport(() => import("../chunk-DQKQBTKF.js"));
+var lazyFormatters = createLazyImport(() => import("../chunk-4MNAEK65.js"));
 function warmFormatters() {
   return lazyFormatters.get();
 }
@@ -3941,7 +3941,10 @@ function newTurnWarningsCell() {
   return { actionable: /* @__PURE__ */ new Map(), codeQuality: /* @__PURE__ */ new Map() };
 }
 var RuntimeCoordinator = class {
+  // #6192: `process.cwd()` is a placeholder until a session start binds the
+  // root; `_projectRootBound` says whether one has.
   _projectRoot = normalizeMapKey(process.cwd());
+  _projectRootBound = false;
   // #3611: the session generation is this scope's ticket, drawn from one
   // process counter, so two coordinators (two entry evaluations) never hold
   // the same number (N4). The construction scope's ticket is the
@@ -4786,6 +4789,21 @@ var RuntimeCoordinator = class {
   }
   set projectRoot(value) {
     this._projectRoot = normalizeMapKey(value);
+    this._projectRootBound = true;
+  }
+  /**
+   * #6192: bind the root of a session that start declined, when no session
+   * start has bound this coordinator yet. pi re-evaluates the extension for a
+   * load its factory cache does not serve, so a declined session can be the
+   * only session on its coordinator; skipping `handleSessionStart` (#473) left
+   * that coordinator on the host's cwd. A root a start already bound belongs to
+   * that session and stays. Returns whether this call bound it.
+   */
+  bindProjectRootIfUnbound(root) {
+    if (this._projectRootBound)
+      return false;
+    this.projectRoot = root;
+    return true;
   }
   get errorDebtBaseline() {
     return this._errorDebtBaseline;
@@ -7021,7 +7039,7 @@ function scheduleManagedToolRefresh(dbg, rulePack) {
     managedToolRefreshTimer = void 0;
     void (async () => {
       try {
-        const refresh = await import("../chunk-AFNXEKV7.js");
+        const refresh = await import("../chunk-U6EAPUM4.js");
         const outcome = await refresh.runManagedToolRefresh(void 0, {
           rulePack
         });
@@ -7555,7 +7573,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   let callGraphIdentity;
   const callGraphTask = runTask("call-graph", async () => {
     const { FactStore: FactStore2 } = await import("../chunk-UAZAVZ4H.js");
-    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-VCRDTJFI.js");
+    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-24FNMIV3.js");
     const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-FT7Q553M.js");
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
@@ -16479,7 +16497,7 @@ async function moduleReport(file, cwd, options) {
   let callGraphIdentity;
   let revisionDriftNote;
   try {
-    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-VCRDTJFI.js");
+    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-24FNMIV3.js");
     graph = getCachedReviewGraph(cwd);
     graphFileCap = getReviewGraphSizeSkipVerdict(cwd)?.maxFileCount;
     const drift = graph ? getReviewGraphRevisionDrift(cwd) : void 0;
@@ -17651,7 +17669,7 @@ function triggerBackgroundGraphBuild(cwd, deps) {
 async function projectReport(cwd, options) {
   const limit = clampLimit(options?.limit);
   const focusTerms = normalizeFocus(options?.focus);
-  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-VCRDTJFI.js");
+  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-24FNMIV3.js");
   let graph;
   try {
     graph = getCachedReviewGraph(cwd);
@@ -18410,7 +18428,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
     warmLease.release();
   }
   const hits = results.map(toSymbolSearchHit);
-  const { getCachedReviewGraph } = await import("../chunk-VCRDTJFI.js");
+  const { getCachedReviewGraph } = await import("../chunk-24FNMIV3.js");
   const graph = getCachedReviewGraph(cwd);
   if (graph)
     annotateSymbolSearchHitsWithGraph(hits, centrality, graph);

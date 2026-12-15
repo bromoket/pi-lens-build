@@ -25,7 +25,7 @@ import {
   getServersForFileWithConfig,
   getStrategy,
   isAuxiliary
-} from "./chunk-IR2P5EFQ.js";
+} from "./chunk-NVMTQ22X.js";
 import {
   exceedsLspSyncLimits,
   feedsJsTsGlobalScope,
@@ -8786,8 +8786,11 @@ function negotiateSyncKind(serverCapabilities) {
   }
   return TEXT_DOCUMENT_SYNC_KIND_FULL;
 }
-function negotiateSaveOptions(serverCapabilities) {
+function negotiateSaveOptions(serverCapabilities, traits) {
   const sync = serverCapabilities?.textDocumentSync;
+  if (isSyncKind(sync)) {
+    return traits?.changeAnsweredOnSave === true ? { includeText: false } : void 0;
+  }
   if (!sync || typeof sync !== "object")
     return void 0;
   const save = sync.save;
@@ -13240,7 +13243,14 @@ async function createLSPClient(options) {
   }
   state3.positionEncoding = negotiatePositionEncoding(initResult?.capabilities);
   state3.syncKind = negotiateSyncKind(initResult?.capabilities);
-  state3.saveOptions = negotiateSaveOptions(initResult?.capabilities);
+  state3.saveOptions = negotiateSaveOptions(initResult?.capabilities, {
+    // #6173: a measured `changeAnsweredOnSave` row (fallow) declares
+    // its save through the strategy trait when its bare-number sync
+    // shape cannot. Read through the launch variant, so a command
+    // override (trait reset) gets no exception — its own object-shaped
+    // declaration, if any, is still honored by negotiation itself.
+    changeAnsweredOnSave: getStrategy(state3.serverId, state3.launchVariant).changeAnsweredOnSave === true
+  });
   state3.rawCapabilityKeys = Object.keys(initResult?.capabilities ?? {}).sort((a, b) => a.localeCompare(b));
   for (const cmd of detectExecuteCommands(initResult)) {
     state3.advertisedCommands.add(cmd);

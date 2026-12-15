@@ -13,7 +13,7 @@ import {
   resolveInstalledToolCommand,
   shouldAutoInstallTool,
   stripGradleCommentsAndStrings
-} from "./chunk-ORPI5GRC.js";
+} from "./chunk-YNTWBGYV.js";
 import {
   flightTail,
   holdFlight,
@@ -23,13 +23,13 @@ import {
   configuredFormatterOf,
   languagePointer,
   yieldsToProject
-} from "./chunk-IR2P5EFQ.js";
+} from "./chunk-NVMTQ22X.js";
 import {
   stripAnsi
 } from "./chunk-6HWVI6MI.js";
 import {
   getToolPath
-} from "./chunk-DTWL72SQ.js";
+} from "./chunk-WCUYR2O2.js";
 import {
   findMarkdownlintConfigFiles,
   findToolConfig,

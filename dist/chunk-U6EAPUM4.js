@@ -26,7 +26,7 @@ import {
   refreshManagedTool,
   resolveManagedNpmBinPath,
   verifyToolBinary
-} from "./chunk-DTWL72SQ.js";
+} from "./chunk-WCUYR2O2.js";
 import "./chunk-NCU33EQA.js";
 import {
   pmBinary,

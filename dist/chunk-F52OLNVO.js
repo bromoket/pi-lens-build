@@ -9,7 +9,7 @@ import {
   isTrivyEnabled,
   peekTrivyEnabled,
   resolveSeverityFloor
-} from "./chunk-IHLNAJYE.js";
+} from "./chunk-L7WDD2BX.js";
 import {
   faultIfCutShort,
   finishParsedRun,
@@ -46,7 +46,7 @@ import {
   ruffConfigArgs,
   toolAbsentSkip,
   toolBinaryVerdict
-} from "./chunk-ORPI5GRC.js";
+} from "./chunk-YNTWBGYV.js";
 import {
   importFactProvider
 } from "./chunk-RFKHDJBG.js";
@@ -60,7 +60,7 @@ import {
   buildOrUpdateGraph,
   clearReviewGraphWorkspaceCache,
   fileContentProvider
-} from "./chunk-A3BBBWC7.js";
+} from "./chunk-65PAX7QU.js";
 import {
   MAX_BLOCKING_RULE_COMPLEXITY,
   applyDispositions,
@@ -89,7 +89,7 @@ import {
   trustedCitedOwnerContent,
   tryWarmAttachedCodeActions,
   tryWarmAttachedDiagnostics
-} from "./chunk-KWEM3XQ7.js";
+} from "./chunk-K5QRZWHB.js";
 import {
   COLLECT_LATER_THRESHOLD_MS,
   classifyObservedRunner,
@@ -111,7 +111,7 @@ import {
   touchCoverageGap,
   touchPrimaryAnswered,
   warmAnswerBinding
-} from "./chunk-HD7H64UN.js";
+} from "./chunk-ULYEB2ER.js";
 import {
   ANY_POSITION,
   crossLaneKey,
@@ -150,7 +150,7 @@ import {
   resolveShellFileDialect,
   runnerIdentityPopulated,
   yieldsToProject
-} from "./chunk-IR2P5EFQ.js";
+} from "./chunk-NVMTQ22X.js";
 import {
   augmentPythonEnvironment,
   describePythonCompileWithheld,
@@ -252,7 +252,7 @@ import {
 } from "./chunk-F4UAKBRH.js";
 import {
   isSpawnableCommand
-} from "./chunk-DTWL72SQ.js";
+} from "./chunk-WCUYR2O2.js";
 import {
   configCeiling,
   findCommandOnPath,
@@ -8234,6 +8234,16 @@ var lspRunner = {
         maxClientWaitMs: LSP_SPAWN_BUDGET_MS,
         maxDiagnosticsWaitMs: LSP_DIAGNOSTICS_WAIT_MS,
         source: "dispatch-lsp-runner",
+        // #6173 r2: this judged touch is a saved touch — one file,
+        // caller-initiated, bytes just written to disk and now
+        // judged — joining the #3405 invariant's enumerated saved
+        // callers. It is the only foreground path that reaches
+        // auxiliary servers (the pipeline's saved touch is
+        // primary-scoped), so a save-only auxiliary (fallow,
+        // whose change answer arrives via didSave) answers here
+        // and nowhere else. Background touches (sweep, cascade,
+        // warm-up) keep `saved` unset and send no save.
+        saved: true,
         readStamp
       });
       if (touched?.skipReason === "outside-project-root")

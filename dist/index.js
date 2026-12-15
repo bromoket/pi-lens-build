@@ -50710,8 +50710,11 @@ function negotiateSyncKind(serverCapabilities) {
   }
   return TEXT_DOCUMENT_SYNC_KIND_FULL;
 }
-function negotiateSaveOptions(serverCapabilities) {
+function negotiateSaveOptions(serverCapabilities, traits) {
   const sync = serverCapabilities?.textDocumentSync;
+  if (isSyncKind(sync)) {
+    return traits?.changeAnsweredOnSave === true ? { includeText: false } : void 0;
+  }
   if (!sync || typeof sync !== "object")
     return void 0;
   const save = sync.save;
@@ -51266,6 +51269,31 @@ var init_strategies = __esm({
         // `did_close` always publishes an empty, version-less set.
         publishesOnClose: true
       },
+      // fallow (dead-code scanner, auxiliary LSP #6173). Push-only. Measured
+      // against fallow-lsp 3.37.0 over raw stdio and through the production
+      // touch seam: it publishes on first open and on `didSave` only, never
+      // on `didChange` (identical, newline-only and semantic changes all
+      // silent for 3 s; close+reopen silent 3.5 s), and a `didSave` publishes
+      // at the current version 577-600 ms later. It advertises the bare-
+      // number sync shape (`textDocumentSync: 1`), which carries no save
+      // options, so `negotiateSaveOptions` honours `changeAnsweredOnSave`
+      // for that shape (sync-kind.ts); a saved touch then sends the save
+      // through the ordinary #3405 path. NOT `rescansOnSave`: fallow's save
+      // publish answers the change's own send, so counting it as additional
+      // leaves a timed-out touch's mark expecting a second publication
+      // that never comes (#6173 r2).
+      // seedFirstPush: the open publish already carries the complete set
+      // (one `unused-export` finding, version 1, in the raw probe).
+      // aggregateWaitMs stays at the 1500 default: the measured save-to-
+      // publish latency fits inside it with margin.
+      fallow: {
+        seedFirstPush: true,
+        pullRetryBudgetMs: 250,
+        debounceMs: 150,
+        aggregateWaitMs: 1500,
+        expectSemanticSecondPush: false,
+        changeAnsweredOnSave: true
+      },
       // marksman (Markdown LSP, #274). Push-based; native binary so the per-file
       // parse is fast, but its value is CROSS-file (broken intra-repo links,
       // missing anchors/heading refs) which needs the workspace index — so the
@@ -51604,6 +51632,10 @@ var init_strategies = __esm({
       rescansOnSave: {
         keep: "inherit",
         why: "Expects the publish a save triggers; at worst the wait times out as unconfirmed."
+      },
+      changeAnsweredOnSave: {
+        keep: "reset",
+        why: "Permission to send a save this binary never advertised, measured on the catalog binary only; the default grants no bare-number exception, and an object-shaped declaration from the override binary is still honored by negotiation itself."
       },
       emptyUntilRulesRefreshed: {
         keep: "inherit",
@@ -60664,7 +60696,14 @@ async function createLSPClient(options) {
   }
   state9.positionEncoding = negotiatePositionEncoding(initResult?.capabilities);
   state9.syncKind = negotiateSyncKind(initResult?.capabilities);
-  state9.saveOptions = negotiateSaveOptions(initResult?.capabilities);
+  state9.saveOptions = negotiateSaveOptions(initResult?.capabilities, {
+    // #6173: a measured `changeAnsweredOnSave` row (fallow) declares
+    // its save through the strategy trait when its bare-number sync
+    // shape cannot. Read through the launch variant, so a command
+    // override (trait reset) gets no exception — its own object-shaped
+    // declaration, if any, is still honored by negotiation itself.
+    changeAnsweredOnSave: getStrategy(state9.serverId, state9.launchVariant).changeAnsweredOnSave === true
+  });
   state9.rawCapabilityKeys = Object.keys(initResult?.capabilities ?? {}).sort((a, b) => a.localeCompare(b));
   for (const cmd of detectExecuteCommands(initResult)) {
     state9.advertisedCommands.add(cmd);
@@ -116549,6 +116588,16 @@ var init_lsp2 = __esm({
             maxClientWaitMs: LSP_SPAWN_BUDGET_MS,
             maxDiagnosticsWaitMs: LSP_DIAGNOSTICS_WAIT_MS,
             source: "dispatch-lsp-runner",
+            // #6173 r2: this judged touch is a saved touch — one file,
+            // caller-initiated, bytes just written to disk and now
+            // judged — joining the #3405 invariant's enumerated saved
+            // callers. It is the only foreground path that reaches
+            // auxiliary servers (the pipeline's saved touch is
+            // primary-scoped), so a save-only auxiliary (fallow,
+            // whose change answer arrives via didSave) answers here
+            // and nowhere else. Background touches (sweep, cascade,
+            // warm-up) keep `saved` unset and send no save.
+            saved: true,
             readStamp
           });
           if (touched?.skipReason === "outside-project-root")
@@ -130824,7 +130873,10 @@ var init_runtime_coordinator = __esm({
     TOOL_CALL_ATTRIBUTION_TTL_MS = 5 * 6e4;
     TURN_WARNINGS_CELL = "turn-warnings";
     RuntimeCoordinator = class {
+      // #6192: `process.cwd()` is a placeholder until a session start binds the
+      // root; `_projectRootBound` says whether one has.
       _projectRoot = normalizeMapKey(process.cwd());
+      _projectRootBound = false;
       // #3611: the session generation is this scope's ticket, drawn from one
       // process counter, so two coordinators (two entry evaluations) never hold
       // the same number (N4). The construction scope's ticket is the
@@ -131669,6 +131721,21 @@ var init_runtime_coordinator = __esm({
       }
       set projectRoot(value) {
         this._projectRoot = normalizeMapKey(value);
+        this._projectRootBound = true;
+      }
+      /**
+       * #6192: bind the root of a session that start declined, when no session
+       * start has bound this coordinator yet. pi re-evaluates the extension for a
+       * load its factory cache does not serve, so a declined session can be the
+       * only session on its coordinator; skipping `handleSessionStart` (#473) left
+       * that coordinator on the host's cwd. A root a start already bound belongs to
+       * that session and stays. Returns whether this call bound it.
+       */
+      bindProjectRootIfUnbound(root) {
+        if (this._projectRootBound)
+          return false;
+        this.projectRoot = root;
+        return true;
       }
       get errorDebtBaseline() {
         return this._errorDebtBaseline;
@@ -170809,7 +170876,9 @@ ${degradationLines.join("\n")}` : "";
       const startingMember = enterLiveSession(stableSessionId2, ownedSessionRole, ctx);
       if (!sessionStartDecision.runFullSessionStart) {
         dbg(`session_start: ${sessionStartDecision.classification} detected (count=${sessionStartDecision.secondaryCount}, sameRoot=${sessionStartDecision.sameRoot}) \u2014 skipping handleSessionStart`);
+        const boundRoot = typeof sessionStartCwd === "string" && runtime.bindProjectRootIfUnbound(sessionStartCwd);
         logConcurrentSessionBind({
+          boundRoot,
           secondaryCount: sessionStartDecision.secondaryCount,
           sessionReason,
           sameCwd: ctx?.cwd === process.cwd(),

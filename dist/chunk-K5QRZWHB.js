@@ -45,7 +45,7 @@ import {
   warmAnswerBinding,
   watchedTypeForOpen,
   workspaceFileCreatedAtFor
-} from "./chunk-HD7H64UN.js";
+} from "./chunk-ULYEB2ER.js";
 import {
   displayedMessage,
   findingIdentity,
@@ -94,7 +94,7 @@ import {
   resolveLspServerCwd,
   serverTraits,
   withLspProjectCodePermission
-} from "./chunk-IR2P5EFQ.js";
+} from "./chunk-NVMTQ22X.js";
 import {
   getAstGrepRuleSources
 } from "./chunk-OTXFBYEV.js";
@@ -132,7 +132,7 @@ import {
 import {
   findLocalZizmorConfig,
   logSessionStart
-} from "./chunk-DTWL72SQ.js";
+} from "./chunk-WCUYR2O2.js";
 import {
   findLocalBinUpwards,
   isProjectLocalBinPath
@@ -4929,7 +4929,7 @@ function createLazyImport(load) {
 }
 
 // dist/clients/lsp-lazy.js
-var lazyLsp = createLazyImport(() => import("./chunk-GLNEZOFH.js"));
+var lazyLsp = createLazyImport(() => import("./chunk-OH5BEA2Q.js"));
 function warmLspService() {
   return lazyLsp.get();
 }
