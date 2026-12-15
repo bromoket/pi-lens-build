@@ -45,7 +45,7 @@ import {
   warmAnswerBinding,
   watchedTypeForOpen,
   workspaceFileCreatedAtFor
-} from "./chunk-2TWP56FO.js";
+} from "./chunk-HD7H64UN.js";
 import {
   displayedMessage,
   findingIdentity,
@@ -87,13 +87,14 @@ import {
   isOutsideAllSessionRoots,
   isTsgoLaunchVariant,
   languagePolicyForLspFile,
+  measuredQuietWindowMs,
   refuseUntrustedLspExecution,
   resetClassicTsRepairGuard,
   resetLspLaunchAvailabilityGeneration,
   resolveLspServerCwd,
   serverTraits,
   withLspProjectCodePermission
-} from "./chunk-QDCXTC6B.js";
+} from "./chunk-IR2P5EFQ.js";
 import {
   getAstGrepRuleSources
 } from "./chunk-OTXFBYEV.js";
@@ -131,7 +132,7 @@ import {
 import {
   findLocalZizmorConfig,
   logSessionStart
-} from "./chunk-Y74KNOXX.js";
+} from "./chunk-DTWL72SQ.js";
 import {
   findLocalBinUpwards,
   isProjectLocalBinPath
@@ -4928,7 +4929,7 @@ function createLazyImport(load) {
 }
 
 // dist/clients/lsp-lazy.js
-var lazyLsp = createLazyImport(() => import("./chunk-BEWPL2VV.js"));
+var lazyLsp = createLazyImport(() => import("./chunk-4TF7XUQ3.js"));
 function warmLspService() {
   return lazyLsp.get();
 }
@@ -6490,7 +6491,7 @@ var LSPService = class _LSPService {
    * Get or create LSP client for a file
    * Prevents duplicate client creation via in-flight promise tracking
    */
-  async getClientForFile(filePath, maxWaitMs, hardCapMs, resolvedRoots, waitSkipReasons, trustRefusedServerIds) {
+  async getClientForFile(filePath, maxWaitMs, hardCapMs, resolvedRoots, waitSkipReasons, trustRefusedServerIds, onAcquisitionOutcome) {
     if (this.checkDestroyed())
       return void 0;
     const servers = getServersForFileWithConfig(filePath).filter((s) => !isAuxiliary(s));
@@ -6552,6 +6553,7 @@ var LSPService = class _LSPService {
           acquisition.outcome = reported;
         }, rootMemo);
         if (spawned) {
+          onAcquisitionOutcome?.(server.id, acquisition.outcome);
           logLatency({
             type: "phase",
             phase: "lsp_client_selected",
@@ -7510,6 +7512,11 @@ var LSPService = class _LSPService {
         coldAuxiliaryServerIds.add(serverId);
       }
     };
+    const joinedSpawnServerIds = /* @__PURE__ */ new Set();
+    const noteJoinedSpawn = (serverId, outcome) => {
+      if (outcome === "cold-spawn-joined")
+        joinedSpawnServerIds.add(serverId);
+    };
     let spawned;
     let serverCountAttempted;
     if (useAllClients) {
@@ -7519,7 +7526,7 @@ var LSPService = class _LSPService {
     } else if (clientScope === "with-auxiliary") {
       const auxStartedAt = Date.now();
       const [entry, aux] = await Promise.all([
-        this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds),
+        this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds, noteJoinedSpawn),
         this.getAuxiliaryClientsForFile(filePath, new Set(options.auxiliaryServerIds ?? []), noteColdAuxiliary, options.maxClientWaitMs, void 0, options.hook)
       ]);
       const auxDurationMs = Date.now() - auxStartedAt;
@@ -7541,7 +7548,7 @@ var LSPService = class _LSPService {
       spawned = entry ? [entry, ...aux] : aux;
       serverCountAttempted = spawned.length;
     } else {
-      const entry = await this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds);
+      const entry = await this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds, noteJoinedSpawn);
       spawned = entry ? [entry] : [];
       serverCountAttempted = spawned.length > 0 ? 1 : getServersForFileWithConfig(filePath).length > 0 ? 1 : 0;
     }
@@ -7789,7 +7796,11 @@ var LSPService = class _LSPService {
       };
       const silentServerOf = (entry, tier3Silent, capabilities) => ({
         tier3Silent,
-        heldBeforeTouch: clientsInheritedByTouch.has(entry.client) || options.collectDiagnostics !== true,
+        // #6161: a joined spawn (started by an earlier touch, joined by
+        // this one) also counts as held — but only on a strategy row with
+        // a MEASURED quiet window, whose post-initialize publish latency
+        // is the warm one. A spawn this touch started itself does not.
+        heldBeforeTouch: clientsInheritedByTouch.has(entry.client) || options.collectDiagnostics !== true || joinedSpawnServerIds.has(entry.info.id) && measuredQuietWindowMs(getStrategy(entry.client.serverId, entry.client.getLaunchVariant?.())) !== void 0,
         // #5775 review F8: with no probeable method the probe answers from
         // process state alone (#1969), which is not proof.
         probeable: capabilities?.operationSupport?.workspaceSymbol === true || capabilities?.operationSupport?.documentSymbol === true || capabilities?.operationSupport?.hover === true,
@@ -7875,6 +7886,13 @@ var LSPService = class _LSPService {
           const isFirstTouch = sweepFirstTouch.get(serverId);
           if (isFirstTouch === false && strategy.workspaceIndexing) {
             strategyWait = strategy.workspaceIndexingWarmWaitMs ?? Math.min(300, strategyWait);
+          }
+          const quietWindowMs = measuredQuietWindowMs(strategy);
+          if (quietWindowMs !== void 0) {
+            const entry = spawned.find((e) => e.client.serverId === serverId);
+            if (entry !== void 0 && (clientsInheritedByTouch.has(entry.client) || joinedSpawnServerIds.has(serverId))) {
+              strategyWait = Math.min(strategyWait, quietWindowMs);
+            }
           }
           if (callerCap !== void 0) {
             if (options.explicitQuery) {

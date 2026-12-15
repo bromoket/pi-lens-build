@@ -25,7 +25,7 @@ import {
   getServersForFileWithConfig,
   getStrategy,
   isAuxiliary
-} from "./chunk-QDCXTC6B.js";
+} from "./chunk-IR2P5EFQ.js";
 import {
   exceedsLspSyncLimits,
   feedsJsTsGlobalScope,

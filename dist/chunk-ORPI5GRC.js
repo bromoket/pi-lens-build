@@ -11,7 +11,7 @@ import {
   isAuxiliary,
   languageConfigOf,
   languagePolicyForFile
-} from "./chunk-QDCXTC6B.js";
+} from "./chunk-IR2P5EFQ.js";
 import {
   resolvePackagePath
 } from "./chunk-GF5C5BEJ.js";
@@ -31,7 +31,7 @@ import {
   isSpawnableCommand,
   logSessionStart,
   resetPathWalkMemo
-} from "./chunk-Y74KNOXX.js";
+} from "./chunk-DTWL72SQ.js";
 import {
   findToolConfig,
   hasToolConfig,

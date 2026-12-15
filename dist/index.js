@@ -51077,6 +51077,9 @@ function overrideStrategy(serverId) {
   }
   return strategy;
 }
+function measuredQuietWindowMs(strategy) {
+  return strategy.silentOnClean === true ? strategy.silentQuietWindowMs : void 0;
+}
 function getStrategy(serverId, launchVariant) {
   if (serverId === "typescript" && isTsgoLaunchVariant(launchVariant)) {
     return NATIVE_TS7_DIAGNOSTIC_STRATEGY;
@@ -51293,7 +51296,16 @@ var init_strategies = __esm({
         // out — closing the observed 2x20s-per-sweep burn on clean markdown
         // (evidence: agents.md timed out at 20009ms/20014ms on both the
         // warm-up attempt and its retry, with zero diagnostics either time).
-        silentOnClean: true
+        silentOnClean: true,
+        // #6161 F2: warm DIRTY publish latency through the production
+        // touch path on a 210-file copy of this repo's Markdown, 30 samples
+        // each for 1-finding and ~200-finding edits, idle and under bounded
+        // CPU load (MEASUREMENT.md): loaded p99 856 ms across the realistic
+        // cells. 1300 ms = that p99 x 1.5, rounded up. Residual: a very
+        // large finding set publishing past 1300 ms reads clean until the
+        // next touch (findings surface then; not lost). Raw numbers:
+        // tests/fixtures/lsp-wait-measurements/marksman-6161.json.
+        silentQuietWindowMs: 1300
       },
       // cue lsp serve (#1522, #1519, #1520). Measured directly against the real
       // v0.17.1 binary (`getWorkspaceDiagnosticsSupport` reports
@@ -51616,6 +51628,10 @@ var init_strategies = __esm({
       silentOnClean: {
         keep: "reset",
         why: "True skips the in-lane wait on a clean transition (optimistic); the default waits in full."
+      },
+      silentQuietWindowMs: {
+        keep: "reset",
+        why: "Shortens a silent server's wait on a warm latency measured on the catalog binary; an override binary pays the full aggregate."
       },
       workspaceIndexing: {
         keep: "reset",
@@ -97661,7 +97677,7 @@ var init_lsp = __esm({
        * Get or create LSP client for a file
        * Prevents duplicate client creation via in-flight promise tracking
        */
-      async getClientForFile(filePath, maxWaitMs, hardCapMs, resolvedRoots, waitSkipReasons, trustRefusedServerIds) {
+      async getClientForFile(filePath, maxWaitMs, hardCapMs, resolvedRoots, waitSkipReasons, trustRefusedServerIds, onAcquisitionOutcome) {
         if (this.checkDestroyed())
           return void 0;
         const servers = getServersForFileWithConfig(filePath).filter((s) => !isAuxiliary(s));
@@ -97723,6 +97739,7 @@ var init_lsp = __esm({
               acquisition.outcome = reported;
             }, rootMemo);
             if (spawned) {
+              onAcquisitionOutcome?.(server.id, acquisition.outcome);
               logLatency({
                 type: "phase",
                 phase: "lsp_client_selected",
@@ -98681,6 +98698,11 @@ var init_lsp = __esm({
             coldAuxiliaryServerIds.add(serverId);
           }
         };
+        const joinedSpawnServerIds = /* @__PURE__ */ new Set();
+        const noteJoinedSpawn = (serverId, outcome) => {
+          if (outcome === "cold-spawn-joined")
+            joinedSpawnServerIds.add(serverId);
+        };
         let spawned;
         let serverCountAttempted;
         if (useAllClients) {
@@ -98690,7 +98712,7 @@ var init_lsp = __esm({
         } else if (clientScope === "with-auxiliary") {
           const auxStartedAt = Date.now();
           const [entry, aux] = await Promise.all([
-            this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds),
+            this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds, noteJoinedSpawn),
             this.getAuxiliaryClientsForFile(filePath, new Set(options.auxiliaryServerIds ?? []), noteColdAuxiliary, options.maxClientWaitMs, void 0, options.hook)
           ]);
           const auxDurationMs = Date.now() - auxStartedAt;
@@ -98712,7 +98734,7 @@ var init_lsp = __esm({
           spawned = entry ? [entry, ...aux] : aux;
           serverCountAttempted = spawned.length;
         } else {
-          const entry = await this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds);
+          const entry = await this.getClientForFile(filePath, options.maxClientWaitMs, void 0, resolvedPrimaryRoots, waitSkipReasons, trustRefusedServerIds, noteJoinedSpawn);
           spawned = entry ? [entry] : [];
           serverCountAttempted = spawned.length > 0 ? 1 : getServersForFileWithConfig(filePath).length > 0 ? 1 : 0;
         }
@@ -98960,7 +98982,11 @@ var init_lsp = __esm({
           };
           const silentServerOf = (entry, tier3Silent, capabilities) => ({
             tier3Silent,
-            heldBeforeTouch: clientsInheritedByTouch.has(entry.client) || options.collectDiagnostics !== true,
+            // #6161: a joined spawn (started by an earlier touch, joined by
+            // this one) also counts as held — but only on a strategy row with
+            // a MEASURED quiet window, whose post-initialize publish latency
+            // is the warm one. A spawn this touch started itself does not.
+            heldBeforeTouch: clientsInheritedByTouch.has(entry.client) || options.collectDiagnostics !== true || joinedSpawnServerIds.has(entry.info.id) && measuredQuietWindowMs(getStrategy(entry.client.serverId, entry.client.getLaunchVariant?.())) !== void 0,
             // #5775 review F8: with no probeable method the probe answers from
             // process state alone (#1969), which is not proof.
             probeable: capabilities?.operationSupport?.workspaceSymbol === true || capabilities?.operationSupport?.documentSymbol === true || capabilities?.operationSupport?.hover === true,
@@ -99046,6 +99072,13 @@ var init_lsp = __esm({
               const isFirstTouch = sweepFirstTouch.get(serverId);
               if (isFirstTouch === false && strategy.workspaceIndexing) {
                 strategyWait = strategy.workspaceIndexingWarmWaitMs ?? Math.min(300, strategyWait);
+              }
+              const quietWindowMs = measuredQuietWindowMs(strategy);
+              if (quietWindowMs !== void 0) {
+                const entry = spawned.find((e) => e.client.serverId === serverId);
+                if (entry !== void 0 && (clientsInheritedByTouch.has(entry.client) || joinedSpawnServerIds.has(serverId))) {
+                  strategyWait = Math.min(strategyWait, quietWindowMs);
+                }
               }
               if (callerCap !== void 0) {
                 if (options.explicitQuery) {

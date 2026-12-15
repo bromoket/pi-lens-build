@@ -9,7 +9,7 @@ import {
   isTrivyEnabled,
   peekTrivyEnabled,
   resolveSeverityFloor
-} from "./chunk-IIIITE35.js";
+} from "./chunk-IHLNAJYE.js";
 import {
   faultIfCutShort,
   finishParsedRun,
@@ -46,7 +46,7 @@ import {
   ruffConfigArgs,
   toolAbsentSkip,
   toolBinaryVerdict
-} from "./chunk-UJTV3UKE.js";
+} from "./chunk-ORPI5GRC.js";
 import {
   importFactProvider
 } from "./chunk-RFKHDJBG.js";
@@ -60,7 +60,7 @@ import {
   buildOrUpdateGraph,
   clearReviewGraphWorkspaceCache,
   fileContentProvider
-} from "./chunk-LGGSIXV4.js";
+} from "./chunk-WMHJ3LSG.js";
 import {
   MAX_BLOCKING_RULE_COMPLEXITY,
   applyDispositions,
@@ -89,7 +89,7 @@ import {
   trustedCitedOwnerContent,
   tryWarmAttachedCodeActions,
   tryWarmAttachedDiagnostics
-} from "./chunk-27GSUJRG.js";
+} from "./chunk-AUO7YI7M.js";
 import {
   COLLECT_LATER_THRESHOLD_MS,
   classifyObservedRunner,
@@ -111,7 +111,7 @@ import {
   touchCoverageGap,
   touchPrimaryAnswered,
   warmAnswerBinding
-} from "./chunk-2TWP56FO.js";
+} from "./chunk-HD7H64UN.js";
 import {
   ANY_POSITION,
   crossLaneKey,
@@ -150,7 +150,7 @@ import {
   resolveShellFileDialect,
   runnerIdentityPopulated,
   yieldsToProject
-} from "./chunk-QDCXTC6B.js";
+} from "./chunk-IR2P5EFQ.js";
 import {
   augmentPythonEnvironment,
   describePythonCompileWithheld,
@@ -252,7 +252,7 @@ import {
 } from "./chunk-F4UAKBRH.js";
 import {
   isSpawnableCommand
-} from "./chunk-Y74KNOXX.js";
+} from "./chunk-DTWL72SQ.js";
 import {
   configCeiling,
   findCommandOnPath,

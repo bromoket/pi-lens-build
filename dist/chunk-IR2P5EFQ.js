@@ -33,7 +33,7 @@ import {
   isZizmorAuditTarget,
   logSessionStart,
   resolveZizmorGitHubToken
-} from "./chunk-Y74KNOXX.js";
+} from "./chunk-DTWL72SQ.js";
 import {
   findToolConfig,
   resolveToolCwd
@@ -1033,7 +1033,7 @@ var probeModule;
 async function resolveJavaRuntimeEnv() {
   if (_cachedEnv?.trustGeneration === getProjectTrustGeneration())
     return _cachedEnv.value;
-  const { toolOnPath } = probeModule ??= await import("./chunk-6ZLQEKQL.js");
+  const { toolOnPath } = probeModule ??= await import("./chunk-JJQFAQDP.js");
   const trustGeneration = getProjectTrustGeneration();
   const javaOnPath = await toolOnPath("java");
   if (javaOnPath === true) {
@@ -1131,7 +1131,7 @@ function staleLaunch(generation, subject, proc) {
     return false;
   if (proc?.process) {
     const { process: child, pid } = proc;
-    void import("./chunk-JNNK2INF.js").then(({ killProcessTree }) => killProcessTree(child, pid, { fast: true })).catch((cause) => {
+    void import("./chunk-QUCD24BM.js").then(({ killProcessTree }) => killProcessTree(child, pid, { fast: true })).catch((cause) => {
       try {
         child.kill("SIGKILL");
       } catch {
@@ -2589,7 +2589,16 @@ var SERVER_DIAGNOSTIC_STRATEGIES = {
     // out — closing the observed 2x20s-per-sweep burn on clean markdown
     // (evidence: agents.md timed out at 20009ms/20014ms on both the
     // warm-up attempt and its retry, with zero diagnostics either time).
-    silentOnClean: true
+    silentOnClean: true,
+    // #6161 F2: warm DIRTY publish latency through the production
+    // touch path on a 210-file copy of this repo's Markdown, 30 samples
+    // each for 1-finding and ~200-finding edits, idle and under bounded
+    // CPU load (MEASUREMENT.md): loaded p99 856 ms across the realistic
+    // cells. 1300 ms = that p99 x 1.5, rounded up. Residual: a very
+    // large finding set publishing past 1300 ms reads clean until the
+    // next touch (findings surface then; not lost). Raw numbers:
+    // tests/fixtures/lsp-wait-measurements/marksman-6161.json.
+    silentQuietWindowMs: 1300
   },
   // cue lsp serve (#1522, #1519, #1520). Measured directly against the real
   // v0.17.1 binary (`getWorkspaceDiagnosticsSupport` reports
@@ -2913,6 +2922,10 @@ var OVERRIDE_STRATEGY_FIELDS = {
     keep: "reset",
     why: "True skips the in-lane wait on a clean transition (optimistic); the default waits in full."
   },
+  silentQuietWindowMs: {
+    keep: "reset",
+    why: "Shortens a silent server's wait on a warm latency measured on the catalog binary; an override binary pays the full aggregate."
+  },
   workspaceIndexing: {
     keep: "reset",
     why: "True shortens later same-sweep waits (optimistic); the default pays the full budget every touch."
@@ -2945,6 +2958,9 @@ function overrideStrategy(serverId) {
     }
   }
   return strategy;
+}
+function measuredQuietWindowMs(strategy) {
+  return strategy.silentOnClean === true ? strategy.silentQuietWindowMs : void 0;
 }
 function getStrategy(serverId, launchVariant) {
   if (serverId === "typescript" && isTsgoLaunchVariant(launchVariant)) {
@@ -3256,7 +3272,7 @@ function DenoExcludeRoot(primary, serverId) {
   return async (file) => {
     const denoRoot = await denoDetector(file);
     if (denoRoot) {
-      const { lspServerForcedForFile: lspServerForcedForFile2 } = await import("./chunk-NUQPKEOP.js");
+      const { lspServerForcedForFile: lspServerForcedForFile2 } = await import("./chunk-EAUIRDV3.js");
       if (!lspServerForcedForFile2(serverId, file))
         return LSP_ROOT_DECLINED;
     }
@@ -6659,6 +6675,7 @@ export {
   configuredLintOf,
   configuredFormatterOf,
   configuredAutofixOf,
+  measuredQuietWindowMs,
   getStrategy,
   resetLspLaunchAvailabilityGeneration,
   resetDirectLspCommandAvailability,

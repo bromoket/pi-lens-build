@@ -1,7 +1,7 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   SecurityScanClient
-} from "./chunk-YXFYU3EJ.js";
+} from "./chunk-TVQBYMTB.js";
 import {
   parseReportJson
 } from "./chunk-H3S7JIIU.js";
