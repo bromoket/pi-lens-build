@@ -2,11 +2,11 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   GovulncheckClient
-} from "../chunk-2K3YKNWE.js";
+} from "../chunk-2WYNPHE3.js";
 import {
   GitleaksClient,
   classifyAndFilterFindings
-} from "../chunk-5EJZNMNS.js";
+} from "../chunk-JT4QLJ3J.js";
 import {
   DEAD_CODE_DELTA_MAX_SHOWN,
   deadCodeIssueCount,
@@ -14,19 +14,20 @@ import {
   deadCodeIssues,
   formatDeadCodeDelta,
   stableFindingKey
-} from "../chunk-ST53AR3Y.js";
+} from "../chunk-YYFSMLEQ.js";
 import {
   clearFormatterCache,
   projectFormatterChoice
-} from "../chunk-JHAVUXAY.js";
+} from "../chunk-U7L47SQN.js";
 import {
   findNearestProjectRoot,
   isStartupScanVerdictFresh,
   resolveStartupScanContext
-} from "../chunk-HJWYUFTY.js";
+} from "../chunk-AVNMHSMN.js";
 import {
   loadCallGraph
-} from "../chunk-WTRACLIQ.js";
+} from "../chunk-DZNENYFT.js";
+import "../chunk-MYKVXSWT.js";
 import {
   isHardFailureSummary
 } from "../chunk-7U2IDNXN.js";
@@ -36,8 +37,11 @@ import {
   isCompletedPassResult,
   isExcludedTestTarget,
   isRunnerErrorResult
-} from "../chunk-R5IHPGXZ.js";
-import "../chunk-2O7BDDM7.js";
+} from "../chunk-3MHK5FHE.js";
+import {
+  LSP_CONSUMER,
+  ensureDiskChangeSubscribers
+} from "../chunk-AX3WKU65.js";
 import {
   resetManagedToolRefreshSession
 } from "../chunk-UXVNL3D7.js";
@@ -46,8 +50,10 @@ import {
   acknowledgeTestFindings,
   acknowledgeTurnEndFindings,
   advisoryPathKey,
+  beginTurnDeferrals,
   blockerRepeatContent,
   cappedBlockerLine,
+  commitTestRunRecord,
   consumeSessionStartGuidance,
   consumeTestFindings,
   consumeTurnEndFindings,
@@ -61,87 +67,64 @@ import {
   updateDeliverySlot,
   validateAdvisoryProvenance,
   waitingTurnEnd
-} from "../chunk-BGMH3UEP.js";
+} from "../chunk-56NGMDMQ.js";
 import {
-  BLOCKER_FULL_DELIVERY_CAP,
-  DEPENDENCY_DRIFT_MAX_DELIVERIES,
-  PROMOTION_NOTES,
-  WARNINGS_AS_ERRORS_PROMOTION_NOTE,
   acquireWarmWordIndex,
-  admitBlockerReplay,
-  admitSessionAllClear,
-  admitsProjectWideFindings,
   analyzeFile,
-  applyFindingPolicy,
-  applyFindingPolicyByOwner,
-  applyLspFindingPolicy,
-  applyPushedFindingPolicy,
-  applyPushedFindingPolicyByFile,
-  applyRulePolicy,
   canHandle,
   cascadeCarrySuffix,
   cascadeSettleWaitMs,
   cascadeStillPresentSince,
   composeCascadeSection,
   configuredLintForFile,
-  convertLspDiagnostics,
   createDispatchContext,
   createMcpHost,
   disabledRunnersOf,
-  dispositionSuppressedLine,
   evaluateAstGrepRules,
   evaluateRules,
-  filterFindingsByDisposition,
   forgetCascadePendingNeighbor,
-  formatCacheAgeLabel,
   formatCascadeNeighborDiagnostics,
-  formatDiagnostics,
   getAvailableRunners,
   getDiagnosticTracker,
   getLang,
   getLatencyReports,
   getRunnerPolicySkips,
   getToolPlan,
-  inlineBlockerIdentities,
   isUnconfiguredLinter,
   laneCopyStandsFor,
   listCascadePendingNeighbors,
-  loadProjectRulePolicy,
   loadSg,
   markCascadeUnansweredPrimariesDelivered,
-  markUnreconciledFindings,
-  owedByContentOnly,
   recordDeliveredCascadeNeighbor,
   renderCascadeResult,
-  resetBlockerReplayState,
   resetDispatchBaselines,
   resetPsScriptAnalyzerAvailability,
   runProviders,
-  settleCascadePendingAfterWrite,
-  stampLineHashes,
-  unconfirmedBlockerNote
-} from "../chunk-F52OLNVO.js";
+  settleCascadePendingAfterWrite
+} from "../chunk-VMWU55HD.js";
 import {
   isTestRoleCollateral
-} from "../chunk-KVJ5BCFM.js";
-import "../chunk-BJMOUHY3.js";
+} from "../chunk-V7ZF4ND5.js";
+import "../chunk-JE34GFEG.js";
+import "../chunk-NYZVN33V.js";
+import "../chunk-BERWPPTE.js";
 import {
   resetGoAvailability
-} from "../chunk-EJORRUOM.js";
+} from "../chunk-XWMOVHZ4.js";
 import {
   TrivyClient,
   existingDependencyManifests,
   trivyEvidenceFiles
-} from "../chunk-L7WDD2BX.js";
-import "../chunk-PM3VHRT7.js";
-import "../chunk-H3S7JIIU.js";
-import "../chunk-YXBGZOWS.js";
-import "../chunk-7M6Z5ENL.js";
+} from "../chunk-ZBRHYPBO.js";
+import "../chunk-JWO4SSZP.js";
+import "../chunk-PO6GPEKC.js";
+import "../chunk-MZGJSOTS.js";
+import "../chunk-PNWJT2L7.js";
 import {
   resetRustAvailability
-} from "../chunk-MLO4MIST.js";
-import "../chunk-UTYZOBLB.js";
-import "../chunk-6L7CYNTV.js";
+} from "../chunk-KUHYXSZA.js";
+import "../chunk-PHHSRBHF.js";
+import "../chunk-WVINQSRJ.js";
 import {
   projectAutofixChoice,
   projectLintChoice,
@@ -149,33 +132,44 @@ import {
   resetLanguagePolicyCache,
   resolveManagedToolClient,
   shouldAutoInstallTool
-} from "../chunk-YNTWBGYV.js";
-import "../chunk-RFKHDJBG.js";
-import "../chunk-PYJP6FRM.js";
-import "../chunk-26IIAWYA.js";
-import "../chunk-WDM7LYIG.js";
+} from "../chunk-EJDJCAIE.js";
+import "../chunk-IHZ3TM7W.js";
+import "../chunk-Q3YNM2UT.js";
 import {
   SYMBOL_KIND_NAMES,
   captureReviewGraphStructuralIr,
   formatReviewGraphRevisionDriftNote,
   publishReviewGraphFileIr,
   reviewGraphIrContentHash
-} from "../chunk-65PAX7QU.js";
+} from "../chunk-OEKUJL2M.js";
 import {
   buildSymbolId
 } from "../chunk-3MED75HT.js";
+import "../chunk-5W3R6LFT.js";
 import "../chunk-PKLB2XJL.js";
 import {
   BELOW_ROOT_CONFIG_FILE_NAMES,
+  BlockerLedger,
+  DEPENDENCY_DRIFT_MAX_DELIVERIES,
   PAST_EOF_STALE_MARKER,
+  PROMOTION_NOTES,
   SERVER_CONFIG_FILE_NAMES,
   STALE_LINE_MARKER,
   Text,
-  WriteOrderingGuard,
+  WARNINGS_AS_ERRORS_PROMOTION_NOTE,
+  admitBlockerReplay,
+  admitSessionAllClear,
+  admitsProjectWideFindings,
   anchorsForDiagnostic,
   applyAuxiliarySuppressions,
   applyDispositions,
   applyDispositionsMultiFile,
+  applyFindingPolicy,
+  applyFindingPolicyByOwner,
+  applyLspFindingPolicy,
+  applyPushedFindingPolicy,
+  applyPushedFindingPolicyByFile,
+  applyRulePolicy,
   applyWeakDispositions,
   applyWeakDispositionsMultiFile,
   armDeferredLspWork,
@@ -184,16 +178,22 @@ import {
   cachedAnchorMarks,
   classifyDiagnosticTier,
   configDisabledAuxiliaryLspServerIds,
+  convertLspDiagnostics,
   countRetainedSuppressedRows,
   createLazyImport,
   demoteInferredProjectSweepResults,
   demoteLanguageServerRows,
   demotePastEofDiagnostics,
+  dispositionSuppressedLine,
   drainPendingRunnerFindings,
   drainRenderedDependencyDriftFilePaths,
   dropExcludedServers,
   dropStaleRunnerFindings,
+  filterFindingsByDisposition,
   findAuxiliaryProfileForSource,
+  formatCacheAgeLabel,
+  formatDiagnostics,
+  gateCountedRecords,
   getDisposition,
   getFileDiagnosticSummaries,
   getLSPService,
@@ -207,20 +207,19 @@ import {
   hasStrictDispositionMarks,
   importTargetsToAnnounce,
   incrementWidgetDependencyDriftDelivery,
-  inlineBlockerLines,
-  inlineBlockerSourceOf,
-  inlineBlockerSources,
+  inlineBlockerIdentities,
   isBlocking,
-  isCrossFileBlocker,
   isOptInAuxiliaryServerId,
   isRunnerRecheckQueued,
   isWarmAttached,
   loadLspService,
+  loadProjectRulePolicy,
   logCascade,
+  markUnreconciledFindings,
   markWidgetFileBlockersStale,
-  peekLSPService,
   peekOutstandingCascadeTouches,
   pendingRunnerFindingsSize,
+  publishDiskChange,
   reconcileCorrelatedScanDiagnostics,
   reconcileScanDiagnostics,
   reconcileStaleWidgetDependencyBlockers,
@@ -229,6 +228,7 @@ import {
   recordRunner,
   registerDeferredLspWork,
   requeueRunnerFindings,
+  resetBlockerReplayState,
   resetCascadeTierSessionState,
   resetDeferredDispositions,
   resetLSPService,
@@ -242,15 +242,16 @@ import {
   sessionsDir,
   setSessionLanguages,
   shouldShortenLspIdleTimeout,
+  stampLineHashes,
   tryWarmAttachedDiagnostics,
+  unconfirmedBlockerNote,
   widgetDiagnosticUri,
   writeOrderToken
-} from "../chunk-K5QRZWHB.js";
+} from "../chunk-VA2KPSPC.js";
 import {
   resetObservedRunnerLatency
-} from "../chunk-QHIK5C2U.js";
+} from "../chunk-ULXLD5D4.js";
 import {
-  MAX_LATE_AUX_REARMS,
   PRIMARY_UNAVAILABLE_CAUSE,
   PartialApplyRecordStore,
   ReadGuard,
@@ -263,6 +264,7 @@ import {
   captureRenameExpectedContent,
   classifyCascadeWaitTier,
   clearAllSessions,
+  clearPendingAuxiliaryPairIfSame,
   combinePrimaryUnavailableCauses,
   createBusPublisher,
   createLiveBusEmitter,
@@ -271,18 +273,18 @@ import {
   drainPendingAuxiliaryCoverage,
   getActiveSessionId,
   getMutationBridge,
+  hasNewerLatePublication,
   hashDiagnosticContent,
   isAuxBacklogPublished,
+  isForeignDrainedPair,
   isLspRequestTimeoutError,
   isPendingAuxiliaryPastRearmTtl,
   logScopeTransition,
   newLspMutationCorrelationId,
   nextOrderTurn,
-  noteWorkspaceDependenciesChanged,
-  noteWorkspaceFilesChangedOnDisk,
+  peekLatePrimaryPairsToSettle,
   pendingAuxiliaryCoverageSize,
   primaryUnavailableCause,
-  rearmPendingAuxiliaryCoverage,
   recordLspMutationOutcome,
   refuseOutOfRootWrites,
   resetLspMutationNoBridgeDbgLatch,
@@ -293,16 +295,16 @@ import {
   retireScope,
   scopeCell,
   sessionCell,
+  settleDrainedPendingPair,
   summarizeWorkspaceEdit,
   touchCoverageGap,
   touchPrimaryAnswered,
   warmAnswerBinding,
   writeSourceFile
-} from "../chunk-ULYEB2ER.js";
+} from "../chunk-TSK2EXOR.js";
 import {
   ANY_POSITION,
   crossLaneKey,
-  findingClassKey,
   foldSpace,
   foldedFindingIdentity,
   hashText,
@@ -310,27 +312,27 @@ import {
   primePersistedMutationAttribution,
   recordedFindingsStillReported,
   resetMutationAttribution,
-  retainRecordedFindings,
   sanitizeCorrelationId,
   stableFindingId,
   standingFindings
-} from "../chunk-3GYZUNQ2.js";
+} from "../chunk-WJ4EUCW5.js";
 import {
   mapWithConcurrency
-} from "../chunk-VNJRQTBU.js";
+} from "../chunk-6JJDBAU6.js";
 import {
   canWriteAnalysisRoot
-} from "../chunk-MC7L4CDL.js";
+} from "../chunk-N44ESOKN.js";
 import {
   emitBounded,
   resetBoundedTelemetry
-} from "../chunk-WTKAGYIQ.js";
+} from "../chunk-6HPQI6NC.js";
 import {
   SWEEP_IDLE_SAFETY_MARGIN_MS,
   getFullScanWallClockMs,
   isWorkspaceSweepActive,
+  peekOwnedLspService,
   runWhenWorkspaceSweepIdle
-} from "../chunk-HHZMM73F.js";
+} from "../chunk-FLD6JJGT.js";
 import {
   LANGUAGE_DOMAINS,
   LSP_SERVERS,
@@ -343,6 +345,7 @@ import {
   explainServersForFile,
   getLspLaunchNotFound,
   getServersForFileWithConfig,
+  getStrategy,
   initLSPConfig,
   isAuxiliary,
   isSameOrWithin,
@@ -360,7 +363,10 @@ import {
   resolveLspCwdForFile,
   shouldInitializeSessionRoot,
   yieldsToProject
-} from "../chunk-NVMTQ22X.js";
+} from "../chunk-CARLXHVP.js";
+import {
+  getAstGrepRuleFingerprint
+} from "../chunk-OJIKARTS.js";
 import {
   PROJECT_VENV_DIR_NAMES,
   PYTHON_DECLARATION_CONCURRENCY,
@@ -370,26 +376,22 @@ import {
   isJediCompileVerdict,
   partitionOutrankedPythonCompileVerdicts,
   recordPythonCompileVerdictDrop
-} from "../chunk-VIIM7WS6.js";
-import {
-  getAstGrepRuleFingerprint
-} from "../chunk-OTXFBYEV.js";
+} from "../chunk-U7FGEC6I.js";
 import {
   scannerReportParentDir
-} from "../chunk-CUCRXSIF.js";
-import "../chunk-5W3R6LFT.js";
+} from "../chunk-RGQB3T2K.js";
 import {
   TreeSitterSymbolExtractor,
   sweepInlineBlockerFreshness,
   symbolExtractionGrammar
-} from "../chunk-GRKUOQRZ.js";
+} from "../chunk-YVRLWO6I.js";
 import {
   RUNTIME_CONFIG,
   exceedsExplicitQueryLimits,
   exceedsLspSyncLimits,
   resolveImportToFiles
-} from "../chunk-M42GFSM4.js";
-import "../chunk-OVYLBOGW.js";
+} from "../chunk-I47ZGEH7.js";
+import "../chunk-6LXJBNB3.js";
 import "../chunk-QMNRDEZ6.js";
 import {
   EXT_TO_LANG,
@@ -403,14 +405,14 @@ import {
   queryLoader,
   reportBundledResourceDirHealth,
   resolveTreeSitterLanguage
-} from "../chunk-P642GZUJ.js";
+} from "../chunk-P3YWRZVI.js";
 import "../chunk-Z54ZSOBZ.js";
 import {
   getUserRuleRoot,
   resolvePackagePath
-} from "../chunk-GF5C5BEJ.js";
+} from "../chunk-QS4JP4Q5.js";
 import "../chunk-6HWVI6MI.js";
-import "../chunk-G6OW5VYT.js";
+import "../chunk-PZWXAPJB.js";
 import {
   PROJECT_SNAPSHOT_VERSION,
   getProjectSnapshotLegacyPath,
@@ -424,7 +426,7 @@ import {
   loadProjectSnapshotWithoutWordIndex,
   readProjectSnapshotMeta,
   saveRuntimeProjectSnapshot
-} from "../chunk-BMY4ZF2L.js";
+} from "../chunk-KBD6WOIK.js";
 import {
   centralityFromReverseDeps,
   getWordIndexBuildStatus,
@@ -433,21 +435,21 @@ import {
   parseWordIndexQuery,
   searchWordIndex,
   triggerBackgroundWordIndexBuild
-} from "../chunk-6FSKECOH.js";
+} from "../chunk-SCVUQHNF.js";
 import {
   getProjectDiagnosticsScannerMaxFiles
-} from "../chunk-EQXIIXGV.js";
+} from "../chunk-NQPAEUCX.js";
 import {
   SCAN_LANGUAGE_PRIORITY,
   extensionsForLanguage,
   resolveLanguage,
   resolveLanguageScope
-} from "../chunk-TWY6JNSQ.js";
+} from "../chunk-ZWOOEDIW.js";
 import {
   CacheManager,
   DEFAULT_MAX_AGE_MS,
   MCP_TURN_STATE_OWNER_ID
-} from "../chunk-RZZXVWS5.js";
+} from "../chunk-W6U5Q5PJ.js";
 import {
   WARM_TURN_END_SCHEMA_VERSION,
   boundUnixSocketKeepsIdentity,
@@ -460,22 +462,23 @@ import {
   readTurnEndStatus,
   unlinkStaleUnixSocket,
   withIpcClaimLock
-} from "../chunk-I4CYTENB.js";
+} from "../chunk-V3PKL6BF.js";
 import {
   NO_SERVER_REASON,
   SKIP_FAULT_PHRASE,
   SKIP_REASON_PHRASE,
   cleanVerdict,
   findingsResult,
+  hasEntries,
   hasUsableResult,
   reachedNoVerdict,
   semanticFor,
   verdictUncheckedReason
-} from "../chunk-2BSPY267.js";
+} from "../chunk-ZUVEKKTH.js";
 import {
   resolveRunnerPath,
   toRunnerDisplayPath
-} from "../chunk-F4UAKBRH.js";
+} from "../chunk-3WC7RUL7.js";
 import {
   hashContentBytes,
   hashFileBytes
@@ -485,25 +488,28 @@ import "../chunk-IJYGIDF4.js";
 import {
   resetResolvedPathCache,
   resetZizmorTokenAvailability
-} from "../chunk-WCUYR2O2.js";
+} from "../chunk-XY4AHZ6O.js";
 import {
   readFileContent,
   resolveToolCwd
-} from "../chunk-NCU33EQA.js";
+} from "../chunk-R2VOVHS4.js";
 import {
   _resetPackageManagerCache,
   findGlobalBinary,
   pmBinary,
   resolveNodePackageManager,
   runScriptArgs
-} from "../chunk-IRNE2B3C.js";
+} from "../chunk-664K76XV.js";
 import "../chunk-G3PMMTF3.js";
 import {
   getIsolatedNpxSpawnOptions,
   probeToolAsync
-} from "../chunk-23ILY2PB.js";
-import "../chunk-BZ6XKG5E.js";
-import "../chunk-DW5DNCTS.js";
+} from "../chunk-LTJIB5SV.js";
+import "../chunk-HYGDPAWY.js";
+import "../chunk-WXHAVYE6.js";
+import {
+  dump
+} from "../chunk-WHH2H52H.js";
 import {
   classifyProbeFailure,
   createAvailabilityLatch,
@@ -511,31 +517,28 @@ import {
   logAvailabilityDecision,
   resetInstallRetryLatches,
   startHostStallSampler
-} from "../chunk-2SQUC74V.js";
-import {
-  dump
-} from "../chunk-WHH2H52H.js";
+} from "../chunk-SKY5ZCV3.js";
 import {
   canRunStartupHeavyScans,
   detectProjectLanguageProfile,
   getDefaultStartupTools,
   getPrimaryDispatchGroup
-} from "../chunk-IEEXQK3N.js";
-import "../chunk-H64AEHQV.js";
+} from "../chunk-LCGUPAJV.js";
+import "../chunk-S4QMONAK.js";
 import {
   DEFAULT_MAX_SCAN_ENTRIES,
   collectSourceFilesWithBudgetAsync,
   getSlowFsVerdict,
   isSlowFs,
   slowFsDegradationNotice
-} from "../chunk-NGF3OMCO.js";
+} from "../chunk-V7LPFZTJ.js";
 import {
   shouldRecurseIntoDir,
   walkTreeStackAsync
-} from "../chunk-3MUGXXZA.js";
+} from "../chunk-T3AE46K3.js";
 import {
   createSingleFlight
-} from "../chunk-5ISNYMZX.js";
+} from "../chunk-X5XDJKWY.js";
 import {
   createDeadline,
   yieldIfOverBudget
@@ -545,7 +548,7 @@ import {
   commitDurableStore,
   jsonObjectStore,
   readDurableStore
-} from "../chunk-AIR3UDQA.js";
+} from "../chunk-ALWW72WA.js";
 import {
   DEFAULT_MAX_OUTPUT_BYTES,
   HOOK_WALL_BUDGET_MS,
@@ -590,7 +593,7 @@ import {
   withDeadline,
   withGenerationLockSync,
   writeFileAtomic
-} from "../chunk-YQPGVPP6.js";
+} from "../chunk-HGBPAOO7.js";
 import {
   LENS_TOOL_NAMES,
   PathKeyedMap,
@@ -623,19 +626,18 @@ import {
   summarizeConfigResolution,
   toolRegistryEntryForMcp,
   translateGuidanceToolNames
-} from "../chunk-WIVGLEVM.js";
+} from "../chunk-GH3YSITW.js";
 import {
   detectFileKind,
   isJstsFactFile
-} from "../chunk-2ADFB3UU.js";
+} from "../chunk-ARW4YUJQ.js";
 import {
   LSP_NAMESPACE_KEY,
   freshnessFromMtime,
   getPiLensGlobalConfigPath,
   holdsCanonicalProjectConfig,
-  resetWorkspaceTopology,
-  statFindingPath
-} from "../chunk-X54FP746.js";
+  resetWorkspaceTopology
+} from "../chunk-UBVAH4GX.js";
 import {
   MAX_TIMER_DELAY_MS,
   UNLIMITED,
@@ -649,15 +651,15 @@ import {
   isTestMode,
   logLatency,
   nonNegativeIntEnv,
+  positiveIntEnv,
   setTurnContextSession,
   timerDelay,
-  toPositiveFinite,
   unusableLogLimitEnv
-} from "../chunk-FDIBYLGY.js";
+} from "../chunk-E2SGD7PT.js";
 import "../chunk-LJDODBBZ.js";
 import {
   FactStore
-} from "../chunk-XUUP4ZCU.js";
+} from "../chunk-N5QW3YI4.js";
 import {
   BoundedFifoMap,
   BoundedLruCache,
@@ -686,13 +688,13 @@ import {
   uriToDiskPath,
   uriToPath,
   walkUpDirs
-} from "../chunk-RUUHKDJQ.js";
+} from "../chunk-M2VMQCZO.js";
 import "../chunk-NXL4FFQQ.js";
 
 // dist/mcp/server.js
-import * as fs26 from "node:fs";
+import * as fs25 from "node:fs";
 import * as net from "node:net";
-import * as path43 from "node:path";
+import * as path42 from "node:path";
 import { fileURLToPath } from "node:url";
 
 // dist/tools/render-compact.js
@@ -2911,7 +2913,7 @@ message: found
 };
 
 // dist/clients/lens-engine.js
-import * as path29 from "node:path";
+import * as path28 from "node:path";
 
 // dist/clients/project-diagnostics/scanner.js
 import * as fs7 from "node:fs";
@@ -3208,7 +3210,7 @@ async function scanFileMajorRules(cwd, files, signal) {
       } finally {
         facts.dropFileFacts(filePath);
       }
-      await new Promise((resolve32) => setImmediate(resolve32));
+      await new Promise((resolve31) => setImmediate(resolve31));
     }
     if (wasmAborted) {
       astGrep.length = 0;
@@ -3433,7 +3435,7 @@ function summarizeScan(diagnostics) {
 
 // dist/clients/mcp/session.js
 import * as crypto from "node:crypto";
-import * as fs18 from "node:fs";
+import * as fs17 from "node:fs";
 
 // dist/clients/bootstrap.js
 var residentClients = null;
@@ -3490,28 +3492,28 @@ async function buildBootstrapClients() {
     }
   }
   const [ruffClient, biomeClient, knipClient, todoScanner, jscpdClient, depChecker, testRunnerClient, complexityClient, goClient, govulncheckClient, gitleaksClient, trivyClient, opengrepClient, rustClient, agentBehaviorClient2, deadCodeClients] = await Promise.all([
-    load("ruff", async () => new (await import("../chunk-6PB4AMDK.js")).RuffClient()),
-    load("biome", async () => new (await import("../chunk-C52IEXP3.js")).BiomeClient()),
-    load("knip", async () => new (await import("../chunk-H63EXLCQ.js")).KnipClient()),
-    load("todo", async () => new (await import("../chunk-BM6DSIBT.js")).TodoScanner()),
-    load("jscpd", async () => new (await import("../chunk-27EV7DT6.js")).JscpdClient()),
-    load("dependency-checker", async () => new (await import("../chunk-YOLUY2EZ.js")).DependencyChecker()),
-    load("test-runner", async () => new (await import("../chunk-NBCZOVBH.js")).TestRunnerClient()),
-    load("complexity", async () => new (await import("../chunk-CDVXPDOS.js")).ComplexityClient()),
+    load("ruff", async () => new (await import("../chunk-5EBMT6YB.js")).RuffClient()),
+    load("biome", async () => new (await import("../chunk-2XPKTHLO.js")).BiomeClient()),
+    load("knip", async () => new (await import("../chunk-QSLTLL3P.js")).KnipClient()),
+    load("todo", async () => new (await import("../chunk-5F3NG4GF.js")).TodoScanner()),
+    load("jscpd", async () => new (await import("../chunk-EGQ2DVOY.js")).JscpdClient()),
+    load("dependency-checker", async () => new (await import("../chunk-F6NDETVO.js")).DependencyChecker()),
+    load("test-runner", async () => new (await import("../chunk-DSQSW527.js")).TestRunnerClient()),
+    load("complexity", async () => new (await import("../chunk-SKI6DT5O.js")).ComplexityClient()),
     // The process-wide singleton, NOT a fresh instance (#2455 fix round 4,
     // F2). `handleSessionStart` reads this object for its "Active tools"
     // line while `resetGoAvailability` re-arms the singleton's latch; a
     // second instance here meant the reset never reached the surface a
     // user actually sees.
-    load("go", async () => (await import("../chunk-OLDUZVWK.js")).goClient),
-    load("govulncheck", async () => new (await import("../chunk-TDVMKX26.js")).GovulncheckClient()),
-    load("gitleaks", async () => new (await import("../chunk-3NKQTJSF.js")).GitleaksClient()),
-    load("trivy", async () => new (await import("../chunk-4AG5RJLL.js")).TrivyClient()),
-    load("opengrep", async () => new (await import("../chunk-QXSO6ERP.js")).OpengrepClient()),
+    load("go", async () => (await import("../chunk-I5KJG6OH.js")).goClient),
+    load("govulncheck", async () => new (await import("../chunk-EEBTZNVJ.js")).GovulncheckClient()),
+    load("gitleaks", async () => new (await import("../chunk-URKIGQ3X.js")).GitleaksClient()),
+    load("trivy", async () => new (await import("../chunk-YZISIPSL.js")).TrivyClient()),
+    load("opengrep", async () => new (await import("../chunk-M2E7TZB2.js")).OpengrepClient()),
     // The process-wide singleton, for the same reason as "go" above.
-    load("rust", async () => (await import("../chunk-4S5XO7RE.js")).rustClient),
-    load("agent-behavior", async () => (await import("../chunk-YO2FVMJN.js")).agentBehaviorClient),
-    loadList("dead-code", async () => (await import("../chunk-GHS5JIKG.js")).getDeadCodeClients())
+    load("rust", async () => (await import("../chunk-O547HFKX.js")).rustClient),
+    load("agent-behavior", async () => (await import("../chunk-NASKV5ZI.js")).agentBehaviorClient),
+    loadList("dead-code", async () => (await import("../chunk-BE6TJ22R.js")).getDeadCodeClients())
   ]);
   if (failures.length > 0)
     await logBootstrapFailures(failures);
@@ -3597,7 +3599,7 @@ function resetAnalyzerBootstrapSessionState() {
 }
 
 // dist/clients/formatters-lazy.js
-var lazyFormatters = createLazyImport(() => import("../chunk-4MNAEK65.js"));
+var lazyFormatters = createLazyImport(() => import("../chunk-2ZSYKDTS.js"));
 function warmFormatters() {
   return lazyFormatters.get();
 }
@@ -3616,7 +3618,6 @@ function resetFormatService() {
 
 // dist/clients/runtime-coordinator.js
 import { randomBytes } from "node:crypto";
-import * as fs9 from "node:fs";
 import * as path9 from "node:path";
 
 // dist/clients/project-changes.js
@@ -3897,45 +3898,11 @@ function recordViewIncomplete(cwd, cause) {
   });
 }
 var EMPTY_GIT_GUARD_MEMO = {
-  entries: [],
   verdict: void 0,
   firstLine: void 0
 };
-var MAX_RESOLVED_BLOCKER_FILES = 10;
-var MAX_OWED_ANCHORS = 16;
 var TOOL_CALL_ATTRIBUTION_CAPACITY = 256;
 var TOOL_CALL_ATTRIBUTION_TTL_MS = 5 * 6e4;
-function narrowedRecord(existing, kept, root) {
-  return {
-    ...existing,
-    summary: formatDiagnostics(kept, "blocking", void 0, {
-      editedFile: existing.filePath,
-      root
-    }).trim(),
-    diagnostics: kept,
-    sources: inlineBlockerSources(kept),
-    lines: inlineBlockerLines(kept, existing.filePath)
-  };
-}
-function recordBlockerFreshnessUnknown(filePath) {
-  recordDegradationOnce({
-    kind: "inline-blocker-freshness-unknown",
-    subject: normalizeMapKey(filePath),
-    reason: "pi-lens could not read whether the file changed since its verdict, so its recorded blocker stays (#5932)"
-  });
-}
-function bytesSince(filePath, read) {
-  if (read.sha256 === void 0 || read.size === void 0)
-    return "changed";
-  try {
-    if (fs9.statSync(filePath).size !== read.size)
-      return "changed";
-    return hashFileBytes(filePath) === read.sha256 ? "same" : "changed";
-  } catch {
-    recordBlockerFreshnessUnknown(filePath);
-    return "unknown";
-  }
-}
 var TURN_WARNINGS_CELL = "turn-warnings";
 function newTurnWarningsCell() {
   return { actionable: /* @__PURE__ */ new Map(), codeQuality: /* @__PURE__ */ new Map() };
@@ -4050,9 +4017,8 @@ var RuntimeCoordinator = class {
   _fileLastProjectSeq = /* @__PURE__ */ new Map();
   /**
    * The commit gate's memo of the last {@link updateGitGuardStatus}: the
-   * unsuppressed blocker records it counted, each with its file, so the gate
-   * can answer for one repository's tree (#4941) and the turn-end readers
-   * for all of them.
+   * write's own verdict and output line. The records it counts are read from
+   * the store at each ask (`gitGuardStatus`, #5999).
    */
   _gitGuardMemo = EMPTY_GIT_GUARD_MEMO;
   /**
@@ -4110,52 +4076,20 @@ var RuntimeCoordinator = class {
    */
   _partialApplies = /* @__PURE__ */ new WeakMap();
   _lspReadWarmState = new PathKeyedMap(normalizeMapKey);
-  _pendingInlineBlockers = new PathKeyedMap(normalizeMapKey);
   /**
-   * #5998: how many own writes of each file are running ({@link holdOwnWrite}).
-   * Until one settles, nobody can tell its bytes from an outside change.
+   * #5999: the in-session blocker store, the one place a blocker is born,
+   * retired and read. It takes this coordinator's session rule and turn.
    */
-  _ownWritesRunning = new PathKeyedMap(normalizeMapKey);
-  /**
-   * #4484 round 4: per file, what its last applied inline verdict left owed
-   * (`setAnalysisAnchor`), for a file whose record is gone or has no anchor.
-   * The positions live on the blocker record
-   * (`InlineBlockerRecord.analysisAnchor`). Round 5: this keeps each owing
-   * runner's owed line texts (`owedByContentOnly`, at most
-   * `MAX_OWED_LINE_TEXTS` hashes per runner, 16 KB), not only its id, so
-   * the next write owes it only the lines with those texts, never the whole
-   * file for a skip. Replaced by every applied verdict of the file and
-   * cleared per session.
-   */
-  _owedRunners = new PathKeyedMap(normalizeMapKey);
-  /**
-   * #4484 round 5: for a file with no blocker record, its last verdict's
-   * whole anchor (line hashes too), so the next write still remaps owed
-   * positions exactly (verify probe P23). At most `MAX_OWED_ANCHORS` files,
-   * 400 KB each; an evicted file falls back to `_owedRunners`' owed line
-   * texts, a superset. Cleared per session.
-   */
-  _owedAnchors = new PathKeyedMap(normalizeMapKey, MAX_OWED_ANCHORS);
-  /**
-   * #3507: one per-path order for BOTH verbs on `_pendingInlineBlockers`,
-   * the widget store's guard shape (`widget-state.ts` diagnosticsWriteGuard).
-   * Pipelines of two same-file edits overlap under pi's parallel tools, so
-   * an older run that settles last must neither erase nor replace the newer
-   * run's verdict (#1198 invariants 1-2). The last applied token lives here,
-   * not on the record, so it survives a clear.
-   */
-  _inlineBlockerWriteOrder = new WriteOrderingGuard();
-  /**
-   * #3218 criterion 2: inline blockers a fresh clean verdict retired this
-   * turn, keyed by resolved path so a file is named once. Bounded at
-   * `MAX_RESOLVED_BLOCKER_FILES`; the overflow is counted so the delivery can
-   * still say "… and N more" (counting retire events past the cap). The
-   * turn-end composer consumes it, so a retire is delivered exactly once; an
-   * entry no turn_end delivered stays until one does, and session reset clears
-   * it.
-   */
-  _resolvedBlockerFilesThisTurn = new PathKeyedMap(normalizeMapKey);
-  _resolvedBlockerFilesDropped = 0;
+  blockers = new BlockerLedger({
+    turnSession: (sessionId) => this.turnSession(sessionId),
+    recordSession: (sessionId) => this.recordSession(sessionId),
+    projectRoot: () => this.projectRoot || void 0,
+    turnIndex: () => this._turnIndex,
+    orderTurn: () => this._writeOrderTurn,
+    retireWidgetCitedRows: (filePath, rows) => {
+      retireWidgetCitedRows(filePath, rows);
+    }
+  });
   // #484: opt-in per-RUN summary of diagnostics/autofixes/formats,
   // accumulated across the run's turns and consumed once at the
   // agent_settled quiet window. The collector itself is always constructed
@@ -4221,12 +4155,7 @@ var RuntimeCoordinator = class {
     this._readWidenings.clear();
     this._callWrites.clear();
     this._lspReadWarmState.clear();
-    this._pendingInlineBlockers.clear();
-    this._owedRunners.clear();
-    this._owedAnchors.clear();
-    this._inlineBlockerWriteOrder.clear();
-    this._resolvedBlockerFilesThisTurn.clear();
-    this._resolvedBlockerFilesDropped = 0;
+    this.blockers.clear();
     this._turnSummary.clear();
     this.partialApplyRecords.clear();
   }
@@ -4242,57 +4171,15 @@ var RuntimeCoordinator = class {
     this._cascadeSessionStats.coldSnapshotTouches += coldSnapshotTouches;
   }
   /**
-   * Record the turn-end policy verdict on every live inline-blocker record
-   * (#3248): `true` for a file whose every blocker the policy suppressed,
-   * `false` for every other record in the map.
-   *
-   * ONE writer, rewriting the WHOLE axis each turn end, so the verdict can
-   * never outlive the pass that made it: a record demoted since, or one whose
-   * survivors came back because the file's bytes moved under a content-bound
-   * anchor, is cleared by the same call that sets its sibling. A fresh
-   * dispatch replaces the record wholesale (`recordInlineBlockers`), so a NEW
-   * blocker is never born pre-suppressed (#1198 ordering): a record born
-   * suppressed holds only carried rows the same policy suppressed (G2, PR
-   * #5909 verify).
-   *
-   * #4921: `of` names the turn session whose pass this is; it rewrites only
-   * that session's records, the ones its pass judged. Omitted: every record.
-   *
-   * @returns how many records this call CHANGED — 0 means the gate's view of
-   * the map is already what the policy just decided.
-   */
-  applyInlineBlockerPolicyVerdicts(suppressedFilePaths, of) {
-    const suppressed = new Set(suppressedFilePaths.map((filePath) => path9.resolve(filePath)));
-    let changed = 0;
-    for (const [key, entry] of this._pendingInlineBlockers.entries()) {
-      if (of && !this.ownedBy(entry, of.sessionId))
-        continue;
-      const policySuppressed = suppressed.has(path9.resolve(entry.filePath));
-      if ((entry.policySuppressed ?? false) === policySuppressed)
-        continue;
-      this._pendingInlineBlockers.set(key, { ...entry, policySuppressed });
-      changed += 1;
-    }
-    return changed;
-  }
-  /**
    * `blockerFile` is the file `hasBlockers` speaks for (the write's own); a
    * verdict with no file is a repository-less blocker, which every tree's
    * commit gate counts (#4941).
    */
   updateGitGuardStatus(hasBlockers, output, blockerFile) {
     this._gitGuardMemo = {
-      entries: this.gitGuardEntries(),
       verdict: hasBlockers ? { filePath: blockerFile } : void 0,
       firstLine: output.split("\n").map((line) => line.trim()).find((line) => line.length > 0)
     };
-  }
-  /** The live records the commit gate counts, with the text it quotes. */
-  gitGuardEntries() {
-    return this.getInlineBlockersSnapshot().filter((entry) => !entry.policySuppressed).map((entry) => ({
-      filePath: entry.filePath,
-      summary: entry.summary.trim()
-    }));
   }
   /**
    * The commit gate's status over the blockers `inScope` admits (every one
@@ -4301,9 +4188,10 @@ var RuntimeCoordinator = class {
    * repository neither refuses the commit nor names its file.
    */
   gitGuardStatus(inScope) {
-    const { entries, verdict, firstLine: firstLine2 } = this._gitGuardMemo;
+    const { verdict, firstLine: firstLine2 } = this._gitGuardMemo;
+    const entries = gateCountedRecords(this.blockers.getInlineBlockersSnapshot());
     const counted = inScope ? entries.filter((entry) => inScope(entry.filePath)) : entries;
-    const verdictCounts = verdict !== void 0 && (!inScope || verdict.filePath === void 0 || inScope(verdict.filePath));
+    const verdictCounts = verdict !== void 0 && verdict.filePath === void 0;
     if (!verdictCounts && counted.length === 0) {
       return { hasBlockers: false, summary: "" };
     }
@@ -4349,18 +4237,6 @@ var RuntimeCoordinator = class {
   get gitGuardUnansweredDispatches() {
     return [...this._gitGuardUnansweredDispatches].map(([filePath, reason]) => ({ filePath, reason }));
   }
-  /** Whether this session holds an inline-blocker entry for the file. */
-  hasInlineBlocker(filePath) {
-    return this._pendingInlineBlockers.has(filePath);
-  }
-  /**
-   * #4921: the turn session that owns the file's inline-blocker record, or
-   * undefined when the file has none.
-   */
-  inlineBlockerOwner(filePath) {
-    const entry = this._pendingInlineBlockers.get(filePath);
-    return entry ? entry.session ?? this._telemetrySessionId : void 0;
-  }
   /**
    * #4921: whether `sessionId`'s turn is this coordinator's own session, the
    * rule {@link beginTurn} applies: a turn with no session id of its own is
@@ -4372,10 +4248,6 @@ var RuntimeCoordinator = class {
   /** #4921: the `session` a record written by `sessionId`'s turn carries. */
   recordSession(sessionId) {
     return sessionId === void 0 || this.isCoordinatorSession(sessionId) ? {} : { session: sessionId };
-  }
-  /** #4921: whether a record (or its Resolved note) is `sessionId`'s turn's. */
-  ownedBy(entry, sessionId) {
-    return (entry.session ?? this._telemetrySessionId) === this.turnSession(sessionId);
   }
   /**
    * Start a turn. `sessionId` is the turn's own session (its ctx's stable id);
@@ -4889,8 +4761,8 @@ var RuntimeCoordinator = class {
         });
         return entry;
       });
-      const timeout = new Promise((resolve32) => {
-        settleTimer = setTimeout(resolve32, timerDelay(maxWaitMs));
+      const timeout = new Promise((resolve31) => {
+        settleTimer = setTimeout(resolve31, timerDelay(maxWaitMs));
         settleTimer.unref?.();
       });
       await Promise.race([
@@ -4961,906 +4833,6 @@ var RuntimeCoordinator = class {
    */
   hasCascadeRuns() {
     return this._cascadeRuns.length > 0;
-  }
-  /**
-   * Record a file's blocking verdict. Returns its freshness baseline, or
-   * undefined when a newer dispatch of the same file already recorded or
-   * cleared it (#3507). `recordedAtMs` is the pipeline's analysis read time
-   * (#3503); a caller without one stamps now.
-   */
-  recordInlineBlockers(filePath, summary, writeIndex, sources, lines, contentBaseline, diagnostics, orderTurn = this._writeOrderTurn, recordedAtMs = Date.now(), sessionId, policySuppressed) {
-    const writeOrder = writeOrderToken(orderTurn, writeIndex);
-    if (!this._inlineBlockerWriteOrder.shouldWrite(normalizeMapKey(filePath), writeOrder))
-      return void 0;
-    this._resolvedBlockerFilesThisTurn.delete(filePath);
-    this._pendingInlineBlockers.set(filePath, {
-      filePath,
-      summary,
-      writeIndex,
-      writeOrder,
-      sources,
-      lines,
-      diagnostics,
-      recordedAtMs,
-      stale: false,
-      ...policySuppressed === true && { policySuppressed: true },
-      ...contentBaseline ? {
-        recordedSize: contentBaseline.size,
-        recordedHash: contentBaseline.sha256
-      } : {},
-      ...this.recordSession(sessionId)
-    });
-    return recordedAtMs;
-  }
-  /**
-   * #3814: add a settled collect-later runner's blocking findings to the file's
-   * inline-blocker record, the one channel the commit gate's latch
-   * (`updateGitGuardStatus`) and the turn-end replay both read. A deferred
-   * runner answers after `recordInlineBlockers` has run for its edit, so it
-   * MERGES into the record instead of replacing it: the fast runners' blockers
-   * for the same bytes stay.
-   *
-   * Idempotent by finding identity, because two callers hand the same answer
-   * here: the commit gate (before turn end) and the turn-end drain (after).
-   * Ordering needs no token of its own: the caller admits only answers the
-   * path-freshness gate called current, and a later write to the file replaces
-   * or clears the whole record (`recordInlineBlockers` / `clearInlineBlockers`).
-   * A new record carries the analysed bytes' baseline, so a disposition verdict
-   * on it is confirmable by the gate (`firstExpiredSuppressionVerdict`); a
-   * merge keeps the existing baseline and its stale demotion. An existing
-   * record with no structured diagnostics is left alone: the file already
-   * blocks, and merging into text alone would drop it from the replay.
-   *
-   * @returns how many findings were new to the record (0 = a replay).
-   */
-  recordDeferredInlineBlockers(filePath, blocking, analysed, sessionId) {
-    const key = filePath;
-    const existing = this._pendingInlineBlockers.get(key);
-    if (existing && !existing.diagnostics)
-      return 0;
-    const identity = (d) => findingClassKey(d) ?? JSON.stringify([foldedFindingIdentity(d), d.line, d.column]);
-    const known = new Set((existing?.diagnostics ?? []).map(identity));
-    const added = blocking.flatMap((d) => known.has(identity(d)) ? [] : [d]);
-    if (added.length === 0)
-      return 0;
-    const diagnostics = [...existing?.diagnostics ?? [], ...added];
-    this._pendingInlineBlockers.set(key, {
-      ...existing ?? {
-        filePath,
-        recordedAtMs: analysed.recordedAtMs,
-        stale: false,
-        ...analysed.contentBaseline ? {
-          recordedSize: analysed.contentBaseline.size,
-          recordedHash: analysed.contentBaseline.sha256
-        } : {},
-        ...this.recordSession(sessionId)
-      },
-      summary: formatDiagnostics(diagnostics, "blocking", void 0, {
-        editedFile: filePath,
-        root: this.projectRoot || void 0
-      }).trim(),
-      diagnostics,
-      // The same two derivations the pipeline's writer uses: `lines` keeps only
-      // this file's own rows, `sources` pins an untagged finding as "unknown".
-      sources: [
-        .../* @__PURE__ */ new Set([
-          ...existing?.sources ?? [],
-          ...inlineBlockerSources(added)
-        ])
-      ],
-      lines: [
-        ...existing?.lines ?? [],
-        ...inlineBlockerLines(added, filePath)
-      ],
-      // The turn-end policy verdict was about the OLD set; the added findings
-      // passed the policy already and the next turn end re-derives the rest.
-      policySuppressed: false,
-      // #5532: new findings are changed content, so the count restarts.
-      fullDeliveryCount: 0,
-      capRowWritten: false
-    });
-    return added.length;
-  }
-  /**
-   * #4484 round 2: the file's recorded blocking diagnostics, which the next
-   * write's pipeline carries forward unless a conclusive observation from
-   * their own source shows them gone. Undefined when nothing is recorded or
-   * the record holds text only.
-   */
-  getInlineBlockerDiagnostics(filePath) {
-    return this._pendingInlineBlockers.get(filePath)?.diagnostics;
-  }
-  /**
-   * #4484 round 3: the anchor the next write's pipeline aligns to: the line
-   * hashes of the bytes the file's blocker record is about, and the lines
-   * still owed. Round 4: it is the record's own anchor. A file without one
-   * (no record, or a record a collect-later settle started) gets no hashes,
-   * so the pipeline cannot align. Round 5: it gets the owed line texts.
-   */
-  getAnalysisAnchor(filePath) {
-    return this._pendingInlineBlockers.get(filePath)?.analysisAnchor ?? this._owedAnchors.get(filePath) ?? this._owedRunners.get(filePath);
-  }
-  /**
-   * #4484 round 3: store the anchor of an inline verdict that just applied
-   * (`recordInlineBlockers` or `clearInlineBlockers` returned applied), so it
-   * always describes the bytes the record is about. Round 4: it goes on the
-   * record, and lives as long as the record; what is owed goes apart
-   * (`_owedRunners`, by content since round 5), so it outlives a record that
-   * a later retire drops. Round 5: a file with no record keeps its whole
-   * anchor too (`_owedAnchors`, bounded).
-   */
-  setAnalysisAnchor(filePath, anchor) {
-    const existing = this._pendingInlineBlockers.get(filePath);
-    if (existing) {
-      const key = filePath;
-      const { analysisAnchor: _dropped, ...rest } = existing;
-      this._pendingInlineBlockers.set(key, anchor ? { ...rest, analysisAnchor: anchor } : rest);
-    }
-    const owed = owedByContentOnly(anchor);
-    if (owed)
-      this._owedRunners.set(filePath, owed);
-    else
-      this._owedRunners.delete(filePath);
-    if (owed && anchor?.lineHashes && !existing)
-      this._owedAnchors.set(filePath, anchor);
-    else
-      this._owedAnchors.delete(filePath);
-  }
-  /**
-   * #4484 round 2: a settled collect-later run is the observation that can
-   * retire the blockers its runner left pending while it was in flight. Its
-   * runner's recorded blockers that the run no longer observes leave the
-   * record; blockers from other runners, and from a server the run left
-   * unconfirmed, stay. A blocker is still observed only at its own line, in
-   * range or withheld by the run's edit-range gate (#4484 round 3). The run
-   * must be about the recorded bytes: marked after
-   * they were read (`recordedAtMs`, or `rewrittenAtMs` once pi-lens's own
-   * write moved the record, #5998), with the file still holding them
-   * (`recordedHash`). An emptied record is deleted and its file is noted
-   * Resolved for turn end, as a clean write's clear does.
-   *
-   * @returns how many recorded blockers the run retired.
-   */
-  retireUnobservedRunnerBlockers(filePath, run) {
-    const key = filePath;
-    const existing = this._pendingInlineBlockers.get(key);
-    if (!existing?.diagnostics || run.sha256 === void 0 || existing.recordedHash !== run.sha256 || existing.recordedAtMs === void 0 || run.markedAtMs < (existing.rewrittenAtMs ?? existing.recordedAtMs))
-      return 0;
-    const unconfirmed = new Set(run.unconfirmedServerIds);
-    const answered = new Set(run.answeredServerIds);
-    const { kept, retired } = retainRecordedFindings(existing.diagnostics, run.observed, {
-      positionOf: (d) => d.positionStale ? ANY_POSITION : d.line,
-      keepUnobserved: (d) => d.runnerId !== run.runnerId || d.serverId !== void 0 && unconfirmed.has(d.serverId) || run.answeredServerIds !== void 0 && (d.serverId === void 0 || !answered.has(d.serverId))
-    });
-    if (retired.length === 0)
-      return 0;
-    if (kept.length === 0) {
-      this.noteResolvedBlockerFile(existing, void 0, false);
-      this._pendingInlineBlockers.delete(key);
-      return retired.length;
-    }
-    this._pendingInlineBlockers.set(key, narrowedRecord(existing, kept, this.projectRoot || void 0));
-    return retired.length;
-  }
-  /**
-   * #3218 criterion 2: remember one file whose blocker a clean verdict just
-   * retired, for the turn-end "Resolved" line. Called from the two retire
-   * seams (`clearInlineBlockers` and `retireInlineBlockerOnConfirmedClean`)
-   * with the record that was removed and the retiring write's order, so the
-   * composer never has to re-derive the count from rendered text. Bounded at
-   * `MAX_RESOLVED_BLOCKER_FILES`; the overflow is counted for the "… and N
-   * more" tail.
-   */
-  noteResolvedBlockerFile(record, retiringWriteOrder, confirmedClean) {
-    if (!this._resolvedBlockerFilesThisTurn.has(record.filePath) && this._resolvedBlockerFilesThisTurn.size >= MAX_RESOLVED_BLOCKER_FILES) {
-      this._resolvedBlockerFilesDropped += 1;
-      return;
-    }
-    this._resolvedBlockerFilesThisTurn.set(record.filePath, {
-      filePath: record.filePath,
-      blockerCount: record.diagnostics?.length ?? record.lines?.length ?? 1,
-      // A write order token carries its turn above the write index
-      // (`writeOrderToken`); the line names only the write.
-      writeIndex: confirmedClean || retiringWriteOrder === void 0 ? void 0 : retiringWriteOrder % 2 ** 32,
-      confirmedClean,
-      turnIndex: this._turnIndex,
-      ...record.session === void 0 ? {} : { session: record.session }
-    });
-  }
-  /**
-   * Clear a file's verdict after a clean dispatch. Returns false when a newer
-   * dispatch of the same file already recorded or cleared it (#3507), or when
-   * `analysis` ran without authorship over the very bytes the record is about
-   * (#4137 round 3). Such a run withholds the blocker channel (#3226), so its
-   * clean result is no evidence against an authored verdict on the same bytes;
-   * before this, an opaque recovery of bytes the agent authored cleared the
-   * record whenever the already-analysed latch was gone (a concurrent
-   * session's turn start, the session's own next turn), and turn end then
-   * reported a false "Resolved". The refusal consumes no write order and is
-   * counted as `blocker-clear-refused` per file key. A record with no
-   * `recordedHash` (#2982: the file was unreadable or over the baseline cap at
-   * record time) cannot be matched and is cleared as before.
-   *
-   * #4484: a blocker is pending until a fresh observation no longer holds it,
-   * so a run whose own observation still holds `analysis.blocking` blockers
-   * never clears the record, whatever its authorship or its delta said; it
-   * is refused and counted the same way. #5932: that observation is also a
-   * fresh read of the file that finds it blocked, so the record keeps it as
-   * `reobserved` (its read time `analysis.readAtMs` with the size and hash of
-   * the bytes it read, never an older read), and those bytes do not read as
-   * changed since the record (`retireInlineBlockersChangedOnDisk`).
-   */
-  clearInlineBlockers(filePath, writeIndex, orderTurn = this._writeOrderTurn, analysis) {
-    const existing = this._pendingInlineBlockers.get(filePath);
-    if (existing && (analysis?.blocking ?? 0) > 0) {
-      incrementDegradationCount({
-        kind: "blocker-clear-refused",
-        subject: normalizeMapKey(filePath),
-        reason: "the clearing run still observed a blocker on the file; the record stays until an observation holds none (#4484)"
-      });
-      const readAtMs = analysis?.readAtMs;
-      const newest = existing.reobserved?.atMs ?? existing.recordedAtMs ?? 0;
-      if (readAtMs !== void 0 && readAtMs > newest)
-        this._pendingInlineBlockers.set(filePath, {
-          ...existing,
-          reobserved: {
-            atMs: readAtMs,
-            size: analysis?.size,
-            sha256: analysis?.sha256
-          }
-        });
-      return false;
-    }
-    if (existing && analysis && !analysis.authored && analysis.sha256 !== void 0 && existing.recordedHash === analysis.sha256) {
-      incrementDegradationCount({
-        kind: "blocker-clear-refused",
-        subject: normalizeMapKey(filePath),
-        reason: "an analysis without authorship read the bytes an authored verdict is about; its clean result does not retire the record (#4137)"
-      });
-      return false;
-    }
-    if (!this._inlineBlockerWriteOrder.shouldWrite(normalizeMapKey(filePath), writeOrderToken(orderTurn, writeIndex)))
-      return false;
-    if (existing) {
-      this.noteResolvedBlockerFile(existing, writeOrderToken(orderTurn, writeIndex), false);
-    }
-    this._pendingInlineBlockers.delete(filePath);
-    return true;
-  }
-  /**
-   * #1631: demote a cached blocker to stale without dropping it (#1419
-   * demote-not-drop). Called by the turn-boundary freshness sweep when the
-   * file or one of its forward imports drifted on disk after the verdict.
-   * Idempotent: re-marking an already-stale entry (for ANY reason) is a
-   * no-op — a `"past-eof"` demotion already took this record out of the
-   * authoritative channel, and `sweepInlineBlockerFreshness` re-checks next
-   * turn once that heals. Returns true only when this call transitioned the
-   * entry to stale, so a caller can log the demotion exactly once.
-   */
-  markInlineBlockerStale(filePath, reason = "dependency-drift") {
-    const key = filePath;
-    const existing = this._pendingInlineBlockers.get(key);
-    if (!existing || existing.stale)
-      return false;
-    this._pendingInlineBlockers.set(key, {
-      ...existing,
-      stale: true,
-      staleReason: reason
-    });
-    return true;
-  }
-  /**
-   * #1641: re-derive the past-EOF demotion for one inline-blocker record.
-   * Unlike {@link markInlineBlockerStale} (a one-way latch for the
-   * dependency-drift gate), this RE-ARMS: called every turn end with the
-   * gate's freshly-computed verdict, it can both demote (rising edge) and
-   * heal (falling edge — a transient shrink-then-restore of the file). Never
-   * touches a record a sibling gate demoted (`staleReason !== "past-eof"`
-   * while `stale`) — composing with #1631's dependency-drift gate means each
-   * gate only heals its own demotions. Returns true only on an actual
-   * transition, so the caller logs/resyncs exactly once per edge.
-   */
-  setInlineBlockerPastEofStale(filePath, isPastEof) {
-    const key = filePath;
-    const existing = this._pendingInlineBlockers.get(key);
-    if (!existing)
-      return false;
-    if (existing.stale && existing.staleReason !== "past-eof")
-      return false;
-    const currentlyPastEof = !!existing.stale && existing.staleReason === "past-eof";
-    if (currentlyPastEof === isPastEof)
-      return false;
-    this._pendingInlineBlockers.set(key, {
-      ...existing,
-      stale: isPastEof,
-      staleReason: isPastEof ? "past-eof" : void 0
-    });
-    return true;
-  }
-  /**
-   * #2982: re-derive the self-drift demotion for one inline-blocker record.
-   *
-   * Modelled on {@link setInlineBlockerPastEofStale}, not on
-   * {@link markInlineBlockerStale}: it RE-ARMS rather than latching, so a
-   * file whose bytes drift and then come back (a checkout, a revert, an
-   * editor writing the original content) un-demotes on the next sweep
-   * instead of staying demoted for the session. That re-arm covers a file whose
-   * bytes COME BACK; it does not cover an agent rewrite that never returns to
-   * them, which is why this axis carries its own delivery cap
-   * (`SELF_DRIFT_MAX_DELIVERIES`, #4990) — a record that heals before the cap
-   * un-demotes and is never retired, so the security-provenance concern
-   * (#2982 review) still holds.
-   *
-   * Composes with the sibling gates the same way they compose with each
-   * other: it never touches a record another gate demoted, and never heals a
-   * demotion it did not make. Returns true only on an actual transition, so
-   * the caller counts exactly one edge.
-   */
-  setInlineBlockerSelfDriftStale(filePath, isSelfDrift) {
-    const key = filePath;
-    const existing = this._pendingInlineBlockers.get(key);
-    if (!existing)
-      return false;
-    if (existing.stale && existing.staleReason !== "self-drift")
-      return false;
-    const currentlySelfDrift = !!existing.stale && existing.staleReason === "self-drift";
-    if (currentlySelfDrift === isSelfDrift)
-      return false;
-    const { staleReason: _cleared, staleDeliveryCount: _clearedCount, ...rest } = existing;
-    this._pendingInlineBlockers.set(key, {
-      ...rest,
-      stale: isSelfDrift,
-      ...isSelfDrift ? { staleReason: "self-drift" } : {}
-    });
-    return true;
-  }
-  /**
-   * #1944: retire a past-EOF demotion after its ONE degraded delivery.
-   *
-   * The past-EOF gate demotes and re-arms, but nothing ever retired the
-   * record, so a blocker whose file shrank past the cited lines re-served on
-   * every turn end for the rest of the session — measured live at 80+
-   * minutes on session 01a0234c. The re-serve is unbounded, not the six
-   * turns the first evidence window suggested.
-   *
-   * It is unbounded because the record cannot resolve itself. The two
-   * clearing events (`clearInlineBlockers` on a later dispatch of the same
-   * path, `retireInlineBlockerOnConfirmedClean` on a fresh clean verdict)
-   * both need the file to be looked at again, and the agent has no reason to
-   * look: the coordinates it was handed do not exist. "Re-run to confirm" is
-   * an instruction this record makes impossible to follow.
-   *
-   * So the delivery surface retires it after serving it once, degraded. That
-   * is a DROP, which #1419's demote-not-drop rule normally forbids; the
-   * exception is narrow and stated here. The finding was already delivered
-   * this turn with its dead coordinates annotated, and what remains is a
-   * message pinned to a line the file does not have. `deadLines` is required
-   * and must be non-empty, so a record stale for any OTHER reason, or
-   * past-EOF with no identified dead line, still stands.
-   *
-   * @returns true when an entry was retired — the caller records it, so the
-   * suppression is never silent (#1432 Gap 1).
-   */
-  retireDemotedPastEofBlocker(filePath, deadLines) {
-    const key = this.pastEofRetireKey(filePath, deadLines);
-    if (key === void 0)
-      return false;
-    this._pendingInlineBlockers.delete(key);
-    return true;
-  }
-  /**
-   * #3813: the retire rule of {@link retireDemotedPastEofBlocker}, without
-   * the delete. The turn-end composer asks it at render time (to word the
-   * retirement note) and only retires once the cap has let the delivery
-   * through; the rule stays here, in one place.
-   */
-  wouldRetireDemotedPastEofBlocker(filePath, deadLines) {
-    return this.pastEofRetireKey(filePath, deadLines) !== void 0;
-  }
-  /** The store key of the record the past-EOF retire rule admits, if any. */
-  pastEofRetireKey(filePath, deadLines) {
-    if (deadLines.length === 0)
-      return void 0;
-    const key = filePath;
-    const existing = this._pendingInlineBlockers.get(key);
-    if (!existing)
-      return void 0;
-    if (!existing.stale)
-      return void 0;
-    return (existing.staleReason ?? "past-eof") === "past-eof" ? key : void 0;
-  }
-  /**
-   * #1950 fix-round F1: read the current delivery count WITHOUT committing
-   * an increment. `runtime-turn.ts` needs the count a delivery would reach
-   * BEFORE it knows whether that delivery will actually reach the agent —
-   * the turn-end signature dedupe (`turn-end-findings-last`) can suppress a
-   * turn whose rendered content is identical to the last one, and a
-   * suppressed turn must not advance the counter (the agent never saw it).
-   * The caller peeks, renders the tentative body, and only calls
-   * {@link incrementInlineBlockerStaleDelivery} once it knows the turn's
-   * content is NOT being suppressed.
-   */
-  peekInlineBlockerStaleDeliveryCount(filePath) {
-    const key = filePath;
-    return this._pendingInlineBlockers.get(key)?.staleDeliveryCount ?? 0;
-  }
-  /**
-   * #1950: commit one more turn end that re-served this record while
-   * `stale`. The caller (`runtime-turn.ts`) only calls this for a
-   * `"dependency-drift"` or `"self-drift"` demotion — a `"past-eof"`
-   * demotion retires after its own single delivery (#1944,
-   * `retireDemotedPastEofBlocker`) and never accumulates a count — and only
-   * AFTER confirming the turn's content will not be suppressed by the
-   * signature dedupe (see {@link peekInlineBlockerStaleDeliveryCount}), so
-   * this counts ACTUAL deliveries the agent saw, not turn-end loop
-   * iterations. Returns the new count, or 0 when there is no entry to count
-   * against (already retired, or never recorded).
-   */
-  incrementInlineBlockerStaleDelivery(filePath) {
-    const key = filePath;
-    const existing = this._pendingInlineBlockers.get(key);
-    if (!existing)
-      return 0;
-    const next = (existing.staleDeliveryCount ?? 0) + 1;
-    this._pendingInlineBlockers.set(key, {
-      ...existing,
-      staleDeliveryCount: next
-    });
-    return next;
-  }
-  /**
-   * #5532: how many times this live blocker's full section has reached the
-   * model. A peek: the delivery gate (`admitBlockerReplay`, surface
-   * `turn-end-replay`) decides from it whether the next delivery collapses to
-   * the one-line pointer, and the delivery that renders it commits through
-   * {@link recordBlockerDelivery} once the message is known to reach the
-   * model. The count is this record's own, so another blocker joining,
-   * leaving or being fixed never moves it.
-   */
-  peekBlockerFullDeliveryCount(filePath) {
-    return this._pendingInlineBlockers.get(filePath)?.fullDeliveryCount ?? 0;
-  }
-  /**
-   * #5532: a delivery that reached the model rendered this blocker `shown`. A
-   * full one counts toward the cap. The first collapsed one is the moment the
-   * cap retires a full delivery, so it writes the blocker's one counted
-   * `blocker-repeat-capped` row; later ones write nothing. The blocker stays in
-   * the store, `lens_diagnostics` and the commit gate either way. A record that
-   * is gone (fixed, marked, deleted) is a no-op.
-   */
-  recordBlockerDelivery(filePath, shown2, displayPath) {
-    const existing = this._pendingInlineBlockers.get(filePath);
-    if (!existing)
-      return;
-    if (shown2 === "full") {
-      this._pendingInlineBlockers.set(filePath, {
-        ...existing,
-        fullDeliveryCount: (existing.fullDeliveryCount ?? 0) + 1
-      });
-      return;
-    }
-    if (existing.capRowWritten === true)
-      return;
-    this._pendingInlineBlockers.set(filePath, {
-      ...existing,
-      capRowWritten: true
-    });
-    incrementDegradationCount({
-      kind: "blocker-repeat-capped",
-      subject: `inline-blocker-repeat:${displayPath}`,
-      reason: `delivered in full ${BLOCKER_FULL_DELIVERY_CAP} times with no fix; later deliveries get a one-line pointer, the blocker stays in lens_diagnostics and the commit gate`
-    });
-  }
-  /**
-   * #1950/#4990: retire a drift demotion once it has been delivered its axis's
-   * cap with no re-run confirming or clearing it.
-   * `"dependency-drift"` retires at `DEPENDENCY_DRIFT_MAX_DELIVERIES` and
-   * `"self-drift"` at `SELF_DRIFT_MAX_DELIVERIES` (both decided by the caller,
-   * `runtime-turn.ts`, which also owns the count). Unlike
-   * {@link retireDemotedPastEofBlocker}, the record is NOT provably
-   * unrecoverable — its coordinates are still in bounds, and a fresh dispatch
-   * of the file could still confirm or clear it. This is a bounded-noise cap,
-   * not a "this can never resolve" verdict, and the caller's ledger reason must
-   * say so (`demoted-finding-retired`'s "capped, re-run can still confirm" vs.
-   * past-EOF's "retired, unrecoverable").
-   *
-   * Only ever touches the named axis's OWN demotion: a record demoted by a
-   * sibling gate on the same file is that gate's record to retire, not this
-   * one's.
-   *
-   * @returns true when an entry was retired — the caller records it, so the
-   * suppression is never silent (#1432 Gap 1).
-   */
-  retireDemotedDriftBlocker(filePath, reason) {
-    const key = filePath;
-    const existing = this._pendingInlineBlockers.get(key);
-    if (!existing)
-      return false;
-    if (!existing.stale)
-      return false;
-    if (existing.staleReason !== reason)
-      return false;
-    this._pendingInlineBlockers.delete(key);
-    return true;
-  }
-  /**
-   * Retire a file's inline blocker because a FRESH, content-bound diagnostic
-   * verdict proved it gone (#1561).
-   *
-   * The map was invalidated by exactly two events: a later dispatch of the
-   * SAME path returning no blockers, and that path ceasing to exist (#1245).
-   * Neither covers the common case that produced #1561 — a blocker on file F
-   * whose cause lives in file G. Fixing G re-dispatches G, not F, so F's
-   * verdict was never re-taken and "Unresolved from this turn" was re-injected
-   * for the rest of the session. In the live case the agent then ran
-   * `lsp_diagnostics` on F, pi-lens answered "confirmed clean", and the
-   * blocker was STILL re-served on the next three turn ends: #571 wired that
-   * tool's confirmed result into the widget footer and stopped there.
-   *
-   * This is the seam #1198 invariant 4 left undecided, decided: an affirmative
-   * clean from the authoritative current view retires the stale verdict.
-   *
-   * Ordering (#1198 invariants 1-2). Both stores draw from the same
-   * `nextWriteIndex()` counter, ordered turn first (#3540: the counter
-   * restarts at every turn), so when both sides are stamped the retire
-   * requires the clean verdict to be strictly NEWER. A slow old clean that
-   * settles after a fresh dispatch found real blockers must not erase them.
-   * When either side is unstamped the two cannot be ordered at all; the fresh
-   * confirmed verdict wins, because it is the only one of the two backed by an
-   * actual observation of current content. Only production's single record site
-   * is stamped, so in practice the unstamped branch is legacy callers/tests.
-   *
-   * COVERAGE (#1561 F1). A blocker is retired only by a verdict that can speak
-   * for the tools that raised it. Inline blockers come from the whole dispatch,
-   * not just the language server: `dispatcher.ts` collects every
-   * `semantic === "blocking"` diagnostic across all runners, so eslint,
-   * biome-check, actionlint, elixir/gleam-check and ast-grep security rules all
-   * land in this map. A language-server check knows nothing about any of them,
-   * so the coverage test is per ROW (#4990 gap 1): the diagnostics whose source
-   * the verdict covered leave the record, the rest stay, and a record with no
-   * structured rows fails CLOSED and is never retired, because "we don't know
-   * what raised this" must not resolve to "an LSP check can clear it".
-   *
-   * Before #4990 the test was all-or-nothing on `record.sources`, so a record
-   * with `["lsp", "oxlint"]` outlived a confirmed-clean typescript verdict
-   * forever: one server cannot speak for the oxlint row, and the oxlint row was
-   * never re-dispatched either. Per-source row retirement is the same filter
-   * the record's own builder already applies (`inlineBlockerSources`), so a
-   * partly-covered record narrows to what the verdict did not speak for and
-   * keeps gating only on those rows.
-   *
-   * @returns true when the record was retired OR narrowed (at least one source
-   * row left it). The caller records either, so a drop is never silent
-   * (#1432 Gap 1).
-   */
-  retireInlineBlockerOnConfirmedClean(filePath, confirmedAtWriteOrder, coveredSources) {
-    const key = filePath;
-    const existing = this._pendingInlineBlockers.get(key);
-    if (!existing)
-      return false;
-    if (existing.writeOrder !== void 0 && confirmedAtWriteOrder !== void 0 && confirmedAtWriteOrder <= existing.writeOrder) {
-      return false;
-    }
-    if (!existing.sources || existing.sources.length === 0)
-      return false;
-    const covered = new Set(coveredSources ?? []);
-    if (existing.sources.every((source) => covered.has(source))) {
-      this.noteResolvedBlockerFile(existing, void 0, true);
-      this._pendingInlineBlockers.delete(key);
-      return true;
-    }
-    const diagnostics = existing.diagnostics;
-    if (!diagnostics || diagnostics.length === 0)
-      return false;
-    const kept = diagnostics.filter((diagnostic) => !covered.has(inlineBlockerSourceOf(diagnostic)));
-    if (kept.length === diagnostics.length)
-      return false;
-    if (kept.length === 0) {
-      this.noteResolvedBlockerFile(existing, void 0, true);
-      this._pendingInlineBlockers.delete(key);
-      return true;
-    }
-    this._pendingInlineBlockers.set(key, narrowedRecord(existing, kept, this.projectRoot || void 0));
-    return true;
-  }
-  /**
-   * #5020: retire the rows of other files' records that cite a file a fresh
-   * observation has settled. A chart-wide runner (helm-lint, helm-render) or an
-   * import-following one (mypy, phpstan) reports a blocking row against a file
-   * it did not dispatch for, so the row lands in the WRITTEN file's record
-   * (#1641). That record is re-taken only by a dispatch of the written file,
-   * which the agent has no reason to make once the cited file is fixed or gone:
-   * `clearInlineBlockers` never ran for it, and the commit gate stayed shut with
-   * nothing left to fix.
-   *
-   * The row is another file's claim, so the cited file's own state retires it
-   * (`why`), and only two states do. `"cited-file-clean"`: the cited file was
-   * dispatched and the runner that raised the row answered with no blocker of
-   * its own on it (the caller proves that; `shouldRetire` is its verdict per
-   * row). `"cited-file-missing"`: the cited file no longer exists, which the
-   * #1245 reconcile already decides for a record's OWN file. Everything else
-   * stays, rows with no structured diagnostics included (fail closed), and so
-   * does a row that cites no file (`isCrossFileBlocker` is total).
-   *
-   * A clean verdict retires only a record it is strictly newer than
-   * (`confirmedAtWriteOrder`, turn first), as `retireInlineBlockerOnConfirmedClean`
-   * orders its own: a slow old clean must not erase a newer observation.
-   *
-   * `of` limits the retire to one session's records, the partition
-   * `getInlineBlockersSnapshot` reads. Omitted, every session's record is
-   * judged.
-   *
-   * @returns one entry per record that lost rows, with the session that owns
-   * it, so the caller can bring the commit gate (the latch and the persisted
-   * record) back in line. Counted once per file in the degradation ledger.
-   */
-  retireForeignRows(why, shouldRetire, confirmedAtWriteOrder, of) {
-    const changed = [];
-    for (const existing of this.getInlineBlockersSnapshot(of)) {
-      const key = existing.filePath;
-      if (confirmedAtWriteOrder !== void 0 && existing.writeOrder !== void 0 && confirmedAtWriteOrder <= existing.writeOrder)
-        continue;
-      const diagnostics = existing.diagnostics;
-      if (!diagnostics)
-        continue;
-      const retired = [];
-      const kept = [];
-      for (const row of diagnostics) {
-        (isCrossFileBlocker(row, existing.filePath) && shouldRetire(row) ? retired : kept).push(row);
-      }
-      if (retired.length === 0)
-        continue;
-      retireWidgetCitedRows(existing.filePath, retired);
-      changed.push({
-        filePath: existing.filePath,
-        owner: existing.session ?? this._telemetrySessionId
-      });
-      incrementDegradationCount({
-        kind: "cross-file-row-retired",
-        subject: normalizeMapKey(existing.filePath),
-        reason: why === "cited-file-clean" ? "a row naming another file left the record: that file was dispatched and its runner reported nothing on it (#5020)" : "a row naming another file left the record: that file no longer exists (#5020)"
-      });
-      if (kept.length === 0) {
-        if (why === "cited-file-clean")
-          this.noteResolvedBlockerFile(existing, void 0, true);
-        this._pendingInlineBlockers.delete(key);
-      } else {
-        this._pendingInlineBlockers.set(key, narrowedRecord(existing, kept, this.projectRoot || void 0));
-      }
-    }
-    return changed;
-  }
-  /**
-   * #5020: the rows whose cited file is gone, for the two reads the commit gate
-   * depends on (the turn end and the gate's own evaluation). Only an ABSOLUTE
-   * cite is judged: a relative one is relative to whatever the runner ran in,
-   * which the record does not keep, so a row that cannot be placed stays
-   * (fail closed) rather than being resolved against a guess.
-   *
-   * Both reads persist what they retire into the caller's own cwd cache, and
-   * each caller retires only its OWN session's records (`of`, required): the
-   * acting session's own records, whose cache is the coordinator root's cache
-   * or the session cwd's, whichever wrote them. A sweep by another session at
-   * another cwd would write the wrong project's cache and leave the owner's
-   * record refusing its next commit (PR #5033 round 3, F1 and item 4).
-   * Another session's dead cite is that session's own turn end or commit gate
-   * to retire.
-   */
-  retireForeignRowsOfMissingFiles(of) {
-    return this.retireForeignRows("cited-file-missing", (row) => path9.isAbsolute(row.filePath) && !fs9.existsSync(row.filePath), void 0, of);
-  }
-  /**
-   * #5932: retire `of`'s records whose own file changed on disk after the
-   * newest read that found it blocked: the freshness kernel finds the file's
-   * mtime past that read (`reobserved.atMs`, else the verdict's
-   * `recordedAtMs`), and the bytes are none that a read found blocked. Such a
-   * record is no longer evidence of a live blocker, and the file reads as not
-   * checked, never as clean.
-   *
-   * The two stores agree on a file whose bytes changed: the widget store
-   * drops its entries for it too (`reconcileStaleWidgetFiles`). A write that
-   * put back bytes a read found blocked (the verdict's `recordedHash`, or a
-   * refused clear's `reobserved` bytes: an aborted write, a revert, a touch)
-   * is no change, and the blocker holds. The widget, which keeps no byte
-   * baseline, sheds its rows on such a touch by mtime alone.
-   *
-   * Only the file's own change retires. A re-check that is inconclusive or
-   * silent never reaches here, and a record whose file pi-lens cannot judge
-   * (a stat error other than a missing path, or no read stamp) stays a
-   * blocker with one record per file per session. A deleted file is the
-   * snapshot's own reconcile (#1245).
-   *
-   * pi-lens's own write is no outside change (#5998): it proves nothing was
-   * fixed, so each writer moves the baselines over it (`followOwnWrite`), and
-   * until that writer has ended its file's record stays (`holdOwnWrite`).
-   *
-   * The session read and the commit gate call this before they read the
-   * store, each for its own session, as `retireForeignRowsOfMissingFiles`.
-   *
-   * @returns one entry per retired record, with its owner, so the caller can
-   * bring the commit gate (the latch and the persisted record) back in line.
-   */
-  retireInlineBlockersChangedOnDisk(of) {
-    const retired = [];
-    for (const existing of this.getInlineBlockersSnapshot(of)) {
-      if (this._ownWritesRunning.has(existing.filePath))
-        continue;
-      const facts = statFindingPath(existing.filePath);
-      const readAtMs = existing.reobserved?.atMs ?? existing.recordedAtMs;
-      const freshness = readAtMs === void 0 ? "indeterminate" : freshnessFromMtime({
-        mtimeMs: facts.state === "present" ? facts.mtimeMs : void 0,
-        referenceMs: readAtMs
-      }).verdict;
-      if (freshness === "fresh")
-        continue;
-      if (freshness === "indeterminate") {
-        recordBlockerFreshnessUnknown(existing.filePath);
-        continue;
-      }
-      const verdictRead = {
-        size: existing.recordedSize,
-        sha256: existing.recordedHash
-      };
-      if (bytesSince(existing.filePath, verdictRead) !== "changed")
-        continue;
-      if (existing.reobserved && bytesSince(existing.filePath, existing.reobserved) !== "changed")
-        continue;
-      this._pendingInlineBlockers.delete(existing.filePath);
-      retired.push({
-        filePath: existing.filePath,
-        owner: existing.session ?? this._telemetrySessionId
-      });
-      recordDegradationOnce({
-        kind: "inline-blocker-file-changed",
-        subject: normalizeMapKey(existing.filePath),
-        reason: "the file changed on disk after the verdict read it, so its recorded blocker no longer holds the all-clear or the commit gate (#5932)"
-      });
-    }
-    return retired;
-  }
-  /**
-   * #5998: one of pi-lens's own writers starts on the file. The returned
-   * release runs once, when it has ended.
-   */
-  holdOwnWrite(filePath) {
-    const running = this._ownWritesRunning;
-    running.set(filePath, (running.get(filePath) ?? 0) + 1);
-    return () => {
-      const left = (running.get(filePath) ?? 1) - 1;
-      if (left > 0)
-        running.set(filePath, left);
-      else
-        running.delete(filePath);
-    };
-  }
-  /**
-   * #5998: pi-lens's own writer (a formatter, an autofix) replaced the bytes
-   * with hash `beforeSha256` by `after`. No check ran, so nothing was fixed:
-   * each baseline of the file's record that was those bytes moves to the new
-   * ones, and the record stays a blocker for the gate, the turn end and the
-   * session read. A baseline that was not those bytes does not move: somebody
-   * else had changed the file first, and their change keeps its own rule.
-   *
-   * `rewrite` places the record's rows in the new bytes and says whether the
-   * disposition policy still suppresses them all there; it runs only when the
-   * verdict's own baseline moves. Returns whether that one did, so the caller
-   * moves the anchor with it.
-   */
-  followOwnWrite(filePath, beforeSha256, after, rewrite) {
-    let existing = this._pendingInlineBlockers.get(filePath);
-    if (!existing || after.sha256 === beforeSha256)
-      return false;
-    if (existing.reobserved?.sha256 === beforeSha256) {
-      existing = {
-        ...existing,
-        reobserved: { ...existing.reobserved, ...after }
-      };
-      this._pendingInlineBlockers.set(filePath, existing);
-    }
-    if (existing.recordedHash !== beforeSha256)
-      return false;
-    const { diagnostics, policySuppressed } = rewrite({
-      diagnostics: existing.diagnostics ?? [],
-      policySuppressed: existing.policySuppressed === true
-    });
-    this._pendingInlineBlockers.set(filePath, {
-      // A record that holds text only has no row to place.
-      ...existing.diagnostics ? narrowedRecord(existing, diagnostics, this.projectRoot || void 0) : existing,
-      recordedSize: after.size,
-      recordedHash: after.sha256,
-      rewrittenAtMs: Date.now(),
-      policySuppressed
-    });
-    this._gitGuardMemo = {
-      ...this._gitGuardMemo,
-      entries: this.gitGuardEntries()
-    };
-    return true;
-  }
-  /**
-   * #3218 criterion 2: a retirement no turn_end has delivered yet. The
-   * read-only turn_end path uses it to fall through to the composer instead of
-   * returning early, so a `lens_diagnostics` confirmation reaches the agent.
-   */
-  hasResolvedBlockerFiles() {
-    return this._resolvedBlockerFilesThisTurn.size > 0;
-  }
-  /**
-   * #3218 criterion 2: hand the turn-end composer the retired files it can
-   * deliver, and remove exactly those, so a retire is delivered once. An entry
-   * `holdBack` names STAYS for the next turn_end: the composer holds back a
-   * file its own message still lists as unresolved (a retire that landed after
-   * the blockers were snapshotted), because one message must never say both,
-   * and a line that would not fit the message cap (called in list order).
-   * The "… and N more" overflow count rides with a batch that lists files and
-   * is otherwise kept, so a bare tail is never delivered.
-   *
-   * #4921: `of` names the consuming turn session; another session's note
-   * stays for that session's turn end, unseen by `holdBack`.
-   */
-  consumeResolvedBlockerFiles(holdBack, of) {
-    const files = [];
-    const held = [];
-    for (const entry of this._resolvedBlockerFilesThisTurn.values()) {
-      if (of && !this.ownedBy(entry, of.sessionId))
-        held.push(entry);
-      else
-        (holdBack(entry) ? held : files).push(entry);
-    }
-    this._resolvedBlockerFilesThisTurn.clear();
-    for (const entry of held) {
-      this._resolvedBlockerFilesThisTurn.set(entry.filePath, entry);
-    }
-    if (files.length === 0)
-      return { files, dropped: 0 };
-    const dropped = this._resolvedBlockerFilesDropped;
-    this._resolvedBlockerFilesDropped = 0;
-    return { files, dropped };
-  }
-  reconcileInlineBlockers() {
-    const survivors = [];
-    for (const [displayPath, value] of this._pendingInlineBlockers.entries()) {
-      const facts = statFindingPath(displayPath);
-      if (facts.state === "missing")
-        continue;
-      if (facts.state === "unknown")
-        recordBlockerFreshnessUnknown(displayPath);
-      survivors.push([displayPath, value]);
-    }
-    if (survivors.length !== this._pendingInlineBlockers.size) {
-      this._pendingInlineBlockers.clear();
-      for (const [displayPath, value] of survivors) {
-        this._pendingInlineBlockers.set(displayPath, value);
-      }
-      this.updateGitGuardStatus(false, "");
-    }
-  }
-  /**
-   * Stale-entry reconcile (#1245): a blocker recorded for a file that has
-   * since been deleted can never be cleared — `clearInlineBlockers` fires
-   * only on a LATER dispatch of the same path, which a deleted file never
-   * gets. Every read of the blocker map (turn_end injection, git-guard
-   * size/summary, `syncGitGuardRecord`) therefore drops entries whose file no
-   * longer exists on disk: a blocker for a deleted file is stale by
-   * definition (the agent cannot fix it), so it must not re-surface every
-   * turn or gate a commit. The map is tiny (per-turn blockers) and reads are
-   * bounded (once per turn_end / tool_result), so the probe cost is
-   * negligible.
-   *
-   * #4921: `of` names a turn session, and the snapshot holds only that
-   * session's records: what its turn end may deliver, sweep or re-judge.
-   * Omitted, every record: the commit gate's view, which answers for the
-   * tree whichever session wrote the blocker.
-   */
-  getInlineBlockersSnapshot(of) {
-    this.reconcileInlineBlockers();
-    const records2 = [...this._pendingInlineBlockers.values()];
-    return of ? records2.filter((entry) => this.ownedBy(entry, of.sessionId)) : records2;
-  }
-  consumeInlineBlockers() {
-    const entries = this.getInlineBlockersSnapshot();
-    this._pendingInlineBlockers.clear();
-    return entries;
   }
   /**
    * #3613: the partition a per-turn record of `sessionId`'s turn lives in,
@@ -6305,7 +5277,7 @@ var RuntimeCoordinator = class {
 // dist/clients/runtime-session.js
 import * as nodeFs from "node:fs";
 import * as os3 from "node:os";
-import * as path14 from "node:path";
+import * as path13 from "node:path";
 
 // dist/clients/message-end-attribution.js
 var lastStableSessionId;
@@ -6340,7 +5312,7 @@ function isPrintMode(argv = process.argv) {
 }
 
 // dist/clients/rules-scanner.js
-import * as fs10 from "node:fs";
+import * as fs9 from "node:fs";
 import * as path11 from "node:path";
 var RULE_DIRS = [
   { dir: ".claude/rules", source: ".claude/rules" },
@@ -6357,9 +5329,9 @@ function findMarkdownFiles(dir, baseDir, depth = 0, collected = { count: 0 }) {
   const results = [];
   if (depth > RULES_SCAN_MAX_DEPTH)
     return results;
-  if (!fs10.existsSync(dir))
+  if (!fs9.existsSync(dir))
     return results;
-  const entries = fs10.readdirSync(dir, { withFileTypes: true });
+  const entries = fs9.readdirSync(dir, { withFileTypes: true });
   for (const entry of entries) {
     if (collected.count >= RULES_SCAN_MAX_FILES)
       break;
@@ -6382,7 +5354,7 @@ function scanProjectRules(cwd) {
   const rules = [];
   for (const { dir, source } of RULE_DIRS) {
     const dirPath = path11.join(cwd, dir);
-    if (fs10.existsSync(dirPath)) {
+    if (fs9.existsSync(dirPath)) {
       const found = findMarkdownFiles(dirPath, path11.join(cwd, dir));
       for (const rule of found) {
         rules.push({
@@ -6396,7 +5368,7 @@ function scanProjectRules(cwd) {
   }
   for (const { file, source } of RULE_FILES) {
     const filePath = path11.join(cwd, file);
-    if (fs10.existsSync(filePath)) {
+    if (fs9.existsSync(filePath)) {
       rules.push({
         source,
         name: file,
@@ -6412,7 +5384,7 @@ function scanProjectRules(cwd) {
 }
 
 // dist/clients/smells-rollup.js
-import * as fs11 from "node:fs";
+import * as fs10 from "node:fs";
 import * as path12 from "node:path";
 var SMELLS_TAIL_BYTES_PER_FILE = 64 * 1024;
 var SMELLS_ROLLING_WINDOW_MS = 24 * 60 * 6e4;
@@ -6428,18 +5400,18 @@ var SMELL_KEYS = ["staleCtxEmitFailed", "opengrepRespawn"];
 function tailReadText(filePath, maxBytes) {
   let fd;
   try {
-    fd = fs11.openSync(filePath, "r");
+    fd = fs10.openSync(filePath, "r");
   } catch {
     return "";
   }
   try {
-    const size = fs11.fstatSync(fd).size;
+    const size = fs10.fstatSync(fd).size;
     const readBytes2 = Math.min(size, maxBytes);
     if (readBytes2 <= 0)
       return "";
     const start = size - readBytes2;
     const buf = Buffer.alloc(readBytes2);
-    fs11.readSync(fd, buf, 0, readBytes2, start);
+    fs10.readSync(fd, buf, 0, readBytes2, start);
     const text = buf.toString("utf8");
     if (start <= 0)
       return text;
@@ -6449,7 +5421,7 @@ function tailReadText(filePath, maxBytes) {
     return "";
   } finally {
     try {
-      fs11.closeSync(fd);
+      fs10.closeSync(fd);
     } catch {
     }
   }
@@ -6583,38 +5555,6 @@ function emitSituationalDeadWeight() {
   });
 }
 
-// dist/clients/deferred-test-targets.js
-import * as path13 from "node:path";
-var TEST_RUNNER_MAX_PERSISTED_TARGETS = 64;
-function deferralEntryKey(entry) {
-  return `${entry.sessionId ?? ""}\0${normalizeMapKey(path13.resolve(entry.testFile))}`;
-}
-function mergeDeferredTargets(existing, incoming) {
-  const byKey = /* @__PURE__ */ new Map();
-  for (const entry of [...existing, ...incoming]) {
-    const key = deferralEntryKey(entry);
-    const prior = byKey.get(key);
-    if (prior && (prior.attempts ?? 0) >= (entry.attempts ?? 0))
-      continue;
-    byKey.set(key, entry);
-  }
-  return [...byKey.values()];
-}
-function boundDeferredTargets(entries, max, isOwn) {
-  const foreign = [];
-  const own = [];
-  for (const entry of entries) {
-    if (isOwn(entry))
-      own.push(entry);
-    else
-      foreign.push(entry);
-  }
-  const ordered = [...foreign, ...own];
-  if (ordered.length <= max)
-    return ordered;
-  return ordered.slice(-max);
-}
-
 // dist/clients/test-runner-delivery.js
 var MAX_PENDING_DELIVERIES = 32;
 var pending = new BoundedFifoMap(MAX_PENDING_DELIVERIES);
@@ -6677,7 +5617,7 @@ function logHostReadyDelay(deps, cwd) {
   });
 }
 function resolveSnapshotRoot(cwd) {
-  const resolvedCwd = path14.resolve(cwd);
+  const resolvedCwd = path13.resolve(cwd);
   const nearest = findNearestProjectRoot(resolvedCwd);
   if (!nearest || isAtOrAboveHomeDir(realpathOrResolve(nearest), realpathOrResolve(os3.homedir()))) {
     return resolvedCwd;
@@ -6857,9 +5797,7 @@ function resolveStartupMode(projectConfig, globalConfig) {
   return "full";
 }
 function sequenceReadBudgetMs() {
-  const raw = Number(process.env.PI_LENS_SEQUENCE_READ_BUDGET_MS ?? 250);
-  const budget = Number.isFinite(raw) && raw > 0 ? raw : 250;
-  return Math.min(budget, HOOK_WALL_BUDGET_MS.session_start);
+  return positiveIntEnv("PI_LENS_SEQUENCE_READ_BUDGET_MS", 250, HOOK_WALL_BUDGET_MS.session_start);
 }
 var UNKNOWN_PROJECT_SEQ = -1;
 async function readSequenceWithBudget(args) {
@@ -6929,7 +5867,7 @@ async function igniteWarmFiles(cwd, warmFiles, runtime, sessionGeneration, dbg) 
     for (const relPath of warmFiles) {
       if (!runtime.isCurrentSession(sessionGeneration))
         return;
-      const filePath = path14.isAbsolute(relPath) ? relPath : path14.resolve(cwd, relPath);
+      const filePath = path13.isAbsolute(relPath) ? relPath : path13.resolve(cwd, relPath);
       if (!nodeFs.existsSync(filePath)) {
         dbg(`session_start lsp-warm: not found: ${relPath}`);
         errors++;
@@ -6960,8 +5898,8 @@ async function igniteDominantLanguageWarm(cwd, runtime, sessionGeneration, dbg) 
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
     const lspService = (await loadLspService()).getLSPService();
-    const { collectSourceFilesAsync } = await import("../chunk-MZKLCEV3.js");
-    const { CODE_KINDS, detectFileKind: detectFileKind2 } = await import("../chunk-IT4RAXL6.js");
+    const { collectSourceFilesAsync } = await import("../chunk-V74B2HXT.js");
+    const { CODE_KINDS, detectFileKind: detectFileKind2 } = await import("../chunk-7ANTY6L2.js");
     const files = await collectSourceFilesAsync(cwd, {
       inspectGeneratedHeaders: false
     });
@@ -6995,7 +5933,7 @@ async function igniteDominantLanguageWarm(cwd, runtime, sessionGeneration, dbg) 
         clientScope: "primary",
         maxClientWaitMs: 2e3
       });
-      dbg(`session_start lsp-warm: dominant=${kind} via ${path14.basename(sample)}`);
+      dbg(`session_start lsp-warm: dominant=${kind} via ${path13.basename(sample)}`);
       return;
     }
     dbg("session_start lsp-warm: no dominant-language LSP file found to warm");
@@ -7039,7 +5977,7 @@ function scheduleManagedToolRefresh(dbg, rulePack) {
     managedToolRefreshTimer = void 0;
     void (async () => {
       try {
-        const refresh = await import("../chunk-U6EAPUM4.js");
+        const refresh = await import("../chunk-KCQLCREB.js");
         const outcome = await refresh.runManagedToolRefresh(void 0, {
           rulePack
         });
@@ -7059,7 +5997,7 @@ function scheduleManagedToolRefresh(dbg, rulePack) {
   managedToolRefreshTimer = timer;
 }
 async function probePrettierInstall(ensureTool, dbg, analysisRoot) {
-  const pkgPath = path14.join(analysisRoot, "package.json");
+  const pkgPath = path13.join(analysisRoot, "package.json");
   try {
     const read = await readProjectJsonAsync(pkgPath);
     if (read.kind !== "ok")
@@ -7091,7 +6029,7 @@ function scanOneTodoFile(scanner, filePath, items) {
 async function collectTodoBaselineItems(scanner, analysisRoot, stillCurrent) {
   const items = [];
   try {
-    const { getSourceFilesAsync } = await import("../chunk-YGZO5Z24.js");
+    const { getSourceFilesAsync } = await import("../chunk-HXULMSJX.js");
     const files = await getSourceFilesAsync(analysisRoot, true);
     if (!stillCurrent())
       return items;
@@ -7120,7 +6058,7 @@ async function buildOrRefreshWordIndex(args) {
   const snapshot = loadProjectSnapshot(snapshotRoot);
   const snapshotLoadMs = Date.now() - snapshotLoadStartMs;
   if (snapshot?.wordIndex) {
-    const { deserializeWordIndex, refreshWordIndexIncrementally, countWordIndexPostingEntries: countWordIndexPostingEntries2, estimateWordIndexResidentBytes: estimateWordIndexResidentBytes2, notifyWordIndexPublished: notifyWordIndexPublished2 } = await import("../chunk-EMKVO73I.js");
+    const { deserializeWordIndex, refreshWordIndexIncrementally, countWordIndexPostingEntries: countWordIndexPostingEntries2, estimateWordIndexResidentBytes: estimateWordIndexResidentBytes2, notifyWordIndexPublished: notifyWordIndexPublished2 } = await import("../chunk-37LGILES.js");
     const deserializeStartMs = Date.now();
     const index = deserializeWordIndex(snapshot.wordIndex);
     const deserializeMs = Date.now() - deserializeStartMs;
@@ -7193,7 +6131,7 @@ async function buildOrRefreshWordIndex(args) {
       }
     }
   }
-  const { buildWordIndexAsync, collectWordIndexDocs, countWordIndexPostingEntries, estimateWordIndexResidentBytes, notifyWordIndexPublished } = await import("../chunk-EMKVO73I.js");
+  const { buildWordIndexAsync, collectWordIndexDocs, countWordIndexPostingEntries, estimateWordIndexResidentBytes, notifyWordIndexPublished } = await import("../chunk-37LGILES.js");
   const docs = await collectWordIndexDocs(analysisRoot, () => runtime.isCurrentSession(sessionGeneration), rebuildPreflightFiles);
   if (!runtime.isCurrentSession(sessionGeneration))
     return;
@@ -7278,7 +6216,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
     const delay = STARTUP_TASK_DEFER_MS[name] ?? 0;
     dbg(`session_start task ${name}: scheduled deferMs=${delay}`);
     runtime.markStartupScanInFlight(name, sessionGeneration);
-    const completion = new Promise((resolve32) => {
+    const completion = new Promise((resolve31) => {
       const fire = () => {
         const startedAt = Date.now();
         dbg(`session_start task ${name}: start queuedMs=${startedAt - queuedAt}`);
@@ -7290,7 +6228,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
         }).finally(() => {
           runtime.clearStartupScanInFlight(name, sessionGeneration);
           dbg(`session_start task ${name}: end`);
-          resolve32();
+          resolve31();
         });
       };
       if (delay > 0) {
@@ -7366,7 +6304,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
     if (await jscpdClient.ensureAvailable()) {
       if (!runtime.isCurrentSession(sessionGeneration))
         return;
-      const isTsProject = nodeFs.existsSync(path14.join(analysisRoot, "tsconfig.json"));
+      const isTsProject = nodeFs.existsSync(path13.join(analysisRoot, "tsconfig.json"));
       const scannerKey = isTsProject ? "jscpd-ts" : "jscpd";
       const cached = cacheManager2.readCache(scannerKey, analysisRoot);
       if (cached) {
@@ -7572,9 +6510,9 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   });
   let callGraphIdentity;
   const callGraphTask = runTask("call-graph", async () => {
-    const { FactStore: FactStore2 } = await import("../chunk-UAZAVZ4H.js");
-    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-24FNMIV3.js");
-    const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-FT7Q553M.js");
+    const { FactStore: FactStore2 } = await import("../chunk-B5D32KCL.js");
+    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-X4XIHQP5.js");
+    const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-4NKNM25X.js");
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
     const startMs = Date.now();
@@ -7615,7 +6553,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
       return;
     if (!runtime.callGraph)
       return;
-    const { buildCodebaseModel, saveCodebaseModel, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET } = await import("../chunk-LHS5H6O4.js");
+    const { buildCodebaseModel, saveCodebaseModel, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET } = await import("../chunk-BJBUV4DY.js");
     if (!callGraphIdentity)
       return;
     const model = buildCodebaseModel(runtime.callGraph, analysisRoot, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET, callGraphIdentity);
@@ -7827,8 +6765,8 @@ async function handleSessionStart(deps) {
         try {
           warmupDbg("warmup: starting background warmup");
           const scanContextStartedAt = Date.now();
-          const startupScanModule = await import("../chunk-MKMSGE76.js");
-          const languageProfileModule = await import("../chunk-M7Q66KQS.js");
+          const startupScanModule = await import("../chunk-ICSM2CYD.js");
+          const languageProfileModule = await import("../chunk-VFKVKVJW.js");
           const warmupSnapshotRoot = resolveSnapshotRoot(warmupCwd);
           const cachedSnapshot = loadProjectSnapshot(warmupSnapshotRoot);
           warmupOwnSnapshotRead = cachedSnapshot ? {
@@ -7840,7 +6778,7 @@ async function handleSessionStart(deps) {
           const cachedVerdict = cachedSnapshot?.startupScan;
           let scan;
           if (cachedVerdict && startupScanModule.isStartupScanVerdictFresh(cachedVerdict)) {
-            scan = { ...cachedVerdict, cwd: path14.resolve(warmupCwd) };
+            scan = { ...cachedVerdict, cwd: path13.resolve(warmupCwd) };
             warmupDbg(`warmup: scan-context reused from cache (canWarm=${scan.canWarmCaches}${scan.reason ? `, reason=${scan.reason}` : ""})`);
           } else {
             scan = await startupScanModule.resolveStartupScanContextAsync(warmupCwd);
@@ -8034,7 +6972,7 @@ async function handleSessionStart(deps) {
   const cwd = ctxCwd ?? process.cwd();
   const projectDataDir = getProjectDataDir(cwd);
   for (const migration of drainProjectDataDirMigrations()) {
-    const targetName = path14.basename(migration.to);
+    const targetName = path13.basename(migration.to);
     const hash = targetName.match(/([0-9a-f]{8})$/)?.[1] ?? "unknown";
     if (migration.outcome === "ephemeral") {
       recordDegradationOnce({
@@ -8053,11 +6991,11 @@ async function handleSessionStart(deps) {
   const globalDir = getGlobalPiLensDir();
   void sweepAtomicWriteStages([
     projectDataDir,
-    path14.join(projectDataDir, "cache"),
-    path14.join(projectDataDir, "sessions"),
+    path13.join(projectDataDir, "cache"),
+    path13.join(projectDataDir, "sessions"),
     globalDir,
-    path14.join(globalDir, "bin"),
-    path14.join(globalDir, "tools")
+    path13.join(globalDir, "bin"),
+    path13.join(globalDir, "tools")
   ]).catch(() => {
   });
   void sweepDeadEphemeralDataDirs({ isPidAlive: realIsPidAlive }).catch(() => {
@@ -8145,7 +7083,7 @@ async function handleSessionStart(deps) {
   if (allowBootstrapTasks && !getFlag("no-lsp")) {
     const cleaned = cleanStaleTsBuildInfo(ctxCwd ?? process.cwd());
     if (cleaned.length > 0) {
-      notify(`\u{1F9F9} Deleted stale TypeScript build cache (${cleaned.map((f) => path14.basename(f)).join(", ")}) \u2014 phantom errors suppressed.`, "warning");
+      notify(`\u{1F9F9} Deleted stale TypeScript build cache (${cleaned.map((f) => path13.basename(f)).join(", ")}) \u2014 phantom errors suppressed.`, "warning");
       dbg(`session_start: cleaned stale tsbuildinfo: ${cleaned.join(", ")}`);
     }
   }
@@ -8162,7 +7100,7 @@ async function handleSessionStart(deps) {
   const startupScanSource = cachedStartupScan ? "snapshot" : "computed";
   let startupScan;
   if (cachedStartupScan) {
-    startupScan = { ...cachedStartupScan, cwd: path14.resolve(cwd) };
+    startupScan = { ...cachedStartupScan, cwd: path13.resolve(cwd) };
   } else {
     const scanContextStartedAt = Date.now();
     startupScan = resolveStartupScanContext(cwd);
@@ -8375,18 +7313,18 @@ function emitSmellsSessionStartLine(dbg, sessionStartMs) {
 }
 
 // dist/clients/runtime-turn.js
-import * as fs17 from "node:fs";
-import * as path25 from "node:path";
+import * as fs16 from "node:fs";
+import * as path24 from "node:path";
 
 // dist/clients/actionable-warnings.js
-import * as fs12 from "node:fs";
-import * as path16 from "node:path";
+import * as fs11 from "node:fs";
+import * as path15 from "node:path";
 
 // dist/clients/actionable-warnings-logger.js
-import * as path15 from "node:path";
+import * as path14 from "node:path";
 var AW_LOG_DIR = getGlobalPiLensLogDir();
-var AW_LOG_FILE = path15.join(AW_LOG_DIR, "actionable-warnings.log");
-var AW_LOG_BACKUP_FILE = path15.join(AW_LOG_DIR, "actionable-warnings.log.1");
+var AW_LOG_FILE = path14.join(AW_LOG_DIR, "actionable-warnings.log");
+var AW_LOG_BACKUP_FILE = path14.join(AW_LOG_DIR, "actionable-warnings.log.1");
 var MAX_LOG_BYTES2 = Math.max(128 * 1024, getLogLimit("actionableWarningsMaxBytes"));
 var writer2 = createNdjsonLogger({
   filePath: AW_LOG_FILE,
@@ -8421,7 +7359,7 @@ function createActionableWarningId(args) {
   });
 }
 function legacyActionableWarningId(args) {
-  const rel = toPosix(path16.relative(args.cwd, args.filePath));
+  const rel = toPosix(path15.relative(args.cwd, args.filePath));
   const legacyRelativeFile = rel && !rel.startsWith("..") ? rel : normalizeMapKey(args.filePath);
   const parts = [
     legacyRelativeFile,
@@ -8460,11 +7398,11 @@ function serializeAction(action) {
 }
 var SUPPRESSION_STATE_SHAPE = jsonObjectStore(["warnings"]);
 function readSuppressionState(cwd) {
-  return readDurableStore(path16.join(getProjectDataDir(cwd), "cache", "actionable-warning-state.json"), SUPPRESSION_STATE_SHAPE);
+  return readDurableStore(path15.join(getProjectDataDir(cwd), "cache", "actionable-warning-state.json"), SUPPRESSION_STATE_SHAPE);
 }
 function updateWarningState(cwd, warnings) {
-  const statePath = path16.join(getProjectDataDir(cwd), "cache", "actionable-warning-state.json");
-  fs12.mkdirSync(path16.dirname(statePath), { recursive: true });
+  const statePath = path15.join(getProjectDataDir(cwd), "cache", "actionable-warning-state.json");
+  fs11.mkdirSync(path15.dirname(statePath), { recursive: true });
   const hook = beforeWarningStateLockForTests;
   beforeWarningStateLockForTests = null;
   hook?.();
@@ -8609,7 +7547,7 @@ function boundedNumber(value, fallback) {
   return value !== void 0 && Number.isFinite(value) && value > 0 ? value : fallback;
 }
 async function buildActionableWarningsReport(args) {
-  const cwd = path16.resolve(args.cwd);
+  const cwd = path15.resolve(args.cwd);
   const records2 = [...args.dispatchWarnings];
   const lspService = getLSPService();
   const excludeServerIds = args.getFlag ? configDisabledAuxiliaryLspServerIds(args.getFlag) : void 0;
@@ -8632,7 +7570,7 @@ async function buildActionableWarningsReport(args) {
     const eligible = [];
     let outsideRoot = 0;
     for (const file of args.files) {
-      const filePath = path16.resolve(cwd, file);
+      const filePath = path15.resolve(cwd, file);
       if (normalizeMapKey(filePath) === normalizeMapKey(cwd) || !isUnderDir(filePath, cwd)) {
         outsideRoot++;
         logActionableWarningsEvent({
@@ -8668,7 +7606,7 @@ async function buildActionableWarningsReport(args) {
     const primed = [];
     const cold = [];
     for (const filePath of capped) {
-      const content = fs12.existsSync(filePath) ? fs12.readFileSync(filePath, "utf-8") : void 0;
+      const content = fs11.existsSync(filePath) ? fs11.readFileSync(filePath, "utf-8") : void 0;
       const contentHash = content !== void 0 ? hashContentBytes(Buffer.from(content, "utf8")) : void 0;
       const cached = contentHash !== void 0 ? lspService.getLastKnownDiagnostics(filePath, contentHash) : void 0;
       (cached !== void 0 ? primed : cold).push({
@@ -8744,7 +7682,7 @@ async function buildActionableWarningsReport(args) {
           }
         };
         const deferredWork = (async () => {
-          await new Promise((resolve32) => setTimeout(resolve32, 0));
+          await new Promise((resolve31) => setTimeout(resolve31, 0));
           const deferredRecords = [...carried];
           const deferredDeadline = Date.now() + ACTIONABLE_WARNINGS_DEFERRED_BUDGET_MS;
           deferredDeps.deadlineAt = deferredDeadline;
@@ -9132,7 +8070,7 @@ function publishActionableWarningsReport(cacheManager2, cwd, report, opts = {}) 
     const reason = `${merged.droppedFiles.length} carried-forward entries: findings are LOST on this channel; ${cause} (files: ${merged.droppedFiles.slice(0, 3).join(", ")}${merged.droppedFiles.length > 3 ? ", ..." : ""})`;
     incrementDegradationCount({
       kind: "actionable-warnings-inband-superseded",
-      subject: `${path16.resolve(cwd)}:inband-carry-superseded`,
+      subject: `${path15.resolve(cwd)}:inband-carry-superseded`,
       reason
     });
     opts.dbg?.(`actionable_warnings: in-band publish dropped ${merged.droppedFiles.length} superseded carried-forward file entry/entries (${merged.droppedFiles.slice(0, 3).join(", ")}${merged.droppedFiles.length > 3 ? ", ..." : ""})`);
@@ -9184,7 +8122,7 @@ function writeDeferredActionableWarningsReport(args) {
   if (droppedFiles.length > 0) {
     incrementDegradationCount({
       kind: "actionable-warnings-deferred-superseded",
-      subject: `${path16.resolve(args.cwd)}:deferred-file-superseded`,
+      subject: `${path15.resolve(args.cwd)}:deferred-file-superseded`,
       reason: `${droppedFiles.length} changed file(s): warnings are LOST; unchanged files were merged into the persisted report (files: ${droppedFiles.slice(0, 3).join(", ")}${droppedFiles.length > 3 ? ", ..." : ""})`
     });
     args.dbg?.(`turn_end: deferred actionable-warnings dropped ${droppedFiles.length} superseded file entry/entries`);
@@ -9193,7 +8131,7 @@ function writeDeferredActionableWarningsReport(args) {
   return { mergedFiles, droppedFiles: droppedFiles.length };
 }
 function getActionableWarningsHistoryPath(cwd) {
-  return path16.join(getProjectDataDir(cwd), "actionable-warnings.jsonl");
+  return path15.join(getProjectDataDir(cwd), "actionable-warnings.jsonl");
 }
 function appendActionableWarningsHistory(cwd, report) {
   const entries = [];
@@ -9232,8 +8170,8 @@ function appendActionableWarningsHistory(cwd, report) {
     return;
   const historyPath = getActionableWarningsHistoryPath(cwd);
   try {
-    fs12.mkdirSync(path16.dirname(historyPath), { recursive: true });
-    fs12.appendFileSync(historyPath, `${entries.map((entry) => JSON.stringify(entry)).join("\n")}
+    fs11.mkdirSync(path15.dirname(historyPath), { recursive: true });
+    fs11.appendFileSync(historyPath, `${entries.map((entry) => JSON.stringify(entry)).join("\n")}
 `, "utf8");
   } catch {
   }
@@ -9270,8 +8208,8 @@ ${fileList}${more}` : void 0,
 }
 
 // dist/clients/code-quality-warnings.js
-import * as fs13 from "node:fs";
-import * as path17 from "node:path";
+import * as fs12 from "node:fs";
+import * as path16 from "node:path";
 var TIER_BUDGET_ORDER = [
   "warning",
   "info",
@@ -9285,7 +8223,7 @@ function lineInModifiedRanges2(line, ranges) {
   return ranges.some((range) => line >= range.start - 2 && line <= range.end + 2);
 }
 function buildCodeQualityWarningsReport(args) {
-  const cwd = path17.resolve(args.cwd);
+  const cwd = path16.resolve(args.cwd);
   const maxWarnings = Math.max(1, args.maxWarnings ?? 50);
   const byId = /* @__PURE__ */ new Map();
   for (const warning of args.warnings) {
@@ -9349,7 +8287,7 @@ function writeCodeQualityWarningsReport(cacheManager2, cwd, report) {
   cacheManager2.writeCache("code-quality-warnings", report, cwd);
 }
 function getCodeQualityWarningsHistoryPath(cwd) {
-  return path17.join(getProjectDataDir(cwd), "code-quality-warnings.jsonl");
+  return path16.join(getProjectDataDir(cwd), "code-quality-warnings.jsonl");
 }
 function appendCodeQualityWarningsHistory(cwd, report) {
   const warnings = report.files.flatMap((file) => file.warnings.map((warning) => ({
@@ -9374,8 +8312,8 @@ function appendCodeQualityWarningsHistory(cwd, report) {
     return;
   const historyPath = getCodeQualityWarningsHistoryPath(cwd);
   try {
-    fs13.mkdirSync(path17.dirname(historyPath), { recursive: true });
-    fs13.appendFileSync(historyPath, `${warnings.map((entry) => JSON.stringify(entry)).join("\n")}
+    fs12.mkdirSync(path16.dirname(historyPath), { recursive: true });
+    fs12.appendFileSync(historyPath, `${warnings.map((entry) => JSON.stringify(entry)).join("\n")}
 `, "utf8");
   } catch {
   }
@@ -9407,10 +8345,10 @@ function formatCodeQualityWarningsAdvisory(report, cwd, host = "pi") {
 
 // dist/clients/git-guard.js
 import * as nodeFs2 from "node:fs";
-import * as path18 from "node:path";
+import * as path17 from "node:path";
 
 // dist/clients/deferred-runner-blockers.js
-import * as fs14 from "node:fs";
+import * as fs13 from "node:fs";
 function judgeDeferredRunnerFindings(pending2, cwd, options = {}) {
   const findings = (pending2.result?.diagnostics ?? []).flatMap((d) => d.runnerFault === true ? [] : [d]);
   const editedFileFreshness = probeEditedFileFreshness(pending2, cwd);
@@ -9480,10 +8418,10 @@ function probeEditedFileFreshness(pending2, cwd) {
   return "missing";
 }
 function recordDeferredRunnerBlockers(runtime, pending2, survivors, bytes) {
-  const blocking = stampLineHashes(withoutLaneCopies(pending2, runtime.getInlineBlockerDiagnostics(pending2.filePath) ?? [], survivors).flatMap((d) => d.semantic === "blocking" ? [{ ...d, runnerId: d.runnerId ?? pending2.runnerId }] : []), bytes?.toString("utf-8"), (d) => !d.filePath || pathsEqual(d.filePath, pending2.filePath));
+  const blocking = stampLineHashes(withoutLaneCopies(pending2, runtime.blockers.getInlineBlockerDiagnostics(pending2.filePath) ?? [], survivors).flatMap((d) => d.semantic === "blocking" ? [{ ...d, runnerId: d.runnerId ?? pending2.runnerId }] : []), bytes?.toString("utf-8"), (d) => !d.filePath || pathsEqual(d.filePath, pending2.filePath));
   if (blocking.length === 0)
     return 0;
-  const recorded = runtime.recordDeferredInlineBlockers(
+  const recorded = runtime.blockers.recordDeferredInlineBlockers(
     pending2.filePath,
     blocking,
     {
@@ -9498,8 +8436,6 @@ function recordDeferredRunnerBlockers(runtime, pending2, survivors, bytes) {
     // #4943: the producing write's session, stamped by the dispatch.
     pending2.sessionId
   );
-  if (recorded > 0)
-    runtime.updateGitGuardStatus(false, "");
   return recorded;
 }
 function settledRunnerObservation(pending2, verdict, recordedRows) {
@@ -9555,11 +8491,11 @@ function settledRunnerObservation(pending2, verdict, recordedRows) {
   };
 }
 function retireSettledRunnerBlockers(runtime, pending2, verdict, observation) {
-  const obs = observation ?? settledRunnerObservation(pending2, verdict, runtime.getInlineBlockerDiagnostics(pending2.filePath) ?? []);
+  const obs = observation ?? settledRunnerObservation(pending2, verdict, runtime.blockers.getInlineBlockerDiagnostics(pending2.filePath) ?? []);
   if (!obs.mayRetire)
     return 0;
   const bytes = readBytes(pending2.filePath);
-  const retired = runtime.retireUnobservedRunnerBlockers(pending2.filePath, {
+  const retired = runtime.blockers.retireUnobservedRunnerBlockers(pending2.filePath, {
     runnerId: pending2.runnerId,
     observed: obs.observed,
     markedAtMs: pending2.markedAtMs,
@@ -9571,8 +8507,6 @@ function retireSettledRunnerBlockers(runtime, pending2, verdict, observation) {
       unconfirmedServerIds: obs.unconfirmedServerIds
     }
   });
-  if (retired > 0)
-    runtime.updateGitGuardStatus(false, "");
   return retired;
 }
 function withoutLaneCopies(pending2, recordedRows, findings) {
@@ -9582,9 +8516,136 @@ function withoutLaneCopies(pending2, recordedRows, findings) {
   const standsFor = laneCopyStandsFor(recordedRows.flatMap((d) => d.runnerId === lane.runnerId && (lane.serverId === void 0 || d.serverId === lane.serverId) ? [d] : []));
   return findings.flatMap((d) => standsFor(d) ? [] : [d]);
 }
+function recordLatePrimaryBlockers(runtime, filePath, serverId, survivors, markedAtMs, bytes, sessionId) {
+  const blocking = stampLineHashes(survivors.flatMap((d) => d.semantic === "blocking" ? [
+    {
+      ...d,
+      runnerId: d.runnerId ?? serverId,
+      serverId: d.serverId ?? serverId
+    }
+  ] : []), bytes?.toString("utf-8"), (d) => !d.filePath || pathsEqual(d.filePath, filePath));
+  if (blocking.length === 0)
+    return 0;
+  const recorded = runtime.blockers.recordDeferredInlineBlockers(filePath, blocking, {
+    recordedAtMs: markedAtMs,
+    ...bytes ? {
+      contentBaseline: {
+        size: bytes.byteLength,
+        sha256: hashContentBytes(bytes)
+      }
+    } : {}
+  }, sessionId);
+  return recorded;
+}
+function latePrimaryAnswerUnsettled(pair, entry, nowMs = Date.now()) {
+  if (entry.publishPending === true)
+    return true;
+  if (entry.diags.length > 0)
+    return false;
+  if (entry.progressActive === true)
+    return true;
+  const grace = getStrategy(pair.serverId).progressBeginGraceMs;
+  if (grace !== void 0 && nowMs - pair.markedAtMs < grace)
+    return true;
+  return !isAuxBacklogPublished(pair);
+}
+function reconcileLatePrimaryAnswer(runtime, filePath, serverId, kept, markedAtMs, bytes, sessionId) {
+  const recorded = recordLatePrimaryBlockers(runtime, filePath, serverId, kept, markedAtMs, bytes, sessionId);
+  const retired = runtime.blockers.retireUnobservedRunnerBlockers(filePath, {
+    runnerId: serverId,
+    observed: kept.flatMap((d) => d.semantic === "blocking" ? [
+      {
+        ...d,
+        runnerId: d.runnerId ?? serverId,
+        serverId: d.serverId ?? serverId
+      }
+    ] : []),
+    markedAtMs,
+    sha256: bytes ? hashContentBytes(bytes) : void 0
+  });
+  return { recorded, retired };
+}
+async function absorbLatePrimaryBlockers(runtime, cwd, sessionId) {
+  const pairs = peekLatePrimaryPairsToSettle();
+  if (pairs.length === 0)
+    return { recorded: 0, retired: 0, retiredFiles: [] };
+  const service = peekOwnedLspService();
+  if (!service)
+    return { recorded: 0, retired: 0, retiredFiles: [] };
+  const sessionGeneration = runtime.sessionGeneration;
+  let recorded = 0;
+  let retired = 0;
+  const retiredFiles = [];
+  const noteRetired = (filePath, count) => {
+    if (count <= 0)
+      return;
+    retired += count;
+    if (!retiredFiles.includes(filePath))
+      retiredFiles.push(filePath);
+  };
+  const byFile = /* @__PURE__ */ new Map();
+  for (const pair of pairs) {
+    const list = byFile.get(pair.filePath);
+    if (list)
+      list.push(pair);
+    else
+      byFile.set(pair.filePath, [pair]);
+  }
+  for (const [filePath, filePairs] of byFile) {
+    let cached;
+    try {
+      cached = await service.readCachedDiagnosticsForServers(filePath, new Set(filePairs.map((p) => p.serverId)));
+    } catch (failure) {
+      recordDegradationOnce({
+        kind: "late-primary-probe-failed",
+        subject: `absorb:${toRunnerDisplayPath(cwd, filePath)}`,
+        reason: `the commit-gate absorb could not read the primary's cached diagnostics: ${failure instanceof Error ? failure.message : String(failure)}`
+      });
+      continue;
+    }
+    if (!runtime.isCurrentSession(sessionGeneration))
+      break;
+    for (const pair of filePairs) {
+      const entry = cached.get(pair.serverId);
+      if (!entry || !hasNewerLatePublication(pair, entry.publishedAt))
+        continue;
+      if (latePrimaryAnswerUnsettled(pair, entry))
+        continue;
+      const bytes = readBytes(filePath);
+      let kept = [];
+      if (entry.diags.length > 0) {
+        const converted = convertLspDiagnostics(entry.diags, filePath);
+        const { "late-primary-findings": gate3 } = gateFindingsByPathFreshness({
+          cwd,
+          quiet: true,
+          sources: {
+            "late-primary-findings": {
+              findings: converted,
+              scannedAt: pair.markedAtMs,
+              citedPath: (finding) => finding.filePath
+            }
+          }
+        });
+        if (gate3.live.length === 0)
+          continue;
+        kept = applyPushedFindingPolicy(gate3.live, {
+          cwd,
+          filePath,
+          content: bytes?.toString("utf-8")
+        }).kept;
+      }
+      const outcome = reconcileLatePrimaryAnswer(runtime, filePath, pair.serverId, kept, pair.markedAtMs, bytes, pair.sessionId ?? sessionId);
+      recorded += outcome.recorded;
+      noteRetired(filePath, outcome.retired);
+      if (entry.diags.length === 0)
+        clearPendingAuxiliaryPairIfSame(pair);
+    }
+  }
+  return { recorded, retired, retiredFiles };
+}
 function readBytes(filePath) {
   try {
-    return fs14.readFileSync(filePath);
+    return fs13.readFileSync(filePath);
   } catch {
     return void 0;
   }
@@ -9592,7 +8653,7 @@ function readBytes(filePath) {
 
 // dist/clients/git-guard.js
 function resolveGuardPath(filePath, cwd) {
-  return path18.resolve(cwd, filePath);
+  return path17.resolve(cwd, filePath);
 }
 function guardPathKey(filePath, cwd) {
   return advisoryPathKey(filePath, cwd);
@@ -10036,29 +9097,22 @@ function holdsNoReadableRecord(detail) {
   return detail.dataFault === "unparseable";
 }
 function retireInlineBlockerAndResyncGuard(args) {
-  const owner = args.runtime.inlineBlockerOwner(args.filePath);
-  const retired = args.runtime.retireInlineBlockerOnConfirmedClean(args.filePath, args.writeIndex, args.coveredSources);
+  const owner = args.runtime.blockers.inlineBlockerOwner(args.filePath);
+  const retired = args.runtime.blockers.retireInlineBlockerOnConfirmedClean(args.filePath, args.writeIndex, args.coveredSources);
   if (!retired)
     return false;
   resyncGitGuardAfterRetire({ ...args, owner });
   return true;
 }
 function resyncGitGuardAfterRetire(args) {
-  args.runtime.updateGitGuardStatus(false, "");
   if (args.lensGuardEnabled) {
     syncGitGuardRecord(args.runtime, args.cacheManager, args.cwd, args.filePath, args.analysisRootMode, void 0, args.owner, args.inCheckout);
   }
 }
-function resyncGitGuardAfterInlinePolicy(args) {
-  const changed = args.runtime.applyInlineBlockerPolicyVerdicts(args.suppressedFilePaths, { sessionId: args.sessionId });
-  if (args.suppressedFilePaths.length === 0 && changed === 0)
-    return;
-  args.runtime.updateGitGuardStatus(false, "");
-}
 function syncGitGuardRecord(runtime, cacheManager2, cwd, editedFilePath, analysisRootMode = "session", editedCleanVerdict = false, sessionId, inCheckout) {
   if (!canWriteAnalysisRoot(analysisRootMode))
     return;
-  const entries = (runtime.getInlineBlockersSnapshot?.({ sessionId }) ?? []).filter((entry) => !entry.policySuppressed && (!inCheckout || inCheckout(entry.filePath)));
+  const entries = (runtime.blockers?.getInlineBlockersSnapshot({ sessionId }) ?? []).filter((entry) => !entry.policySuppressed && (!inCheckout || inCheckout(entry.filePath)));
   const stored = storedRecord(cacheManager2, cwd)?.fields;
   if (entries.length === 0 && claimsNoBlocker(stored)) {
     settleGuardRecord(runtime, cacheManager2, cwd, stored);
@@ -10252,7 +9306,7 @@ function clearGitGuardTestFailure(cacheManager2, cwd, runtime, passedFiles = [])
 }
 
 // dist/clients/secret-findings.js
-import { isAbsolute as isAbsolute3 } from "node:path";
+import { isAbsolute as isAbsolute2 } from "node:path";
 var SECRET_RULE_PATTERN = /hardcoded|secret|password|credential/i;
 function isSecretWarning(warning) {
   const id = `${warning.rule ?? ""} ${warning.code ?? ""}`;
@@ -10260,7 +9314,7 @@ function isSecretWarning(warning) {
 }
 function secretLocationKey(file, line, cwd) {
   const spelled = normalizeHostToolPath(file);
-  const identity = isAbsolute3(spelled) ? spelled : `${cwd}/${spelled}`;
+  const identity = isAbsolute2(spelled) ? spelled : `${cwd}/${spelled}`;
   return `${normalizeMapKey(identity)}:${line}`;
 }
 function fromGitleaks(findings) {
@@ -10325,10 +9379,10 @@ function dedupeSecretFindings(findings, cwd) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/govulncheck.js
-import * as path19 from "node:path";
+import * as path18 from "node:path";
 function govulncheckFindingToProjectDiagnostic(cwd, finding) {
   const frame = finding.trace?.find((f) => f.filename);
-  const filePath = frame?.filename ? path19.isAbsolute(frame.filename) ? frame.filename : path19.resolve(cwd, frame.filename) : cwd;
+  const filePath = frame?.filename ? path18.isAbsolute(frame.filename) ? frame.filename : path18.resolve(cwd, frame.filename) : cwd;
   const fix = finding.fixedVersion ? ` (fixed in ${finding.fixedVersion})` : "";
   return {
     filePath,
@@ -10412,12 +9466,12 @@ var govulncheckLane = {
 };
 
 // dist/clients/project-diagnostics/runner-adapters/gitleaks.js
-import * as path20 from "node:path";
+import * as path19 from "node:path";
 function gitleaksFindingToProjectDiagnostic(cwd, finding) {
   const statusSuffix = finding.pathStatus ? ` [git: ${finding.pathStatus}]` : "";
   const isBlocking2 = finding.pathStatus !== "scratch" && finding.pathStatus !== "ignored" && finding.pathStatus !== "nested-repository";
   return {
-    filePath: path20.isAbsolute(finding.file) ? finding.file : path20.resolve(cwd, finding.file),
+    filePath: path19.isAbsolute(finding.file) ? finding.file : path19.resolve(cwd, finding.file),
     line: finding.startLine,
     severity: isBlocking2 ? "error" : "info",
     semantic: isBlocking2 ? "blocking" : "none",
@@ -10435,9 +9489,9 @@ function gitleaksResultToProjectDiagnostics(cwd, result) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/trivy.js
-import * as path21 from "node:path";
+import * as path20 from "node:path";
 function trivyFindingToProjectDiagnostic(cwd, finding) {
-  const filePath = finding.target ? path21.isAbsolute(finding.target) ? finding.target : path21.resolve(cwd, finding.target) : cwd;
+  const filePath = finding.target ? path20.isAbsolute(finding.target) ? finding.target : path20.resolve(cwd, finding.target) : cwd;
   const version = finding.installedVersion ? `@${finding.installedVersion}` : "";
   const fix = finding.fixedVersion ? ` (fixed in ${finding.fixedVersion})` : "";
   return {
@@ -10454,7 +9508,7 @@ function trivyFindingToProjectDiagnostic(cwd, finding) {
 }
 function trivySecretFindingToProjectDiagnostic(cwd, finding) {
   return {
-    filePath: path21.isAbsolute(finding.file) ? finding.file : path21.resolve(cwd, finding.file),
+    filePath: path20.isAbsolute(finding.file) ? finding.file : path20.resolve(cwd, finding.file),
     line: finding.line,
     severity: "error",
     semantic: "blocking",
@@ -10674,7 +9728,7 @@ function stillReportedParked(parked, current, keyOf, offeredKeys) {
 }
 
 // dist/clients/knip-scan-roots.js
-import { resolve as resolve14 } from "node:path";
+import { resolve as resolve13 } from "node:path";
 var MAX_KNIP_ROOTS_PER_TURN = 3;
 function resolveKnipScanRoots(sessionCwd, modifiedFiles) {
   const session = resolveGitCheckout(sessionCwd);
@@ -10684,7 +9738,7 @@ function resolveKnipScanRoots(sessionCwd, modifiedFiles) {
   let sessionOwnsEdit = false;
   const linked = [];
   for (const file of modifiedFiles) {
-    const owner = resolveLinkedWorktreeOwner(session, resolve14(sessionCwd, file));
+    const owner = resolveLinkedWorktreeOwner(session, resolve13(sessionCwd, file));
     if (owner === null) {
       sessionOwnsEdit = true;
     } else if (!linked.some((known) => pathsEqual(known.root, owner.root))) {
@@ -10700,7 +9754,7 @@ function resolveKnipScanRoots(sessionCwd, modifiedFiles) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/dead-code.js
-import * as path22 from "node:path";
+import * as path21 from "node:path";
 function deadCodeRunnerId(language) {
   return `dead-code-${language}`;
 }
@@ -10716,7 +9770,7 @@ function deadCodeMessage(issue) {
 function deadCodeIssueToProjectDiagnostic(cwd, issue, language) {
   const blocking = issue.category === "unlisted";
   return {
-    filePath: issue.file ? path22.isAbsolute(issue.file) ? issue.file : path22.resolve(cwd, issue.file) : cwd,
+    filePath: issue.file ? path21.isAbsolute(issue.file) ? issue.file : path21.resolve(cwd, issue.file) : cwd,
     line: issue.line,
     severity: blocking ? "error" : "warning",
     semantic: blocking ? "blocking" : "warning",
@@ -10740,11 +9794,11 @@ function deadCodeResultToProjectDiagnostics(cwd, result) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/knip.js
-import * as path23 from "node:path";
+import * as path22 from "node:path";
 function knipIssueFile(cwd, issue) {
   if (!issue.file)
     return cwd;
-  return path23.isAbsolute(issue.file) ? issue.file : path23.resolve(cwd, issue.file);
+  return path22.isAbsolute(issue.file) ? issue.file : path22.resolve(cwd, issue.file);
 }
 function knipIssueMessage(issue) {
   if (issue.type === "unlisted") {
@@ -10860,7 +9914,7 @@ function sweepInlineBlockerPastEof(runtime, cwd, options) {
   const resync = options?.resync ?? resyncDocumentOnPastEof;
   let entries;
   try {
-    entries = runtime.getInlineBlockersSnapshot({
+    entries = runtime.blockers.getInlineBlockersSnapshot({
       sessionId: options?.sessionId
     });
   } catch {
@@ -10891,7 +9945,7 @@ function sweepInlineBlockerPastEof(runtime, cwd, options) {
       if (isPastEof) {
         counts.deadLinesByPath.set(entry.filePath, diagnostics.filter((d) => d.stale).map((d) => d.line).filter((line) => typeof line === "number"));
       }
-      const transitioned = runtime.setInlineBlockerPastEofStale(entry.filePath, isPastEof);
+      const transitioned = runtime.blockers.setInlineBlockerPastEofStale(entry.filePath, isPastEof);
       if (!transitioned)
         continue;
       if (isPastEof)
@@ -10903,7 +9957,7 @@ function sweepInlineBlockerPastEof(runtime, cwd, options) {
 }
 
 // dist/clients/persistent-reverify.js
-import * as fs15 from "node:fs";
+import * as fs14 from "node:fs";
 var MAX_REVERIFY_FILES = 4;
 var REVERIFY_BUDGET_MS = 3e3;
 var TOUCH_SOURCE = "persistent_reverify";
@@ -10921,7 +9975,7 @@ function selectPersistentReverifyFiles(report, nowMs = Date.now()) {
       continue;
     let mtimeMs;
     try {
-      mtimeMs = fs15.statSync(entry.filePath).mtimeMs;
+      mtimeMs = fs14.statSync(entry.filePath).mtimeMs;
     } catch {
       continue;
     }
@@ -10963,7 +10017,7 @@ async function runPersistentReverify(args) {
     processed += 1;
     let content;
     try {
-      content = fs15.readFileSync(entry.filePath, "utf-8");
+      content = fs14.readFileSync(entry.filePath, "utf-8");
     } catch {
       outcomes.push({
         filePath: entry.filePath,
@@ -11082,11 +10136,11 @@ async function runPersistentReverify(args) {
 }
 
 // dist/clients/inline-blocker-dispositions.js
-import * as fs16 from "node:fs";
-import * as path24 from "node:path";
+import * as fs15 from "node:fs";
+import * as path23 from "node:path";
 function readCurrentContent(filePath) {
   try {
-    return fs16.readFileSync(filePath, "utf-8");
+    return fs15.readFileSync(filePath, "utf-8");
   } catch {
     return "";
   }
@@ -11110,7 +10164,7 @@ function applyInlineBlockerPolicy(record, cwd) {
       unstructured: true
     };
   }
-  const inProject = (file) => path24.resolve(cwd, file);
+  const inProject = (file) => path23.resolve(cwd, file);
   const resolved = diagnostics.map((diagnostic) => ({
     ...diagnostic,
     filePath: inProject(diagnostic.filePath)
@@ -11183,7 +10237,12 @@ function summarizeInlineBlockerPolicy(entries) {
 var DEAD_LINE_ANNOTATION = "(line no longer exists)";
 var AUTHORITY_REWRITES = [
   [
-    /[^\S\n]*(?:🔴|⛔|❌)?[^\S\n]*STOP[^\S\n]*[—–-][^\S\n]*(\d+)[^\S\n]+issue\(s\)[^\S\n]+must be fixed:?/g,
+    // `(?<![^\S\n])` starts a match only at the start of a blank run, and the
+    // optional emoji carries its own trailing blanks: two adjacent
+    // `[^\S\n]*` around it took cubic time on a long run of blanks
+    // (SonarCloud typescript:S8786, #6253). The strings it matches are the same.
+    /(?<![^\S\n])[^\S\n]*(?:(?:🔴|⛔|❌)[^\S\n]*)?STOP[^\S\n]*[—–-][^\S\n]*(\d+)[^\S\n]+issue\(s\)[^\S\n]+must be fixed:?/g,
+    // NOSONAR S5843: the guard is the fix for S8786; the pattern stays one banner line (#6253)
     "$1 issue(s) were flagged before this file changed; the coordinates below may no longer exist:"
   ],
   [/(?:🔴|⛔|❌)[^\S\n]*STOP\b[^\S\n]*[—–-]?/g, "Previously flagged \u2014"],
@@ -11290,7 +10349,7 @@ async function runTestTargetsBounded(args) {
   });
   void pool.catch(() => {
   });
-  await new Promise((resolve32) => {
+  await new Promise((resolve31) => {
     let settled = false;
     const finish = (reason) => {
       if (settled)
@@ -11302,7 +10361,7 @@ async function runTestTargetsBounded(args) {
       batchAbort.abort();
       clearTimeout(timer);
       args.signal?.removeEventListener("abort", onAbort);
-      resolve32();
+      resolve31();
     };
     const onAbort = () => finish("abort");
     const timer = setTimeout(() => finish("budget"), budgetMs);
@@ -11585,7 +10644,7 @@ function resyncCommitGateForReadOnlyTurn(args) {
   const inlinePolicyEntries = [];
   const policySuppressedPaths = [];
   const inlinePolicyStart = Date.now();
-  for (const entry of args.runtime.getInlineBlockersSnapshot({
+  for (const entry of args.runtime.blockers.getInlineBlockersSnapshot({
     sessionId: args.sessionId
   })) {
     const tally = {
@@ -11604,9 +10663,7 @@ function resyncCommitGateForReadOnlyTurn(args) {
   if (inlinePolicyEntries.length === 0)
     return;
   const guardLatchBefore = args.runtime.gitGuardHasBlockers;
-  resyncGitGuardAfterInlinePolicy({
-    runtime: args.runtime,
-    suppressedFilePaths: policySuppressedPaths,
+  args.runtime.blockers.applyInlineBlockerPolicyVerdicts(policySuppressedPaths, {
     sessionId: args.sessionId
   });
   logLatency({
@@ -11625,8 +10682,8 @@ function resyncCommitGateForReadOnlyTurn(args) {
 function driftAxisOf(staleReason) {
   return staleReason === "dependency-drift" || staleReason === "self-drift" ? staleReason : void 0;
 }
-function driftCapNote(runtime, bPath, axis) {
-  const staleDeliveries = runtime.peekInlineBlockerStaleDeliveryCount(bPath);
+function driftCapNote(blockers, bPath, axis) {
+  const staleDeliveries = blockers.peekInlineBlockerStaleDeliveryCount(bPath);
   return admitBlockerReplay({
     surface: "turn-end-demoted",
     axis,
@@ -11737,7 +10794,7 @@ async function handleTurnEnd(deps) {
     armLspIdleReset();
     resetFormatService2();
     const quietSessionId = sessionId ?? runtime.telemetrySessionId;
-    if (pendingRunnerFindingsSize() === 0 && !runtime.hasResolvedBlockerFiles() && (runtime.getInlineBlockersSnapshot({ sessionId }).length === 0 || readDeliverySlot(cwd, deps.deliveryAddress ?? quietSessionId).last?.sessionId !== quietSessionId))
+    if (pendingRunnerFindingsSize() === 0 && !runtime.blockers.hasResolvedBlockerFiles() && (runtime.blockers.getInlineBlockersSnapshot({ sessionId }).length === 0 || readDeliverySlot(cwd, deps.deliveryAddress ?? quietSessionId).last?.sessionId !== quietSessionId))
       return;
   }
   if (files.length > 0 && !isSecondarySession)
@@ -11747,7 +10804,7 @@ async function handleTurnEnd(deps) {
     const answered = /* @__PURE__ */ new Set();
     const carried = /* @__PURE__ */ new Set();
     for (const file of files) {
-      const absolute = path25.resolve(cwd, file);
+      const absolute = path24.resolve(cwd, file);
       const key = normalizeMapKey(absolute);
       if (settleCascadePendingAfterWrite(absolute, at))
         answered.add(key);
@@ -11769,6 +10826,7 @@ async function handleTurnEnd(deps) {
   const noFindingParts = /* @__PURE__ */ new Set();
   const replayedBlockers = /* @__PURE__ */ new Map();
   const cappedBlockerText = /* @__PURE__ */ new Map();
+  const prunedReplayPaths = /* @__PURE__ */ new Set();
   const staleSecretParts = [];
   const advisoryParts = [];
   const provenanceCitations = /* @__PURE__ */ new Map();
@@ -11924,7 +10982,7 @@ async function handleTurnEnd(deps) {
       dropStaleRunnerFindings(pending2);
       runnerFindingsDropped += 1;
     }
-    const observation = settledRunnerObservation(pending2, verdict, runtime.getInlineBlockerDiagnostics(pending2.filePath) ?? []);
+    const observation = settledRunnerObservation(pending2, verdict, runtime.blockers.getInlineBlockerDiagnostics(pending2.filePath) ?? []);
     runnerBlockersRetired += retireSettledRunnerBlockers(runtime, pending2, verdict, observation);
     const skipCause = result.status === "skipped" ? skippedCause(result) : void 0;
     if (pending2.deliveryReplay !== true && verdict.editedFileFreshness === "live")
@@ -11965,7 +11023,7 @@ async function handleTurnEnd(deps) {
       }
     }
     const advisoryKept = runnerKept.flatMap((finding) => finding.semantic === "blocking" ? [] : [finding]);
-    if (advisoryKept.length === 0)
+    if (!hasEntries(advisoryKept))
       continue;
     const lines = advisoryKept.map((finding) => `  ${displayPath}:${finding.line ?? 1}:${finding.column ?? 1} [${finding.rule ?? finding.id}] ${finding.message}`);
     const runnerSuppressedNote = verdict.suppressed > 0 ? `; suppressed by disposition: ${verdict.suppressed} finding(s)` : "";
@@ -12003,9 +11061,7 @@ ${lines.join("\n")}`;
       deliveredIds: runnerFindingsDeliveredIds
     }
   });
-  if (runtime.retireForeignRowsOfMissingFiles({ sessionId }).length > 0) {
-    runtime.updateGitGuardStatus(false, "");
-  }
+  runtime.blockers.retireForeignRowsOfMissingFiles({ sessionId });
   const blockerPastEofStart = Date.now();
   const blockerPastEof = sweepInlineBlockerPastEof(runtime, cwd, {
     sessionId
@@ -12027,9 +11083,8 @@ ${lines.join("\n")}`;
   });
   let demotedFindingsRetired = 0;
   const retirePastEofOnDelivery = (bPath, deadLines, displayPath) => () => {
-    if (!runtime.retireDemotedPastEofBlocker(bPath, deadLines))
+    if (!runtime.blockers.retireDemotedPastEofBlocker(bPath, deadLines))
       return;
-    runtime.updateGitGuardStatus(false, "");
     demotedFindingsRetired += 1;
     incrementDegradationCount({
       kind: "demoted-finding-retired",
@@ -12038,16 +11093,15 @@ ${lines.join("\n")}`;
     });
   };
   const countDriftDeliveryOnDelivery = (bPath, displayPath, reason) => () => {
-    const deliveryCount = runtime.incrementInlineBlockerStaleDelivery(bPath);
+    const deliveryCount = runtime.blockers.incrementInlineBlockerStaleDelivery(bPath);
     if (admitBlockerReplay({
       surface: "turn-end-demoted",
       axis: reason,
       staleDeliveries: deliveryCount - 1
     }).shown !== "retire-note")
       return;
-    if (!runtime.retireDemotedDriftBlocker(bPath, reason))
+    if (!runtime.blockers.retireDemotedDriftBlocker(bPath, reason))
       return;
-    runtime.updateGitGuardStatus(false, "");
     demotedFindingsRetired += 1;
     incrementDegradationCount({
       kind: "demoted-finding-retired",
@@ -12084,7 +11138,34 @@ ${lines.join("\n")}`;
       hashBudgetExhausted: blockerFreshness.hashBudgetExhausted
     }
   });
-  const unresolvedBlockers = runtime.getInlineBlockersSnapshot({ sessionId });
+  const latePrimaryAbsorb = absorbLatePrimaryBlockers(runtime, cwd, sessionId);
+  const absorbSignal = deps.signal;
+  await bounded(latePrimaryAbsorb, {
+    ms: HOOK_WALL_BUDGET_MS.turn_end,
+    signal: absorbSignal,
+    hook: "turn_end",
+    label: "late-primary-absorb"
+  });
+  const pushLiveReplayPart = (bPath, displayPath, policy) => {
+    const note = unconfirmedBlockerNote(policy.keptDiagnostics, displayPath, {
+      on: "its latest write",
+      host
+    });
+    const replayPart = `Unresolved from this turn \u2014 ${displayPath}${suppressedByDispositionNote(policy.suppressed)}:
+${policy.body}${note === void 0 ? "" : `
+  ${note}`}`;
+    blockerParts.push(replayPart);
+    citePart(replayPart, [bPath]);
+    replayedBlockers.set(replayPart, { filePath: bPath, displayPath });
+    if (admitBlockerReplay({
+      surface: "turn-end-replay",
+      fullDeliveries: runtime.blockers.peekBlockerFullDeliveryCount(bPath)
+    }).shown === "collapse")
+      cappedBlockerText.set(replayPart, cappedBlockerLine(displayPath));
+  };
+  const unresolvedBlockers = runtime.blockers.getInlineBlockersSnapshot({
+    sessionId
+  });
   const inlinePolicyEntries = [];
   const policySuppressedPaths = [];
   const inlinePolicyStart = Date.now();
@@ -12101,13 +11182,13 @@ ${lines.join("\n")}`;
       }
       const deadLines = blockerPastEof.deadLinesByPath.get(bPath) ?? [];
       const degraded = degradeDemotedFindingBody(policy.body, { deadLines });
-      const retires = runtime.wouldRetireDemotedPastEofBlocker(bPath, deadLines);
+      const retires = runtime.blockers.wouldRetireDemotedPastEofBlocker(bPath, deadLines);
       const driftAxis = driftAxisOf(staleReason);
       let retirementNote;
       if (retires) {
         retirementNote = formatRetirementNote(deadLines);
       } else if (driftAxis !== void 0) {
-        retirementNote = driftCapNote(runtime, bPath, driftAxis);
+        retirementNote = driftCapNote(runtime.blockers, bPath, driftAxis);
       }
       const advisoryPart = `${STALE_LINE_MARKER} ${displayPath}${suppressedByDispositionNote(policy.suppressed)}:
 ${degraded.body}` + (retirementNote ? `
@@ -12133,27 +11214,11 @@ ${retirementNote}` : "");
         policySuppressedPaths.push(bPath);
         continue;
       }
-      const note = unconfirmedBlockerNote(policy.keptDiagnostics, displayPath, {
-        on: "its latest write",
-        host
-      });
-      const replayPart = `Unresolved from this turn \u2014 ${displayPath}${suppressedByDispositionNote(policy.suppressed)}:
-${policy.body}${note === void 0 ? "" : `
-  ${note}`}`;
-      blockerParts.push(replayPart);
-      citePart(replayPart, [bPath]);
-      replayedBlockers.set(replayPart, { filePath: bPath, displayPath });
-      if (admitBlockerReplay({
-        surface: "turn-end-replay",
-        fullDeliveries: runtime.peekBlockerFullDeliveryCount(bPath)
-      }).shown === "collapse")
-        cappedBlockerText.set(replayPart, cappedBlockerLine(displayPath));
+      pushLiveReplayPart(bPath, displayPath, { ...policy, body: policy.body });
     }
   }
   const guardLatchBefore = runtime.gitGuardHasBlockers;
-  resyncGitGuardAfterInlinePolicy({
-    runtime,
-    suppressedFilePaths: policySuppressedPaths,
+  runtime.blockers.applyInlineBlockerPolicyVerdicts(policySuppressedPaths, {
     sessionId
   });
   if (inlinePolicyEntries.length > 0) {
@@ -12201,11 +11266,11 @@ ${policy.body}${note === void 0 ? "" : `
       const changedSince = runtime.getFilesChangedSince(originSeq);
       if (changedSince.length > 0) {
         const changedSet = new Set(changedSince);
-        const primaryKey = normalizeMapKey(path25.resolve(run.filePath));
+        const primaryKey = normalizeMapKey(path24.resolve(run.filePath));
         const neighborKeys = [
           ...(run.result?.neighbors ?? []).map((n) => n.filePath),
           ...run.selectedNeighborPaths ?? []
-        ].map((filePath) => normalizeMapKey(path25.resolve(filePath)));
+        ].map((filePath) => normalizeMapKey(path24.resolve(filePath)));
         const supersededByOwnFile = changedSet.has(primaryKey) || neighborKeys.some((k) => changedSet.has(k));
         if (supersededByOwnFile) {
           logCascade({
@@ -13318,12 +12383,12 @@ ${lines.join("\n")}`;
     const madgeFiles = cacheManager2.getFilesForMadge(cwd, turnStateSessionId);
     if (madgeFiles.length > 0) {
       dbg(`turn_end: madge checking ${madgeFiles.length} file(s) for circular deps`);
-      const absFiles = madgeFiles.map((file) => path25.resolve(cwd, file));
+      const absFiles = madgeFiles.map((file) => path24.resolve(cwd, file));
       const batch = await depChecker.checkFilesBatch(absFiles, cwd);
       const depResults = batch.results;
       madgeStats = batch.stats;
       for (const file of madgeFiles) {
-        const absPath = path25.resolve(cwd, file);
+        const absPath = path24.resolve(cwd, file);
         const depResult = depResults.get(absPath);
         if (!depResult)
           continue;
@@ -13343,7 +12408,20 @@ ${lines.join("\n")}`;
     // fast" when re-analyzing the #766 tail — mark the skipped case.
     metadata: madgeStats ?? { skipped: true }
   });
-  if (!getFlag("no-tests") && files.length > 0) {
+  const turnEndTests = !getFlag("no-tests") && files.length > 0;
+  if (turnEndTests && isSecondarySession) {
+    emitBounded("turn_end_test_selection", `${cwd}:secondary:${sessionId ?? runtime.telemetrySessionId}`, {
+      filePath: cwd,
+      durationMs: 0,
+      metadata: {
+        sessionId: sessionId ?? runtime.telemetrySessionId,
+        skipped: "secondary-session",
+        candidates: files.length,
+        selected: 0
+      }
+    }, { capPerTurn: { limit: 1, turnIndex: runtime.turnIndex } });
+  }
+  if (turnEndTests && !isSecondarySession) {
     const seen2 = /* @__PURE__ */ new Set();
     const targets = [];
     const testRootFor = createTurnEndTestRoots(cwd);
@@ -13359,7 +12437,7 @@ ${lines.join("\n")}`;
     }
     for (const result of cascadeResults) {
       for (const neighbor of result.neighbors) {
-        const abs = path25.isAbsolute(neighbor.filePath) ? neighbor.filePath : resolveRunnerPath(cwd, neighbor.filePath);
+        const abs = path24.isAbsolute(neighbor.filePath) ? neighbor.filePath : resolveRunnerPath(cwd, neighbor.filePath);
         const key = normalizeMapKey(abs);
         if (seenCandidateKeys.has(key))
           continue;
@@ -13370,42 +12448,21 @@ ${lines.join("\n")}`;
     const priorTestCache = cacheManager2.readCache("test-runner-findings", cwd)?.data;
     const carriedDeferred = priorTestCache?.deferredTargets ?? [];
     const turnSessionId = sessionId ?? runtime.telemetrySessionId;
-    const isThisSession = (entry) => entry.sessionId === turnSessionId;
-    const entryPathKey = (entry) => normalizeMapKey(path25.resolve(cwd, entry.testFile));
-    const retiredCarry = (priorTestCache?.retiredTargets ?? []).filter(isThisSession);
-    const retiredKeys = new Set(retiredCarry.map(entryPathKey));
-    const resolvedDeferralKeys = /* @__PURE__ */ new Set();
-    const heldDeferred = [];
-    const boundPersisted = (entries, label) => {
-      const cappedTargets = boundDeferredTargets(entries, TEST_RUNNER_MAX_PERSISTED_TARGETS, isThisSession);
-      if (cappedTargets.length !== entries.length) {
-        dbg(`turn_end: ${label} test target list held ${entries.length} entries, bounded to the newest ${TEST_RUNNER_MAX_PERSISTED_TARGETS} (oldest foreign-session rows dropped)`);
-      }
-      return cappedTargets;
-    };
-    const writeTestFindings = (record, ownDeferred) => {
-      const live = cacheManager2.readCache("test-runner-findings", cwd)?.data;
-      const own = mergeDeferredTargets(heldDeferred, ownDeferred);
-      const ownKeys = new Set(own.map(entryPathKey));
-      const merged = mergeDeferredTargets(live?.deferredTargets ?? [], own).filter((entry) => {
-        if (!isThisSession(entry))
-          return true;
-        const key = entryPathKey(entry);
-        return !resolvedDeferralKeys.has(key) || ownKeys.has(key);
-      });
-      cacheManager2.writeCache("test-runner-findings", {
-        ...record,
-        deferredTargets: boundPersisted(merged, "deferred"),
-        retiredTargets: boundPersisted(mergeDeferredTargets(live?.retiredTargets ?? [], retiredCarry), "retired")
-      }, cwd);
-    };
+    const turnDeferrals = beginTurnDeferrals({
+      cwd,
+      sessionId: turnSessionId,
+      prior: priorTestCache,
+      dbg
+    });
+    const { isOwn: isThisSession, retired: retiredCarry, resolvedKeys: resolvedDeferralKeys, held: heldDeferred } = turnDeferrals;
+    const retiredKeys = new Set(retiredCarry.map(turnDeferrals.keyOf));
     let deadDeferred = 0;
     let heldOverCap = 0;
     let foreignDeferred = 0;
     let redispatchedDeferred = 0;
     let retiredThisTurn = 0;
     for (const carried of carriedDeferred) {
-      const testFile = path25.resolve(cwd, carried.testFile);
+      const testFile = path24.resolve(cwd, carried.testFile);
       const carriedKey = normalizeMapKey(testFile);
       if (!isThisSession(carried)) {
         foreignDeferred++;
@@ -13438,7 +12495,7 @@ ${lines.join("\n")}`;
       }
       const config = RUNNERS[carried.runner];
       const carriedRoot = testRootFor(testFile);
-      if (!config || isExcludedTestTarget(testFile, carriedRoot) || !fs17.existsSync(testFile)) {
+      if (!config || isExcludedTestTarget(testFile, carriedRoot) || !fs16.existsSync(testFile)) {
         resolvedDeferralKeys.add(carriedKey);
         deadDeferred++;
         continue;
@@ -13518,7 +12575,7 @@ ${lines.join("\n")}`;
           dbg(`turn_end: ${display} \u2192 test target excluded by the built-in turn-end policy, skipping spawn (${toRunnerDisplayPath(cwd, target.testFile)})`);
           continue;
         }
-        if (!fs17.existsSync(target.testFile)) {
+        if (!fs16.existsSync(target.testFile)) {
           missingTargetFiles++;
           dbg(`turn_end: ${display} \u2192 test file missing, skipping spawn (${toRunnerDisplayPath(cwd, target.testFile)})`);
           continue;
@@ -13602,16 +12659,11 @@ ${lines.join("\n")}`;
         generation: testRunGeneration,
         files: provenanceFiles
       });
-      writeTestFindings(
-        {
-          ...priorTestCache ?? { content: "" },
-          testRunGeneration
-        },
-        // Consumed above into `targets` (or retired, or dropped). Anything
-        // this turn HELD is re-asserted by the writer itself; the batch's own
-        // outcome adds the NEW cut set below.
-        []
-      );
+      commitTestRunRecord(cacheManager2, cwd, {
+        kind: "launch",
+        turn: turnDeferrals,
+        generation: testRunGeneration
+      });
       runTestTargetsBounded({
         targets,
         concurrency: TEST_RUNNER_BATCH_CONCURRENCY,
@@ -13699,7 +12751,11 @@ ${lines.join("\n")}`;
           if (currentGeneration !== void 0 && currentGeneration > testRunGeneration) {
             dbg(`turn_end: ${label}test generation ${testRunGeneration} superseded by ${currentGeneration}`);
             if (deferredTargets.length > 0) {
-              writeTestFindings({ ...current ?? { content: "" } }, deferredTargets);
+              commitTestRunRecord(cacheManager2, cwd, {
+                kind: "hand-over",
+                turn: turnDeferrals,
+                cut: deferredTargets
+              });
               dbg(`turn_end: ${label}carried ${deferredTargets.length} cut target(s) into the newer generation's deferral set`);
             }
             return true;
@@ -13744,7 +12800,7 @@ ${lines.join("\n")}`;
           const { file, runner, passed, failed, duration, error } = r.value;
           if (failed > 0)
             hasRealFailure = true;
-          const shortFile = path25.basename(file);
+          const shortFile = path24.basename(file);
           const elapsed = formatRunDurationMs(duration);
           const verdict = failed > 0 ? "FAIL" : "PASS";
           const summary = isRunnerErrorResult(r.value) ? passed > 0 ? `error: ${error} (${passed} passed before)` : `error: ${error}` : `${verdict} ${passed}p/${failed}f (${elapsed})`;
@@ -13773,18 +12829,23 @@ ${lines.join("\n")}`;
             deferralNote
           ].filter(Boolean).join("\n\n");
           const runnerErrorOnly = !hasRealFailure;
-          writeTestFindings({
-            content,
-            stale,
-            results: resultValues,
-            verdicts,
-            testRunGeneration,
-            launchedFrom,
-            publishedAgainst,
-            provenance: publishedAgainst,
-            superseded,
-            runnerErrorOnly
-          }, deferredTargets);
+          commitTestRunRecord(cacheManager2, cwd, {
+            kind: "publish",
+            turn: turnDeferrals,
+            cut: deferredTargets,
+            fields: {
+              content,
+              stale,
+              results: resultValues,
+              verdicts,
+              testRunGeneration,
+              launchedFrom,
+              publishedAgainst,
+              provenance: publishedAgainst,
+              superseded,
+              runnerErrorOnly
+            }
+          });
           try {
             deps.onTestRunnerComplete?.({
               cwd,
@@ -13825,21 +12886,26 @@ ${lines.join("\n")}`;
         } else if (deferred.length > 0) {
           if (supersededByNewerGeneration("deferred "))
             return;
-          writeTestFindings({
-            content: deferralNote,
-            stale,
-            results: resultValues,
-            verdicts,
-            testRunGeneration,
-            launchedFrom,
-            publishedAgainst,
-            provenance: publishedAgainst,
-            superseded,
-            // Advisory framing: an unfinished batch is not a
-            // failure the agent introduced, exactly like a runner
-            // error. See `TestRunnerFindingsCache.runnerErrorOnly`.
-            runnerErrorOnly: true
-          }, deferredTargets);
+          commitTestRunRecord(cacheManager2, cwd, {
+            kind: "publish",
+            turn: turnDeferrals,
+            cut: deferredTargets,
+            fields: {
+              content: deferralNote,
+              stale,
+              results: resultValues,
+              verdicts,
+              testRunGeneration,
+              launchedFrom,
+              publishedAgainst,
+              provenance: publishedAgainst,
+              superseded,
+              // Advisory framing: an unfinished batch is not a
+              // failure the agent introduced, exactly like a runner
+              // error. See `TestRunnerFindingsCache.runnerErrorOnly`.
+              runnerErrorOnly: true
+            }
+          });
           try {
             deps.onTestRunnerComplete?.({
               cwd,
@@ -13856,10 +12922,11 @@ ${lines.join("\n")}`;
           if (supersededByNewerGeneration("clean "))
             return;
           const completedFiles = resultValues.filter(isCompletedPassResult).map((value) => value.file);
-          writeTestFindings(
-            {
-              ...priorTestCache ?? { content: "" },
-              content: completedFiles.length > 0 ? "" : priorTestCache?.content ?? "",
+          commitTestRunRecord(cacheManager2, cwd, {
+            kind: "publish-clean",
+            turn: turnDeferrals,
+            fields: {
+              content: completedFiles.length > 0 ? "" : void 0,
               stale: false,
               results: resultValues,
               testRunGeneration,
@@ -13867,12 +12934,8 @@ ${lines.join("\n")}`;
               publishedAgainst,
               provenance: publishedAgainst,
               superseded
-            },
-            // Nothing was cut. This turn's own settled entries drop out;
-            // I2 keeps every row this batch does not own — including a
-            // concurrent older batch's hand-over.
-            []
-          );
+            }
+          });
           try {
             deps.onTestRunnerComplete?.({
               cwd,
@@ -13899,7 +12962,10 @@ ${lines.join("\n")}`;
       }).catch(() => {
       });
     } else if (carriedDeferred.length > 0) {
-      writeTestFindings({ ...priorTestCache ?? { content: "" } }, []);
+      commitTestRunRecord(cacheManager2, cwd, {
+        kind: "carry",
+        turn: turnDeferrals
+      });
     }
   }
   if (runtime.errorDebtBaseline && files.length > 0) {
@@ -13918,8 +12984,8 @@ ${lines.join("\n")}`;
     } else {
       const callGraphStart = Date.now();
       try {
-        const { impact, formatImpact, parseSymbolKey } = await import("../chunk-FT7Q553M.js");
-        const { callGraphImpactToProjectDiagnostics } = await import("../chunk-2VSKTR5S.js");
+        const { impact, formatImpact, parseSymbolKey } = await import("../chunk-4NKNM25X.js");
+        const { callGraphImpactToProjectDiagnostics } = await import("../chunk-J5Q7RJAZ.js");
         const impactLines = [];
         let callGraphDispositionSuppressed = 0;
         const impactFindings = [];
@@ -14221,18 +13287,36 @@ ${impactLines.join("\n")}`;
     lateAuxCapEvicted: drainPendingAuxCapEvictedCount()
   })) ?? { drainedPairs: [], lateAuxCapEvicted: 0 };
   const { drainedPairs, lateAuxCapEvicted } = lateAuxDrain;
-  const rearmLateAux = (pair) => isSecondarySession ? (rearmPendingAuxiliaryCoverage(pair), true) : holdScope.guardedWrite(
-    // One subject for the store (#4168 F3): the row's count carries how many.
-    "turn-end:late-aux-rearm",
-    () => {
-      rearmPendingAuxiliaryCoverage(pair);
-      return true;
+  const drainSessionId = sessionId ?? runtime.telemetrySessionId;
+  const settleLateAux = (pair, deliveredBlockerAtMs) => settleDrainedPendingPair(pair, {
+    drainSessionId,
+    deliveredBlockerAtMs,
+    guard: isSecondarySession ? void 0 : (write) => holdScope.guardedWrite("turn-end:late-aux-rearm", write)
+  });
+  const refreshLatePrimaryReplay = (filePath) => {
+    let pruned = false;
+    for (let i = blockerParts.length - 1; i >= 0; i -= 1) {
+      const part = blockerParts[i];
+      if (part !== void 0 && replayedBlockers.get(part)?.filePath === filePath) {
+        blockerParts.splice(i, 1);
+        replayedBlockers.delete(part);
+        cappedBlockerText.delete(part);
+        pruned = true;
+      }
     }
-  ) === true;
+    const held = runtime.blockers.getInlineBlockersSnapshot({ sessionId }).find((r) => !r.stale && pathsEqual(r.filePath, filePath));
+    const policy = held ? applyInlineBlockerPolicy(held, cwd) : void 0;
+    if (held && policy?.body !== void 0) {
+      pushLiveReplayPart(held.filePath, toRunnerDisplayPath(cwd, held.filePath), { ...policy, body: policy.body });
+    } else if (pruned && !runtime.blockers?.getInlineBlockerDiagnostics(filePath)) {
+      prunedReplayPaths.add(filePath);
+    }
+  };
   let lateAuxDelivered = 0;
   let lateAuxStale = 0;
   let lateAuxMissing = 0;
   let lateAuxRearmed = 0;
+  let lateAuxPairsKept = 0;
   let lateAuxBacklogPending = 0;
   let lateAuxClientGone = 0;
   let lateAuxProbeFailed = 0;
@@ -14244,6 +13328,17 @@ ${impactLines.join("\n")}`;
   let lateAuxHoldRearmed = 0;
   let lateAuxHoldExpired = 0;
   let lateAuxHoldCeiling = 0;
+  let lateAuxHoldKept = 0;
+  const countLateAuxSettlement = (settled2) => {
+    if (settled2 === "rearmed")
+      lateAuxRearmed += 1;
+    else if (settled2 === "kept")
+      lateAuxPairsKept += 1;
+    else if (settled2 === "expired")
+      lateAuxExpired += 1;
+    else if (settled2 === "ceiling")
+      lateAuxCeilingExhausted += 1;
+  };
   let lateAuxDispositionSuppressed = 0;
   let lateAuxAuxSuppressed = 0;
   const lateAuxCoverageGapPairs = [];
@@ -14268,16 +13363,8 @@ ${impactLines.join("\n")}`;
           cached = await service.readCachedDiagnosticsForServers(lateAuxPath, new Set(pairs.map((p) => p.serverId)));
         } catch {
           lateAuxProbeFailed += pairs.length;
-          for (const pair of pairs) {
-            if (canRearmPendingAuxiliary(pair)) {
-              if (rearmLateAux(pair))
-                lateAuxRearmed += 1;
-            } else if (isPendingAuxiliaryPastRearmTtl(pair)) {
-              lateAuxExpired += 1;
-            } else {
-              lateAuxCeilingExhausted += 1;
-            }
-          }
+          for (const pair of pairs)
+            countLateAuxSettlement(settleLateAux(pair));
           continue;
         }
         const displayLateAuxPath = toRunnerDisplayPath(cwd, lateAuxPath);
@@ -14287,7 +13374,7 @@ ${impactLines.join("\n")}`;
           if (!lateAuxContentRead) {
             lateAuxContentRead = true;
             try {
-              lateAuxContentValue = fs17.readFileSync(lateAuxPath, "utf-8");
+              lateAuxContentValue = fs16.readFileSync(lateAuxPath, "utf-8");
             } catch {
               lateAuxContentValue = void 0;
             }
@@ -14295,8 +13382,17 @@ ${impactLines.join("\n")}`;
           return lateAuxContentValue;
         };
         for (const pair of pairs) {
+          const isPrimaryPair = pair.role === "primary";
+          if (isForeignDrainedPair(pair, drainSessionId)) {
+            settleLateAux(pair);
+            continue;
+          }
           const cachedEntry = cached.get(pair.serverId);
           if (cachedEntry === void 0) {
+            lateAuxClientGone += 1;
+            continue;
+          }
+          if (cachedEntry.notifyStallDemoted && isPrimaryPair) {
             lateAuxClientGone += 1;
             continue;
           }
@@ -14306,22 +13402,15 @@ ${impactLines.join("\n")}`;
               continue;
             }
             lateAuxNotifyStallDemoted += 1;
-            const pastTtl = isPendingAuxiliaryPastRearmTtl(pair);
-            const atCeiling = (pair.rearmCount ?? 0) >= MAX_LATE_AUX_REARMS;
-            if (!pastTtl && !atCeiling) {
-              if (rearmLateAux(pair)) {
-                lateAuxRearmed += 1;
-                if (lateAuxStuckPairs.length < 20)
-                  lateAuxStuckPairs.push({
-                    filePath: pair.filePath,
-                    serverId: pair.serverId
-                  });
-              }
-            } else {
-              if (pastTtl)
-                lateAuxExpired += 1;
-              else
-                lateAuxCeilingExhausted += 1;
+            const settled2 = settleLateAux(pair);
+            countLateAuxSettlement(settled2);
+            if (settled2 === "rearmed") {
+              if (lateAuxStuckPairs.length < 20)
+                lateAuxStuckPairs.push({
+                  filePath: pair.filePath,
+                  serverId: pair.serverId
+                });
+            } else if (settled2 === "expired" || settled2 === "ceiling") {
               lateAuxCoverageGapPairs.push({
                 filePath: pair.filePath,
                 serverId: pair.serverId
@@ -14333,25 +13422,25 @@ ${impactLines.join("\n")}`;
           const backlogPending = !isAuxBacklogPublished(pair);
           if (backlogPending)
             lateAuxBacklogPending += 1;
-          if (cachedEntry.publishedAt === void 0 || cachedEntry.publishedAt <= pair.markedAtMs || backlogPending) {
-            if (canRearmPendingAuxiliary(pair)) {
-              if (rearmLateAux(pair)) {
-                lateAuxRearmed += 1;
-                if (lateAuxStuckPairs.length < 20)
-                  lateAuxStuckPairs.push({
-                    filePath: pair.filePath,
-                    serverId: pair.serverId
-                  });
-              }
-            } else {
-              if (isPendingAuxiliaryPastRearmTtl(pair))
-                lateAuxExpired += 1;
-              else
-                lateAuxCeilingExhausted += 1;
-            }
+          if (
+            // #6206: newer than the mark, and than the answer a kept
+            // primary pair already delivered (Ea6Y_).
+            !hasNewerLatePublication(pair, cachedEntry.publishedAt) || backlogPending || // CR Jh / r3 / r13 Db3: the one predicate the commit-gate
+            // absorb reads too — active progress, the begin window, or
+            // a publish still in the client's quiet window keeps a
+            // primary pair waiting, never clean.
+            isPrimaryPair && latePrimaryAnswerUnsettled(pair, cachedEntry)
+          ) {
+            const settled2 = settleLateAux(pair);
+            countLateAuxSettlement(settled2);
+            if (settled2 === "rearmed" && lateAuxStuckPairs.length < 20)
+              lateAuxStuckPairs.push({
+                filePath: pair.filePath,
+                serverId: pair.serverId
+              });
             continue;
           }
-          if (typeof service.observeLateAuxiliaryAnswer === "function") {
+          if (!isPrimaryPair && typeof service.observeLateAuxiliaryAnswer === "function") {
             await bounded(service.observeLateAuxiliaryAnswer(lateAuxPath, pair.serverId, cachedEntry.publishedAt - pair.markedAtMs), {
               ms: Math.max(1, lateObserverDeadline - Date.now()),
               signal: deps.signal,
@@ -14360,6 +13449,12 @@ ${impactLines.join("\n")}`;
             });
           }
           if (rawDiags.length === 0) {
+            if (isPrimaryPair && runtime.isCurrentSession(holdScope.scopeId)) {
+              const lateAuxContent2 = readLateAuxContent();
+              const outcome = reconcileLatePrimaryAnswer(runtime, lateAuxPath, pair.serverId, [], pair.markedAtMs, lateAuxContent2 !== void 0 ? Buffer.from(lateAuxContent2) : void 0, pair.sessionId ?? drainSessionId);
+              if (outcome.retired > 0)
+                refreshLatePrimaryReplay(lateAuxPath);
+            }
             lateAuxCleanConfirmed += 1;
             continue;
           }
@@ -14370,14 +13465,26 @@ ${impactLines.join("\n")}`;
             continue;
           }
           const lateAuxContent = readLateAuxContent();
-          const converted = convertLspDiagnostics(anchored, lateAuxPath);
-          const retained = retagAuxiliaryDiagnostics(converted, anchored, lateAuxContent ?? "", { cwd, fileRole: detectFileRole(lateAuxPath, lateAuxContent) });
+          const converted = convertLspDiagnostics(anchored, lateAuxPath, isPrimaryPair ? void 0 : { tool: pair.serverId });
+          const retained = isPrimaryPair ? converted : retagAuxiliaryDiagnostics(converted, anchored, lateAuxContent ?? "", {
+            cwd,
+            fileRole: detectFileRole(lateAuxPath, lateAuxContent)
+          });
           lateAuxAuxSuppressed += converted.length - retained.length;
           if (retained.length === 0) {
             lateAuxAnswered += 1;
             continue;
           }
-          const { "late-auxiliary-findings": gate3 } = gateFindingsByPathFreshness({
+          const gate3 = isPrimaryPair ? gateFindingsByPathFreshness({
+            cwd,
+            sources: {
+              "late-primary-findings": {
+                findings: retained,
+                scannedAt: pair.markedAtMs,
+                citedPath: () => lateAuxPath
+              }
+            }
+          })["late-primary-findings"] : gateFindingsByPathFreshness({
             cwd,
             sources: {
               "late-auxiliary-findings": {
@@ -14386,19 +13493,12 @@ ${impactLines.join("\n")}`;
                 citedPath: () => lateAuxPath
               }
             }
-          });
+          })["late-auxiliary-findings"];
           lateAuxStale += gate3.stale.length;
           lateAuxMissing += retained.length - gate3.live.length - gate3.stale.length;
           if (gate3.live.length === 0) {
             if (gate3.stale.length > 0) {
-              if (canRearmPendingAuxiliary(pair)) {
-                if (rearmLateAux(pair))
-                  lateAuxRearmed += 1;
-              } else if (isPendingAuxiliaryPastRearmTtl(pair)) {
-                lateAuxExpired += 1;
-              } else {
-                lateAuxCeilingExhausted += 1;
-              }
+              countLateAuxSettlement(settleLateAux(pair));
             } else {
               lateAuxAnswered += 1;
             }
@@ -14410,24 +13510,70 @@ ${impactLines.join("\n")}`;
             content: lateAuxContent
           });
           lateAuxDispositionSuppressed += lateAuxSuppressedHere;
+          let deliveredBlockerAtMs;
+          if (isPrimaryPair && runtime.isCurrentSession(holdScope.scopeId)) {
+            const outcome = reconcileLatePrimaryAnswer(runtime, lateAuxPath, pair.serverId, lateAuxKept, pair.markedAtMs, lateAuxContent !== void 0 ? Buffer.from(lateAuxContent) : void 0, pair.sessionId ?? drainSessionId);
+            if (outcome.recorded > 0 || outcome.retired > 0)
+              refreshLatePrimaryReplay(lateAuxPath);
+            if (lateAuxKept.some((f) => f.semantic === "blocking"))
+              deliveredBlockerAtMs = cachedEntry.publishedAt;
+          }
+          if (pair.deliveredAnswerAtMs !== void 0) {
+            lateAuxAnswered += 1;
+            if (deliveredBlockerAtMs !== void 0)
+              countLateAuxSettlement(settleLateAux(pair, deliveredBlockerAtMs));
+            continue;
+          }
           if (lateAuxKept.length === 0) {
             lateAuxAnswered += 1;
             continue;
           }
-          const lines = lateAuxKept.map((f) => `  ${displayLateAuxPath}:${f.line}:${f.column} [${f.rule}] ${f.message}`);
+          const advisoryKept = isPrimaryPair ? lateAuxKept.filter((f) => f.semantic !== "blocking") : lateAuxKept;
+          if (isPrimaryPair && advisoryKept.length === 0) {
+            lateAuxAnswered += 1;
+            if (deliveredBlockerAtMs !== void 0)
+              countLateAuxSettlement(settleLateAux(pair, deliveredBlockerAtMs));
+            continue;
+          }
+          const lines = advisoryKept.map((f) => `  ${displayLateAuxPath}:${f.line}:${f.column} [${f.rule}] ${f.message}`);
           lateAuxDelivered += lateAuxKept.length;
           lateAuxAnswered += 1;
           const lateAuxSuppressedNote = lateAuxSuppressedHere > 0 ? `; suppressed by disposition: ${lateAuxSuppressedHere} finding(s)` : "";
-          const lateAuxPart = `\u{1F550} Late auxiliary diagnostics (${pair.serverId} answered after its grace window${lateAuxSuppressedNote}):
+          const lateAuxPart = isPrimaryPair ? `\u{1F550} Late primary diagnostics (${pair.serverId} answered after its clean verdict${lateAuxSuppressedNote}):
+${lines.join("\n")}` : `\u{1F550} Late auxiliary diagnostics (${pair.serverId} answered after its grace window${lateAuxSuppressedNote}):
 ${lines.join("\n")}`;
-          advisoryParts.push(lateAuxPart);
-          citePart(lateAuxPart, [lateAuxPath]);
+          if (isPrimaryPair) {
+            advisoryParts.push(lateAuxPart);
+            citePart(lateAuxPart, [lateAuxPath]);
+          } else {
+            advisoryParts.push(lateAuxPart);
+            citePart(lateAuxPart, [lateAuxPath]);
+          }
+          const heldBlockerAtMs = deliveredBlockerAtMs;
+          let holdJudgedAtMs;
           deliveryHolds.push({
             part: lateAuxPart,
-            canHold: () => canRearmPendingAuxiliary(pair),
+            canHold: () => {
+              holdJudgedAtMs = Date.now();
+              return canRearmPendingAuxiliary(pair, holdJudgedAtMs);
+            },
+            ...heldBlockerAtMs !== void 0 && {
+              onDelivered: () => {
+                const settled2 = settleDrainedPendingPair(pair, {
+                  drainSessionId,
+                  deliveredBlockerAtMs: heldBlockerAtMs
+                });
+                if (settled2 === "kept")
+                  lateAuxHoldKept += 1;
+              }
+            },
             onHeld: () => {
-              rearmPendingAuxiliaryCoverage(pair);
-              lateAuxHoldRearmed += 1;
+              const settled2 = settleDrainedPendingPair(pair, {
+                drainSessionId,
+                nowMs: holdJudgedAtMs
+              });
+              if (settled2 === "rearmed")
+                lateAuxHoldRearmed += 1;
             },
             onDropped: () => {
               if (isPendingAuxiliaryPastRearmTtl(pair))
@@ -14484,6 +13630,7 @@ ${lines.join("\n")}`;
         stale: lateAuxStale,
         missing: lateAuxMissing,
         rearmed: lateAuxRearmed,
+        kept: lateAuxPairsKept,
         backlogPending: lateAuxBacklogPending,
         clientGone: lateAuxClientGone,
         probeFailed: lateAuxProbeFailed,
@@ -14502,7 +13649,13 @@ ${lines.join("\n")}`;
       }
     });
   }
-  const unresolvedKeys = new Set(unresolvedBlockers.map((record) => normalizeMapKey(path25.resolve(record.filePath))));
+  const unresolvedKeys = /* @__PURE__ */ new Set();
+  for (const record of unresolvedBlockers) {
+    const { filePath } = record;
+    if (prunedReplayPaths.has(filePath))
+      continue;
+    unresolvedKeys.add(normalizeMapKey(path24.resolve(filePath)));
+  }
   const formatResolvedTail = (dropped) => `\u2026 and ${dropped} more`;
   const resolvedTailMax = formatResolvedTail(Number.MAX_SAFE_INTEGER).length;
   const resolvedShareChars = Math.floor(RUNTIME_CONFIG.turnEnd.maxChars * RESOLVED_SHARE_OF_CHARS) - resolvedTailMax;
@@ -14526,8 +13679,8 @@ ${lines.join("\n")}`;
   const resolvedLineBudget = Math.min(RESOLVED_MAX_LINES, RUNTIME_CONFIG.turnEnd.maxLines - blockerLines) - 1;
   let resolvedChars = 0;
   let resolvedCount = 0;
-  const { files: resolvedBlockerFileList, dropped: resolvedBlockerFilesDropped } = runtime.consumeResolvedBlockerFiles((entry) => {
-    if (unresolvedKeys.has(normalizeMapKey(path25.resolve(entry.filePath))))
+  const { files: resolvedBlockerFileList, dropped: resolvedBlockerFilesDropped } = runtime.blockers.consumeResolvedBlockerFiles((entry) => {
+    if (unresolvedKeys.has(normalizeMapKey(path24.resolve(entry.filePath))))
       return true;
     const cost = formatResolvedLine(entry).length + 1;
     if (resolvedCount > 0 && (resolvedCount >= resolvedLineBudget || resolvedChars + cost > resolvedCharBudget))
@@ -14630,7 +13783,7 @@ ${raw}`
         onFault: (cause) => dbg(`turn_end: delivery hold failed: ${cause}`)
       });
       heldSections = outcome.held;
-      if (lateAuxHoldRearmed + lateAuxHoldExpired + lateAuxHoldCeiling > 0) {
+      if (lateAuxHoldRearmed + lateAuxHoldExpired + lateAuxHoldCeiling + lateAuxHoldKept > 0) {
         logLatency({
           type: "phase",
           toolName: "turn_end",
@@ -14639,6 +13792,7 @@ ${raw}`
           durationMs: 0,
           metadata: {
             rearmed: lateAuxHoldRearmed,
+            kept: lateAuxHoldKept,
             expired: lateAuxHoldExpired,
             ceilingExhausted: lateAuxHoldCeiling,
             pendingAfter: pendingAuxiliaryCoverageSize()
@@ -14699,7 +13853,7 @@ ${raw}`
             projectSeqStart: runtime.turnStartProjectSeq,
             projectSeqEnd: runtime.projectSeq,
             fileSeqByPath: Object.fromEntries(runtime.getFileSeqEntries().map(([filePath, seq]) => [
-              normalizeMapKey(path25.resolve(filePath)),
+              normalizeMapKey(path24.resolve(filePath)),
               seq
             ])),
             fileContentHashes: {},
@@ -14742,7 +13896,7 @@ ${raw}`
     repeatStaged = repeatContent !== void 0;
     const fileSeqByPath2 = {};
     for (const [filePath, seq] of runtime.getFileSeqEntries()) {
-      fileSeqByPath2[normalizeMapKey(path25.resolve(filePath))] = seq;
+      fileSeqByPath2[normalizeMapKey(path24.resolve(filePath))] = seq;
     }
     const { stored: existingGuard, carried, dropped } = readTurnEndGuardRecord(cacheManager2, runtime, cwd, sessionId);
     const deliveredCitedFiles = holdPlan.reachedParts.flatMap((part) => provenanceCitations.get(part.raw) ?? []);
@@ -15105,10 +14259,10 @@ var TurnEndQueue = class {
     if (this.pending.length >= 1) {
       return Promise.reject(new Error("turn_end queue is busy"));
     }
-    return new Promise((resolve32, reject) => {
+    return new Promise((resolve31, reject) => {
       const item = {
         work,
-        resolve: resolve32,
+        resolve: resolve31,
         reject,
         timer: setTimeout(() => {
           const index = this.pending.indexOf(item);
@@ -15151,18 +14305,18 @@ async function runTurnEndNowImpl(cwd, files, deferredDelivery, progress) {
   invalidateMcpSessionIfConfigChanged(cwd);
   const ctx = await getMcpSessionContext();
   const host = createMcpHost(void 0, cwd);
-  let registered2 = 0;
+  let registered = 0;
   for (const file of files) {
     const abs = resolveHostToolPath(file, cwd);
     let lineCount3 = 1;
     try {
-      lineCount3 = fs18.readFileSync(abs, "utf8").split("\n").length;
+      lineCount3 = fs17.readFileSync(abs, "utf8").split("\n").length;
     } catch {
       continue;
     }
     const worklist = ctx.cacheManager.addModifiedRange(abs, { start: 1, end: lineCount3 }, true, cwd, MCP_TURN_STATE_OWNER_ID, "mcp");
     if (worklist.files[ctx.cacheManager.toTurnStateKey(abs, cwd)])
-      registered2++;
+      registered++;
   }
   const owner = {
     kind: "mcp",
@@ -15194,12 +14348,12 @@ async function runTurnEndNowImpl(cwd, files, deferredDelivery, progress) {
   const outcome = deferredDelivery ? {
     turnEnd: joinMessages(peekTurnEndFindings(ctx.cacheManager, cwd, ctx.runtime, true, reader, MCP_DELIVERY_ADDRESS)),
     tests: joinMessages(peekTestFindings(ctx.cacheManager, cwd, ctx.runtime, true)),
-    filesRegistered: registered2,
+    filesRegistered: registered,
     filesCovered: covered
   } : {
     turnEnd: joinMessages(consumeTurnEndFindings(ctx.cacheManager, cwd, ctx.runtime, reader, MCP_DELIVERY_ADDRESS)),
     tests: joinMessages(consumeTestFindings(ctx.cacheManager, cwd, ctx.runtime)),
-    filesRegistered: registered2,
+    filesRegistered: registered,
     filesCovered: covered
   };
   return {
@@ -15302,8 +14456,8 @@ function acknowledgeTurnEnd(cwd, deliveryId) {
 }
 
 // dist/clients/module-report.js
-import * as fs19 from "node:fs";
-import * as path26 from "node:path";
+import * as fs18 from "node:fs";
+import * as path25 from "node:path";
 
 // dist/clients/middle-man-analysis.js
 var SELF_TOKEN = {
@@ -15880,7 +15034,7 @@ function blastReadArgs(graph, normalizedFile) {
   return { path: normalizedFile, offset: 1, limit };
 }
 async function computeBlastRadius(graph, normalizedPath, projectRoot, maxDepth) {
-  const { computeTransitiveImpact } = await import("../chunk-YUXU7KNS.js");
+  const { computeTransitiveImpact } = await import("../chunk-FEJRVRLO.js");
   const result = computeTransitiveImpact(graph, normalizedPath, { maxDepth });
   const byFile = /* @__PURE__ */ new Map();
   for (const hit of result.hits) {
@@ -16470,11 +15624,11 @@ async function moduleReport(file, cwd, options) {
   const startedAt = Date.now();
   const maxRefs = normalizeMaxRefsPerSymbol(options?.maxRefsPerSymbol);
   const maxCallGraphEntries = Math.min(CALL_GRAPH_MAX_ENTRY_CAP, Math.max(1, Math.floor(options?.maxCallGraphEntries ?? CALL_GRAPH_DEFAULT_ENTRY_CAP)));
-  const absPath = path26.resolve(cwd, file);
+  const absPath = path25.resolve(cwd, file);
   const normalizedPath = normalizeMapKey(absPath);
   let content;
   try {
-    content = fs19.readFileSync(absPath, "utf-8");
+    content = fs18.readFileSync(absPath, "utf-8");
   } catch {
     return unavailableReport(toDisplayPath(absPath, cwd));
   }
@@ -16497,7 +15651,7 @@ async function moduleReport(file, cwd, options) {
   let callGraphIdentity;
   let revisionDriftNote;
   try {
-    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-24FNMIV3.js");
+    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-X4XIHQP5.js");
     graph = getCachedReviewGraph(cwd);
     graphFileCap = getReviewGraphSizeSkipVerdict(cwd)?.maxFileCount;
     const drift = graph ? getReviewGraphRevisionDrift(cwd) : void 0;
@@ -16899,7 +16053,7 @@ function suggestSimilarNames(candidates, target) {
 async function readSymbol(file, symbolName, cwd, options = {}) {
   const { kind: symbolKindFilter } = options;
   const startedAt = Date.now();
-  const absPath = path26.resolve(cwd, file);
+  const absPath = path25.resolve(cwd, file);
   const log = (found) => {
     logLatency({
       type: "phase",
@@ -16911,7 +16065,7 @@ async function readSymbol(file, symbolName, cwd, options = {}) {
   };
   let content;
   try {
-    content = fs19.readFileSync(absPath, "utf-8");
+    content = fs18.readFileSync(absPath, "utf-8");
   } catch (err) {
     log(false);
     return {
@@ -17103,7 +16257,7 @@ function enclosingOutline(selected, symbols, callbacks, filters, filePath) {
 }
 async function readEnclosing(file, line, cwd, options) {
   const startedAt = Date.now();
-  const absPath = path26.resolve(cwd, file);
+  const absPath = path25.resolve(cwd, file);
   const targetLine = Math.max(1, Math.floor(line));
   const maxLines = options?.maxLines !== void 0 && Number.isFinite(options.maxLines) ? Math.max(1, Math.floor(options.maxLines)) : void 0;
   const aroundLine = options?.aroundLine !== void 0 && Number.isFinite(options.aroundLine) ? options.aroundLine : void 0;
@@ -17118,7 +16272,7 @@ async function readEnclosing(file, line, cwd, options) {
   };
   let content;
   try {
-    content = fs19.readFileSync(absPath, "utf-8");
+    content = fs18.readFileSync(absPath, "utf-8");
   } catch {
     log(false);
     return { found: false, path: absPath, line: targetLine };
@@ -17281,7 +16435,7 @@ async function readEnclosing(file, line, cwd, options) {
 }
 
 // dist/clients/project-report.js
-import * as path27 from "node:path";
+import * as path26 from "node:path";
 var DEFAULT_LIMIT = 10;
 var STALE_THRESHOLD_MS = 15 * 6e4;
 var LOW_COVERAGE_THRESHOLD = 0.8;
@@ -17297,7 +16451,7 @@ function suggestedNext(displayPath) {
 }
 function buildFileDegrees(graph) {
   const fanIn = /* @__PURE__ */ new Map();
-  const fanOut2 = /* @__PURE__ */ new Map();
+  const fanOut = /* @__PURE__ */ new Map();
   for (const edge of graph.edges) {
     if (edge.kind !== "imports")
       continue;
@@ -17309,10 +16463,10 @@ function buildFileDegrees(graph) {
       continue;
     if (!toNode || toNode.kind !== "file")
       continue;
-    let outSet = fanOut2.get(edge.from);
+    let outSet = fanOut.get(edge.from);
     if (!outSet) {
       outSet = /* @__PURE__ */ new Set();
-      fanOut2.set(edge.from, outSet);
+      fanOut.set(edge.from, outSet);
     }
     outSet.add(edge.to);
     let inSet = fanIn.get(edge.to);
@@ -17322,7 +16476,7 @@ function buildFileDegrees(graph) {
     }
     inSet.add(edge.from);
   }
-  return { fanIn, fanOut: fanOut2 };
+  return { fanIn, fanOut };
 }
 function computeTrust(graph, cwd, drift) {
   const filesCovered = graph.fileNodes.size;
@@ -17418,7 +16572,7 @@ function roleFor(graph, filePath) {
   return top.length > 0 ? top.map((s) => s.name).join(", ") : void 0;
 }
 async function computeHubs(graph, degrees, cwd, limit, focusTerms) {
-  const { computeTransitiveImpact } = await import("../chunk-YUXU7KNS.js");
+  const { computeTransitiveImpact } = await import("../chunk-FEJRVRLO.js");
   const ranked = [...graph.fileNodes.entries()].map(([filePath, fileNodeId]) => ({
     filePath,
     fileNodeId,
@@ -17656,7 +16810,7 @@ function computeDeadWeight(graph, degrees, entryPointFiles, cwd, limit) {
 }
 var inFlightGraphBuilds = /* @__PURE__ */ new Set();
 function triggerBackgroundGraphBuild(cwd, deps) {
-  const key = normalizeMapKey(path27.resolve(cwd));
+  const key = normalizeMapKey(path26.resolve(cwd));
   if (inFlightGraphBuilds.has(key))
     return "already_running";
   const deduped = deps.isGraphBuildInFlight(key, []);
@@ -17669,7 +16823,7 @@ function triggerBackgroundGraphBuild(cwd, deps) {
 async function projectReport(cwd, options) {
   const limit = clampLimit(options?.limit);
   const focusTerms = normalizeFocus(options?.focus);
-  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-24FNMIV3.js");
+  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-X4XIHQP5.js");
   let graph;
   try {
     graph = getCachedReviewGraph(cwd);
@@ -17692,7 +16846,7 @@ async function projectReport(cwd, options) {
       };
     }
     const previousAttempt = getLastReviewGraphBuildAttempt(cwd);
-    const { FactStore: FactStore2 } = await import("../chunk-UAZAVZ4H.js");
+    const { FactStore: FactStore2 } = await import("../chunk-B5D32KCL.js");
     const trigger = triggerBackgroundGraphBuild(cwd, {
       buildOrUpdateGraph,
       isGraphBuildInFlight,
@@ -17883,7 +17037,7 @@ function fmtPct(n) {
 
 // dist/clients/effective-config.js
 import * as os4 from "node:os";
-import * as path28 from "node:path";
+import * as path27 from "node:path";
 import { dirname as dirname10 } from "node:path";
 var TOOL_SWITCH_POINTER = /^\/tools\/[^/]+\/enabled$/;
 function isEffectiveFileViewError(file) {
@@ -17979,7 +17133,7 @@ async function effectiveConfig(options = {}) {
   const requestedFile = options.file === void 0 ? void 0 : resolveHostToolPath(options.file, cwd);
   const fileOutsideCwd = requestedFile !== void 0 && !isSameOrWithin(cwd, requestedFile) && !isUnderDir(requestedFile, cwd);
   const absolute = fileOutsideCwd ? void 0 : requestedFile;
-  const resolutionRoot = absolute === void 0 ? cwd : path28.dirname(absolute);
+  const resolutionRoot = absolute === void 0 ? cwd : path27.dirname(absolute);
   const resolution = resolveAt(resolutionRoot);
   const policyResolution = holdsCanonicalProjectConfig(resolutionRoot, homeDir) && resolution.documents.some((document) => document.location.legacy) ? resolveAt(resolutionRoot, true) : resolution;
   const globalDocument = resolution.documents.find((document) => document.tier === "global" && !document.location.legacy);
@@ -18323,10 +17477,10 @@ function buildSymbolSearchFileFilter(cwd, options) {
   };
 }
 function scopeEntryKeys(cwd, paths) {
-  return new Set(paths.map((entry) => normalizeEphemeralMapKey(path29.resolve(cwd, entry))));
+  return new Set(paths.map((entry) => normalizeEphemeralMapKey(path28.resolve(cwd, entry))));
 }
 function fileIsInScope(file, scope) {
-  let key = normalizeEphemeralMapKey(path29.resolve(file));
+  let key = normalizeEphemeralMapKey(path28.resolve(file));
   for (; ; ) {
     if (scope.has(key))
       return true;
@@ -18353,7 +17507,7 @@ function unknownLangRefusal(query, lang) {
 }
 function annotateSymbolSearchHitsWithGraph(hits, centrality, graph) {
   for (const hit of hits) {
-    const normalized = normalizeMapKey(path29.resolve(hit.file));
+    const normalized = normalizeMapKey(path28.resolve(hit.file));
     const fanIn = centrality.get(hit.file) ?? 0;
     let complexity;
     for (const symbolId of graph.symbolNodesByFile.get(normalized) ?? []) {
@@ -18417,7 +17571,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
   let centrality;
   let results;
   try {
-    centrality = centralityFromReverseDeps(index, snapshot?.reverseDeps, (file) => normalizeMapKey(path29.resolve(file)));
+    centrality = centralityFromReverseDeps(index, snapshot?.reverseDeps, (file) => normalizeMapKey(path28.resolve(file)));
     const fileFilter = buildSymbolSearchFileFilter(cwd, options);
     results = searchWordIndex(index, query, {
       limit: effectiveLimit,
@@ -18428,7 +17582,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
     warmLease.release();
   }
   const hits = results.map(toSymbolSearchHit);
-  const { getCachedReviewGraph } = await import("../chunk-24FNMIV3.js");
+  const { getCachedReviewGraph } = await import("../chunk-X4XIHQP5.js");
   const graph = getCachedReviewGraph(cwd);
   if (graph)
     annotateSymbolSearchHitsWithGraph(hits, centrality, graph);
@@ -18446,7 +17600,7 @@ function coverageLine(coverage) {
   return `Index covers ${coverage.files} files${coverage.truncated ? " (capped \u2014 results may be incomplete)" : ""}.`;
 }
 function formatSymbolSearchRow(hit, position, cwd) {
-  const file = path29.relative(cwd, hit.file);
+  const file = path28.relative(cwd, hit.file);
   if (hit.kind === "file")
     return `  ${position}. ${file}`;
   const annotations = hit.annotations;
@@ -18474,7 +17628,7 @@ function renderCompactSymbolSearch(result, options) {
     footer.push(options.stalenessNote);
   const top = hits[0];
   if (top) {
-    footer.push(`Next: ${options.reportTool ?? "module_report"} ${path29.relative(options.cwd, top.file)}`);
+    footer.push(`Next: ${options.reportTool ?? "module_report"} ${path28.relative(options.cwd, top.file)}`);
   }
   if (footer.length > 0)
     sections.push(footer.join("\n"));
@@ -18482,16 +17636,16 @@ function renderCompactSymbolSearch(result, options) {
 }
 
 // dist/tools/ast-grep-replace.js
-import * as path33 from "node:path";
+import * as path32 from "node:path";
 
 // dist/clients/deps/typebox.js
 import { Type } from "typebox";
 
 // dist/clients/ast-grep-tool-logger.js
-import * as path30 from "node:path";
+import * as path29 from "node:path";
 var AG_LOG_DIR = getGlobalPiLensLogDir();
-var AG_LOG_FILE = path30.join(AG_LOG_DIR, "ast-grep-tools.log");
-var AG_LOG_BACKUP_FILE = path30.join(AG_LOG_DIR, "ast-grep-tools.log.1");
+var AG_LOG_FILE = path29.join(AG_LOG_DIR, "ast-grep-tools.log");
+var AG_LOG_BACKUP_FILE = path29.join(AG_LOG_DIR, "ast-grep-tools.log.1");
 var MAX_LOG_BYTES3 = Math.max(128 * 1024, getLogLimit("astGrepMaxBytes"));
 var writer3 = createNdjsonLogger({
   filePath: AG_LOG_FILE,
@@ -18670,18 +17824,18 @@ function canonicalLanguage(lang) {
 
 // dist/tools/shared.js
 import * as os5 from "node:os";
-import * as path32 from "node:path";
+import * as path31 from "node:path";
 
 // dist/clients/path-globs.js
-import * as fs20 from "node:fs";
-import * as path31 from "node:path";
+import * as fs19 from "node:fs";
+import * as path30 from "node:path";
 function fileMatchesPathGlobs(file, cwd, globs) {
-  const rel = path31.relative(cwd, file).split(path31.sep).join("/");
-  const abs = path31.resolve(file).split(path31.sep).join("/");
+  const rel = path30.relative(cwd, file).split(path30.sep).join("/");
+  const abs = path30.resolve(file).split(path30.sep).join("/");
   const options = { dot: true, nocase: process.platform === "win32" };
   const matches = (candidate, pattern) => minimatch(candidate, pattern, options) || minimatch(candidate, `${pattern}/**`, options);
   return globs.some((raw) => {
-    const within = path31.isAbsolute(raw) ? relativeInside(cwd, raw) : void 0;
+    const within = path30.isAbsolute(raw) ? relativeInside(cwd, raw) : void 0;
     if (within !== void 0)
       return matches(rel, toPosix(within) || "**");
     const pattern = toPosix(raw);
@@ -18692,10 +17846,10 @@ function hasGlobMagic(text) {
   return /[*?[{]/.test(text);
 }
 async function isGlobEntry(resolved, cwd) {
-  const spelled = relativeInside(path31.resolve(cwd), resolved) ?? resolved;
+  const spelled = relativeInside(path30.resolve(cwd), resolved) ?? resolved;
   if (!hasGlobMagic(spelled))
     return false;
-  return fs20.promises.lstat(resolved).then(() => false, (refusal) => {
+  return fs19.promises.lstat(resolved).then(() => false, (refusal) => {
     return refusal.code === "ENOENT" || refusal.code === "ENOTDIR";
   });
 }
@@ -18704,13 +17858,13 @@ function literalRoot(cwd, relative10) {
   for (const segment of relative10.split("/")) {
     if (hasGlobMagic(segment))
       break;
-    root = path31.join(root, segment);
+    root = path30.join(root, segment);
   }
   return root;
 }
 async function expandPathsEntry(entry, cwd, budget, options = {}) {
-  const cwdAbsolute = path31.resolve(cwd);
-  const absolute = path31.resolve(cwdAbsolute, entry);
+  const cwdAbsolute = path30.resolve(cwd);
+  const absolute = path30.resolve(cwdAbsolute, entry);
   if (!await isGlobEntry(absolute, cwdAbsolute))
     return { entries: [absolute], root: cwdAbsolute };
   const relative10 = relativeInside(cwdAbsolute, absolute);
@@ -18812,7 +17966,7 @@ async function readPathsArgument(raw, options) {
   const base = options.cwd || ".";
   const absent = options.absent ?? "none";
   if (raw === void 0 || raw === null) {
-    return { entries: absent === "cwd" ? [path32.resolve(base)] : [] };
+    return { entries: absent === "cwd" ? [path31.resolve(base)] : [] };
   }
   if (!Array.isArray(raw))
     return { entries: [], refusal: "paths must be an array of strings" };
@@ -19080,7 +18234,7 @@ function createAstGrepReplaceTool(astGrepClient2, captureLineage, getFlag) {
         };
       }
       const searchPaths = pathsRead.entries;
-      const sessionRoot = path33.resolve(ctx.cwd ?? process.cwd());
+      const sessionRoot = path32.resolve(ctx.cwd ?? process.cwd());
       if (applyFlag && getFlag?.("no-autofix", sessionRoot)) {
         const reason = "ast_grep_replace refused: apply is disabled by the no-autofix flag (autofix.enabled=false); a preview with apply: false is still allowed";
         logOutcome("error", { errorRaw: reason });
@@ -19342,12 +18496,13 @@ function lineCount2(value) {
   }
   return lines;
 }
+var RULE_KEY_AT_LINE_START = /(^|\n)\s*(id|language|rule|rules|kind|pattern|message|severity)\s*:/;
 function looksLikeRuleYamlOrPlainText(pattern) {
   const text = pattern.trim();
   if (!text)
     return true;
   const lower = text.toLowerCase();
-  if (/(^|\n)\s*(id|language|rule|rules|kind|pattern|message|severity)\s*:/.test(lower)) {
+  if (RULE_KEY_AT_LINE_START.test(lower)) {
     return true;
   }
   if (/\b(id|language|rule|rules|kind|pattern|message|severity)\s*:\s*[a-z0-9_-]+/i.test(text)) {
@@ -19885,10 +19040,10 @@ ${hint}` : `${output}${paginationNote}`;
 }
 
 // dist/tools/lens-diagnostics.js
-import { promises as fs24 } from "node:fs";
+import { promises as fs23 } from "node:fs";
 import * as fsSync from "node:fs";
 import * as os8 from "node:os";
-import * as path40 from "node:path";
+import * as path39 from "node:path";
 
 // dist/clients/project-diagnostics/extractors.js
 var WARM_TRIGGER = {
@@ -19946,14 +19101,14 @@ function reasonFromAvailabilityVerdict(tool, verdict) {
 }
 
 // dist/clients/project-diagnostics/fresh-fetch.js
-import * as fs22 from "node:fs";
+import * as fs21 from "node:fs";
 import * as os6 from "node:os";
-import * as path38 from "node:path";
+import * as path37 from "node:path";
 
 // dist/clients/project-diagnostics/runner-adapters/jscpd.js
-import * as path34 from "node:path";
+import * as path33 from "node:path";
 function resolveClonePath(cwd, file) {
-  return path34.isAbsolute(file) ? file : path34.resolve(cwd, file);
+  return path33.isAbsolute(file) ? file : path33.resolve(cwd, file);
 }
 function jscpdCloneToProjectDiagnostics(cwd, clone) {
   const a = resolveClonePath(cwd, clone.fileA);
@@ -19966,7 +19121,7 @@ function jscpdCloneToProjectDiagnostics(cwd, clone) {
     tool: "jscpd",
     runner: "jscpd",
     rule: "jscpd:duplicate",
-    message: `Duplicate code (${clone.lines} lines) \u2014 also at ${path34.relative(cwd, otherFile)}:${otherLine}`,
+    message: `Duplicate code (${clone.lines} lines) \u2014 also at ${path33.relative(cwd, otherFile)}:${otherLine}`,
     source: "project-scan"
   });
   return [
@@ -19981,16 +19136,16 @@ function jscpdResultToProjectDiagnostics(cwd, result) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/madge.js
-import * as path35 from "node:path";
+import * as path34 from "node:path";
 function resolveCyclePath(cwd, file) {
-  return path35.isAbsolute(file) ? file : path35.resolve(cwd, file);
+  return path34.isAbsolute(file) ? file : path34.resolve(cwd, file);
 }
 function cycleMembers(dep) {
   return dep.path.length > 0 ? dep.path : [dep.file];
 }
 function circularDepToProjectDiagnostics(cwd, dep) {
   const members = cycleMembers(dep);
-  const rendered = `${members.map((f) => path35.basename(f)).join(" \u2192 ")} \u2192 ${path35.basename(members[0] ?? "")}`;
+  const rendered = `${members.map((f) => path34.basename(f)).join(" \u2192 ")} \u2192 ${path34.basename(members[0] ?? "")}`;
   return members.map((file) => ({
     filePath: resolveCyclePath(cwd, file),
     severity: "warning",
@@ -20016,7 +19171,7 @@ function circularDepsToProjectDiagnostics(cwd, circular) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/opengrep.js
-import * as path36 from "node:path";
+import * as path35 from "node:path";
 function severityFor(raw) {
   switch (raw.toUpperCase()) {
     case "ERROR":
@@ -20031,7 +19186,7 @@ function opengrepFindingToProjectDiagnostic(cwd, finding) {
   const { severity, blocking } = severityFor(finding.severity);
   const cweSuffix = finding.cwe?.length ? ` (${finding.cwe[0]})` : "";
   return {
-    filePath: path36.isAbsolute(finding.path) ? finding.path : path36.resolve(cwd, finding.path),
+    filePath: path35.isAbsolute(finding.path) ? finding.path : path35.resolve(cwd, finding.path),
     line: finding.startLine,
     column: finding.startCol,
     severity,
@@ -20050,8 +19205,8 @@ function opengrepResultToProjectDiagnostics(cwd, result) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/runner-findings.js
-import * as fs21 from "node:fs";
-import * as path37 from "node:path";
+import * as fs20 from "node:fs";
+import * as path36 from "node:path";
 function failureMessage(failure) {
   const firstLine2 = failure.message.split("\n")[0]?.slice(0, 300) ?? "";
   return firstLine2 ? `${failure.name}: ${firstLine2}` : failure.name;
@@ -20117,7 +19272,7 @@ function testRunnerFindingsToProjectDiagnostics(cache, cwd, runtime) {
     return [];
   const validation = cwd ? validateAdvisoryProvenance(cache, cwd, runtime) : { status: "unknown", reasons: ["validation-context-missing"] };
   const root = cwd ?? process.cwd();
-  const missingKeys = new Set((cache.provenance?.files ?? []).filter((file) => !fs21.existsSync(path37.resolve(root, file.path))).map((file) => advisoryPathKey(file.path, root)));
+  const missingKeys = new Set((cache.provenance?.files ?? []).filter((file) => !fs20.existsSync(path36.resolve(root, file.path))).map((file) => advisoryPathKey(file.path, root)));
   const historical = cache.superseded === true || cache.stale === true || validation.status !== "current";
   return cache.results.filter((result) => !missingKeys.has(advisoryPathKey(result.file, root))).flatMap((result) => testResultToProjectDiagnostics(result, historical)).map((diagnostic) => historical ? {
     ...diagnostic,
@@ -20147,12 +19302,12 @@ function laneObservedAtMs(scannedAt, startedAtMs) {
   return parseScannedAtMs(scannedAt) ?? startedAtMs;
 }
 async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal, options = {}) {
-  const requestedRoot = options.analysisRoot === void 0 ? cwd : path38.resolve(cwd, options.analysisRoot);
+  const requestedRoot = options.analysisRoot === void 0 ? cwd : path37.resolve(cwd, options.analysisRoot);
   let analysisRoot;
   let analysisRootValidation;
   if (options.analysisRoot !== void 0) {
     try {
-      if (!fs22.statSync(requestedRoot).isDirectory()) {
+      if (!fs21.statSync(requestedRoot).isDirectory()) {
         throw new Error("is not a directory");
       }
       analysisRoot = realpathOrResolve(requestedRoot);
@@ -20314,7 +19469,7 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
         markCold("jscpd", reasonFromAvailabilityVerdict("jscpd", clients.jscpdClient.getAvailabilityVerdict?.()));
         return;
       }
-      const isTsProject = fs22.existsSync(path38.join(analysisRoot, "tsconfig.json"));
+      const isTsProject = fs21.existsSync(path37.join(analysisRoot, "tsconfig.json"));
       const scannerKey = isTsProject ? "jscpd-ts" : "jscpd";
       const startMs = Date.now();
       const result = await clients.jscpdClient.scan(analysisRoot, void 0, void 0, isTsProject);
@@ -20621,318 +19776,13 @@ function makeProgressReporter(onUpdate, label, throttleMs = 250) {
 }
 
 // dist/tools/lsp-diagnostics.js
-import * as fs23 from "node:fs";
-import * as path39 from "node:path";
+import * as fs22 from "node:fs";
+import * as path38 from "node:path";
 
 // dist/clients/out-of-band-changes.js
 import { promises as fsp } from "node:fs";
 import * as os7 from "node:os";
 import { basename as basename8, join as join19, relative as relative7 } from "node:path";
-
-// dist/clients/disk-changes.js
-var DISK_CHANGE_ORIGINS = [
-  "out-of-band",
-  "bash-recovery",
-  "head-move",
-  "settled-sweep",
-  "drift-heartbeat"
-];
-var DISK_CHANGE_MAX_RECORDED_PATHS = 64;
-var REGISTRY_FAMILY = "disk-changes.subscribers";
-var REGISTRY_VERSION = 1;
-function subscribers() {
-  return getProcessSingleton(REGISTRY_FAMILY, REGISTRY_VERSION, () => /* @__PURE__ */ new Map());
-}
-function subscribeDiskChange(id, handler, origins = DISK_CHANGE_ORIGINS) {
-  subscribers().set(id, { id, handler, origins });
-  return () => {
-    if (subscribers().get(id)?.handler === handler)
-      subscribers().delete(id);
-  };
-}
-function publishFailure(cause) {
-  return cause instanceof Error ? cause.message : String(cause);
-}
-async function publishDiskChange(input, runtime, onAppendError) {
-  const at = input.at ?? Date.now();
-  const root = normalizeMapKey(input.root);
-  const { recorded, truncated } = input.paths === "unknown" ? { recorded: [], truncated: false } : recordedPopulation(input.paths);
-  const { seq, fileSeqs } = allocateSequence(recorded, input, runtime, appendFailureHandler(root, onAppendError));
-  if (truncated) {
-    recordDegradationOnce({
-      kind: "disk-change-paths-truncated",
-      subject: root,
-      reason: `one publish carried more than ${DISK_CHANGE_MAX_RECORDED_PATHS} paths; the first ${DISK_CHANGE_MAX_RECORDED_PATHS} are named and the rest are reported as unenumerable${seq === 0 ? " (this publish allocated no sequence: it ran with no runtime)" : ""}`
-    });
-  }
-  const unknown = input.paths === "unknown" || truncated;
-  const change = {
-    seq,
-    fileSeqs,
-    root,
-    origin: input.origin,
-    sources: input.sources ?? [input.origin],
-    kind: input.kind ?? "inferred",
-    paths: unknown ? "unknown" : recorded,
-    ...input.pathChanges ? { pathChanges: input.pathChanges } : {},
-    ...input.after ? { after: input.after } : {},
-    at,
-    sessionScopeId: runtime?.sessionGeneration ?? 0
-  };
-  const started = Date.now();
-  const { results, failed } = await fanOut(change);
-  logLatency({
-    type: "phase",
-    phase: "disk_change_published",
-    filePath: root,
-    durationMs: Date.now() - started,
-    result: `${input.origin}:${recorded.length}`,
-    metadata: {
-      origin: input.origin,
-      sources: change.sources.join(","),
-      kind: change.kind,
-      recorded: recorded.length,
-      unknown: unknown ? 1 : 0,
-      truncated: truncated ? 1 : 0,
-      seq,
-      subscribers: [...subscribers().keys()].join(",").slice(0, 200)
-    }
-  });
-  return { change, results, failedSubscribers: failed };
-}
-function recordedPopulation(paths) {
-  const named = /* @__PURE__ */ new Set();
-  const raw = [];
-  let truncated = false;
-  for (const filePath of paths) {
-    if (named.has(filePath))
-      continue;
-    if (raw.length === DISK_CHANGE_MAX_RECORDED_PATHS) {
-      truncated = true;
-      break;
-    }
-    named.add(filePath);
-    raw.push(filePath);
-  }
-  const seen = /* @__PURE__ */ new Set();
-  const recorded = [];
-  for (const filePath of raw) {
-    const key = normalizeMapKey(filePath);
-    if (seen.has(key))
-      continue;
-    seen.add(key);
-    recorded.push(key);
-  }
-  return { recorded, truncated };
-}
-function appendFailureHandler(root, onAppendError) {
-  return (err) => {
-    incrementDegradationCount({
-      kind: "disk-change-append-failed",
-      subject: root,
-      reason: `the change log did not record this publish: ${publishFailure(err)}`
-    });
-    onAppendError?.(err);
-  };
-}
-function allocateSequence(recorded, input, runtime, onAppendError) {
-  if (recorded.length === 0)
-    return { seq: 0, fileSeqs: /* @__PURE__ */ new Map() };
-  const allocated = runtime?.recordProjectMutations?.({
-    paths: recorded,
-    source: "external",
-    cwd: input.root,
-    onAppendError
-  });
-  return {
-    seq: allocated?.projectSeq ?? 0,
-    fileSeqs: allocated?.fileSeqs ?? /* @__PURE__ */ new Map()
-  };
-}
-async function fanOut(change) {
-  const results = /* @__PURE__ */ new Map();
-  const failed = /* @__PURE__ */ new Set();
-  const registered2 = Array.from(subscribers().values());
-  for (const subscriber of registered2) {
-    if (subscriber.origins && !subscriber.origins.includes(change.origin))
-      continue;
-    try {
-      results.set(subscriber.id, await subscriber.handler(change));
-    } catch (cause) {
-      failed.add(subscriber.id);
-      recordDegradationOnce({
-        kind: "disk-change-subscriber-failed",
-        subject: `${subscriber.id}:${change.root}`,
-        reason: `subscriber threw: ${publishFailure(cause)}`
-      });
-    }
-  }
-  return { results, failed };
-}
-
-// dist/clients/disk-change-subscribers.js
-import * as nodeFs3 from "node:fs";
-var WATCHED_FILE_TYPE = {
-  created: 1,
-  changed: 2,
-  deleted: 3
-};
-function diagnosticsCacheSubscriber(change) {
-  if (change.sources.includes("install") || change.paths === "unknown")
-    noteWorkspaceDependenciesChanged(change.at);
-  if (change.paths === "unknown")
-    return;
-  if (change.paths.length === 0)
-    return;
-  noteWorkspaceFilesChangedOnDisk(change.root, change.paths, change.at);
-}
-var BASH_RECOVERY_DRIFT_SOURCE = "recovered-drift";
-var HELD_PRIMARY_CAP = 64;
-var HEAD_MOVE_RESYNC_MAX_PASSES = 16;
-var NO_HELD_DOCUMENTS = {
-  held: 0,
-  targets: [],
-  primary: 0,
-  unheld: 0,
-  failed: false,
-  drained: true
-};
-async function sendToHeldPrimaries(root, candidates, drainMs) {
-  const service = peekLSPService();
-  if (!service || candidates.length === 0)
-    return { targets: [], primary: 0, failed: false, drained: true };
-  const held = new Set(service.getOpenDocumentPaths(root));
-  const targets = (await Promise.all(candidates.map(async (filePath) => {
-    if (!held.has(filePath))
-      return void 0;
-    const sent = service.getTrackedContent(filePath, root)?.hash;
-    try {
-      const disk = await nodeFs3.promises.readFile(filePath, "utf8");
-      return sent === hashContentBytes(Buffer.from(disk, "utf8")) ? void 0 : filePath;
-    } catch {
-      return filePath;
-    }
-  }))).filter((filePath) => filePath !== void 0);
-  if (targets.length === 0)
-    return { targets, primary: 0, failed: false, drained: true };
-  try {
-    const { sent, drained } = await service.resyncHeldPrimaries(targets.slice(0, HELD_PRIMARY_CAP), drainMs);
-    return { targets, primary: sent, failed: false, drained };
-  } catch {
-    return { targets, primary: 0, failed: true, drained: false };
-  }
-}
-function notifyUnheldPaths(service, change, held) {
-  if (change.paths === "unknown")
-    return 0;
-  const unheld = change.paths.flatMap((filePath) => held.has(filePath) ? [] : [filePath]);
-  if (unheld.length === 0)
-    return 0;
-  try {
-    const events = unheld.map((filePath) => ({
-      filePath,
-      type: WATCHED_FILE_TYPE[nodeFs3.statSync(filePath, { throwIfNoEntry: false }) === void 0 ? "deleted" : "changed"]
-    }));
-    service.notifyOutOfBandFileChanges(events);
-    service.announceCreatedFiles(unheld);
-    return events.length;
-  } catch (cause) {
-    recordDegradationOnce({
-      kind: "disk-change-unheld-notify-failed",
-      subject: change.root,
-      reason: `the watched-files events for ${unheld.length} unheld path(s) were not delivered, so a closed module changed on disk may keep its old bytes in a live server: ${cause instanceof Error ? cause.message : String(cause)}`
-    });
-    return 0;
-  }
-}
-async function resyncHeldDocuments(change, options) {
-  const service = peekLSPService();
-  if (!service)
-    return NO_HELD_DOCUMENTS;
-  const held = new Set(service.getOpenDocumentPaths(change.root));
-  const candidates = change.paths === "unknown" ? [...held] : change.paths.filter((filePath) => held.has(filePath));
-  const unheld = notifyUnheldPaths(service, change, held);
-  const { targets, primary, failed, drained } = await sendToHeldPrimaries(change.root, candidates, options.drainMs);
-  const answer = {
-    held: candidates.length,
-    targets,
-    primary,
-    unheld,
-    failed,
-    drained
-  };
-  if (!options.drift || targets.length === 0 || failed)
-    return answer;
-  answer.drift = service.resyncGitChangedFiles(targets, options.maxPasses === void 0 ? {} : { maxPasses: options.maxPasses });
-  return answer;
-}
-function driftRecoveredFiles(change) {
-  const service = peekLSPService();
-  if (!service)
-    return NO_HELD_DOCUMENTS;
-  const population = change.paths === "unknown" ? service.getOpenDocumentPaths(change.root) : change.paths;
-  if (population.length === 0)
-    return NO_HELD_DOCUMENTS;
-  return {
-    ...NO_HELD_DOCUMENTS,
-    drift: service.resyncGitChangedFiles(population)
-  };
-}
-async function outOfBandLsp(change) {
-  const service = peekLSPService();
-  if (!service)
-    return { restarted: 0 };
-  let restarted = 0;
-  if (change.sources.includes("install"))
-    restarted = await service.restartPrimaryClientsUnder(change.root) ?? 0;
-  const events = change.pathChanges ?? [];
-  if (events.length === 0)
-    return { restarted };
-  service.notifyOutOfBandFileChanges(events.map((event) => ({
-    filePath: event.filePath,
-    type: WATCHED_FILE_TYPE[event.type]
-  })));
-  return { restarted };
-}
-async function lspSubscriber(change) {
-  switch (change.origin) {
-    case "out-of-band":
-      return outOfBandLsp(change);
-    case "head-move":
-      return resyncHeldDocuments(change, {
-        drift: true,
-        maxPasses: HEAD_MOVE_RESYNC_MAX_PASSES,
-        drainMs: HOOK_WALL_BUDGET_MS.tool_result_read_only
-      });
-    case "bash-recovery":
-      return change.sources.includes(BASH_RECOVERY_DRIFT_SOURCE) ? driftRecoveredFiles(change) : resyncHeldDocuments(change, {
-        drift: false,
-        drainMs: HOOK_WALL_BUDGET_MS.tool_result_edit
-      });
-    case "settled-sweep":
-      return resyncHeldDocuments(change, {
-        drift: true,
-        drainMs: HOOK_WALL_BUDGET_MS.agent_settled
-      });
-    case "drift-heartbeat":
-      return void 0;
-  }
-  const unreachable = change.origin;
-  return unreachable;
-}
-var DIAGNOSTICS_CACHE_CONSUMER = "diagnostics-cache";
-var LSP_CONSUMER = "lsp";
-var LSP_ORIGINS = DISK_CHANGE_ORIGINS.flatMap((origin) => origin === "drift-heartbeat" ? [] : [origin]);
-var registered = false;
-function ensureDiskChangeSubscribers() {
-  if (registered)
-    return;
-  registered = true;
-  subscribeDiskChange(DIAGNOSTICS_CACHE_CONSUMER, diagnosticsCacheSubscriber, DISK_CHANGE_ORIGINS);
-  subscribeDiskChange(LSP_CONSUMER, lspSubscriber, LSP_ORIGINS);
-}
-
-// dist/clients/out-of-band-changes.js
 var INSTALL_LOCKFILES = [
   "package-lock.json",
   "npm-shrinkwrap.json",
@@ -21365,6 +20215,20 @@ var LSP_SEVERITY_FILTERS = [
   ...Object.values(SEVERITY_NAMES),
   "all"
 ];
+function unknownSeverityRefusal(severity) {
+  if (LSP_SEVERITY_FILTERS.includes(severity))
+    return void 0;
+  return {
+    content: [
+      {
+        type: "text",
+        text: `Unknown severity "${severity}". Accepted tiers: ${LSP_SEVERITY_FILTERS.join(", ")}.`
+      }
+    ],
+    isError: true,
+    details: {}
+  };
+}
 function withheldCompileNote(withheld) {
   if (!withheld)
     return void 0;
@@ -21420,7 +20284,7 @@ function renderBatchOutcomeLines(outcomes, formatFile = (file) => file) {
   return lines;
 }
 function batchFileDeadlineMs() {
-  return Math.min(toPositiveFinite(process.env.PI_LENS_LSP_BATCH_FILE_MS) || DEFAULT_BATCH_FILE_DEADLINE_MS, MAX_TIMER_DELAY_MS);
+  return positiveIntEnv("PI_LENS_LSP_BATCH_FILE_MS", DEFAULT_BATCH_FILE_DEADLINE_MS, MAX_TIMER_DELAY_MS, "max");
 }
 function lspUnavailableMessage(filePath, health) {
   if (!health || !String(health.health ?? "").startsWith("no_clients")) {
@@ -21452,7 +20316,7 @@ async function collectFiles(dir, extensions, maxFiles, isIgnored = () => false) 
       return;
     let entries;
     try {
-      entries = await fs23.promises.readdir(current, { withFileTypes: true });
+      entries = await fs22.promises.readdir(current, { withFileTypes: true });
     } catch {
       return;
     }
@@ -21461,11 +20325,11 @@ async function collectFiles(dir, extensions, maxFiles, isIgnored = () => false) 
         return;
       if (entry.isSymbolicLink())
         continue;
-      const full = path39.join(current, entry.name);
+      const full = path38.join(current, entry.name);
       if (entry.isDirectory()) {
         if (!isExcludedDirName(entry.name) && !isIgnored(full, true))
           await walk(full);
-      } else if (entry.isFile() && extensions.includes(path39.extname(full).toLowerCase())) {
+      } else if (entry.isFile() && extensions.includes(path38.extname(full).toLowerCase())) {
         if (isIgnored(full, false))
           continue;
         files.push(full);
@@ -21482,18 +20346,9 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
       const onProgress = makeProgressReporter(onUpdate, "Scanning LSP diagnostics");
       const typedParams = params;
       const severity = typedParams.severity ?? "all";
-      if (!LSP_SEVERITY_FILTERS.includes(severity)) {
-        return {
-          content: [
-            {
-              type: "text",
-              text: `Unknown severity "${severity}". Accepted tiers: ${LSP_SEVERITY_FILTERS.join(", ")}.`
-            }
-          ],
-          isError: true,
-          details: {}
-        };
-      }
+      const refused = unknownSeverityRefusal(severity);
+      if (refused)
+        return refused;
       const cwd = ctx.cwd ?? process.cwd();
       const concurrency = boundedPositiveInt(typedParams.concurrency, DEFAULT_BATCH_CONCURRENCY, 1, MAX_BATCH_CONCURRENCY);
       const waitMs = typeof typedParams.waitMs === "number" && typedParams.waitMs >= 0 ? Math.floor(typedParams.waitMs) : void 0;
@@ -21582,7 +20437,7 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
       const absPath = normalizeMapKey(typedParams.pathAlreadyResolved === true ? rawPath : resolveHostToolPath(rawPath, cwd));
       let stat;
       try {
-        stat = fs23.statSync(absPath);
+        stat = fs22.statSync(absPath);
       } catch {
         return {
           content: [
@@ -21635,7 +20490,7 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
   let content;
   let touched;
   try {
-    content = fs23.readFileSync(absPath, "utf-8");
+    content = fs22.readFileSync(absPath, "utf-8");
     const contentLimit = explicitQuery ? exceedsExplicitQueryLimits(content) : exceedsLspSyncLimits(content);
     if (contentLimit.tooLarge) {
       const reason = `file too large for LSP diagnostics (${contentLimit.reason})`;
@@ -21715,6 +20570,11 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
       collectDiagnostics: true,
       maxClientWaitMs: waitMs,
       ...explicitQuery && { explicitQuery },
+      // #6094 r5: every route waits out a trait primary's
+      // progress-begin window inside its wait budget (#6094 r4);
+      // the #5306 `explicitQuery` wait floor above stays
+      // single-file only, so a batch `waitMs` never widens its touch.
+      waitOutProgressBeginWindow: true,
       source: "lsp_diagnostics",
       clientScope: serverScope,
       excludeServerIds,
@@ -21970,7 +20830,7 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
   const scannedAt = Date.now();
   let stat;
   try {
-    stat = fs23.statSync(file);
+    stat = fs22.statSync(file);
     if (!stat.isFile()) {
       return { file, diagnostics: [], error: `${file}: not a file` };
     }
@@ -22582,7 +21442,7 @@ async function expandPathsToFiles(cwd, rawPaths, pathsAlreadyResolved = false) {
     const abs = normalizeMapKey(pathsAlreadyResolved ? entry : resolveHostToolPath(entry, cwd));
     let stat;
     try {
-      stat = fs23.statSync(abs);
+      stat = fs22.statSync(abs);
     } catch {
     }
     if (stat?.isDirectory()) {
@@ -22790,7 +21650,7 @@ async function runDirectoryDiagnostics(absPath, severity, lspService, options) {
     reason: batchOutcomeReason(result)
   }));
   const auxiliaryOnlyLine = auxiliaryOnlyFindingsLine(results);
-  const tooLargeLines = renderBatchOutcomeLines(outcomeDetails, (file) => path39.relative(absPath, file));
+  const tooLargeLines = renderBatchOutcomeLines(outcomeDetails, (file) => path38.relative(absPath, file));
   const withheldDirectory = mergeWithheld(results.map((r) => r.withheldCompile));
   const withheldDisclosure = withheldCompileNote(withheldDirectory);
   let text;
@@ -22832,7 +21692,7 @@ async function runDirectoryDiagnostics(absPath, severity, lspService, options) {
     ];
     const toRelative = (d) => ({
       ...d,
-      file: path39.relative(absPath, d.file)
+      file: path38.relative(absPath, d.file)
     });
     if (primaryDisplay.length > 0) {
       lines.push(`Primary findings (${primaryDisplay.length}):`);
@@ -22865,7 +21725,7 @@ async function runDirectoryDiagnostics(absPath, severity, lspService, options) {
       filesScanned: filesToProcess.length,
       capped: wasCapped,
       diagnostics: display.map((d) => ({
-        file: path39.relative(absPath, d.file),
+        file: path38.relative(absPath, d.file),
         line: d.line,
         character: d.character,
         severity: d.severity,
@@ -22940,7 +21800,7 @@ async function findFullScanBindingMismatches(results) {
       result.boundToCurrentDisk !== true && result.contentHash !== void 0
     ) {
       try {
-        const content = await fs24.readFile(result.filePath, "utf-8");
+        const content = await fs23.readFile(result.filePath, "utf-8");
         if (hashDiagnosticContent(content) !== result.contentHash) {
           mismatched.add(result);
         }
@@ -22950,7 +21810,7 @@ async function findFullScanBindingMismatches(results) {
     sinceYield += 1;
     if (sinceYield >= FULL_SCAN_BINDING_YIELD_EVERY) {
       sinceYield = 0;
-      await new Promise((resolve32) => setImmediate(resolve32));
+      await new Promise((resolve31) => setImmediate(resolve31));
     }
   }
   return mismatched;
@@ -23001,7 +21861,7 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
         const files2 = details.filesChecked ?? details.filesScanned ?? 0;
         const noun = count === 1 ? "diagnostic" : "diagnostics";
         const filePath = typeof details?.filePath === "string" ? details.filePath : Array.isArray(args?.paths) && args.paths.length === 1 && typeof args.paths[0] === "string" ? args.paths[0] : void 0;
-        const singleFile = (details?.mode === "file" || files2 === 1) && typeof filePath === "string" ? ` ${path40.basename(filePath)}` : "";
+        const singleFile = (details?.mode === "file" || files2 === 1) && typeof filePath === "string" ? ` ${path39.basename(filePath)}` : "";
         const scope = files2 > 1 ? ` across ${files2} files` : singleFile;
         if (isError)
           return `lens_diagnostics lsp \u2014 ${text.split("\n")[0] ?? "error"}`;
@@ -23206,18 +22066,9 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
       const repaintLspStatus = captureLspStatusRepaint?.(ctx);
       const mode = params.mode ?? "delta";
       const severity = params.severity ?? "all";
-      if (!LSP_SEVERITY_FILTERS.includes(severity)) {
-        return {
-          content: [
-            {
-              type: "text",
-              text: `Unknown severity "${severity}". Accepted tiers: ${LSP_SEVERITY_FILTERS.join(", ")}.`
-            }
-          ],
-          isError: true,
-          details: {}
-        };
-      }
+      const refused = unknownSeverityRefusal(severity);
+      if (refused)
+        return refused;
       const refreshRunners = params.refreshRunners;
       const parsePositiveInt = (value) => typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.floor(value) : void 0;
       const maxProjectFiles = parsePositiveInt(params.maxProjectFiles);
@@ -23230,9 +22081,9 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
       await reconcileStaleWidgetFiles((file) => stalePaths.push(file));
       const sessionRuntime = getRuntime?.();
       if (sessionRuntime) {
-        for (const retired of sessionRuntime.retireInlineBlockersChangedOnDisk({
+        for (const retired of sessionRuntime.blockers.retireInlineBlockersChangedOnDisk({
           sessionId: ctx.sessionManager?.getSessionId?.()
-        })) {
+        }).retired) {
           resyncGitGuardAfterRetire({
             runtime: sessionRuntime,
             cacheManager: cacheManager2,
@@ -23259,7 +22110,7 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
           }
         });
         const scopedStalePaths = stalePaths.filter(createScopedFileFilter(cwd, pathsScope));
-        return formatAllMode(cwd, severity, void 0, void 0, scopedStalePaths.length, pathsScope, void 0, { stalePaths: scopedStalePaths, host: ctx.host ?? "pi" }, void 0, blockerRecordsFor(getRuntime?.(), {
+        return formatAllMode(cwd, severity, void 0, void 0, scopedStalePaths.length, pathsScope, void 0, { stalePaths: scopedStalePaths, host: ctx.host ?? "pi" }, void 0, blockerRecordsFor(getRuntime?.()?.blockers, {
           host: ctx.host ?? "pi",
           cwd,
           sessionId: ctx.sessionManager?.getSessionId?.()
@@ -23319,7 +22170,7 @@ function appendProjectDiagnosticsDeltaLines(groups, cwd, report, severity, inclu
   const diagnostics = [...gated.live, ...gated.stale];
   const byFile = /* @__PURE__ */ new Map();
   for (const diagnostic of diagnostics) {
-    const filePath = path40.resolve(diagnostic.filePath);
+    const filePath = path39.resolve(diagnostic.filePath);
     const bucket = byFile.get(filePath) ?? [];
     bucket.push(diagnostic);
     byFile.set(filePath, bucket);
@@ -23610,7 +22461,7 @@ Summary (turn delta): ${aw} actionable warning${aw === 1 ? "" : "s"} \xB7 ${cq} 
 function createCurrentIgnoreFilter(cwd) {
   try {
     const matcher = getProjectIgnoreMatcher(cwd);
-    return (filePath) => !matcher.isIgnored(path40.resolve(filePath), false);
+    return (filePath) => !matcher.isIgnored(path39.resolve(filePath), false);
   } catch {
     return () => true;
   }
@@ -23640,9 +22491,9 @@ function resolvePathsScope(entries) {
   }
   const fileKeys = new Set(fileEntries.map((f) => normalizeFilePath(f)));
   const dirPrefixes = dirEntries.map((d) => normalizeFilePath(d));
-  const includeExplicitFile = (filePath) => fileKeys.has(normalizeFilePath(path40.resolve(filePath)));
+  const includeExplicitFile = (filePath) => fileKeys.has(normalizeFilePath(path39.resolve(filePath)));
   const includeFile = (filePath) => {
-    const key = normalizeFilePath(path40.resolve(filePath));
+    const key = normalizeFilePath(path39.resolve(filePath));
     if (fileKeys.has(key))
       return true;
     return dirPrefixes.some((prefix) => isWithinForm(key, prefix));
@@ -23663,7 +22514,7 @@ function pathsScopeCacheOnlyNote(scope) {
 function pathsScopeMissingNote(scope) {
   if (!scope || scope.missing.length === 0)
     return "";
-  const shown2 = scope.missing.slice(0, 10).map((p) => path40.basename(p));
+  const shown2 = scope.missing.slice(0, 10).map((p) => path39.basename(p));
   const more = scope.missing.length > shown2.length ? ` (+${scope.missing.length - shown2.length} more)` : "";
   return `
 
@@ -23963,7 +22814,7 @@ function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projec
     byFile.set(fileKey, summarizeDiagnostics(existing?.filePath ?? filePath, diagnostics, existing?.hasFinalSnapshot ?? true, existing));
   };
   for (const summary of widgetSummaries) {
-    const filePath = path40.resolve(summary.filePath);
+    const filePath = path39.resolve(summary.filePath);
     const fileKey = normalizeMapKey(summary.filePath);
     if (authoritativeLspFiles?.has(fileKey))
       continue;
@@ -23996,7 +22847,7 @@ function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projec
       });
   }
   for (const result of lspResults) {
-    const filePath = path40.resolve(result.filePath);
+    const filePath = path39.resolve(result.filePath);
     for (const diagnostic of result.diagnostics ?? []) {
       addDiagnostic(filePath, {
         ...lspDiagnosticToWidget(diagnostic),
@@ -24016,12 +22867,12 @@ function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projec
     });
   }
   for (const diagnostic of projectSnapshot?.diagnostics ?? []) {
-    addDiagnostic(path40.resolve(diagnostic.filePath), projectDiagnosticToWidget(diagnostic, diagnostic.filePath));
+    addDiagnostic(path39.resolve(diagnostic.filePath), projectDiagnosticToWidget(diagnostic, diagnostic.filePath));
   }
   for (const diagnostic of deltaDiagnostics) {
     const widget = projectDiagnosticToWidget(diagnostic, diagnostic.filePath);
     const observedAt = widget.observedAt ?? deltaObservedAt;
-    addDiagnostic(path40.resolve(diagnostic.filePath), {
+    addDiagnostic(path39.resolve(diagnostic.filePath), {
       ...widget,
       ...observedAt !== void 0 && { observedAt }
     });
@@ -24050,7 +22901,7 @@ async function applyInlineSuppressionsToSummaries(summaries, cwd, policyMap, dis
       return summary;
     let content;
     try {
-      content = await fs24.readFile(summary.filePath, "utf8");
+      content = await fs23.readFile(summary.filePath, "utf8");
     } catch {
       const policyKept2 = applyRulePolicy(summary.diagnostics, policyMap, {
         root: cwd,
@@ -24279,7 +23130,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
         unreconciledFiles.add(fileKey);
         recordDegradationOnce({
           kind: "diagnostic-retained-unreconciled",
-          subject: `${path40.resolve(result2.filePath)}:lsp`,
+          subject: `${path39.resolve(result2.filePath)}:lsp`,
           reason: "confirmed diagnostic result could not replace retained widget state"
         });
       }
@@ -24287,7 +23138,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
       unreconciledFiles.add(fileKey);
       recordDegradationOnce({
         kind: "diagnostic-retained-unreconciled",
-        subject: `${path40.resolve(result2.filePath)}:lsp`,
+        subject: `${path39.resolve(result2.filePath)}:lsp`,
         reason: "confirmed diagnostic result failed during widget reconciliation"
       });
     }
@@ -24413,7 +23264,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
         ...extracted.aborted ? ["aborted"] : []
       ]
     },
-    blockerRecordsFor(options.runtime, {
+    blockerRecordsFor(options.runtime?.blockers, {
       host: options.host ?? "pi",
       cwd,
       sessionId: options.sessionId
@@ -24638,8 +23489,8 @@ function uncheckedFilesLine(summaries, cwd, host = "pi") {
   });
   return `\u26A0 ${unchecked.length} file${unchecked.length === 1 ? "" : "s"} not checked, so no findings is not a clean result: ${named.join("; ")}${more > 0 ? `; +${more} more` : ""}.${notes.join("")}`;
 }
-function blockerRecordsFor(runtime, args) {
-  const records2 = (runtime?.getInlineBlockersSnapshot({ sessionId: args.sessionId }) ?? []).flatMap((held) => {
+function blockerRecordsFor(blockers, args) {
+  const records2 = (blockers?.getInlineBlockersSnapshot({ sessionId: args.sessionId }) ?? []).flatMap((held) => {
     const policy = applyInlineBlockerPolicy(held, args.cwd);
     if (policy.body === void 0)
       return [];
@@ -25075,7 +23926,7 @@ ${JSON.stringify(view)}`
 }
 
 // dist/tools/module-report.js
-import * as path41 from "node:path";
+import * as path40 from "node:path";
 function resolveFile(filePath, cwd) {
   return resolveHostToolPath(filePath, cwd || ".");
 }
@@ -25146,7 +23997,7 @@ function createModuleReportTool(getProjectRoot) {
           content: [
             {
               type: "text",
-              text: `Module report failed for ${path41.basename(absFile)}: ${errorMessage2(err)}`
+              text: `Module report failed for ${path40.basename(absFile)}: ${errorMessage2(err)}`
             }
           ],
           isError: true,
@@ -25234,7 +24085,7 @@ function createReadSymbolTool(getProjectRoot, recordSymbolRead) {
           content: [
             {
               type: "text",
-              text: `Read symbol failed for ${path41.basename(absFile)}: ${errorMessage2(err)}`
+              text: `Read symbol failed for ${path40.basename(absFile)}: ${errorMessage2(err)}`
             }
           ],
           isError: true,
@@ -25244,7 +24095,7 @@ function createReadSymbolTool(getProjectRoot, recordSymbolRead) {
       if (!result.found) {
         const warningSuffix = result.warnings?.length ? ` Warnings: ${result.warnings.join("; ")}` : "";
         const suggestionSuffix = result.suggestions?.length ? ` Did you mean: ${result.suggestions.join(", ")}?` : " Use module_report to list available symbols.";
-        const text = result.error ? `Could not inspect ${path41.basename(absFile)}: ${result.error}${warningSuffix}` : `Symbol "${params.symbol}" not found in ${path41.basename(absFile)}.${suggestionSuffix}${warningSuffix}`;
+        const text = result.error ? `Could not inspect ${path40.basename(absFile)}: ${result.error}${warningSuffix}` : `Symbol "${params.symbol}" not found in ${path40.basename(absFile)}.${suggestionSuffix}${warningSuffix}`;
         return {
           content: [{ type: "text", text }],
           isError: true,
@@ -25258,7 +24109,7 @@ function createReadSymbolTool(getProjectRoot, recordSymbolRead) {
       }
       const readRecorded = recordReadCoverage(recordSymbolRead, result, "read_symbol_guard_error", toolCallId, ctx);
       const ambiguityNote = result.ambiguous ? ` (${result.ambiguous.count} matches \u2014 returned the ${result.kind}; pass \`kind\` to disambiguate: ${result.ambiguous.kinds.join(", ")})` : "";
-      const header = `${result.kind} ${result.name}${ambiguityNote}  ${path41.basename(result.path)}:${result.startLine}-${result.endLine}`;
+      const header = `${result.kind} ${result.name}${ambiguityNote}  ${path40.basename(result.path)}:${result.startLine}-${result.endLine}`;
       const guardWarning = readRecorded ? "" : "\n\nWarning: read coverage recording failed; the returned body may not satisfy the edit guard.";
       return {
         content: [
@@ -25334,7 +24185,7 @@ function createReadEnclosingTool(getProjectRoot, recordSymbolRead) {
           content: [
             {
               type: "text",
-              text: `Read enclosing failed for ${path41.basename(absFile)}:${params.line}: ${errorMessage2(err)}`
+              text: `Read enclosing failed for ${path40.basename(absFile)}:${params.line}: ${errorMessage2(err)}`
             }
           ],
           isError: true,
@@ -25347,7 +24198,7 @@ function createReadEnclosingTool(getProjectRoot, recordSymbolRead) {
 
 Nested outline:
 ${JSON.stringify(result.outline)}` : "";
-        const text = result.error ? `Could not read enclosing range in ${path41.basename(absFile)}:${result.line}: ${result.error}${warningSuffix}${outlineSuffix}` : `No enclosing symbol/callback found in ${path41.basename(absFile)}:${result.line}.${warningSuffix}`;
+        const text = result.error ? `Could not read enclosing range in ${path40.basename(absFile)}:${result.line}: ${result.error}${warningSuffix}${outlineSuffix}` : `No enclosing symbol/callback found in ${path40.basename(absFile)}:${result.line}.${warningSuffix}`;
         return {
           content: [{ type: "text", text }],
           isError: true,
@@ -25369,7 +24220,7 @@ ${JSON.stringify(result.outline)}` : "";
       }
       const readRecorded = recordReadCoverage(recordSymbolRead, result, "read_enclosing_guard_error", toolCallId, ctx);
       const range = result.partial ? `${result.startLine}-${result.endLine} (partial of ${result.enclosingStartLine}-${result.enclosingEndLine})` : `${result.startLine}-${result.endLine}`;
-      const header = `${result.kind} ${result.name}  ${path41.basename(result.path)}:${range}`;
+      const header = `${result.kind} ${result.name}  ${path40.basename(result.path)}:${range}`;
       const guardWarning = readRecorded ? "" : "\n\nWarning: read coverage recording failed; the returned body may not satisfy the edit guard.";
       return {
         content: [
@@ -25503,8 +24354,8 @@ function createSymbolSearchTool(getProjectRoot) {
 }
 
 // dist/tools/lsp-navigation.js
-import * as nodeFs4 from "node:fs";
-import * as path42 from "node:path";
+import * as nodeFs3 from "node:fs";
+import * as path41 from "node:path";
 
 // dist/tools/lsp-structured-output.js
 function asRecord(value) {
@@ -26326,7 +25177,7 @@ function noServerAnsweredText(filePath) {
   const { disabledServerIds, fallbackServerIds } = disabledPrimaries(filePath);
   const cause = primaryUnavailableCause([...fallbackServerIds, ...disabledServerIds], disabledServerIds, fallbackServerIds);
   const who = disabledServerIds.length > 0 ? `Primary LSP (${disabledServerIds.join(", ")}) did not answer` : "no language server answered";
-  return `No LSP server available for ${path42.basename(filePath)}: ${who} (${PRIMARY_UNAVAILABLE_CAUSE[cause]}).`;
+  return `No LSP server available for ${path41.basename(filePath)}: ${who} (${PRIMARY_UNAVAILABLE_CAUSE[cause]}).`;
 }
 function emptyReasonForOperation(operation) {
   if (operation === "signatureHelp")
@@ -26676,7 +25527,7 @@ function collectSearchReadsForOperation(operation, result, callHierarchyItem) {
 }
 function formatCapabilities(snapshots, filePath) {
   if (snapshots.length === 0) {
-    return filePath ? `No active LSP server for ${path42.basename(filePath)}. Open/touch the file first or run another LSP operation to start the server.` : "No active LSP servers in this session.";
+    return filePath ? `No active LSP server for ${path41.basename(filePath)}. Open/touch the file first or run another LSP operation to start the server.` : "No active LSP servers in this session.";
   }
   const rows = [
     ["definition", (s) => !!s.operationSupport.definition],
@@ -26706,7 +25557,7 @@ function formatCapabilities(snapshots, filePath) {
   ];
   const lines = [];
   for (const snapshot of snapshots) {
-    const label = filePath ? `${snapshot.serverId} (${path42.basename(filePath)})` : `${snapshot.serverId} (${snapshot.root})`;
+    const label = filePath ? `${snapshot.serverId} (${path41.basename(filePath)})` : `${snapshot.serverId} (${snapshot.root})`;
     lines.push(label);
     for (const [name, supported, note] of rows) {
       const suffix = note ? ` (${note})` : "";
@@ -26737,7 +25588,7 @@ function classifyCodeActions(actions) {
 async function openFileBestEffort(lspService, filePath, waitForDiagnostics = false, excludeServerIds) {
   let fileContent;
   try {
-    fileContent = nodeFs4.readFileSync(filePath, "utf-8");
+    fileContent = nodeFs3.readFileSync(filePath, "utf-8");
   } catch {
     return void 0;
   }
@@ -27033,7 +25884,7 @@ function createLspNavigationTool(getFlag, mutationDeps) {
       let filePathIsDirectory = false;
       if (filePath) {
         try {
-          filePathIsDirectory = nodeFs4.statSync(filePath).isDirectory();
+          filePathIsDirectory = nodeFs3.statSync(filePath).isDirectory();
         } catch {
         }
       }
@@ -27066,7 +25917,7 @@ function createLspNavigationTool(getFlag, mutationDeps) {
               content: [
                 {
                   type: "text",
-                  text: `No LSP server available for ${path42.basename(filePath)}: ${NO_SERVER_REASON}.`
+                  text: `No LSP server available for ${path41.basename(filePath)}: ${NO_SERVER_REASON}.`
                 }
               ],
               isError: true
@@ -27237,7 +26088,7 @@ Note: ${snapshotClosedLine}` : ""}`
           content: [
             {
               type: "text",
-              text: disabledPrimaries(filePath).disabledServerIds.length > 0 ? noServerAnsweredText(filePath) : `No LSP server available for ${path42.basename(filePath)}: ${NO_SERVER_REASON}.`
+              text: disabledPrimaries(filePath).disabledServerIds.length > 0 ? noServerAnsweredText(filePath) : `No LSP server available for ${path41.basename(filePath)}: ${NO_SERVER_REASON}.`
             }
           ],
           isError: true
@@ -27257,7 +26108,7 @@ Note: ${snapshotClosedLine}` : ""}`
             content: [
               {
                 type: "text",
-                text: `LSP server for ${path42.basename(filePath)} does not advertise support for ${operation}`
+                text: `LSP server for ${path41.basename(filePath)} does not advertise support for ${operation}`
               }
             ],
             isError: true,
@@ -27283,7 +26134,7 @@ Note: ${snapshotClosedLine}` : ""}`
         "implementation",
         "prepareCallHierarchy"
       ].includes(operation);
-      const resolvedCharacter = needsPosition && filePath ? resolveSymbolColumn(nodeFs4.existsSync(filePath) ? nodeFs4.readFileSync(filePath, "utf-8") : "", line ?? 1, character, symbol) : {
+      const resolvedCharacter = needsPosition && filePath ? resolveSymbolColumn(nodeFs3.existsSync(filePath) ? nodeFs3.readFileSync(filePath, "utf-8") : "", line ?? 1, character, symbol) : {
         character: character ?? 1,
         strategy: "explicit"
       };
@@ -27311,7 +26162,7 @@ Note: ${snapshotClosedLine}` : ""}`
           const msg = err instanceof Error ? err.message : String(err);
           if (rawPath && /No Project/i.test(msg)) {
             await openFileBestEffort(lspService, filePath);
-            await new Promise((resolve32) => setTimeout(resolve32, 120));
+            await new Promise((resolve31) => setTimeout(resolve31, 120));
             const retryRaw = await lspService.workspaceSymbol(query ?? "", filePath);
             const retrySymbols = (Array.isArray(retryRaw) ? retryRaw : [retryRaw]).filter((s) => typeof s === "object" && s !== null);
             return dedupeWorkspaceSymbols(retrySymbols);
@@ -27485,7 +26336,7 @@ Note: ${snapshotClosedLine}` : ""}`
         const stillEmpty = !result || Array.isArray(result) && result.length === 0;
         try {
           if (stillEmpty && needsFilePath && operation === "definition") {
-            const content = nodeFs4.readFileSync(filePath, "utf-8");
+            const content = nodeFs3.readFileSync(filePath, "utf-8");
             const token = line && character ? tokenAtPosition(content, line, character) : void 0;
             if (token) {
               const docSymbols = await lspService.documentSymbol(filePath);
@@ -27566,7 +26417,7 @@ Note: ${snapshotClosedLine}` : ""}`
           isError: true
         }, { operation, filePath, failureKind: "no_server", resultCount: 0 });
       }
-      const fileCtx = filePath ? " at " + path42.basename(filePath) : "";
+      const fileCtx = filePath ? " at " + path41.basename(filePath) : "";
       const lineCtx = line ? ":" + line + ":" + character : "";
       let output = isEmpty ? "No results for " + operation + fileCtx + lineCtx : JSON.stringify(result);
       if (isEmpty && operation === "workspaceSymbol" && !rawPath) {
@@ -27756,10 +26607,10 @@ Not run: ${reasons.join("; ")}.`
 }
 
 // dist/mcp/build-staleness.js
-import * as fs25 from "node:fs";
+import * as fs24 from "node:fs";
 var realStat = (targetPath) => {
   try {
-    return fs25.statSync(targetPath);
+    return fs24.statSync(targetPath);
   } catch {
     return void 0;
   }
@@ -27863,22 +26714,16 @@ function resolveDefaultCwd() {
   const fromArg = process.argv.find((arg) => arg.startsWith("--cwd="))?.slice("--cwd=".length);
   return fromArg ?? process.env.PI_LENS_MCP_CWD ?? process.cwd();
 }
-var DEFAULT_CWD = path43.resolve(resolveDefaultCwd());
+var DEFAULT_CWD = path42.resolve(resolveDefaultCwd());
 var lspReadyCwds = /* @__PURE__ */ new Set();
 var observedMcpSession = captureMcpSessionGeneration();
 var SERVER_FILE = fileURLToPath(import.meta.url);
-var SERVER_DIR = path43.dirname(SERVER_FILE);
-var WORKER_PATH = path43.join(SERVER_DIR, "worker.js");
+var SERVER_DIR = path42.dirname(SERVER_FILE);
+var WORKER_PATH = path42.join(SERVER_DIR, "worker.js");
 var REBUILD_SCRIPT = resolveRebuildScript(SERVER_FILE);
 var STALENESS_STAT_PATH = process.env.PI_LENS_MCP_STALENESS_STAT_PATH ?? SERVER_FILE;
 var BUILD_STAMP = computeBuildStamp(STALENESS_STAT_PATH);
-var stalenessIntervalOverride = (() => {
-  const raw = process.env.PI_LENS_MCP_STALENESS_INTERVAL_MS;
-  if (raw === void 0)
-    return void 0;
-  const parsed = Number(raw);
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : void 0;
-})();
+var stalenessIntervalOverride = nonNegativeIntEnv("PI_LENS_MCP_STALENESS_INTERVAL_MS", void 0);
 var STALENESS_GATE = new StalenessGate(BUILD_STAMP, {
   checkIntervalMs: stalenessIntervalOverride
 });
@@ -27889,21 +26734,21 @@ function isWarmBuildStale() {
 }
 function findRepoRoot(start) {
   for (const dir of walkUpDirs(start, { maxDepth: 6 })) {
-    const pkgPath = path43.join(dir, "package.json");
-    if (fs26.existsSync(pkgPath)) {
+    const pkgPath = path42.join(dir, "package.json");
+    if (fs25.existsSync(pkgPath)) {
       try {
-        const pkg = JSON.parse(fs26.readFileSync(pkgPath, "utf8"));
+        const pkg = JSON.parse(fs25.readFileSync(pkgPath, "utf8"));
         if (pkg.name === "pi-lens")
           return dir;
       } catch {
       }
     }
   }
-  return path43.resolve(start, "..", "..");
+  return path42.resolve(start, "..", "..");
 }
-var REPO_ROOT = process.env.PI_LENS_MCP_REPO_ROOT ? path43.resolve(process.env.PI_LENS_MCP_REPO_ROOT) : findRepoRoot(SERVER_DIR);
+var REPO_ROOT = process.env.PI_LENS_MCP_REPO_ROOT ? path42.resolve(process.env.PI_LENS_MCP_REPO_ROOT) : findRepoRoot(SERVER_DIR);
 async function ensureReady(cwd) {
-  const normalized = path43.resolve(cwd);
+  const normalized = path42.resolve(cwd);
   const configChanged = invalidateMcpSessionIfConfigChanged(normalized);
   if (configChanged || !observedMcpSession.isCurrent()) {
     lspReadyCwds.clear();
@@ -27955,12 +26800,12 @@ function getAutoSessionStatus() {
 }
 var IPC_PATH = ipcPathForCwd(DEFAULT_CWD);
 function rejectForeignTurnCwd(route, cwd) {
-  const message = `${route} cwd outside this server's workspace: ${path43.resolve(cwd)} not within ${DEFAULT_CWD}`;
+  const message = `${route} cwd outside this server's workspace: ${path42.resolve(cwd)} not within ${DEFAULT_CWD}`;
   console.error(`[pi-lens-mcp] rejected ${message}`);
   return message;
 }
 function isWithinServerWorkspace(cwd) {
-  return isUnderDir(path43.resolve(cwd), DEFAULT_CWD);
+  return isUnderDir(path42.resolve(cwd), DEFAULT_CWD);
 }
 var warmSocketHeld;
 function recordWarmSocketHeld() {
@@ -28067,14 +26912,14 @@ function startIpcServer() {
     });
   });
   const namedPipe = process.platform === "win32";
-  const listenOnce = () => new Promise((resolve32) => {
+  const listenOnce = () => new Promise((resolve31) => {
     const onError = (err) => {
       ipc.off("listening", onListening);
-      resolve32(err);
+      resolve31(err);
     };
     const onListening = () => {
       ipc.off("error", onError);
-      resolve32(void 0);
+      resolve31(void 0);
     };
     ipc.once("error", onError);
     ipc.once("listening", onListening);
@@ -28116,7 +26961,7 @@ function startIpcServer() {
       return;
     if (!namedPipe) {
       try {
-        const stat = fs26.lstatSync(bound, { bigint: true });
+        const stat = fs25.lstatSync(bound, { bigint: true });
         ownFile = { dev: stat.dev, ino: stat.ino };
       } catch {
       }
@@ -28153,9 +26998,9 @@ function startIpcServer() {
     if (!ownFile)
       return;
     try {
-      const stat = fs26.lstatSync(bound, { bigint: true });
+      const stat = fs25.lstatSync(bound, { bigint: true });
       if (stat.dev === ownFile.dev && stat.ino === ownFile.ino)
-        fs26.unlinkSync(bound);
+        fs25.unlinkSync(bound);
     } catch {
     }
   };
@@ -28406,7 +27251,7 @@ function enabledToolsForCwd(cwd) {
 function formatAnalyze(result, cwd, mode, servedBy) {
   const lspNote = result.lsp ? ` \xB7 lsp ${result.lsp.diagnosticCount} (${result.lsp.status}${result.lsp.failureKind ? `: ${result.lsp.failureKind}` : ""}, ${result.lsp.durationMs}ms)` : "";
   const notChecked = verdictUncheckedReason(result.verdict);
-  const summary = `${path43.relative(cwd, result.filePath) || result.filePath} [${mode}] \u2014 ${result.counts.blockers} blocking, ${result.counts.warnings} warning(s), ${result.counts.advisories} advisory(ies), ${result.counts.diagnostics} total` + // #5287: zero counts beside a check that never completed are not a clean
+  const summary = `${path42.relative(cwd, result.filePath) || result.filePath} [${mode}] \u2014 ${result.counts.blockers} blocking, ${result.counts.warnings} warning(s), ${result.counts.advisories} advisory(ies), ${result.counts.diagnostics} total` + // #5287: zero counts beside a check that never completed are not a clean
   // file, so the summary says so beside them.
   // A worker reply from an older build carries no verdict (the facade casts
   // it unvalidated), which the shared reader also treats as unchecked.
@@ -28548,7 +27393,7 @@ ${outcome.output}`, {
     }
     const { deduped, byRule, byFile } = summarizeScan(snapshot.diagnostics);
     const topRules = Object.entries(byRule).sort((a, b) => b[1] - a[1]);
-    const topFiles = Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([file, count]) => ({ file: path43.relative(cwd, file), count }));
+    const topFiles = Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([file, count]) => ({ file: path42.relative(cwd, file), count }));
     const summaryLines = [
       `Scanned ${snapshot.filesScanned} file(s) [${snapshot.runners.join(", ")}] \u2192 ${deduped.length} unique diagnostic(s)` + (snapshot.diagnostics.length !== deduped.length ? ` (${snapshot.diagnostics.length} raw, ${snapshot.diagnostics.length - deduped.length} duplicate)` : ""),
       ...topRules.slice(0, 12).map(([rule, count]) => `  ${count}\xD7 ${rule}`)
@@ -28684,7 +27529,7 @@ ${graphStaleness}` : rendered;
     const result = await readSymbol(file, symbol, cwd, { kind });
     if (!result.found && result.error) {
       return {
-        ...renderToolText(`Could not inspect ${path43.basename(file)}: ${result.error}`, {
+        ...renderToolText(`Could not inspect ${path42.basename(file)}: ${result.error}`, {
           found: false,
           error: result.error,
           ...result.warnings ? { warnings: result.warnings } : {}
@@ -28695,7 +27540,7 @@ ${graphStaleness}` : rendered;
     if (!result.found) {
       const suggestionSuffix = result.suggestions?.length ? ` Did you mean: ${result.suggestions.join(", ")}?` : " Use pilens_module_report to list symbols.";
       return {
-        ...renderToolText(`Symbol "${symbol}" not found in ${path43.basename(file)}.${suggestionSuffix}`, {
+        ...renderToolText(`Symbol "${symbol}" not found in ${path42.basename(file)}.${suggestionSuffix}`, {
           found: false,
           ...result.suggestions ? { suggestions: result.suggestions } : {},
           ...result.warnings ? { warnings: result.warnings } : {}
@@ -28705,7 +27550,7 @@ ${graphStaleness}` : rendered;
     }
     const sigSuffix = result.signature ? `  ${result.signature}` : "";
     const ambiguityNote = result.ambiguous ? ` (${result.ambiguous.count} matches \u2014 returned the ${result.kind}; pass \`kind\` to disambiguate: ${result.ambiguous.kinds.join(", ")})` : "";
-    const header = `${result.kind} ${result.name}${ambiguityNote}${sigSuffix}  ${path43.relative(cwd, result.path)}:${result.startLine}-${result.endLine}`;
+    const header = `${result.kind} ${result.name}${ambiguityNote}${sigSuffix}  ${path42.relative(cwd, result.path)}:${result.startLine}-${result.endLine}`;
     return {
       content: [
         {
@@ -28746,14 +27591,14 @@ ${result.source ?? ""}`
 
 Nested outline:
 ${JSON.stringify(result.outline)}` : "";
-      const text = result.error ? `Could not read enclosing range in ${path43.basename(file)}:${result.line}: ${result.error}${warningSuffix}${outlineSuffix}` : `No enclosing symbol/callback found in ${path43.basename(file)}:${result.line}.${warningSuffix}`;
+      const text = result.error ? `Could not read enclosing range in ${path42.basename(file)}:${result.line}: ${result.error}${warningSuffix}${outlineSuffix}` : `No enclosing symbol/callback found in ${path42.basename(file)}:${result.line}.${warningSuffix}`;
       return {
         ...renderToolText(text, { found: false, line: result.line }),
         isError: true
       };
     }
     const range = result.partial ? `${result.startLine}-${result.endLine} (partial of ${result.enclosingStartLine}-${result.enclosingEndLine})` : `${result.startLine}-${result.endLine}`;
-    const header = `${result.kind} ${result.name}  ${path43.relative(cwd, result.path)}:${range}`;
+    const header = `${result.kind} ${result.name}  ${path42.relative(cwd, result.path)}:${range}`;
     return {
       content: [
         {
@@ -28788,7 +27633,7 @@ ${result.source ?? ""}`
       ]),
       ...renderLspBrokenStatusLines(brokenServers),
       ...renderDegradationLines(degradations),
-      last ? `Last dispatch: ${path43.basename(last.filePath)} \u2014 ${last.totalDurationMs}ms, ${last.totalDiagnostics} diagnostic(s)` : "Last dispatch: none yet",
+      last ? `Last dispatch: ${path42.basename(last.filePath)} \u2014 ${last.totalDurationMs}ms, ${last.totalDiagnostics} diagnostic(s)` : "Last dispatch: none yet",
       `Diagnostics this session: ${stats.totalShown} shown \xB7 ${stats.totalAutoFixed} auto-fixed \xB7 ${stats.totalUnresolved} unresolved`,
       autoSession ? `Auto session_start: ${autoSession.succeeded ? "succeeded" : autoSession.error ? "FAILED" : autoSession.attempted ? "in progress" : "not yet attempted"}${autoSession.firedAt ? ` (fired ${autoSession.firedAt})` : ""}${autoSession.error ? ` \u2014 ${autoSession.error}` : ""}` : "Auto session_start: disabled (PI_LENS_MCP_AUTO_SESSION not set)",
       turnEnd ? `Stop-hook turn-end: ${turnEnd.ran} ran \xB7 ${turnEnd.skipped} skipped${turnEnd.lastRunAt ? ` (last ran ${turnEnd.lastRunAt})` : ""}${turnEnd.lastSkipReason ? ` \u2014 last skip: ${turnEnd.lastSkipReason}${turnEnd.lastSkipAt ? ` at ${turnEnd.lastSkipAt}` : ""}` : ""}` : "Stop-hook turn-end: no activity recorded (hook not installed, or no Stop yet)",
@@ -28869,7 +27714,7 @@ ${result.source ?? ""}`
     const limit = typeof args.limit === "number" && Number.isFinite(args.limit) ? Math.max(1, Math.floor(args.limit)) : 5;
     const fileFilter = typeof args.file === "string" ? args.file : void 0;
     const recent = recentLatency(limit, fileFilter);
-    const summary = recent.length === 0 ? "No dispatch latency reports yet." : recent.map((report) => `${path43.basename(report.filePath)}: ${report.totalDurationMs}ms (${report.totalDiagnostics} diag${report.stoppedEarly ? ", stopped early" : ""})`).join("\n");
+    const summary = recent.length === 0 ? "No dispatch latency reports yet." : recent.map((report) => `${path42.basename(report.filePath)}: ${report.totalDurationMs}ms (${report.totalDiagnostics} diag${report.stoppedEarly ? ", stopped early" : ""})`).join("\n");
     return renderToolText(summary, recent);
   }
   if (name === "pilens_session_start") {
