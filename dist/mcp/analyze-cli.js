@@ -2,34 +2,34 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   AUTOMATION_FRAMING
-} from "../chunk-56NGMDMQ.js";
-import "../chunk-W6U5Q5PJ.js";
+} from "../chunk-TQYV2UF5.js";
+import "../chunk-GVHQRTWF.js";
 import {
   recordTurnEndOutcome,
   requestWarmAnalyze,
   requestWarmTurnEnd
-} from "../chunk-V3PKL6BF.js";
+} from "../chunk-AEBB63WE.js";
+import "../chunk-5Y6WTXIF.js";
+import "../chunk-CIA7X2PZ.js";
 import {
   verdictUncheckedReason
 } from "../chunk-ZUVEKKTH.js";
-import "../chunk-3WC7RUL7.js";
-import "../chunk-CIA7X2PZ.js";
-import "../chunk-ALWW72WA.js";
+import "../chunk-LAFRSSRN.js";
 import {
   setProjectTrustState,
   withBudget
-} from "../chunk-HGBPAOO7.js";
+} from "../chunk-6ATQWCSP.js";
 import {
   flushExtensionLog,
   logExtension
-} from "../chunk-GH3YSITW.js";
-import "../chunk-ARW4YUJQ.js";
-import "../chunk-UBVAH4GX.js";
+} from "../chunk-5SIMPJ2S.js";
+import "../chunk-USOZFC5C.js";
+import "../chunk-DLNNBYVB.js";
 import {
   redactSecrets
-} from "../chunk-E2SGD7PT.js";
+} from "../chunk-4G74NCTZ.js";
 import "../chunk-LJDODBBZ.js";
-import "../chunk-M2VMQCZO.js";
+import "../chunk-X2IYVBQ7.js";
 import "../chunk-NXL4FFQQ.js";
 
 // dist/mcp/analyze-cli.js
@@ -201,7 +201,7 @@ async function main() {
       process.exit(0);
     let result = await requestWarmAnalyze(cwd, file);
     if (!result) {
-      const { analyzeFile } = await import("../chunk-474XVJP6.js");
+      const { analyzeFile } = await import("../chunk-6FQ4IHID.js");
       result = await analyzeFile(file, cwd, {
         flags: withLsp ? {} : { "no-lsp": true },
         record: false
