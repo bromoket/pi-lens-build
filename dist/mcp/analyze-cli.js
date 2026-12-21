@@ -2,34 +2,42 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   AUTOMATION_FRAMING
-} from "../chunk-TQYV2UF5.js";
-import "../chunk-GVHQRTWF.js";
+} from "../chunk-RXNFDLRL.js";
+import "../chunk-A6BNLDAA.js";
 import {
   recordTurnEndOutcome,
   requestWarmAnalyze,
   requestWarmTurnEnd
-} from "../chunk-AEBB63WE.js";
-import "../chunk-5Y6WTXIF.js";
+} from "../chunk-KGQ6ZAUK.js";
+import "../chunk-A2LNOT6K.js";
+import "../chunk-MSTMACTG.js";
+import "../chunk-KWKVNEEY.js";
 import "../chunk-CIA7X2PZ.js";
 import {
   verdictUncheckedReason
 } from "../chunk-ZUVEKKTH.js";
-import "../chunk-LAFRSSRN.js";
+import "../chunk-Y4TQBRQC.js";
+import "../chunk-QRCYDMSV.js";
+import "../chunk-2PW7YR3E.js";
+import "../chunk-NBRJVBEP.js";
+import "../chunk-WHH2H52H.js";
 import {
   setProjectTrustState,
   withBudget
-} from "../chunk-6ATQWCSP.js";
+} from "../chunk-BIK3TNA2.js";
 import {
   flushExtensionLog,
   logExtension
-} from "../chunk-5SIMPJ2S.js";
-import "../chunk-USOZFC5C.js";
-import "../chunk-DLNNBYVB.js";
+} from "../chunk-TJNJ5ABG.js";
+import "../chunk-P3BSEZP6.js";
+import "../chunk-IY643IGU.js";
 import {
   redactSecrets
-} from "../chunk-4G74NCTZ.js";
+} from "../chunk-AW2PPE2O.js";
+import "../chunk-IUOGRQO4.js";
 import "../chunk-LJDODBBZ.js";
-import "../chunk-X2IYVBQ7.js";
+import "../chunk-FW4Q5M6D.js";
+import "../chunk-J3JEGRZN.js";
 import "../chunk-NXL4FFQQ.js";
 
 // dist/mcp/analyze-cli.js
@@ -48,6 +56,8 @@ async function readStdin() {
 }
 function formatReport(result, cwd) {
   const rel = path.relative(cwd, result.filePath) || result.filePath;
+  if (result.ignored)
+    return `\u{1F50E} pi-lens: ${rel} \u2014 ignored: ${result.ignored.reason} (not analyzed)`;
   const notChecked = verdictUncheckedReason(result.verdict);
   const lines = [
     // #2420: advisories (hint/info-tier style opinions) reported under their
@@ -201,7 +211,7 @@ async function main() {
       process.exit(0);
     let result = await requestWarmAnalyze(cwd, file);
     if (!result) {
-      const { analyzeFile } = await import("../chunk-6FQ4IHID.js");
+      const { analyzeFile } = await import("../chunk-O5UJV3PB.js");
       result = await analyzeFile(file, cwd, {
         flags: withLsp ? {} : { "no-lsp": true },
         record: false

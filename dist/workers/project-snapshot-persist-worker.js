@@ -5,7 +5,11 @@ import {
 import {
   serveGzipStageWorker
 } from "../chunk-IJYGIDF4.js";
+import {
+  testOnlyEnv
+} from "../chunk-IUOGRQO4.js";
 import "../chunk-LJDODBBZ.js";
+import "../chunk-J3JEGRZN.js";
 import "../chunk-NXL4FFQQ.js";
 
 // dist/clients/project-snapshot-persist-worker.js
@@ -27,7 +31,7 @@ function serveForcedFailure() {
     }
   });
 }
-if (process.env.PI_LENS_TEST_SNAPSHOT_WORKER_FAIL === "no-stage-path") {
+if (testOnlyEnv("PI_LENS_TEST_SNAPSHOT_WORKER_FAIL") === "no-stage-path") {
   serveForcedFailure();
 } else {
   serveGzipStageWorker((request) => ({

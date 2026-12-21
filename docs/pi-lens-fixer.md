@@ -35,6 +35,10 @@ mechanics"; a brief supplies only `lane=<name>`, scope, and the grant.
   follow-up section.
 - Seams are named in the brief before the round. A fixer that needs an
   unconfirmed seam stops and reports it as a finding, not as a test.
+- Fix a LOW finding at its own site. Do not reshape a shared seam for a LOW
+  finding: #6368 round 8 changed `Scope.capture()` for a LOW, rounds 10-12
+  added mechanism and new MEDIUMs, and round 13 unwound it to master and fixed
+  the LOW locally (#6368).
 
 Re-climb the minimalism ladder on what you built. Challenge anything
 unnecessary or unverified with a probe, delete what can go, and simplify what
@@ -64,6 +68,8 @@ brief misnamed; #5254 read "turn" as a prompt).
   reason in the PR body. Writing "mirrors \<owner\>" in a PR body is a
   shape-83 instance, not a design (#6149 r3, maintainer decision
   2026-12-14).
+- A check that decides a verdict follows `docs/engineering-principles.md` §1
+  "A verdict never rests on a regex over open input" (#6405 B14, #6399, #6402).
 
 Before mocking a `clients/` module, look for its test seam (`set*`, `adopt*`, or
 `reset*`). The pre-flight must list the mock dependents of any module whose
@@ -287,6 +293,10 @@ checklist and the merge policy point here.
   spawn-heavy lanes for real child or LSP tests.
 - Before pushing, run `npm run astgrep:self-scan`; the pre-push hook runs the
   same scan over tracked files, after its build.
+- A round that changes a contract, record shape or wire/output format runs
+  that seam's existing pins, fixtures and ratchets before pushing and lists
+  them in its hand-back (#6405: two Windows fixtures and the F9 row; #6329:
+  five rounds).
 - Reproduce CI-only failures in the CI command shape.
 - Run `npx oxfmt --check` on every touched file with the symlinked pinned
   devDependency. Never `npm install oxfmt --no-save`: it replaces the linked
