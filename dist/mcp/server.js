@@ -41,7 +41,7 @@ import {
 import {
   LSP_CONSUMER,
   ensureDiskChangeSubscribers
-} from "../chunk-N2PLKSV4.js";
+} from "../chunk-J7ZRJQO5.js";
 import {
   resetManagedToolRefreshSession
 } from "../chunk-UXVNL3D7.js";
@@ -103,7 +103,7 @@ import {
   resetPsScriptAnalyzerAvailability,
   runProviders,
   settleCascadePendingAfterWrite
-} from "../chunk-S2WVJA6P.js";
+} from "../chunk-CMALW6LZ.js";
 import {
   isTestRoleCollateral
 } from "../chunk-ICWZYZRZ.js";
@@ -147,7 +147,7 @@ import {
   formatReviewGraphRevisionDriftNote,
   publishReviewGraphFileIr,
   reviewGraphIrContentHash
-} from "../chunk-3AISJ6ZM.js";
+} from "../chunk-CZEZWJWV.js";
 import {
   buildSymbolId
 } from "../chunk-3MED75HT.js";
@@ -253,7 +253,7 @@ import {
   tryWarmAttachedDiagnostics,
   unconfirmedBlockerNote,
   widgetDiagnosticUri
-} from "../chunk-QRYIXKUC.js";
+} from "../chunk-OWTUNOJU.js";
 import {
   resetObservedRunnerLatency
 } from "../chunk-5JWSLWYC.js";
@@ -4934,7 +4934,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   let callGraphIdentity;
   const callGraphTask = runTask("call-graph", async () => {
     const { FactStore: FactStore2 } = await import("../chunk-36236BDB.js");
-    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-GFQ7HZED.js");
+    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-WU3AYXFT.js");
     const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-7GV64RWC.js");
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
@@ -14255,7 +14255,7 @@ async function moduleReport(file, cwd, options) {
   let callGraphIdentity;
   let revisionDriftNote;
   try {
-    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-GFQ7HZED.js");
+    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-WU3AYXFT.js");
     graph = getCachedReviewGraph(cwd);
     graphFileCap = getReviewGraphSizeSkipVerdict(cwd)?.maxFileCount;
     const drift = graph ? getReviewGraphRevisionDrift(cwd) : void 0;
@@ -15427,7 +15427,7 @@ function triggerBackgroundGraphBuild(cwd, deps) {
 async function projectReport(cwd, options) {
   const limit = clampLimit(options?.limit);
   const focusTerms = normalizeFocus(options?.focus);
-  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-GFQ7HZED.js");
+  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-WU3AYXFT.js");
   let graph;
   try {
     graph = getCachedReviewGraph(cwd);
@@ -16186,7 +16186,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
     warmLease.release();
   }
   const hits = results.map(toSymbolSearchHit);
-  const { getCachedReviewGraph } = await import("../chunk-GFQ7HZED.js");
+  const { getCachedReviewGraph } = await import("../chunk-WU3AYXFT.js");
   const graph = getCachedReviewGraph(cwd);
   if (graph)
     annotateSymbolSearchHitsWithGraph(hits, centrality, graph);
@@ -16716,7 +16716,7 @@ function lineCount(value) {
   }
   return lines;
 }
-function createAstGrepReplaceTool(astGrepClient2, captureLineage, getFlag) {
+function createAstGrepReplaceTool(astGrepClient2, captureLineage) {
   const shared = astGrepSharedParams();
   return {
     name: "ast_grep_replace",
@@ -16839,15 +16839,6 @@ function createAstGrepReplaceTool(astGrepClient2, captureLineage, getFlag) {
       }
       const searchPaths = pathsRead.entries;
       const sessionRoot = path29.resolve(ctx.cwd ?? process.cwd());
-      if (applyFlag && getFlag?.("no-autofix", sessionRoot)) {
-        const reason = "ast_grep_replace refused: apply is disabled by the no-autofix flag (autofix.enabled=false); a preview with apply: false is still allowed";
-        logOutcome("error", { errorRaw: reason });
-        return {
-          content: [{ type: "text", text: `Error: ${reason}` }],
-          isError: true,
-          details: {}
-        };
-      }
       if (hasStructuralIntent({
         insideKind,
         hasKind,
@@ -25744,12 +25735,7 @@ var lensDiagnosticsTool = createLensDiagnosticsTool(
 );
 var astGrepClient = new AstGrepClient();
 var astGrepSearchTool = createAstGrepSearchTool(astGrepClient);
-var astGrepReplaceTool = createAstGrepReplaceTool(
-  astGrepClient,
-  void 0,
-  // #5417: resolved against the call's own project, like `lspNavigationTool`.
-  (name, cwd) => createMcpHost(void 0, cwd ?? DEFAULT_CWD).getFlag(name)
-);
+var astGrepReplaceTool = createAstGrepReplaceTool(astGrepClient);
 var lspNavigationTool = createLspNavigationTool((name, cwd, filePath) => createMcpHost(void 0, cwd ?? DEFAULT_CWD).getFlag(name, filePath));
 var symbolSearchTool = createSymbolSearchTool(() => DEFAULT_CWD);
 var projectReportTool = createProjectReportTool(() => DEFAULT_CWD);

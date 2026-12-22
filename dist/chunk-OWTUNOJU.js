@@ -199,7 +199,6 @@ import {
   sampleProcessTreeCpuPercent,
   selectLivePeerInstances,
   untilAborted,
-  withBudget,
   withDeadline,
   withGenerationLockSync
 } from "./chunk-4EDBQ37M.js";
@@ -8015,7 +8014,7 @@ function createLazyImport(load) {
 }
 
 // dist/clients/lsp-lazy.js
-var lazyLsp = createLazyImport(() => import("./chunk-N4ZGBJCZ.js"));
+var lazyLsp = createLazyImport(() => import("./chunk-KLRAUGFF.js"));
 function warmLspService() {
   return lazyLsp.get();
 }
@@ -11270,9 +11269,6 @@ function tsserverSyncChannel(client, deadlineAt, abortSignal) {
 function readEnvDiagnosticsWaitMs() {
   return positiveIntEnv("PI_LENS_LSP_DIAGNOSTICS_MAX_WAIT_MS", void 0, MAX_TIMER_DELAY_MS);
 }
-function readTsserverSyncGraceMs() {
-  return nonNegativeIntEnv("PI_LENS_TSSERVER_SYNC_GRACE_MS", 300, MAX_TIMER_DELAY_MS);
-}
 var MAX_TOUCH_CANDIDATES = 8;
 var DIAGNOSTICS_SEMANTIC_SETTLE_THRESHOLD_MS = nonNegativeIntEnv("PI_LENS_LSP_DIAGNOSTICS_SEMANTIC_THRESHOLD_MS", 250);
 var DIAGNOSTICS_SEMANTIC_SETTLE_WAIT_MS = Math.min(nonNegativeIntEnv("PI_LENS_LSP_DIAGNOSTICS_SEMANTIC_SETTLE_MS", 400), MAX_TIMER_DELAY_MS);
@@ -12817,7 +12813,7 @@ var LSPService = class _LSPService {
       }
     }
     try {
-      const { ensureDiskChangeSubscribers } = await import("./chunk-IWLPN3PP.js");
+      const { ensureDiskChangeSubscribers } = await import("./chunk-OJ6RZWPU.js");
       ensureDiskChangeSubscribers();
       for (const [root, paths] of byRoot)
         await publishDiskChangeChunked({
@@ -13605,7 +13601,6 @@ var LSPService = class _LSPService {
         const primaryDecided = tsserverSyncEligible ? (async () => {
           const primaryClient = primaryEntries[0].client;
           try {
-            await withBudget(primaryPhase, readTsserverSyncGraceMs());
             const primaryBudgetMs = perServerWaitTimeouts[spawned.indexOf(primaryEntries[0])];
             const coldSyncBoundMs = spawnedByThisTouchServerIds.has(primaryClient.serverId) ? getStrategy(primaryClient.serverId, primaryClient.getLaunchVariant?.()).coldSpawnSyncConfirmMs : void 0;
             const primaryDeadlineAt = waitArmedAt + Math.max(primaryBudgetMs, coldSyncBoundMs ?? 0);

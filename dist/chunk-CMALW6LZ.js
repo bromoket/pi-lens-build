@@ -72,7 +72,7 @@ import {
   buildOrUpdateGraph,
   clearReviewGraphWorkspaceCache,
   fileContentProvider
-} from "./chunk-3AISJ6ZM.js";
+} from "./chunk-CZEZWJWV.js";
 import {
   DELTA_UNUSED_PROMOTION_NOTE,
   MAX_BLOCKING_RULE_COMPLEXITY,
@@ -116,7 +116,7 @@ import {
   stampLineHashes,
   tryWarmAttachedCodeActions,
   tryWarmAttachedDiagnostics
-} from "./chunk-QRYIXKUC.js";
+} from "./chunk-OWTUNOJU.js";
 import {
   COLLECT_LATER_THRESHOLD_MS,
   classifyObservedRunner,

@@ -105899,9 +105899,6 @@ function tsserverSyncChannel(client, deadlineAt, abortSignal) {
 function readEnvDiagnosticsWaitMs() {
   return positiveIntEnv("PI_LENS_LSP_DIAGNOSTICS_MAX_WAIT_MS", void 0, MAX_TIMER_DELAY_MS);
 }
-function readTsserverSyncGraceMs() {
-  return nonNegativeIntEnv("PI_LENS_TSSERVER_SYNC_GRACE_MS", 300, MAX_TIMER_DELAY_MS);
-}
 function unansweredPrimaries(spawned, resolvedPrimaryRoots, filePath, trustRefusedServerIds = /* @__PURE__ */ new Set()) {
   const { disabledServerIds, fallbackServerIds } = disabledPrimaries(filePath);
   const standIns = new Set(fallbackServerIds);
@@ -108292,7 +108289,6 @@ var init_lsp = __esm({
             const primaryDecided = tsserverSyncEligible ? (async () => {
               const primaryClient = primaryEntries[0].client;
               try {
-                await withBudget(primaryPhase, readTsserverSyncGraceMs());
                 const primaryBudgetMs = perServerWaitTimeouts[spawned.indexOf(primaryEntries[0])];
                 const coldSyncBoundMs = spawnedByThisTouchServerIds.has(primaryClient.serverId) ? getStrategy(primaryClient.serverId, primaryClient.getLaunchVariant?.()).coldSpawnSyncConfirmMs : void 0;
                 const primaryDeadlineAt = waitArmedAt + Math.max(primaryBudgetMs, coldSyncBoundMs ?? 0);
@@ -169410,7 +169406,7 @@ function lineCount(value) {
   }
   return lines;
 }
-function createAstGrepReplaceTool(astGrepClient, captureLineage, getFlag) {
+function createAstGrepReplaceTool(astGrepClient, captureLineage) {
   const shared = astGrepSharedParams();
   return {
     name: "ast_grep_replace",
@@ -169533,15 +169529,6 @@ function createAstGrepReplaceTool(astGrepClient, captureLineage, getFlag) {
       }
       const searchPaths = pathsRead.entries;
       const sessionRoot2 = path243.resolve(ctx.cwd ?? process.cwd());
-      if (applyFlag && getFlag?.("no-autofix", sessionRoot2)) {
-        const reason = "ast_grep_replace refused: apply is disabled by the no-autofix flag (autofix.enabled=false); a preview with apply: false is still allowed";
-        logOutcome("error", { errorRaw: reason });
-        return {
-          content: [{ type: "text", text: `Error: ${reason}` }],
-          isError: true,
-          details: {}
-        };
-      }
       if (hasStructuralIntent({
         insideKind,
         hasKind,
@@ -176098,7 +176085,7 @@ ${degradationLines.join("\n")}` : "";
   };
   const lazyTools = [
     createAstGrepSearchTool(astGrepClient),
-    createAstGrepReplaceTool(astGrepClient, () => runtime.captureSessionGeneration(), (name2, cwd) => getLensFlag(name2, cwd)),
+    createAstGrepReplaceTool(astGrepClient, () => runtime.captureSessionGeneration()),
     createAstGrepOutlineTool(astGrepClient),
     createLspNavigationTool((name2, cwd, filePath) => getLensFlag(name2, filePath ?? cwd), {
       runtime,

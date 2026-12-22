@@ -3,7 +3,7 @@ import {
   DISK_CHANGE_ORIGINS,
   peekLSPService,
   subscribeDiskChange
-} from "./chunk-QRYIXKUC.js";
+} from "./chunk-OWTUNOJU.js";
 import {
   noteWorkspaceDependenciesChanged,
   noteWorkspaceFilesChangedOnDisk
