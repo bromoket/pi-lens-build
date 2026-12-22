@@ -2,11 +2,11 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   GovulncheckClient
-} from "../chunk-RMNJZ3WR.js";
+} from "../chunk-Y6EEIDIP.js";
 import {
   GitleaksClient,
   classifyAndFilterFindings
-} from "../chunk-DWBXTDA2.js";
+} from "../chunk-NCP6IBJC.js";
 import {
   DEAD_CODE_DELTA_MAX_SHOWN,
   deadCodeIssueCount,
@@ -14,20 +14,20 @@ import {
   deadCodeIssues,
   formatDeadCodeDelta,
   stableFindingKey
-} from "../chunk-R5VRBU75.js";
+} from "../chunk-5IWFEJ3I.js";
 import {
   clearFormatterCache,
   projectFormatterChoice
-} from "../chunk-R7V3C7S5.js";
+} from "../chunk-KDMDYJPI.js";
 import {
   findNearestProjectRoot,
   isStartupScanVerdictFresh,
   resolveStartupScanContext
-} from "../chunk-HYIIH2U4.js";
+} from "../chunk-26AGIL2R.js";
 import {
   loadCallGraph
-} from "../chunk-UH75QSJE.js";
-import "../chunk-HR6KJJ6K.js";
+} from "../chunk-E3MQ56WN.js";
+import "../chunk-27EDMURI.js";
 import {
   isHardFailureSummary
 } from "../chunk-7U2IDNXN.js";
@@ -37,11 +37,11 @@ import {
   isCompletedPassResult,
   isExcludedTestTarget,
   isRunnerErrorResult
-} from "../chunk-NBDAWNEI.js";
+} from "../chunk-KYCKMAN3.js";
 import {
   LSP_CONSUMER,
   ensureDiskChangeSubscribers
-} from "../chunk-FFMN6YBB.js";
+} from "../chunk-N2PLKSV4.js";
 import {
   resetManagedToolRefreshSession
 } from "../chunk-UXVNL3D7.js";
@@ -69,7 +69,7 @@ import {
   updateDeliverySlot,
   validateAdvisoryProvenance,
   waitingTurnEnd
-} from "../chunk-RXNFDLRL.js";
+} from "../chunk-MMKWQBU6.js";
 import {
   acquireWarmWordIndex,
   analyzeFile,
@@ -103,36 +103,36 @@ import {
   resetPsScriptAnalyzerAvailability,
   runProviders,
   settleCascadePendingAfterWrite
-} from "../chunk-GYEFOCWG.js";
+} from "../chunk-S2WVJA6P.js";
 import {
   isTestRoleCollateral
-} from "../chunk-FNMVVWOT.js";
+} from "../chunk-ICWZYZRZ.js";
 import {
   detectProjectLanguageProfile,
   getDefaultStartupTools
-} from "../chunk-CHYO24UN.js";
-import "../chunk-2PSUVPUR.js";
-import "../chunk-O3RNVONT.js";
+} from "../chunk-MMOCAAYF.js";
+import "../chunk-P7NRJ4II.js";
+import "../chunk-F7AKHUGP.js";
 import {
   resetGoAvailability
-} from "../chunk-NGMMPNML.js";
+} from "../chunk-H5ECDFAB.js";
 import {
   TrivyClient,
   existingDependencyManifests,
   trivyEvidenceFiles
-} from "../chunk-N2DJU6YY.js";
-import "../chunk-M6NK4Y6G.js";
-import "../chunk-VHLRO6KZ.js";
-import "../chunk-CQWKVTRH.js";
-import "../chunk-WP72ED23.js";
+} from "../chunk-AEN4FLM4.js";
+import "../chunk-46SJBH3A.js";
+import "../chunk-YXBRWIKS.js";
+import "../chunk-RRROZNQ4.js";
+import "../chunk-A6J6VRBI.js";
 import {
   resetRustAvailability
-} from "../chunk-W6WHIOFX.js";
-import "../chunk-5BTNE6OU.js";
-import "../chunk-JVNQM6OR.js";
-import "../chunk-4DUOQCRB.js";
-import "../chunk-DNDMXIRH.js";
-import "../chunk-HE2DPNGB.js";
+} from "../chunk-2W54KY7I.js";
+import "../chunk-6ED73URT.js";
+import "../chunk-3PHSKHXI.js";
+import "../chunk-SO3Q7AWT.js";
+import "../chunk-UH46BDSP.js";
+import "../chunk-KG3AYTEO.js";
 import {
   projectAutofixChoice,
   projectLintChoice,
@@ -140,14 +140,14 @@ import {
   resetLanguagePolicyCache,
   resolveManagedToolClient,
   shouldAutoInstallTool
-} from "../chunk-ANOEP67Q.js";
+} from "../chunk-BWRAPXJQ.js";
 import {
   SYMBOL_KIND_NAMES,
   captureReviewGraphStructuralIr,
   formatReviewGraphRevisionDriftNote,
   publishReviewGraphFileIr,
   reviewGraphIrContentHash
-} from "../chunk-RZ7R5XWF.js";
+} from "../chunk-3AISJ6ZM.js";
 import {
   buildSymbolId
 } from "../chunk-3MED75HT.js";
@@ -194,6 +194,7 @@ import {
   drainRenderedDependencyDriftFilePaths,
   dropExcludedServers,
   dropStaleRunnerFindings,
+  enabledDefaultAuxiliaryServerIds,
   filterFindingsByDisposition,
   findAuxiliaryProfileForSource,
   formatCacheAgeLabel,
@@ -224,8 +225,8 @@ import {
   markWidgetFileBlockersStale,
   peekOutstandingCascadeTouches,
   pendingRunnerFindingsSize,
+  projectChangeLogReplayExceedsSyncBudget,
   publishDiskChange,
-  readLatestProjectSequence,
   readLatestProjectSequenceAsync,
   reconcileCorrelatedScanDiagnostics,
   reconcileScanDiagnostics,
@@ -252,10 +253,10 @@ import {
   tryWarmAttachedDiagnostics,
   unconfirmedBlockerNote,
   widgetDiagnosticUri
-} from "../chunk-NV6CGRHH.js";
+} from "../chunk-QRYIXKUC.js";
 import {
   resetObservedRunnerLatency
-} from "../chunk-FKBVHW5Y.js";
+} from "../chunk-5JWSLWYC.js";
 import {
   canRunStartupHeavyScans,
   getPrimaryDispatchGroup
@@ -301,31 +302,31 @@ import {
   touchPrimaryAnswered,
   warmAnswerBinding,
   writeSourceFile
-} from "../chunk-DFP4C5SG.js";
+} from "../chunk-SQN6ZKYB.js";
 import {
   primePersistedMutationAttribution,
   resetMutationAttribution
-} from "../chunk-CIX6ERN3.js";
+} from "../chunk-DO5X47XZ.js";
 import {
   SWEEP_IDLE_SAFETY_MARGIN_MS,
   getFullScanWallClockMs,
   isWorkspaceSweepActive,
   peekOwnedLspService,
   runWhenWorkspaceSweepIdle
-} from "../chunk-VIHH6MFE.js";
-import "../chunk-BW4J7TAX.js";
+} from "../chunk-MU6VGEE5.js";
+import "../chunk-BDEVUZJO.js";
 import {
   TreeSitterSymbolExtractor,
   sweepInlineBlockerFreshness,
   symbolExtractionGrammar
-} from "../chunk-VBATSYYH.js";
+} from "../chunk-RML6DG27.js";
 import {
   RUNTIME_CONFIG,
   exceedsExplicitQueryLimits,
   exceedsLspSyncLimits,
   resolveImportToFiles
-} from "../chunk-NQ76VV6U.js";
-import "../chunk-WDPULXLJ.js";
+} from "../chunk-B6HM6BX7.js";
+import "../chunk-EXBCDFEW.js";
 import {
   EXT_TO_LANG,
   classifyTreeSitterWasmError,
@@ -338,31 +339,32 @@ import {
   queryLoader,
   reportBundledResourceDirHealth,
   resolveTreeSitterLanguage
-} from "../chunk-OYLP2J7U.js";
+} from "../chunk-ONVXUNVD.js";
 import "../chunk-Z54ZSOBZ.js";
+import "../chunk-6HWVI6MI.js";
 import {
   DEFAULT_MAX_SCAN_ENTRIES,
   collectSourceFilesWithBudgetAsync,
   getSlowFsVerdict,
   isSlowFs,
   slowFsDegradationNotice
-} from "../chunk-5OTRW63F.js";
-import "../chunk-6HWVI6MI.js";
+} from "../chunk-JHRJWYGD.js";
 import {
   mapWithConcurrency
-} from "../chunk-N25VRBUP.js";
+} from "../chunk-TUFYZV7S.js";
 import "../chunk-QMNRDEZ6.js";
 import {
   canWriteAnalysisRoot
-} from "../chunk-Q3BQZFHA.js";
+} from "../chunk-RND5AUR5.js";
 import {
   emitBounded,
   resetBoundedTelemetry
-} from "../chunk-UVXHPDUE.js";
+} from "../chunk-MJ3FZ5K7.js";
 import {
   LANGUAGE_DOMAINS,
   LSP_SERVERS,
   TOOL_CHOICE_FIELD,
+  auxiliaryServerAppliesToFile,
   configuredAutofixOf,
   customServerSpecsOf,
   describeRootFallback,
@@ -389,7 +391,7 @@ import {
   resolveLspCwdForFile,
   shouldInitializeSessionRoot,
   yieldsToProject
-} from "../chunk-DXXNBA37.js";
+} from "../chunk-62JIDGKU.js";
 import {
   PROJECT_VENV_DIR_NAMES,
   PYTHON_DECLARATION_CONCURRENCY,
@@ -399,12 +401,12 @@ import {
   isJediCompileVerdict,
   partitionOutrankedPythonCompileVerdicts,
   recordPythonCompileVerdictDrop
-} from "../chunk-VXEYO4TL.js";
+} from "../chunk-Q7LQXDWX.js";
+import "../chunk-WLEIOFSA.js";
 import {
   shouldRecurseIntoDir,
   walkTreeStackAsync
-} from "../chunk-CE2SX3I6.js";
-import "../chunk-UM2H6OG7.js";
+} from "../chunk-DKUKERPP.js";
 import {
   PROJECT_SNAPSHOT_VERSION,
   getProjectSnapshotLegacyPath,
@@ -416,9 +418,10 @@ import {
   loadProjectSnapshot,
   loadProjectSnapshotExportsAndRules,
   loadProjectSnapshotWithoutWordIndex,
+  persistProjectSequenceSnapshotMeta,
   readProjectSnapshotMeta,
   saveRuntimeProjectSnapshot
-} from "../chunk-UOBK764O.js";
+} from "../chunk-KT2T33TX.js";
 import {
   centralityFromReverseDeps,
   getWordIndexBuildStatus,
@@ -427,16 +430,16 @@ import {
   parseWordIndexQuery,
   searchWordIndex,
   triggerBackgroundWordIndexBuild
-} from "../chunk-CJMP352P.js";
+} from "../chunk-XNFN4EDB.js";
 import {
   getProjectDiagnosticsScannerMaxFiles
-} from "../chunk-UGBOAPZW.js";
+} from "../chunk-TS32OO3U.js";
 import {
   SCAN_LANGUAGE_PRIORITY,
   extensionsForLanguage,
   resolveLanguage,
   resolveLanguageScope
-} from "../chunk-2TU7YJTY.js";
+} from "../chunk-EWQ2RVHC.js";
 import {
   createDeadline,
   yieldIfOverBudget
@@ -445,7 +448,7 @@ import {
   CacheManager,
   DEFAULT_MAX_AGE_MS,
   MCP_TURN_STATE_OWNER_ID
-} from "../chunk-A6BNLDAA.js";
+} from "../chunk-LUYQB5BU.js";
 import {
   WARM_TURN_END_SCHEMA_VERSION,
   boundUnixSocketKeepsIdentity,
@@ -458,14 +461,14 @@ import {
   readTurnEndStatus,
   unlinkStaleUnixSocket,
   withIpcClaimLock
-} from "../chunk-KGQ6ZAUK.js";
+} from "../chunk-WCOSVUV6.js";
 import {
   getActiveSessionId,
   logScopeTransition,
   nextOrderTurn,
   retireScope,
   scopeCell
-} from "../chunk-A2LNOT6K.js";
+} from "../chunk-VHFH5AT5.js";
 import {
   ANY_POSITION,
   crossLaneKey,
@@ -476,11 +479,11 @@ import {
   recordedFindingsStillReported,
   stableFindingId,
   standingFindings
-} from "../chunk-MSTMACTG.js";
+} from "../chunk-XZB464RC.js";
 import {
   resolveRunnerPath,
   toRunnerDisplayPath
-} from "../chunk-KWKVNEEY.js";
+} from "../chunk-OQPG5CGS.js";
 import {
   hashContentBytes,
   hashFileBytes
@@ -502,38 +505,38 @@ import {
   getAstGrepRuleFingerprint,
   getAstGrepRuleSources,
   getBundledAstGrepRuleSources
-} from "../chunk-Y4TQBRQC.js";
+} from "../chunk-5TWRIZ6X.js";
 import {
   scannerReportParentDir
 } from "../chunk-QRCYDMSV.js";
 import {
   resolvePackagePath
-} from "../chunk-2PW7YR3E.js";
+} from "../chunk-665SOJOD.js";
 import "../chunk-2BEMIWEW.js";
 import "../chunk-IJYGIDF4.js";
 import {
   resetResolvedPathCache,
   resetZizmorTokenAvailability
-} from "../chunk-RFMWA44W.js";
-import "../chunk-W76SRJX7.js";
+} from "../chunk-LGRSM36J.js";
+import "../chunk-AYRQRGTP.js";
 import {
   _resetPackageManagerCache,
   findGlobalBinary,
   pmBinary,
   resolveNodePackageManager,
   runScriptArgs
-} from "../chunk-UULF46BA.js";
+} from "../chunk-ITMC7VFF.js";
 import {
   readFileContent,
   resolveToolCwd
-} from "../chunk-S63MFIZ7.js";
+} from "../chunk-IXVFAAG7.js";
 import "../chunk-G3PMMTF3.js";
 import {
   getIsolatedNpxSpawnOptions,
   probeToolAsync
-} from "../chunk-36BHOJSU.js";
-import "../chunk-CQ5WEOQ5.js";
-import "../chunk-KUGSUL23.js";
+} from "../chunk-USOAE3HD.js";
+import "../chunk-NDRD35HC.js";
+import "../chunk-AHFQCB2A.js";
 import {
   classifyProbeFailure,
   createAvailabilityLatch,
@@ -541,16 +544,16 @@ import {
   logAvailabilityDecision,
   resetInstallRetryLatches,
   startHostStallSampler
-} from "../chunk-ZHA7HC4S.js";
+} from "../chunk-ZCQQL7ZY.js";
 import {
   createSingleFlight
-} from "../chunk-7IHYV2JU.js";
+} from "../chunk-26QRD73M.js";
 import {
   DurableStoreUnreadableError,
   commitDurableStore,
   jsonObjectStore,
   readDurableStore
-} from "../chunk-NBRJVBEP.js";
+} from "../chunk-X5S5TSVW.js";
 import {
   dump
 } from "../chunk-WHH2H52H.js";
@@ -586,6 +589,7 @@ import {
   resolveGitCheckout,
   resolveLinkedWorktreeOwner,
   safeSpawnAsync,
+  sameCheckoutOtherRoot,
   setProjectTrustState,
   subagentLightModeNotice,
   sweepAtomicWriteStages,
@@ -597,7 +601,7 @@ import {
   withBudget,
   withDeadline,
   writeFileAtomic
-} from "../chunk-BIK3TNA2.js";
+} from "../chunk-4EDBQ37M.js";
 import {
   LENS_TOOL_NAMES,
   TOOL_REGISTRY,
@@ -629,18 +633,18 @@ import {
   summarizeConfigResolution,
   toolRegistryEntryForMcp,
   translateGuidanceToolNames
-} from "../chunk-TJNJ5ABG.js";
+} from "../chunk-SBQZ7ZAA.js";
 import {
   detectFileKind,
   isJstsFactFile
-} from "../chunk-P3BSEZP6.js";
+} from "../chunk-OCIW6LFY.js";
 import {
   LSP_NAMESPACE_KEY,
   freshnessFromMtime,
   getPiLensGlobalConfigPath,
   holdsCanonicalProjectConfig,
   resetWorkspaceTopology
-} from "../chunk-IY643IGU.js";
+} from "../chunk-2VV2XW2J.js";
 import {
   UNLIMITED,
   claimPhaseOncePerSession,
@@ -650,7 +654,7 @@ import {
   getRegisteredLogFiles,
   logLatency,
   unusableLogLimitEnv
-} from "../chunk-AW2PPE2O.js";
+} from "../chunk-RW372LZX.js";
 import {
   MAX_TIMER_DELAY_MS,
   isTestMode,
@@ -663,8 +667,9 @@ import {
 import "../chunk-LJDODBBZ.js";
 import {
   FactStore
-} from "../chunk-LY6UEY7K.js";
+} from "../chunk-IXDCR2TW.js";
 import {
+  R,
   createProjectRelativePathResolver,
   decodeFileUri,
   findNearestContaining,
@@ -673,7 +678,6 @@ import {
   isUnderDir,
   isWithinForm,
   isWithinPathForm,
-  minimatch,
   normalizeEphemeralMapKey,
   normalizeFilePath,
   normalizeHostToolPath,
@@ -691,7 +695,7 @@ import {
   uriToDiskPath,
   uriToPath,
   walkUpDirs
-} from "../chunk-FW4Q5M6D.js";
+} from "../chunk-IVMRJZ6O.js";
 import {
   BoundedFifoMap,
   BoundedLruCache
@@ -3486,28 +3490,28 @@ async function buildBootstrapClients() {
     }
   }
   const [ruffClient, biomeClient, knipClient, todoScanner, jscpdClient, depChecker, testRunnerClient, complexityClient, goClient, govulncheckClient, gitleaksClient, trivyClient, opengrepClient, rustClient, agentBehaviorClient2, deadCodeClients] = await Promise.all([
-    load("ruff", async () => new (await import("../chunk-6FLCYBU7.js")).RuffClient()),
-    load("biome", async () => new (await import("../chunk-PFDXSAHI.js")).BiomeClient()),
-    load("knip", async () => new (await import("../chunk-H2JL46V6.js")).KnipClient()),
-    load("todo", async () => new (await import("../chunk-SOO5ZWR7.js")).TodoScanner()),
-    load("jscpd", async () => new (await import("../chunk-FTX6QFY7.js")).JscpdClient()),
-    load("dependency-checker", async () => new (await import("../chunk-N2F3PR6H.js")).DependencyChecker()),
-    load("test-runner", async () => new (await import("../chunk-UBSMGAQQ.js")).TestRunnerClient()),
-    load("complexity", async () => new (await import("../chunk-M3YTTSBR.js")).ComplexityClient()),
+    load("ruff", async () => new (await import("../chunk-VXIYEMSW.js")).RuffClient()),
+    load("biome", async () => new (await import("../chunk-VQM5B6JZ.js")).BiomeClient()),
+    load("knip", async () => new (await import("../chunk-4IEZQX5Y.js")).KnipClient()),
+    load("todo", async () => new (await import("../chunk-YPMPHDAR.js")).TodoScanner()),
+    load("jscpd", async () => new (await import("../chunk-GNXQILDA.js")).JscpdClient()),
+    load("dependency-checker", async () => new (await import("../chunk-YT4PJYDN.js")).DependencyChecker()),
+    load("test-runner", async () => new (await import("../chunk-HUKJFIXK.js")).TestRunnerClient()),
+    load("complexity", async () => new (await import("../chunk-Q37DEA7F.js")).ComplexityClient()),
     // The process-wide singleton, NOT a fresh instance (#2455 fix round 4,
     // F2). `handleSessionStart` reads this object for its "Active tools"
     // line while `resetGoAvailability` re-arms the singleton's latch; a
     // second instance here meant the reset never reached the surface a
     // user actually sees.
-    load("go", async () => (await import("../chunk-DXZ4HP7H.js")).goClient),
-    load("govulncheck", async () => new (await import("../chunk-VX5VGZLZ.js")).GovulncheckClient()),
-    load("gitleaks", async () => new (await import("../chunk-YOIYY7LG.js")).GitleaksClient()),
-    load("trivy", async () => new (await import("../chunk-LVDCZ6BY.js")).TrivyClient()),
-    load("opengrep", async () => new (await import("../chunk-YY2DQFGU.js")).OpengrepClient()),
+    load("go", async () => (await import("../chunk-PK6N2Y2N.js")).goClient),
+    load("govulncheck", async () => new (await import("../chunk-GY5W5EG3.js")).GovulncheckClient()),
+    load("gitleaks", async () => new (await import("../chunk-BBHLQVYU.js")).GitleaksClient()),
+    load("trivy", async () => new (await import("../chunk-IBYUZ6QF.js")).TrivyClient()),
+    load("opengrep", async () => new (await import("../chunk-LBITAQQA.js")).OpengrepClient()),
     // The process-wide singleton, for the same reason as "go" above.
-    load("rust", async () => (await import("../chunk-I5KLMRKV.js")).rustClient),
-    load("agent-behavior", async () => (await import("../chunk-NQXHKQH4.js")).agentBehaviorClient),
-    loadList("dead-code", async () => (await import("../chunk-7QIO6FWZ.js")).getDeadCodeClients())
+    load("rust", async () => (await import("../chunk-6D63J4PN.js")).rustClient),
+    load("agent-behavior", async () => (await import("../chunk-KFHTCBUD.js")).agentBehaviorClient),
+    loadList("dead-code", async () => (await import("../chunk-3JSXTE33.js")).getDeadCodeClients())
   ]);
   if (failures.length > 0)
     await logBootstrapFailures(failures);
@@ -3593,7 +3597,7 @@ function resetAnalyzerBootstrapSessionState() {
 }
 
 // dist/clients/formatters-lazy.js
-var lazyFormatters = createLazyImport(() => import("../chunk-E26CTT3C.js"));
+var lazyFormatters = createLazyImport(() => import("../chunk-KD2ROPOF.js"));
 function warmFormatters() {
   return lazyFormatters.get();
 }
@@ -3983,6 +3987,48 @@ function snapshotSequenceBase(root) {
     logEntries: meta.logEntries ?? 0
   };
 }
+function persistFoldedSequenceMeta(args) {
+  const { snapshotRoot, runtime, sessionGeneration, dbg, defer } = args;
+  if (typeof runtime.getFileSeqEntries !== "function")
+    return;
+  const persist = () => {
+    if (!runtime.isCurrentSession(sessionGeneration))
+      return;
+    if (runtime.viewMissesLoggedEntries)
+      return;
+    try {
+      const result = persistProjectSequenceSnapshotMeta({
+        cwd: snapshotRoot,
+        projectSeq: runtime.projectSeq,
+        fileSeqByPath: {
+          [Symbol.iterator]: function* () {
+            yield* runtime.getFileSeqEntries();
+          }
+        },
+        fileSeqCount: runtime.fileSeqCount,
+        logEntries: runtime.viewLogEntries
+      });
+      if (result.persisted) {
+        dbg(`project_snapshot: sequence meta persisted seq=${runtime.projectSeq} entries=${runtime.fileSeqCount}`);
+      } else if (result.reason !== void 0 && result.reason !== "unchanged" && result.reason !== "no-sequence") {
+        dbg(`project_snapshot: sequence meta not persisted (${result.reason})`);
+      }
+    } catch (err) {
+      dbg(`project_snapshot: sequence meta persist failed: ${err}`);
+      recordDegradationOnce({
+        kind: "snapshot-sequence-meta-write-failed",
+        subject: snapshotRoot,
+        reason: `sequence meta persist failed: ${err instanceof Error ? err.message : String(err)}`
+      });
+    }
+  };
+  if (!defer) {
+    persist();
+    return;
+  }
+  const immediate = setImmediate(persist);
+  immediate.unref?.();
+}
 function recordSnapshotSequenceTimeout(args) {
   let reason = "sequence read timed out; no snapshot on disk";
   try {
@@ -4075,6 +4121,15 @@ async function readSequenceAndHydrateFreshSnapshot(args) {
     });
   }
   runtime.seedProjectSequence?.(latestSeq.projectSeq, latestSeq.fileSeqByPath, latestSeq.logEntries);
+  if (runtime.isCurrentSession(sessionGeneration)) {
+    persistFoldedSequenceMeta({
+      snapshotRoot,
+      runtime,
+      sessionGeneration,
+      dbg,
+      defer: !timedOut && runtime.fileSeqCount > 1e3
+    });
+  }
   const effectiveSeq = runtime.projectSeq ?? latestSeq.projectSeq;
   dbg(`session_start sequence: projectSeq=${effectiveSeq} fileSeqEntries=${latestSeq.fileSeqByPath.size}`);
   const freshnessSeq = timedOut ? UNKNOWN_PROJECT_SEQ : effectiveSeq;
@@ -4146,12 +4201,17 @@ function sequenceReadBudgetMs() {
 var UNKNOWN_PROJECT_SEQ = -1;
 async function readSequenceWithBudget(args) {
   const { snapshotRoot, base, cwd, runtime, sessionGeneration, dbg, onDeferredSequenceResolved } = args;
+  const skipWait = projectChangeLogReplayExceedsSyncBudget(snapshotRoot, base);
+  if (skipWait && isPrintMode()) {
+    dbg("session_start: change log exceeds the synchronous replay budget \u2014 one-shot print keeps the cold sequence");
+    return coldSequenceRead();
+  }
   const readPromise = readLatestProjectSequenceAsync(snapshotRoot, base);
-  const raced = await withBudget(readPromise.then((latestSeq) => ({ latestSeq })), sequenceReadBudgetMs());
+  const raced = skipWait ? void 0 : await withBudget(readPromise.then((latestSeq) => ({ latestSeq })), sequenceReadBudgetMs());
   if (raced !== void 0) {
     return { latestSeq: raced.latestSeq, timedOut: false };
   }
-  dbg(`session_start: sequence read exceeded ${sequenceReadBudgetMs()}ms budget \u2014 falling back to cold-start sequence`);
+  dbg(skipWait ? `session_start: change log exceeds the synchronous replay budget \u2014 replaying in the background and falling back to cold-start sequence` : `session_start: sequence read exceeded ${sequenceReadBudgetMs()}ms budget \u2014 falling back to cold-start sequence`);
   if (!isPrintMode()) {
     readPromise.then((latestSeq) => {
       if (!runtime.isCurrentSession(sessionGeneration))
@@ -4172,6 +4232,13 @@ async function readSequenceWithBudget(args) {
           }
         });
         dbg(`session_start: deferred sequence read completed after an in-window edit \u2014 merged projectSeq=${latestSeq.projectSeq} into the advanced session (now ${runtime.projectSeq})`);
+        persistFoldedSequenceMeta({
+          snapshotRoot,
+          runtime,
+          sessionGeneration,
+          dbg,
+          defer: runtime.fileSeqCount > 1e3
+        });
         return;
       }
       const reseedStartedAt = Date.now();
@@ -4185,6 +4252,13 @@ async function readSequenceWithBudget(args) {
         metadata: { entries: latestSeq.fileSeqByPath.size, deferred: true }
       });
       dbg(`session_start: deferred sequence read completed \u2014 reseeded projectSeq=${latestSeq.projectSeq} fileSeqEntries=${latestSeq.fileSeqByPath.size}`);
+      persistFoldedSequenceMeta({
+        snapshotRoot,
+        runtime,
+        sessionGeneration,
+        dbg,
+        defer: runtime.fileSeqCount > 1e3
+      });
       onDeferredSequenceResolved?.(latestSeq);
     }).catch((err) => {
       dbg(`session_start: deferred sequence read failed: ${err}`);
@@ -4242,8 +4316,8 @@ async function igniteDominantLanguageWarm(cwd, runtime, sessionGeneration, dbg) 
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
     const lspService = (await loadLspService()).getLSPService();
-    const { collectSourceFilesAsync } = await import("../chunk-SYIJOGZU.js");
-    const { CODE_KINDS, detectFileKind: detectFileKind2 } = await import("../chunk-YTNGHSAX.js");
+    const { collectSourceFilesAsync } = await import("../chunk-52YZD5CT.js");
+    const { CODE_KINDS, detectFileKind: detectFileKind2 } = await import("../chunk-WPXTBOJI.js");
     const files = await collectSourceFilesAsync(cwd, {
       inspectGeneratedHeaders: false
     });
@@ -4321,7 +4395,7 @@ function scheduleManagedToolRefresh(dbg, rulePack) {
     managedToolRefreshTimer = void 0;
     void (async () => {
       try {
-        const refresh = await import("../chunk-ZMV3NASI.js");
+        const refresh = await import("../chunk-JNE42KND.js");
         const outcome = await refresh.runManagedToolRefresh(void 0, {
           rulePack
         });
@@ -4373,7 +4447,7 @@ function scanOneTodoFile(scanner, filePath, items) {
 async function collectTodoBaselineItems(scanner, analysisRoot, stillCurrent) {
   const items = [];
   try {
-    const { getSourceFilesAsync } = await import("../chunk-7Q43TK3N.js");
+    const { getSourceFilesAsync } = await import("../chunk-X5BR62R7.js");
     const files = await getSourceFilesAsync(analysisRoot, true);
     if (!stillCurrent())
       return items;
@@ -4396,13 +4470,18 @@ async function buildOrRefreshWordIndex(args) {
     return;
   const startMs = Date.now();
   let rebuildPreflightFiles;
-  const latestSeq = readLatestProjectSequence(snapshotRoot, snapshotSequenceBase(snapshotRoot));
+  const latestSeq = await bounded(readLatestProjectSequenceAsync(snapshotRoot, snapshotSequenceBase(snapshotRoot)), {
+    ms: HOOK_WALL_BUDGET_MS.session_start,
+    signal: void 0,
+    hook: "session_start",
+    label: "buildOrRefreshWordIndex"
+  }) ?? { projectSeq: 0, fileSeqByPath: /* @__PURE__ */ new Map() };
   const effectiveSeq = runtime.projectSeq ?? latestSeq.projectSeq;
   const snapshotLoadStartMs = Date.now();
   const snapshot = loadProjectSnapshot(snapshotRoot);
   const snapshotLoadMs = Date.now() - snapshotLoadStartMs;
   if (snapshot?.wordIndex) {
-    const { deserializeWordIndex, refreshWordIndexIncrementally, countWordIndexPostingEntries: countWordIndexPostingEntries2, estimateWordIndexResidentBytes: estimateWordIndexResidentBytes2, notifyWordIndexPublished: notifyWordIndexPublished2 } = await import("../chunk-UP43EJXS.js");
+    const { deserializeWordIndex, refreshWordIndexIncrementally, countWordIndexPostingEntries: countWordIndexPostingEntries2, estimateWordIndexResidentBytes: estimateWordIndexResidentBytes2, notifyWordIndexPublished: notifyWordIndexPublished2 } = await import("../chunk-7ZZTPAF7.js");
     const deserializeStartMs = Date.now();
     const index = deserializeWordIndex(snapshot.wordIndex);
     const deserializeMs = Date.now() - deserializeStartMs;
@@ -4475,7 +4554,7 @@ async function buildOrRefreshWordIndex(args) {
       }
     }
   }
-  const { buildWordIndexAsync, collectWordIndexDocs, countWordIndexPostingEntries, estimateWordIndexResidentBytes, notifyWordIndexPublished } = await import("../chunk-UP43EJXS.js");
+  const { buildWordIndexAsync, collectWordIndexDocs, countWordIndexPostingEntries, estimateWordIndexResidentBytes, notifyWordIndexPublished } = await import("../chunk-7ZZTPAF7.js");
   const docs = await collectWordIndexDocs(analysisRoot, () => runtime.isCurrentSession(sessionGeneration), rebuildPreflightFiles);
   if (!runtime.isCurrentSession(sessionGeneration))
     return;
@@ -4854,9 +4933,9 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   });
   let callGraphIdentity;
   const callGraphTask = runTask("call-graph", async () => {
-    const { FactStore: FactStore2 } = await import("../chunk-FLTACAFH.js");
-    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-HRZZHAJS.js");
-    const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-W65PT55F.js");
+    const { FactStore: FactStore2 } = await import("../chunk-36236BDB.js");
+    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-GFQ7HZED.js");
+    const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-7GV64RWC.js");
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
     const startMs = Date.now();
@@ -4897,7 +4976,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
       return;
     if (!runtime.callGraph)
       return;
-    const { buildCodebaseModel, saveCodebaseModel, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET } = await import("../chunk-R6AMZGRX.js");
+    const { buildCodebaseModel, saveCodebaseModel, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET } = await import("../chunk-3ORJNXS2.js");
     if (!callGraphIdentity)
       return;
     const model = buildCodebaseModel(runtime.callGraph, analysisRoot, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET, callGraphIdentity);
@@ -5027,7 +5106,7 @@ function readSubstituteGuidance(isEnabled) {
   const roleTail = roles.length === 1 ? roles[0] : roles.length === 2 ? `${roles[0]}, then ${roles[1]}` : `${roles[0]}, then ${roles[1]} + ${roles[2]}`;
   return `\u2022 ${units.map((unit) => unit.name).join(" \u2192 ")} \u2014 ${roleTail}; cheaper than reading a whole file before editing.`;
 }
-function situationalGuidance(isEnabled) {
+function situationalGuidance(isEnabled, codemode) {
   const active = [];
   for (const entry of TOOL_REGISTRY) {
     if (!entry.situational)
@@ -5037,7 +5116,7 @@ function situationalGuidance(isEnabled) {
   }
   if (active.length === 0)
     return void 0;
-  let text = `\u2022 Situational (activate via pi_lens_activate_tools if unlisted): ${active.join(", ")}.`;
+  let text = codemode ? `\u2022 Situational: ${active.join(", ")}.` : `\u2022 Situational (activate via pi_lens_activate_tools if unlisted): ${active.join(", ")}.`;
   if (isEnabled("ast_grep_search")) {
     text += " Use ast_grep_search dump=true to inspect AST.";
   }
@@ -5055,12 +5134,12 @@ function renderSessionStartGuidance(options = {}) {
   const readSubstitute = readSubstituteGuidance(isEnabled);
   if (readSubstitute)
     bullets.push(readSubstitute);
-  const situational = situationalGuidance(isEnabled);
+  const situational = situationalGuidance(isEnabled, options.codemodeExposure === true);
   if (situational)
     bullets.push(situational);
   const lines = [header];
   if (bullets.length > 0) {
-    lines.push("Key tools (see each tool's own description for args):");
+    lines.push(options.codemodeExposure ? 'Key tools (call them from codemode scripts as tools.<name>; api("lens") shows their args):' : "Key tools (see each tool's own description for args):");
     lines.push(...bullets);
   }
   if (options.projectTrustNotice)
@@ -5113,8 +5192,8 @@ async function handleSessionStart(deps) {
         try {
           warmupDbg("warmup: starting background warmup");
           const scanContextStartedAt = Date.now();
-          const startupScanModule = await import("../chunk-MSQXSC6Q.js");
-          const languageProfileModule = await import("../chunk-Z6HVE2IU.js");
+          const startupScanModule = await import("../chunk-NU4KCFTA.js");
+          const languageProfileModule = await import("../chunk-I3WJ7MM5.js");
           const warmupSnapshotRoot = resolveSnapshotRoot(warmupCwd);
           const cachedSnapshot = loadProjectSnapshot(warmupSnapshotRoot);
           warmupOwnSnapshotRead = cachedSnapshot ? {
@@ -5553,6 +5632,7 @@ async function handleSessionStart(deps) {
   dbg(`session_start tools: ${tools.join(", ")}`);
   const agentStartupGuidance = renderSessionStartGuidance({
     disabledToolNames: deps.disabledToolNames,
+    codemodeExposure: deps.codemodeExposure,
     requirePreExistingFixes: deps.globalConfig?.contextInjection?.requirePreExistingFixes,
     projectTrustNotice: deps.projectTrustNotice
   });
@@ -5905,7 +5985,6 @@ async function buildActionableWarningsReport(args) {
   const cwd = path12.resolve(args.cwd);
   const records2 = [...args.dispatchWarnings];
   const lspService = getLSPService();
-  const excludeServerIds = args.getFlag ? configDisabledAuxiliaryLspServerIds(args.getFlag) : void 0;
   const observedAtByPath = /* @__PURE__ */ new Map();
   const buildStartedAt = (/* @__PURE__ */ new Date()).toISOString();
   logActionableWarningsEvent({
@@ -5975,7 +6054,6 @@ async function buildActionableWarningsReport(args) {
     const pullTimeoutMs = boundedNumber(args.lspPullTimeoutMs, ACTIONABLE_WARNINGS_LSP_PULL_TIMEOUT_MS);
     const inBandDeps = {
       lspService,
-      excludeServerIds,
       pullTimeoutMs,
       // #2504 review round 4 (F2). This is the AWAITED hook: the batch
       // budget has to bound what happens INSIDE a file, not only how many
@@ -6023,7 +6101,6 @@ async function buildActionableWarningsReport(args) {
         const loopSignal = combineAbortSignals(args.signal, deferredSignal) ?? deferredSignal;
         const deferredDeps = {
           lspService,
-          excludeServerIds,
           pullTimeoutMs,
           signal: loopSignal,
           // OFF the hook by construction: this loop is the answer to
@@ -6138,7 +6215,8 @@ async function enrichFileFromLsp(cwd, args, target, deps) {
           return out;
         }
       }
-      const pulled = await boundedLspCall(() => lspService.getDiagnostics(filePath, "full", deps.excludeServerIds), deps);
+      const excludeServerIds = args.getFlag ? configDisabledAuxiliaryLspServerIds(args.getFlag, filePath) : void 0;
+      const pulled = await boundedLspCall(() => lspService.getDiagnostics(filePath, "full", excludeServerIds), deps);
       if (pulled === void 0) {
         logActionableWarningsEvent({
           event: "lsp_file_skipped",
@@ -7082,6 +7160,18 @@ var SCOPE_NEUTRAL_COMMANDS = [
   "wc",
   "true"
 ];
+function containsGitCheckout(tree, owner) {
+  return pathsEqual(tree.root, owner.root) || isUnderDir(owner.root, tree.root) && !sameCheckoutOtherRoot(tree, owner);
+}
+function checkoutInScopeAt(cwd) {
+  const tree = resolveGitCheckout(cwd);
+  if (!tree)
+    return void 0;
+  return (filePath) => {
+    const owner = resolveGitCheckout(resolveGuardPath(filePath, cwd));
+    return owner !== null && containsGitCheckout(tree, owner);
+  };
+}
 var READ_ONLY_COMMANDS = [
   ...SCOPE_NEUTRAL_COMMANDS,
   "ls",
@@ -7457,7 +7547,11 @@ function retireInlineBlockerAndResyncGuard(args) {
   const retired = args.runtime.blockers.retireInlineBlockerOnConfirmedClean(args.filePath, args.writeIndex, args.coveredSources);
   if (!retired)
     return false;
-  resyncGitGuardAfterRetire({ ...args, owner });
+  resyncGitGuardAfterRetire({
+    ...args,
+    owner,
+    inCheckout: checkoutInScopeAt(args.cwd)
+  });
   return true;
 }
 function resyncGitGuardAfterRetire(args) {
@@ -11474,8 +11568,8 @@ ${lines.join("\n")}`;
     } else {
       const callGraphStart = Date.now();
       try {
-        const { impact, formatImpact, parseSymbolKey } = await import("../chunk-W65PT55F.js");
-        const { callGraphImpactToProjectDiagnostics } = await import("../chunk-T2GJYFGN.js");
+        const { impact, formatImpact, parseSymbolKey } = await import("../chunk-7GV64RWC.js");
+        const { callGraphImpactToProjectDiagnostics } = await import("../chunk-OKIHR7JW.js");
         const impactLines = [];
         let callGraphDispositionSuppressed = 0;
         const impactFindings = [];
@@ -13544,7 +13638,7 @@ function blastReadArgs(graph, normalizedFile) {
   return { path: normalizedFile, offset: 1, limit };
 }
 async function computeBlastRadius(graph, normalizedPath, projectRoot, maxDepth) {
-  const { computeTransitiveImpact } = await import("../chunk-SXXZVXPA.js");
+  const { computeTransitiveImpact } = await import("../chunk-YEXELOTO.js");
   const result = computeTransitiveImpact(graph, normalizedPath, { maxDepth });
   const byFile = /* @__PURE__ */ new Map();
   for (const hit of result.hits) {
@@ -14161,7 +14255,7 @@ async function moduleReport(file, cwd, options) {
   let callGraphIdentity;
   let revisionDriftNote;
   try {
-    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-HRZZHAJS.js");
+    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-GFQ7HZED.js");
     graph = getCachedReviewGraph(cwd);
     graphFileCap = getReviewGraphSizeSkipVerdict(cwd)?.maxFileCount;
     const drift = graph ? getReviewGraphRevisionDrift(cwd) : void 0;
@@ -15082,7 +15176,7 @@ function roleFor(graph, filePath) {
   return top.length > 0 ? top.map((s) => s.name).join(", ") : void 0;
 }
 async function computeHubs(graph, degrees, cwd, limit, focusTerms) {
-  const { computeTransitiveImpact } = await import("../chunk-SXXZVXPA.js");
+  const { computeTransitiveImpact } = await import("../chunk-YEXELOTO.js");
   const ranked = [...graph.fileNodes.entries()].map(([filePath, fileNodeId]) => ({
     filePath,
     fileNodeId,
@@ -15333,7 +15427,7 @@ function triggerBackgroundGraphBuild(cwd, deps) {
 async function projectReport(cwd, options) {
   const limit = clampLimit(options?.limit);
   const focusTerms = normalizeFocus(options?.focus);
-  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-HRZZHAJS.js");
+  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-GFQ7HZED.js");
   let graph;
   try {
     graph = getCachedReviewGraph(cwd);
@@ -15356,7 +15450,7 @@ async function projectReport(cwd, options) {
       };
     }
     const previousAttempt = getLastReviewGraphBuildAttempt(cwd);
-    const { FactStore: FactStore2 } = await import("../chunk-FLTACAFH.js");
+    const { FactStore: FactStore2 } = await import("../chunk-36236BDB.js");
     const trigger = triggerBackgroundGraphBuild(cwd, {
       buildOrUpdateGraph,
       isGraphBuildInFlight,
@@ -16092,7 +16186,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
     warmLease.release();
   }
   const hits = results.map(toSymbolSearchHit);
-  const { getCachedReviewGraph } = await import("../chunk-HRZZHAJS.js");
+  const { getCachedReviewGraph } = await import("../chunk-GFQ7HZED.js");
   const graph = getCachedReviewGraph(cwd);
   if (graph)
     annotateSymbolSearchHitsWithGraph(hits, centrality, graph);
@@ -16343,7 +16437,7 @@ function fileMatchesPathGlobs(file, cwd, globs) {
   const rel = path27.relative(cwd, file).split(path27.sep).join("/");
   const abs = path27.resolve(file).split(path27.sep).join("/");
   const options = { dot: true, nocase: process.platform === "win32" };
-  const matches = (candidate, pattern) => minimatch(candidate, pattern, options) || minimatch(candidate, `${pattern}/**`, options);
+  const matches = (candidate, pattern) => R(candidate, pattern, options) || R(candidate, `${pattern}/**`, options);
   return globs.some((raw) => {
     const within = path27.isAbsolute(raw) ? relativeInside(cwd, raw) : void 0;
     if (within !== void 0)
@@ -18866,7 +18960,7 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
       const concurrency = boundedPositiveInt(typedParams.concurrency, DEFAULT_BATCH_CONCURRENCY, 1, MAX_BATCH_CONCURRENCY);
       const waitMs = typeof typedParams.waitMs === "number" && typedParams.waitMs >= 0 ? Math.floor(typedParams.waitMs) : void 0;
       const serverScope = typedParams.serverScope === "primary" ? "primary" : "all";
-      const excludeServerIds = getFlag ? auxiliaryServersNotRun((name) => getFlag(name, cwd)) : void 0;
+      const excludeServerIdsForFile = getFlag ? (filePath) => auxiliaryServersNotRun((name, path41) => getFlag(name, path41, cwd), filePath) : void 0;
       const lspService = getService();
       if (!lspService) {
         return {
@@ -18931,7 +19025,7 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
           serverScope,
           cwd,
           onConfirmedNoBlockers,
-          excludeServerIds
+          excludeServerIdsForFile
         }, expanded);
       }
       const rawPath = typedParams.path;
@@ -18973,10 +19067,10 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
           serverScope,
           cwd,
           onConfirmedNoBlockers,
-          excludeServerIds
+          excludeServerIdsForFile
         });
       }
-      return runFileDiagnostics(absPath, severity, lspService, waitMs, nextWriteIndex, serverScope, cwd, onConfirmedNoBlockers, excludeServerIds);
+      return runFileDiagnostics(absPath, severity, lspService, waitMs, nextWriteIndex, serverScope, cwd, onConfirmedNoBlockers, excludeServerIdsForFile?.(absPath));
     }
   };
 }
@@ -19028,7 +19122,17 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
     }
     if (isWarmAttached()) {
       const attachedBudgetMs = waitMs ?? 15e3;
-      const attached = await tryWarmAttachedDiagnostics(absPath, content, attachedBudgetMs, "sweep");
+      const attached = await tryWarmAttachedDiagnostics(
+        absPath,
+        content,
+        attachedBudgetMs,
+        "sweep",
+        serverScope === "all" ? enabledDefaultAuxiliaryServerIds(excludeServerIds) : [],
+        void 0,
+        // #6433: the local touch below is a saved touch, so the warm request
+        // carries the same declaration.
+        true
+      );
       if (attached?.available) {
         const answer2 = dropExcludedServers(attached.response, excludeServerIds);
         const scopedDiagnostics = serverScope === "primary" ? answer2.diagnostics.filter((item) => item.serverId === primaryServerId(absPath)) : answer2.diagnostics;
@@ -19614,7 +19718,7 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
   const coverageLine2 = unconfirmedServerIds.length > 0 ? `Auxiliary coverage INCOMPLETE \u2014 ${[...unconfirmedServerIds].join(", ")} did not answer within the wait budget, so ${unconfirmedServerIds.length === 1 ? "its findings are" : "their findings are"} NOT included here. This is not a clean bill of health for ${unconfirmedServerIds.length === 1 ? "that scanner" : "those scanners"}; re-check after the next edit. waitMs can extend an ordinary wait, but it cannot override a session-demoted scanner.` : void 0;
   const suppressedLine = dispositionSuppressedLine(policy.suppressed);
   const withheldLine = withheldCompileNote(policy.withheld);
-  const notRunServerIds = serverScope === "all" && excludeServerIds && excludeServerIds.size > 0 ? getServersForFileWithConfig(absPath).flatMap((server) => excludeServerIds.has(server.id) ? [server.id] : []) : [];
+  const notRunServerIds = serverScope === "all" && excludeServerIds && excludeServerIds.size > 0 ? [...excludeServerIds].filter((id) => auxiliaryServerAppliesToFile(id, absPath)).sort() : [];
   const noAuxiliaryLine = [
     "No auxiliary findings.",
     ...auxiliaryNotRunSentences(notRunServerIds)
@@ -19862,7 +19966,8 @@ async function collectBatchDiagnostics(files, severity, lspService, options) {
   const resolvedCwd = options.cwd ?? process.cwd();
   const cacheCtx = createWorkspaceDiagnosticsCacheContext(resolvedCwd);
   const serverScope = options.serverScope ?? "all";
-  const scopeKey = buildProbeScopeKey(serverScope, options.excludeServerIds);
+  const excludeForFile = (file) => options.excludeServerIdsForFile ? options.excludeServerIdsForFile(file) : options.excludeServerIds;
+  const scopeKeyFor = (file) => buildProbeScopeKey(serverScope, excludeForFile(file));
   const resultsByIndex = /* @__PURE__ */ new Map();
   let completed = 0;
   const pendingIndices = /* @__PURE__ */ new Map();
@@ -19875,7 +19980,7 @@ async function collectBatchDiagnostics(files, severity, lspService, options) {
   });
   const servedClean = [];
   const unanswered = files.filter((file) => {
-    if (!cacheCtx.servesClean(file, scopeKey))
+    if (!cacheCtx.servesClean(file, scopeKeyFor(file)))
       return true;
     servedClean.push(file);
     return false;
@@ -19899,7 +20004,7 @@ async function collectBatchDiagnostics(files, severity, lspService, options) {
     }
     await mapWithConcurrency(group.files, 1, async (file) => {
       const index = pendingIndices.get(file).shift();
-      const work = collectFileDiagnosticResult(file, severity, lspService, options.waitMs, options.nextWriteIndex, options.serverScope, cacheCtx, scopeKey, resolvedCwd, options.onConfirmedNoBlockers, options.excludeServerIds);
+      const work = collectFileDiagnosticResult(file, severity, lspService, options.waitMs, options.nextWriteIndex, options.serverScope, cacheCtx, scopeKeyFor(file), resolvedCwd, options.onConfirmedNoBlockers, excludeForFile(file));
       const bounded2 = withDeadline(work, {
         ms: batchFileDeadlineMs(),
         onTimeout: "undefined",
@@ -20614,7 +20719,8 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
             cwd: sessionRuntime.projectRoot || cwd,
             filePath: retired.filePath,
             owner: retired.owner,
-            lensGuardEnabled: isLensGuardEnabled2()
+            lensGuardEnabled: isLensGuardEnabled2(),
+            inCheckout: checkoutInScopeAt(sessionRuntime.projectRoot || cwd)
           });
         }
       }
@@ -20662,8 +20768,10 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
           // #4944: the sweep leaves an auxiliary the operator turned off
           // (`--no-ast-grep`, `astGrep.enabled=false`) unstarted, as the
           // `source=lsp` probe does; #5287: and an opt-in one they turned on.
+          // #6418: resolved per target file, so a nested project's switch
+          // decides that file.
           ...getFlag && {
-            excludeServerIds: auxiliaryServersNotRun((name) => getFlag(name, cwd))
+            excludeServerIdsForFile: (filePath) => auxiliaryServersNotRun((name, path41) => getFlag(name, path41, cwd), filePath)
           }
         });
       }
@@ -21563,6 +21671,17 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
     failed: [],
     timings: {}
   });
+  let sweptExcludedServerIds;
+  const resolveExcludedForFile = options.excludeServerIdsForFile;
+  const excludeServerIdsForFile = resolveExcludedForFile ? (filePath) => {
+    const ids = resolveExcludedForFile(filePath) ?? /* @__PURE__ */ new Set();
+    if (includeFile(filePath)) {
+      sweptExcludedServerIds ??= /* @__PURE__ */ new Set();
+      for (const id of ids)
+        sweptExcludedServerIds.add(id);
+    }
+    return ids;
+  } : void 0;
   const [rawLspResults, rawProjectSnapshot, extracted] = await Promise.all([
     runWorkspaceDiagnostics.call(lspService, cwd, {
       maxFiles: options.maxLspFiles,
@@ -21571,7 +21690,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
       onServerReady: options.onServerReady,
       nextWriteIndex: options.nextWriteIndex,
       files: explicitFiles,
-      excludeServerIds: options.excludeServerIds
+      ...excludeServerIdsForFile ? { excludeServerIdsForFile } : { excludeServerIds: options.excludeServerIds }
     }),
     getProjectDiagnosticsSnapshotForFullMode(cwd, {
       ...options,
@@ -21821,7 +21940,8 @@ ${withheldText}`
   const auxiliaryCoverageNote = uncoveredScannerIds.length > 0 ? `
 
 \u26A0 Auxiliary coverage incomplete: ${uncoveredScannerIds.join(", ")} did not answer for ${partiallyCoveredLspResults.length} file(s). Findings from answering servers are included; this is not a clean verdict for the named scanner lane(s).` : "";
-  const notRunSentences = auxiliaryNotRunSentences([...options.excludeServerIds ?? []].sort((a, b) => Number(a > b) - Number(a < b)), "Switched off, not run (auxiliary LSP)");
+  const summaryExcludedServerIds = sweptExcludedServerIds ?? (options.excludeServerIdsForFile ? options.excludeServerIdsForFile(explicitFiles?.[0] ?? cwd) : options.excludeServerIds);
+  const notRunSentences = auxiliaryNotRunSentences([...summaryExcludedServerIds ?? []].sort((a, b) => Number(a > b) - Number(a < b)), "Switched off, not run (auxiliary LSP)");
   const switchedOffNote = notRunSentences.length > 0 ? `
 
 ${notRunSentences.join(" ")}` : "";
@@ -24456,7 +24576,7 @@ function createLspNavigationTool(getFlag, mutationDeps) {
               resultCount: 0
             });
           }
-          const excludeServerIds = configDisabledAuxiliaryLspServerIds((name) => getFlag(name, ctx.cwd));
+          const excludeServerIds = configDisabledAuxiliaryLspServerIds((name, path41) => getFlag(name, ctx.cwd, path41), filePath);
           await lspService.sweepDocumentDrift({ force: true, full: true });
           const openedContent = await openFileBestEffort(lspService, filePath, true, excludeServerIds);
           const pythonCompileTarget = await detectPythonTargetVersion(filePath);
@@ -24521,7 +24641,7 @@ ${JSON.stringify(result3)}${timedOutNote}${unavailableNote}${suppressedNote}${wi
             result: result3
           });
         }
-        const allDiagnostics = await lspService.getAllDiagnostics(configDisabledAuxiliaryLspServerIds((name) => getFlag(name, ctx.cwd)));
+        const allDiagnostics = await lspService.getAllDiagnostics(void 0, (trackedFile) => configDisabledAuxiliaryLspServerIds((name, path41) => getFlag(name, ctx.cwd, path41), trackedFile));
         const compileVerdictFiles = [];
         for (const [trackedFile, entry] of allDiagnostics) {
           if (entry.diags.some(isJediCompileVerdict)) {
@@ -25618,7 +25738,9 @@ var lensDiagnosticsTool = createLensDiagnosticsTool(
   // #4323: `opengrep.enabled=false` keeps the explicit `source=lsp` probe from
   // starting Opengrep, as it does for `pilens_analyze`. Resolved per call
   // against the call's own project, like `lspNavigationTool` below (#792).
-  (name, cwd) => createMcpHost(void 0, cwd).getFlag(name)
+  // #6418: a project switch resolves for the target file, with the call's
+  // project root as its bound.
+  (name, filePath, projectRoot) => createMcpHost(void 0, projectRoot ?? DEFAULT_CWD).getFlag(name, filePath)
 );
 var astGrepClient = new AstGrepClient();
 var astGrepSearchTool = createAstGrepSearchTool(astGrepClient);
@@ -25628,7 +25750,7 @@ var astGrepReplaceTool = createAstGrepReplaceTool(
   // #5417: resolved against the call's own project, like `lspNavigationTool`.
   (name, cwd) => createMcpHost(void 0, cwd ?? DEFAULT_CWD).getFlag(name)
 );
-var lspNavigationTool = createLspNavigationTool((name, cwd) => createMcpHost(void 0, cwd ?? DEFAULT_CWD).getFlag(name));
+var lspNavigationTool = createLspNavigationTool((name, cwd, filePath) => createMcpHost(void 0, cwd ?? DEFAULT_CWD).getFlag(name, filePath));
 var symbolSearchTool = createSymbolSearchTool(() => DEFAULT_CWD);
 var projectReportTool = createProjectReportTool(() => DEFAULT_CWD);
 var moduleReportTool = createModuleReportTool(() => DEFAULT_CWD);
