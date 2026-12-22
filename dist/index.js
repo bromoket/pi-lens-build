@@ -50280,6 +50280,18 @@ var init_tsserver_sync = __esm({
   }
 });
 
+// dist/clients/lsp/wait-policy/auxiliary-allowance.js
+function auxiliaryAnswerDeadline(sentAtMs) {
+  return sentAtMs + AUX_ANSWER_ALLOWANCE_MS;
+}
+var AUX_ANSWER_ALLOWANCE_MS;
+var init_auxiliary_allowance = __esm({
+  "dist/clients/lsp/wait-policy/auxiliary-allowance.js"() {
+    "use strict";
+    AUX_ANSWER_ALLOWANCE_MS = 3e3;
+  }
+});
+
 // dist/clients/lsp/wait-policy/capability-snapshot.js
 var init_capability_snapshot = __esm({
   "dist/clients/lsp/wait-policy/capability-snapshot.js"() {
@@ -51082,6 +51094,7 @@ var init_classification = __esm({
 var init_wait_policy = __esm({
   "dist/clients/lsp/wait-policy/index.js"() {
     "use strict";
+    init_auxiliary_allowance();
     init_capability_snapshot();
     init_classification();
     init_strategies();
@@ -59579,6 +59592,7 @@ function recordSentContent(state9, normalizedPath, version, content, coalescedCo
     changedAtMs: previous?.hash === hash ? previous.changedAtMs : Date.now(),
     openedAtMs: previous?.openedAtMs ?? Date.now(),
     openedHash: previous === void 0 ? hash : previous.openedHash,
+    sentAtMs: Date.now(),
     // #1669: retain the full text only for Incremental — the sole reader
     // (`buildContentChanges`) needs it to compute the NEXT change against
     // what the server last saw; Full/None never read this field.
@@ -59611,6 +59625,7 @@ function recordSentContent(state9, normalizedPath, version, content, coalescedCo
         changedAtMs: binding.changedAtMs,
         openedAtMs: binding.openedAtMs,
         openedHash: binding.openedHash,
+        sentAtMs: binding.sentAtMs,
         changeUnanswered: binding.changeUnanswered,
         heldSave: binding.heldSave
       });
@@ -62058,6 +62073,7 @@ function sentContentFor(state9, filePath) {
     changedAtMs: sent.changedAtMs,
     openedAtMs: sent.openedAtMs,
     openedHash: sent.openedHash,
+    sentAtMs: sent.sentAtMs,
     clientStartedAtMs: state9.startedAtMs
   };
 }
@@ -106948,7 +106964,8 @@ var init_lsp = __esm({
             // #6230: the verdict is derived once by answerBacklogForPath;
             // this read only carries it to the drain.
             answerRecoveryOwed: backlog?.recoveryOwed === true,
-            unattributed
+            unattributed,
+            sentAtMs: client.hasNotifyInFlight?.(filePath) ? void 0 : client.getSentContent?.(filePath)?.sentAtMs
           });
         }
         return out;
@@ -143668,13 +143685,19 @@ async function collectSettledLateAnswers(args) {
     let auxGaps = 0;
     let primaryGaps = 0;
     const lastUnattributed = /* @__PURE__ */ new Map();
+    const sentAt = /* @__PURE__ */ new Map();
+    const deadlineFor = (pair) => {
+      const sent = pair.role === "primary" ? void 0 : sentAt.get(pair);
+      return sent === void 0 ? deadline : Math.min(deadline, auxiliaryAnswerDeadline(sent));
+    };
     const processed = [];
     const emitCoverageGaps = (pairs) => {
       for (const pair of pairs) {
         const isPrimaryPair = pair.role === "primary";
         if (isPrimaryPair && pair.deliveredAnswerAtMs !== void 0)
           continue;
-        const reason = isPrimaryPair ? "late-primary-answer-never-published-at-settle-bound" : lastUnattributed.get(pair) ? "late-auxiliary-unattributed-publication-at-settle-bound" : "late-auxiliary-no-current-answer-at-settle-bound";
+        const allowanceSpent = deadlineFor(pair) < deadline && Date.now() >= deadlineFor(pair);
+        const reason = isPrimaryPair ? "late-primary-answer-never-published-at-settle-bound" : lastUnattributed.get(pair) ? "late-auxiliary-unattributed-publication-at-settle-bound" : allowanceSpent ? "late-auxiliary-send-allowance-spent-at-settle" : "late-auxiliary-no-current-answer-at-settle-bound";
         if (isPrimaryPair)
           primaryGaps += 1;
         else
@@ -143712,11 +143735,11 @@ async function collectSettledLateAnswers(args) {
       }
       return void 0;
     };
-    const stoppedForAbort = (unanswered) => {
-      emitCoverageGaps(unanswered);
+    const stoppedForAbort = (unanswered2) => {
+      emitCoverageGaps(unanswered2);
       releaseClaimedSettledPairs([
         ...processed.map((item) => item.pair),
-        ...unanswered
+        ...unanswered2
       ]);
       return void 0;
     };
@@ -143757,6 +143780,7 @@ async function collectSettledLateAnswers(args) {
           continue;
         const entry = probe?.get(pair.serverId);
         lastUnattributed.set(pair, entry?.unattributed === true);
+        sentAt.set(pair, entry?.sentAtMs);
         if (args.signal?.aborted)
           return stoppedForAbort([...next, ...waiting.slice(index)]);
         const readContent = () => {
@@ -143774,7 +143798,7 @@ async function collectSettledLateAnswers(args) {
           const readStamp = performance.now();
           const latest = readContent();
           if (latest !== void 0) {
-            await recoverLateAnswer({
+            const recovery = await recoverLateAnswer({
               service,
               filePath: pair.filePath,
               serverId: pair.serverId,
@@ -143784,6 +143808,8 @@ async function collectSettledLateAnswers(args) {
               signal: args.signal,
               hook: "agent_before_settle"
             });
+            if (recovery.recovered)
+              sentAt.set(pair, void 0);
           }
           if (!deliveryEnabled())
             return stoppedForDelivery(inHand([...next, ...waiting.slice(index)]));
@@ -143858,26 +143884,29 @@ ${answer.kept.map((f2) => `  ${displayPath}:${f2.line}:${f2.column} [${f2.rule}]
           ...processed.map((item) => item.pair),
           ...waiting
         ]);
-      if (waiting.length === 0 || Date.now() >= deadline)
+      const now = Date.now();
+      const remainingMs = waiting.map((pair) => deadlineFor(pair) - now).filter((ms) => ms > 0);
+      if (remainingMs.length === 0)
         break;
-      const slept = await sleep(Math.min(250, deadline - Date.now()), args.signal);
+      const slept = await sleep(Math.min(250, ...remainingMs), args.signal);
       if (!slept) {
         if (!args.isCurrent())
           return void 0;
         return stoppedForAbort(waiting);
       }
     }
+    const unanswered = waiting.filter((pair) => pair.role === "primary" || isStoredPendingAuxiliaryPair(pair));
     if (!deliveryEnabled())
       return stoppedForDelivery([
         ...processed.map((item) => item.pair),
-        ...waiting
+        ...unanswered
       ]);
     if (!args.isCurrent())
       return void 0;
     if (args.signal?.aborted)
-      return stoppedForAbort(waiting);
-    emitCoverageGaps(waiting);
-    const restored = releaseClaimedSettledPairs(waiting);
+      return stoppedForAbort(unanswered);
+    emitCoverageGaps(unanswered);
+    const restored = releaseClaimedSettledPairs(unanswered);
     for (const item of processed) {
       const { pair, answer, publishedAt, isPrimary } = item;
       if (!isPrimary) {
@@ -143905,8 +143934,10 @@ ${answer.kept.map((f2) => `  ${displayPath}:${f2.line}:${f2.column} [${f2.rule}]
     if (parts.length === 0)
       return void 0;
     let text = parts.join("\n\n");
-    if (waiting.length > 0) {
-      const servers = [...new Set(waiting.map((pair) => pair.serverId))].join(", ");
+    if (unanswered.length > 0) {
+      const servers = [
+        ...new Set(unanswered.map((pair) => pair.serverId))
+      ].join(", ");
       text += `
 
 Auxiliary coverage remains incomplete: ${servers}. No current answer arrived before the final wait ended.`;
@@ -143930,11 +143961,12 @@ var init_late_answer_drain = __esm({
     init_deadline_utils();
     init_bounded_telemetry();
     init_capabilities();
+    init_wait_policy();
     init_latency_logger();
     init_path_utils();
     init_runner_context();
     init_degradation_ledger();
-    LATE_AUX_SETTLE_BOUND_MS = 3e3;
+    LATE_AUX_SETTLE_BOUND_MS = AUX_ANSWER_ALLOWANCE_MS;
   }
 });
 
