@@ -11,7 +11,7 @@ Every child process the runner spawns — `pi`, the MCP server, `node`, `npm` �
 runs under a pinned environment: `HOME`, `USERPROFILE`, `PI_LENS_HOME`,
 `PILENS_DATA_DIR`, `PI_LENS_INSTALL_LOG` and `npm_config_cache` all inside the
 scratch root. `PI_LENS_INSTALL_LOG` is on that list by hard experience: it is
-what `scripts/warm-loader-cache.mjs` keys its install log on, with
+what `scripts/lib/install-log.mjs` keys the install log on, with
 `PI_LENS_HOME/install.log` as the fallback when it is unset, and the runner's
 first six runs — which pinned the pi-lens home but passed no environment to
 `npm` at all — put 41 records into the maintainer's real
@@ -64,6 +64,11 @@ arithmetic.
 | `mcp-stdio` | an MCP client speaking JSON-RPC to `dist/mcp/server.js` |
 | `git-install` | `pi install git:...` against a pushed ref |
 
+The scratch project holds the candidate and its own dependencies, never
+`typebox` or `@earendil-works/pi-tui`: pi supplies them to the extension, and
+nothing supplies them to a command. The MCP rows therefore fail on a package
+whose server needs them, as 4.7.0's does (#6480).
+
 Static packaging shape under `npm-pack` is NOT a matrix row: CI's
 `ci.yml` `prod-install-build` job already runs `publint` (gating) on every
 PR's packed tarball (#2700, the check #2587 was missing). `attw`
@@ -76,7 +81,7 @@ PR's packed tarball (#2700, the check #2587 was missing). `attw`
 | row id | feature | modality | entry point | pass criterion | witness | reuse | umbrella |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | pack-skills-payload | the four shipped skills and the compiled entry are IN the published artifact | npm-pack | `npm pack --json` on the release candidate | packed file list contains `dist/index.js` and at least 4 `skills/**/SKILL.md` | pack listing JSON | new — `tests/packaging.test.ts` asserts `files[]` NAMES `skills/`, never that the pack carries SKILL.md files | — |
-| install-selftest | the runtime dependency graph and the `pi.skills` manifest resolve AS INSTALLED | npm-install | `node <installed>/scripts/install-selftest.mjs --allow-soft` | process exits 0 and no `[FAIL]` line | selftest stdout | `scripts/install-selftest.mjs` verbatim — install-smoke's `smoke` job | #1605 lane 5 (real-host install), narrower: this row asserts the packaged artifact resolves, not that a host classifier parses |
+| install-selftest | the runtime dependency graph and the `pi.skills` manifest resolve AS INSTALLED | npm-install | `node <installed>/scripts/install-selftest.mjs --allow-soft` | process exits 0 and no `[FAIL]` line | selftest stdout | `scripts/install-selftest.mjs` verbatim — install-matrix.yml's cells (#6481) | #1605 lane 5 (real-host install), narrower: this row asserts the packaged artifact resolves, not that a host classifier parses |
 | skills-registered | a real pi registers the four pi-lens skills from the installed package | pi-rpc | `pi install <installed pkg>` then `pi --mode rpc` plus `{"type":"get_commands"}` | at least 4 commands with `source` `skill`; every `sourceInfo.path` inside the installed package AND no `sourceInfo.source` is `extension:index` (pi's `pi.skills` manifest is the only registrar; the extension's `resources_discover` handler used to re-add the whole directory and undo settings package filters, #1416) | get_commands response JSON | new probe on the #2589 mechanism — the recurrence is #2587; #1416 widened it to the manifest-registrar direction | — |
 | commands-registered | the extension loads and registers its `lens-*` slash commands | pi-rpc | same RPC session as above | at least 1 command with `source` `extension` named `lens-*`, and zero `extension_error` events | same get_commands response plus the event stream | `scripts/rpc-load-check.mjs` assertion — install-smoke's `pi-load` job, which runs it against the PUBLISHED package only | #1605 lane 1 (real-host): the same real-host principle, applied to extension registration rather than stderr classification |
 | lsp-warm-resolved | the extension's session-start LSP warm resolves in the installed candidate | pi-rpc | same RPC session as above | pinned `PI_LENS_HOME/extension.log`, observed for 10 s after `get_commands` (a `warm failed` record ends it early), has an `LSP warm resolved` record and no `warm failed` record of any warm; only records stamped at or after the session start count; the witness proves the LSP module loads, not that a language server spawned; a candidate older than the success record (4.4.3 and earlier) has no positive witness and FAILs | extension log NDJSON | new — the existing pi-rpc rows did not read the session-start warm log; recurrence #4314 | `scripts/rpc-load-check.mjs` (install-smoke `pi-load`) reds on any `warn` record of a published package; this row is the release gate's positive witness |
@@ -163,13 +168,14 @@ without anyone bumping a range. `tests/packaging.test.ts` derives the window
 from the floor and pins it against the hosts this matrix has passed on. A
 release-QA run on a newer host extends the `Verified hosts` table below: the
 table is evidence about a host, no longer a gate on the lane.
-P1 is one verified host per minor line from 1.5 onward; 1.5 onward are in-window,
-and every minor line below 1.5 falls outside the window entirely, so none needs
+P1 is one verified host per minor line from 1.8 onward; 1.8 onward are in-window,
+and every minor line below 1.8 falls outside the window entirely, so none needs
 a dedicated host. A minor line above the newest verified one is inside the window
 and tested by the gating lane, but not release-QA verified until its row lands.
 
-The floor is 1.5.0 (#6362, maintainer decision 2026-12-19). Hosts below 1.5.0
-are out of the window: pi-lens loads on them and warns in interactive modes
+The floor is 1.8.0 (#5905, maintainer decision 2026-12-24): the first pi that
+keeps the entries a `turn_end` handler returns, which carry the findings. Hosts
+below 1.8.0 are out of the window: pi-lens loads on them and warns in interactive modes
 (`tui` and `rpc`) with a message naming the version it found, while `print` and
 `json` modes receive no warning. The `pi-host-unsupported` degradation record is
 written once per session in every mode. A host whose package manifest or
@@ -178,22 +184,19 @@ without naming a version.
 
 ### Verified hosts
 
-The certified policy is `>=1.5.0`, with no upper end (the newest stable pi is
+The certified policy is `>=1.8.0`, with no upper end (the newest stable pi is
 inside the window the day it ships, #5749), and this table is the whole verified set:
 `tests/packaging.test.ts` fails when it and the workflow's floor disagree. Each
-listed minor line 1.6 to 1.8 and 1.10 has a release-QA witness; 1.5
-was certified by maintainer decision on 2026-11-02, with its witness blocked by
-the lane npm guard, and 1.9 has no release-QA witness and is intentionally
+listed minor line has a release-QA witness; 1.9 has none and is intentionally
 absent. Add a host here, together with that test's list, after release-QA has
 run on it.
 
 | host | date | pi-lens commit | result |
 | --- | --- | --- | --- |
-| 1.5.0 | 2026-11-02 | e5017388815d476e783fc850b3d05c6ce98bd85e | Maintainer certification; release QA blocked by npm guard (17 untested) |
-| 1.6.1 | 2026-12-07 | ffd13405e8fea936ddcbe2163d051bb41504a6a3 | 19 pass |
-| 1.7.0 | 2026-12-07 | ffd13405e8fea936ddcbe2163d051bb41504a6a3 | 19 pass |
 | 1.8.0 | 2026-12-07 | ffd13405e8fea936ddcbe2163d051bb41504a6a3 | 19 pass |
 | 1.10.0 | 2026-12-14 | 659d352b6ebad6d11f053a2aad0d9cb91b4beca3 | 17 pass / 1 skipped (git-install-loads) |
+| 1.11.0 | 2026-12-25 | 16896cad81fbeb4ceeee74c73a17f5e7c5758157 | 21 pass |
+| 1.12.0 | 2026-12-25 | d338c47d54cdad9867e628e3075058e2e8011fa4 | 21 pass |
 
 Re-run any row with `node scripts/release-qa.mjs --pi <host>` at the listed commit.
 

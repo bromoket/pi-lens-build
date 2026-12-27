@@ -1,6 +1,6 @@
 {
 	"name": "pi-lens",
-	"version": "4.7.0",
+	"version": "4.9.0",
 	"type": "module",
 	"description": "Real-time code feedback for pi \u2014 LSP, linters, formatters, type-checking, structural analysis & booboo",
 	"repository": {
@@ -96,6 +96,7 @@
 	"files": [
 		"extension-build-guard.mjs",
 		"dist/index.js",
+		"dist/core.cjs",
 		"dist/chunk-*.js",
 		"dist/mcp/cli.js",
 		"dist/mcp/server.js",
@@ -116,12 +117,11 @@
 		"scripts/lib/host-provided-deps.mjs",
 		"scripts/lib/install-log.mjs",
 		"scripts/lib/is-main-module.mjs",
+		"scripts/lib/peak-rss.cjs",
 		"scripts/lib/latency-log-phases.mjs",
 		"scripts/lib/scratch-home-env.mjs",
 		"scripts/lib/skills-predicate.mjs",
 		"scripts/lib/web-tree-sitter-dir.mjs",
-		"scripts/lib/warm-loader-cache.mjs",
-		"scripts/warm-loader-cache.mjs",
 		"scripts/rpc-load-check.mjs",
 		"README.md",
 		"CHANGELOG.md",
@@ -177,6 +177,9 @@
 		"@ast-grep/cli"
 	],
 	"overrides": {
+		"@earendil-works/pi-coding-agent": {
+			"semver": "7.8.6"
+		},
 		"@stryker-mutator/core": {
 			"minimatch": "$minimatch"
 		},

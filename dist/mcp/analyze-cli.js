@@ -2,41 +2,45 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   AUTOMATION_FRAMING
-} from "../chunk-MMKWQBU6.js";
-import "../chunk-LUYQB5BU.js";
+} from "../chunk-VRYLJGI5.js";
+import {
+  declareNoPiHost
+} from "../chunk-PXFALOJA.js";
 import {
   recordTurnEndOutcome,
   requestWarmAnalyze,
   requestWarmTurnEnd
-} from "../chunk-WCOSVUV6.js";
-import "../chunk-VHFH5AT5.js";
-import "../chunk-XZB464RC.js";
-import "../chunk-OQPG5CGS.js";
+} from "../chunk-6SEGF546.js";
+import "../chunk-763B2DX2.js";
+import "../chunk-6PGIMRP4.js";
+import "../chunk-65BRPELH.js";
 import "../chunk-CIA7X2PZ.js";
 import {
   verdictUncheckedReason
-} from "../chunk-ZUVEKKTH.js";
-import "../chunk-5TWRIZ6X.js";
+} from "../chunk-XZQX7QPD.js";
+import "../chunk-UHGHNSHL.js";
 import "../chunk-QRCYDMSV.js";
-import "../chunk-665SOJOD.js";
-import "../chunk-X5S5TSVW.js";
+import "../chunk-HHLXN4WZ.js";
+import "../chunk-QYPZQBYD.js";
 import "../chunk-WHH2H52H.js";
 import {
   setProjectTrustState,
   withBudget
-} from "../chunk-4EDBQ37M.js";
+} from "../chunk-MSTUA23N.js";
+import "../chunk-SQ6P77JE.js";
+import "../chunk-VSDBQ5L4.js";
 import {
   flushExtensionLog,
   logExtension
-} from "../chunk-SBQZ7ZAA.js";
-import "../chunk-OCIW6LFY.js";
-import "../chunk-2VV2XW2J.js";
+} from "../chunk-DS242SNK.js";
+import "../chunk-SMF6QWNB.js";
+import "../chunk-R7SIJES5.js";
 import {
   redactSecrets
-} from "../chunk-RW372LZX.js";
+} from "../chunk-7ZI5XSNC.js";
 import "../chunk-IUOGRQO4.js";
 import "../chunk-LJDODBBZ.js";
-import "../chunk-IVMRJZ6O.js";
+import "../chunk-5LTTHVGG.js";
 import "../chunk-J3JEGRZN.js";
 import "../chunk-NXL4FFQQ.js";
 
@@ -182,6 +186,7 @@ function writeReport(report, hookMode) {
 }
 async function main() {
   setProjectTrustState("trusted");
+  declareNoPiHost();
   logExtension({
     subsystem: "project-trust",
     level: "debug",
@@ -211,7 +216,7 @@ async function main() {
       process.exit(0);
     let result = await requestWarmAnalyze(cwd, file);
     if (!result) {
-      const { analyzeFile } = await import("../chunk-4JSAWZXK.js");
+      const { analyzeFile } = await import("../chunk-5SMZFGOI.js");
       result = await analyzeFile(file, cwd, {
         flags: withLsp ? {} : { "no-lsp": true },
         record: false

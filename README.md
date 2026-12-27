@@ -20,7 +20,7 @@ pi install npm:pi-lens
 
 Or from git: `pi install git:github.com/apmantza/pi-lens`.
 
-Requirements: Node.js >=22.19.0 and a pi host of 1.5.0 or newer. On an older pi host, pi-lens warns in interactive modes (`tui` and `rpc`) with a message naming the version it found, records `pi-host-unsupported` once per session, and gives `print` and `json` modes no warning. A host whose package manifest or version cannot be read records `pi-host-version-unreadable` once per session without naming a version. [Release QA baseline](docs/release-qa-baseline.md) lists the certified hosts. See [Troubleshooting](#troubleshooting) for npm v12, Android, and skills-manifest notes.
+Requirements: Node.js >=22.19.0 and a pi host of 1.8.0 or newer. An older pi drops the findings pi-lens gives the agent at the end of a turn. There, pi-lens warns in interactive modes (`tui` and `rpc`) with a message naming the version it found, records `pi-host-unsupported` once per session, and gives `print` and `json` modes no warning. A host whose package manifest or version cannot be read records `pi-host-version-unreadable` once per session without naming a version. [Release QA baseline](docs/release-qa-baseline.md) lists the certified hosts. See [Troubleshooting](#troubleshooting) for npm v12, Android, and skills-manifest notes.
 
 Install it and start a session. The language servers and many linters start with no setup. Some tools need your project's config, and a few are opt-in. See [What runs by default](#what-runs-by-default) and [Settings](docs/settings.md).
 
@@ -40,9 +40,7 @@ After an edit, the tool result carries any blocking findings, with the offending
   L4: 'randomInt' is declared but its value is never read.
       → const randomInt = Math.floor(result);
 
-[pi-lens automated check — not a user request] Address 🔴 blockers before continuing; ℹ️ advisories are informational only.
-
-ℹ️ Advisory — no action required this turn:
+[pi-lens automated check — not a user request] ℹ️ Advisory — no action required this turn:
 🟡 Fixable warnings introduced this turn: 1.
 Use lens_diagnostics with mode=delta to inspect these warnings.
 Files:
@@ -70,7 +68,7 @@ pi-lens runs tools in three tiers. The [per-tool table](docs/language-coverage.m
 - **Your project's config.** ESLint, golangci-lint, mypy, phpstan, and vale skip a project that lacks their config. detekt needs a detekt config file, credo needs `mix.exs`, and the taplo and clang-format formatters wait for config.
 - **Opt-in.** trivy (`trivy.enabled`), SpotBugs (`--lens-spotbugs`), Helm render validation (`helm.renderValidation.enabled`), the commit guard (`--lens-guard`), and warnings as errors (`--lens-warnings-as-errors`) stay off until you enable them.
 
-Project-local binaries, such as `node_modules/.bin/eslint` or `.venv/bin/ruff`, run only when pi trusts the project.
+Project-local binaries, such as `node_modules/.bin/eslint` or `.venv/bin/ruff`, run only when pi trusts the project. The same holds for project-wide checks that can load your code, such as knip, jscpd, madge, vulture, govulncheck and trivy, and for tests at the end of a turn.
 
 ## Commands you'll use
 
@@ -478,6 +476,15 @@ Thanks goes to these wonderful people:
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/carlosvillu"><img src="https://avatars.githubusercontent.com/u/179462?v=4" width="100px;" alt=""/><br /><sub><b>Carlos Villuendas Zambrana</b></sub></a><br /><a href="#code-carlosvillu" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/RealBhupesh"><img src="https://avatars.githubusercontent.com/u/76155786?v=4" width="100px;" alt=""/><br /><sub><b>Bhupesh Cholake</b></sub></a><br /><a href="#code-RealBhupesh" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Frankstar"><img src="https://avatars.githubusercontent.com/u/176627?v=4" width="100px;" alt=""/><br /><sub><b>Franz H.</b></sub></a><br /><a href="#bug-Frankstar" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/AmmarJamil23"><img src="https://avatars.githubusercontent.com/u/218534258?v=4" width="100px;" alt=""/><br /><sub><b>Ammar Jamil</b></sub></a><br /><a href="#code-AmmarJamil23" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://sqlmaster.mooo.com/"><img src="https://avatars.githubusercontent.com/u/6665313?v=4" width="100px;" alt=""/><br /><sub><b>@sqlmaster</b></sub></a><br /><a href="#code-psqlmaster" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://williycole.github.io/cb-site/"><img src="https://avatars.githubusercontent.com/u/64283810?v=4" width="100px;" alt=""/><br /><sub><b>Cole Boren </b></sub></a><br /><a href="#bug-williycole" title="Bug reports">🐛</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/adamhl8"><img src="https://avatars.githubusercontent.com/u/1844269?v=4" width="100px;" alt=""/><br /><sub><b>Adam Langbert</b></sub></a><br /><a href="#bug-adamhl8" title="Bug reports">🐛</a> <a href="#ideas-adamhl8" title="Ideas & Planning">🤔</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/cai7199"><img src="https://avatars.githubusercontent.com/u/225668426?v=4" width="100px;" alt=""/><br /><sub><b>cai7199</b></sub></a><br /><a href="#ideas-cai7199" title="Ideas & Planning">🤔</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/dedlocc"><img src="https://avatars.githubusercontent.com/u/70860574?v=4" width="100px;" alt=""/><br /><sub><b>Artem Koton</b></sub></a><br /><a href="#bug-dedlocc" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/kerfern"><img src="https://avatars.githubusercontent.com/u/157934168?v=4" width="100px;" alt=""/><br /><sub><b>Ker Fern Tan</b></sub></a><br /><a href="#bug-kerfern" title="Bug reports">🐛</a></td>
     </tr>
   </tbody>
 </table>

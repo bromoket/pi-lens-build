@@ -4,7 +4,7 @@ import {
 } from "../chunk-2BEMIWEW.js";
 import {
   serveGzipStageWorker
-} from "../chunk-IJYGIDF4.js";
+} from "../chunk-MIVOGGCA.js";
 import {
   testOnlyEnv
 } from "../chunk-IUOGRQO4.js";

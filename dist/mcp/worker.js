@@ -2,94 +2,103 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   analyzeFile
-} from "../chunk-3T7GOEIS.js";
-import "../chunk-ICWZYZRZ.js";
-import "../chunk-MMOCAAYF.js";
-import "../chunk-P7NRJ4II.js";
-import "../chunk-F7AKHUGP.js";
-import "../chunk-H5ECDFAB.js";
-import "../chunk-S6ZDCN6G.js";
-import "../chunk-ZU5QTBQN.js";
-import "../chunk-YXBRWIKS.js";
-import "../chunk-RRROZNQ4.js";
-import "../chunk-A6J6VRBI.js";
-import "../chunk-2W54KY7I.js";
-import "../chunk-6ED73URT.js";
-import "../chunk-3PHSKHXI.js";
-import "../chunk-SO3Q7AWT.js";
-import "../chunk-UH46BDSP.js";
-import "../chunk-FRAFPHJ4.js";
-import "../chunk-Y2KRVGRK.js";
-import "../chunk-VBMUAS5V.js";
+} from "../chunk-TXM3FB23.js";
+import "../chunk-YSDO6CAI.js";
+import "../chunk-CFSBYKNE.js";
+import "../chunk-C3YX4EOH.js";
+import "../chunk-R75PSX5K.js";
+import "../chunk-N55CTACO.js";
+import "../chunk-R3RAI22N.js";
+import "../chunk-CLXK4UKZ.js";
+import "../chunk-3BPDDHY4.js";
+import "../chunk-KSRKP7UH.js";
+import "../chunk-CXC6XIJ2.js";
+import "../chunk-HVJVICXG.js";
+import "../chunk-O3AW3UMH.js";
+import "../chunk-ZYVDXIVH.js";
+import "../chunk-SLSCHCRH.js";
+import "../chunk-7D7G3CYH.js";
+import "../chunk-PAUHBBTR.js";
+import "../chunk-UV3PKQDJ.js";
+import "../chunk-JALY6XDL.js";
+import "../chunk-DCHOHCF3.js";
 import "../chunk-3MED75HT.js";
 import "../chunk-PKLB2XJL.js";
-import "../chunk-XQQIKLU2.js";
-import "../chunk-5JWSLWYC.js";
+import "../chunk-YH6OTEQ6.js";
+import "../chunk-NHJBMOAT.js";
+import "../chunk-L3LKUISA.js";
 import "../chunk-2TPMGH3W.js";
-import "../chunk-YJTRZWZ2.js";
-import "../chunk-DO5X47XZ.js";
-import "../chunk-MU6VGEE5.js";
-import "../chunk-BDEVUZJO.js";
-import "../chunk-RML6DG27.js";
-import "../chunk-B6HM6BX7.js";
-import "../chunk-EXBCDFEW.js";
-import "../chunk-ONVXUNVD.js";
+import "../chunk-TLMQZ5O4.js";
+import "../chunk-AQDSV4LS.js";
+import "../chunk-NBZYWU4N.js";
+import "../chunk-533LMQGJ.js";
+import "../chunk-UTNL4XWZ.js";
+import "../chunk-WDFOTZ7B.js";
+import "../chunk-2OAMWEST.js";
+import "../chunk-QHWMX7BE.js";
+import "../chunk-WDAQFOW2.js";
+import "../chunk-PRO6XXO7.js";
+import "../chunk-V6AC6ZVK.js";
 import "../chunk-Z54ZSOBZ.js";
 import "../chunk-6HWVI6MI.js";
-import "../chunk-JHRJWYGD.js";
-import "../chunk-TUFYZV7S.js";
+import "../chunk-FADQENSD.js";
+import "../chunk-7TRV2U4V.js";
 import "../chunk-QMNRDEZ6.js";
-import "../chunk-RND5AUR5.js";
-import "../chunk-MJ3FZ5K7.js";
+import "../chunk-T5FIYDXC.js";
+import "../chunk-XU2EBPJG.js";
 import {
   initLSPConfig
-} from "../chunk-M5RW5HP6.js";
-import "../chunk-Q7LQXDWX.js";
-import "../chunk-WLEIOFSA.js";
-import "../chunk-DKUKERPP.js";
-import "../chunk-KT2T33TX.js";
-import "../chunk-XNFN4EDB.js";
-import "../chunk-TS32OO3U.js";
-import "../chunk-EWQ2RVHC.js";
+} from "../chunk-U6PHM4SA.js";
+import "../chunk-JIFVH6PY.js";
+import "../chunk-CFL5URUR.js";
+import "../chunk-TYFWRZAQ.js";
+import "../chunk-6L6TNA4Q.js";
+import "../chunk-OSW4LYAS.js";
+import "../chunk-R6GKX2KC.js";
+import "../chunk-NLHX62DY.js";
 import "../chunk-QYF5S6P6.js";
-import "../chunk-LUYQB5BU.js";
-import "../chunk-WCOSVUV6.js";
-import "../chunk-VHFH5AT5.js";
-import "../chunk-XZB464RC.js";
-import "../chunk-OQPG5CGS.js";
+import {
+  declareNoPiHost
+} from "../chunk-PXFALOJA.js";
+import "../chunk-6SEGF546.js";
+import "../chunk-763B2DX2.js";
+import "../chunk-6PGIMRP4.js";
+import "../chunk-65BRPELH.js";
 import "../chunk-CIA7X2PZ.js";
-import "../chunk-ZUVEKKTH.js";
-import "../chunk-5TWRIZ6X.js";
+import "../chunk-XZQX7QPD.js";
+import "../chunk-UHGHNSHL.js";
 import "../chunk-QRCYDMSV.js";
-import "../chunk-665SOJOD.js";
+import "../chunk-HHLXN4WZ.js";
 import "../chunk-2BEMIWEW.js";
-import "../chunk-IJYGIDF4.js";
-import "../chunk-LI3GJCVR.js";
-import "../chunk-AYRQRGTP.js";
-import "../chunk-ITMC7VFF.js";
-import "../chunk-IXVFAAG7.js";
+import "../chunk-MIVOGGCA.js";
+import "../chunk-LCIOH5BN.js";
+import "../chunk-AXU5BIFE.js";
+import "../chunk-ZRRCSX3I.js";
+import "../chunk-ITFBP6SC.js";
 import "../chunk-G3PMMTF3.js";
-import "../chunk-USOAE3HD.js";
-import "../chunk-NDRD35HC.js";
-import "../chunk-AHFQCB2A.js";
-import "../chunk-ZCQQL7ZY.js";
-import "../chunk-26QRD73M.js";
-import "../chunk-X5S5TSVW.js";
+import "../chunk-C5PI6DTM.js";
+import "../chunk-A5XQFQVI.js";
+import "../chunk-TDCTDGP6.js";
+import "../chunk-KTMVA634.js";
+import "../chunk-P2VFB4XL.js";
+import "../chunk-QYPZQBYD.js";
 import "../chunk-WHH2H52H.js";
 import {
   setProjectTrustState,
   settleRegistryWritesBeforeExit
-} from "../chunk-4EDBQ37M.js";
+} from "../chunk-MSTUA23N.js";
+import "../chunk-SQ6P77JE.js";
+import "../chunk-VSDBQ5L4.js";
 import {
   logExtension
-} from "../chunk-SBQZ7ZAA.js";
-import "../chunk-OCIW6LFY.js";
-import "../chunk-2VV2XW2J.js";
-import "../chunk-RW372LZX.js";
+} from "../chunk-DS242SNK.js";
+import "../chunk-SMF6QWNB.js";
+import "../chunk-R7SIJES5.js";
+import "../chunk-7ZI5XSNC.js";
 import "../chunk-IUOGRQO4.js";
 import "../chunk-LJDODBBZ.js";
-import "../chunk-IXDCR2TW.js";
-import "../chunk-IVMRJZ6O.js";
+import "../chunk-WUTX4GBE.js";
+import "../chunk-5LTTHVGG.js";
 import "../chunk-J3JEGRZN.js";
 import "../chunk-NXL4FFQQ.js";
 
@@ -101,6 +110,7 @@ function arg(name) {
 }
 async function main() {
   setProjectTrustState("trusted");
+  declareNoPiHost();
   logExtension({
     subsystem: "project-trust",
     level: "debug",

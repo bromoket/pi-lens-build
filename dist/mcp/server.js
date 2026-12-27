@@ -1,12 +1,32 @@
 #!/usr/bin/env node
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
-  GovulncheckClient
-} from "../chunk-ALZKZI7U.js";
+  clearFormatterCache,
+  projectFormatterChoice
+} from "../chunk-NUJ5B6RQ.js";
+import {
+  findNearestProjectRoot,
+  isStartupScanVerdictFresh,
+  resolveStartupScanContext
+} from "../chunk-JJMO3FAE.js";
+import {
+  loadCallGraph
+} from "../chunk-VQ6Q6SF4.js";
+import {
+  RUNNERS,
+  formatRunDurationMs,
+  isCompletedPassResult,
+  isExcludedTestTarget,
+  isRunnerErrorResult
+} from "../chunk-I3XPVIJC.js";
+import {
+  GovulncheckClient,
+  projectCodeAdmission
+} from "../chunk-C5VM75BR.js";
 import {
   GitleaksClient,
   classifyAndFilterFindings
-} from "../chunk-XQ5VCHMD.js";
+} from "../chunk-3ADSZDXV.js";
 import {
   DEAD_CODE_DELTA_MAX_SHOWN,
   deadCodeIssueCount,
@@ -14,34 +34,15 @@ import {
   deadCodeIssues,
   formatDeadCodeDelta,
   stableFindingKey
-} from "../chunk-5IWFEJ3I.js";
-import {
-  clearFormatterCache,
-  projectFormatterChoice
-} from "../chunk-3FQJLALF.js";
-import {
-  findNearestProjectRoot,
-  isStartupScanVerdictFresh,
-  resolveStartupScanContext
-} from "../chunk-26AGIL2R.js";
-import {
-  loadCallGraph
-} from "../chunk-E3MQ56WN.js";
-import "../chunk-27EDMURI.js";
+} from "../chunk-CYF3VEU2.js";
+import "../chunk-G2JQSOO6.js";
 import {
   isHardFailureSummary
 } from "../chunk-7U2IDNXN.js";
 import {
-  RUNNERS,
-  formatRunDurationMs,
-  isCompletedPassResult,
-  isExcludedTestTarget,
-  isRunnerErrorResult
-} from "../chunk-KYCKMAN3.js";
-import {
   LSP_CONSUMER,
   ensureDiskChangeSubscribers
-} from "../chunk-TBCFABHY.js";
+} from "../chunk-O34QUPD3.js";
 import {
   resetManagedToolRefreshSession
 } from "../chunk-UXVNL3D7.js";
@@ -51,15 +52,17 @@ import {
   acknowledgeTurnEndFindings,
   advisoryPathKey,
   beginTurnDeferrals,
-  blockerRepeatContent,
-  cappedBlockerLine,
   commitDeferredSkipCauses,
   commitTestRunRecord,
   consumeSessionStartGuidance,
   consumeTestFindings,
   consumeTurnEndFindings,
+  deliveryId,
   gateFindingsByPathFreshness,
   hasDeferredSkipNoticed,
+  isFields,
+  isListOf,
+  isText,
   parseScannedAtMs,
   peekTestFindings,
   peekTurnEndFindings,
@@ -69,10 +72,19 @@ import {
   updateDeliverySlot,
   validateAdvisoryProvenance,
   waitingTurnEnd
-} from "../chunk-MMKWQBU6.js";
+} from "../chunk-VRYLJGI5.js";
 import {
   acquireWarmWordIndex,
   analyzeFile,
+  createMcpHost,
+  resolveHostToolPath
+} from "../chunk-TXM3FB23.js";
+import {
+  DEPENDENCY_DRIFT_MAX_DELIVERIES,
+  admitBlockerReplay,
+  admitSessionAllClear,
+  admitsProjectWideFindings,
+  asksOldErrorFixes,
   canHandle,
   cascadeCarrySuffix,
   cascadeSettleWaitMs,
@@ -80,11 +92,12 @@ import {
   composeCascadeSection,
   configuredLintForFile,
   createDispatchContext,
-  createMcpHost,
   disabledRunnersOf,
+  dispositionSuppressedLine,
+  errorGoneAt,
   evaluateAstGrepRules,
-  evaluateRules,
   forgetCascadePendingNeighbor,
+  formatCacheAgeLabel,
   formatCascadeNeighborDiagnostics,
   getAvailableRunners,
   getDiagnosticTracker,
@@ -92,47 +105,59 @@ import {
   getLatencyReports,
   getRunnerPolicySkips,
   getToolPlan,
+  inFileBeforeNote,
+  isOld,
   isUnconfiguredLinter,
   laneCopyStandsFor,
   listCascadePendingNeighbors,
   loadSg,
   markCascadeUnansweredPrimariesDelivered,
+  markLateAnswerRows,
+  markUnreconciledFindings,
+  noteAnsweredErrors,
+  noteCutWarnings,
+  noteDroppedWarnings,
   recordDeliveredCascadeNeighbor,
   renderCascadeResult,
+  resetBlockerReplayState,
   resetDispatchBaselines,
   resetPsScriptAnalyzerAvailability,
   runProviders,
-  settleCascadePendingAfterWrite
-} from "../chunk-3T7GOEIS.js";
+  runRules,
+  setRequirePreExistingFixes,
+  settleCascadePendingAfterWrite,
+  unconfirmedBlockerNote,
+  unreadIds
+} from "../chunk-YSDO6CAI.js";
 import {
   isTestRoleCollateral
-} from "../chunk-ICWZYZRZ.js";
+} from "../chunk-CFSBYKNE.js";
+import {
+  resetRustAvailability
+} from "../chunk-C3YX4EOH.js";
+import "../chunk-R75PSX5K.js";
 import {
   detectProjectLanguageProfile,
   getDefaultStartupTools
-} from "../chunk-MMOCAAYF.js";
-import "../chunk-P7NRJ4II.js";
-import "../chunk-F7AKHUGP.js";
+} from "../chunk-N55CTACO.js";
+import "../chunk-R3RAI22N.js";
+import "../chunk-CLXK4UKZ.js";
 import {
   resetGoAvailability
-} from "../chunk-H5ECDFAB.js";
+} from "../chunk-3BPDDHY4.js";
+import "../chunk-KSRKP7UH.js";
 import {
   TrivyClient,
   existingDependencyManifests,
   trivyEvidenceFiles
-} from "../chunk-S6ZDCN6G.js";
-import "../chunk-ZU5QTBQN.js";
-import "../chunk-YXBRWIKS.js";
-import "../chunk-RRROZNQ4.js";
-import "../chunk-A6J6VRBI.js";
-import {
-  resetRustAvailability
-} from "../chunk-2W54KY7I.js";
-import "../chunk-6ED73URT.js";
-import "../chunk-3PHSKHXI.js";
-import "../chunk-SO3Q7AWT.js";
-import "../chunk-UH46BDSP.js";
-import "../chunk-FRAFPHJ4.js";
+} from "../chunk-CXC6XIJ2.js";
+import "../chunk-HVJVICXG.js";
+import "../chunk-O3AW3UMH.js";
+import "../chunk-ZYVDXIVH.js";
+import "../chunk-SLSCHCRH.js";
+import "../chunk-7D7G3CYH.js";
+import "../chunk-PAUHBBTR.js";
+import "../chunk-UV3PKQDJ.js";
 import {
   projectAutofixChoice,
   projectLintChoice,
@@ -140,31 +165,59 @@ import {
   resetLanguagePolicyCache,
   resolveManagedToolClient,
   shouldAutoInstallTool
-} from "../chunk-Y2KRVGRK.js";
+} from "../chunk-JALY6XDL.js";
 import {
   SYMBOL_KIND_NAMES,
   captureReviewGraphStructuralIr,
   formatReviewGraphRevisionDriftNote,
   publishReviewGraphFileIr,
   reviewGraphIrContentHash
-} from "../chunk-VBMUAS5V.js";
+} from "../chunk-DCHOHCF3.js";
 import {
   buildSymbolId
 } from "../chunk-3MED75HT.js";
 import "../chunk-PKLB2XJL.js";
 import {
   BELOW_ROOT_CONFIG_FILE_NAMES,
-  DEPENDENCY_DRIFT_MAX_DELIVERIES,
-  PAST_EOF_STALE_MARKER,
-  PROMOTION_NOTES,
   RuntimeCoordinator,
   SERVER_CONFIG_FILE_NAMES,
+  armDeferredLspWork,
+  createLazyImport,
+  demoteInferredProjectSweepResults,
+  demoteLanguageServerRows,
+  getLSPService,
+  groupFilesByPrimaryServer,
+  isWarmAttached,
+  loadLspService,
+  logCascade,
+  logCascadeDelivery,
+  peekLSPService,
+  peekOutstandingCascadeTouches,
+  projectChangeLogReplayExceedsSyncBudget,
+  readLatestProjectSequenceAsync,
+  registerDeferredLspWork,
+  resetCascadeTierSessionState,
+  resetLSPService,
+  runPerServerGroups,
+  tryWarmAttachedDiagnostics,
+  unaskedServerIds
+} from "../chunk-YH6OTEQ6.js";
+import {
+  resetObservedRunnerLatency
+} from "../chunk-NHJBMOAT.js";
+import "../chunk-L3LKUISA.js";
+import {
+  canRunStartupHeavyScans,
+  getPrimaryDispatchGroup
+} from "../chunk-2TPMGH3W.js";
+import {
+  MAX_SHOWN_PLACES,
+  PAST_EOF_STALE_MARKER,
+  PROMOTION_NOTES,
   STALE_LINE_MARKER,
   Text,
   WARNINGS_AS_ERRORS_PROMOTION_NOTE,
-  admitBlockerReplay,
-  admitSessionAllClear,
-  admitsProjectWideFindings,
+  WORKSPACE_SWEEP_EXCLUDED_SERVER_IDS,
   anchorsForDiagnostic,
   applyAuxiliarySuppressions,
   applyDispositions,
@@ -177,19 +230,13 @@ import {
   applyRulePolicy,
   applyWeakDispositions,
   applyWeakDispositionsMultiFile,
-  armDeferredLspWork,
   auxiliaryNotRunSentences,
   auxiliaryServersNotRun,
   cachedAnchorMarks,
   classifyDiagnosticTier,
   configDisabledAuxiliaryLspServerIds,
-  convertLspDiagnostics,
   countRetainedSuppressedRows,
-  createLazyImport,
-  demoteInferredProjectSweepResults,
-  demoteLanguageServerRows,
   demotePastEofDiagnostics,
-  dispositionSuppressedLine,
   drainPendingRunnerFindings,
   drainRenderedDependencyDriftFilePaths,
   dropExcludedServers,
@@ -197,71 +244,60 @@ import {
   enabledDefaultAuxiliaryServerIds,
   filterFindingsByDisposition,
   findAuxiliaryProfileForSource,
-  formatCacheAgeLabel,
+  formatBlockerPlaces,
   formatDiagnostics,
   getDisposition,
   getFileDiagnosticSummaries,
-  getLSPService,
   getLspBudgetIdleTimeoutMs,
   getSuppressedDiagnostics,
   getWidgetBlockingFilesForSweep,
   getWidgetDeferredCoverageOwed,
   goPackageFilesToAnnounce,
-  groupFilesByPrimaryServer,
   hasAnyDispositionMarks,
   hasStrictDispositionMarks,
+  importReaderOf,
   importTargetsToAnnounce,
   incrementWidgetDependencyDriftDelivery,
   inlineBlockerIdentities,
+  inlineBlockerLines,
   isBlocking,
+  isCrossFileBlocker,
   isOptInAuxiliaryServerId,
   isRunnerRecheckQueued,
-  isWarmAttached,
-  loadLspService,
   loadProjectRulePolicy,
-  logCascade,
-  logCascadeDelivery,
-  markUnreconciledFindings,
   markWidgetFileBlockersStale,
-  peekOutstandingCascadeTouches,
+  outsideChangeOf,
+  ownsRow,
   pendingRunnerFindingsSize,
-  projectChangeLogReplayExceedsSyncBudget,
-  publishDiskChange,
-  readLatestProjectSequenceAsync,
+  rangesOfLines,
   reconcileCorrelatedScanDiagnostics,
   reconcileScanDiagnostics,
   reconcileStaleWidgetDependencyBlockers,
   reconcileStaleWidgetFiles,
   recordDeferredRunnerOutcome,
+  recordLateServerAnswer,
   recordRunner,
-  registerDeferredLspWork,
   requeueRunnerFindings,
-  resetBlockerReplayState,
-  resetCascadeTierSessionState,
   resetDeferredDispositions,
-  resetLSPService,
   resetPendingRunnerFindings,
   resyncDocumentOnPastEof,
   retagAuxiliaryDiagnostics,
   retireWidgetDependencyDriftBlockers,
-  runPerServerGroups,
   sessionStateFileName,
   sessionsDir,
   setSessionLanguages,
+  settleOwedServer,
   shouldShortenLspIdleTimeout,
   stampLineHashes,
-  tryWarmAttachedDiagnostics,
-  unconfirmedBlockerNote,
+  stillUnfixedLine,
+  whenRunnersSettle,
   widgetDiagnosticUri
-} from "../chunk-XQQIKLU2.js";
+} from "../chunk-TLMQZ5O4.js";
 import {
-  resetObservedRunnerLatency
-} from "../chunk-5JWSLWYC.js";
+  publishDiskChange
+} from "../chunk-AQDSV4LS.js";
 import {
-  canRunStartupHeavyScans,
-  getPrimaryDispatchGroup
-} from "../chunk-2TPMGH3W.js";
-import {
+  INSTALL_MARKERS,
   PRIMARY_UNAVAILABLE_CAUSE,
   TOUCH_INCONCLUSIVE_REASON_PHRASE,
   applyWorkspaceEdit,
@@ -270,11 +306,7 @@ import {
   canRearmPendingAuxiliary,
   captureRenameExpectedContent,
   classifyCascadeWaitTier,
-  clearAllSessions,
-  clearPendingAuxiliaryPairIfSame,
   combinePrimaryUnavailableCauses,
-  createBusPublisher,
-  createLiveBusEmitter,
   createWorkspaceDiagnosticsCacheContext,
   drainPendingAuxCapEvictedCount,
   drainPendingAuxiliaryCoverage,
@@ -284,49 +316,61 @@ import {
   isAuxBacklogPublished,
   isForeignDrainedPair,
   isLspRequestTimeoutError,
-  isPendingAuxiliaryPastRearmTtl,
+  keepCutPair,
+  keepSettledPrimaryPair,
   newLspMutationCorrelationId,
+  owesAnswer,
   peekLatePrimaryPairsToSettle,
   pendingAuxiliaryCoverageSize,
   primaryUnavailableCause,
+  readProjectDiskStamp,
   recordLspMutationOutcome,
   refuseOutOfRootWrites,
   resetLspMutationNoBridgeDbgLatch,
   resetObservedMutationNet,
   resetOpaqueMutationState,
   resetPendingAuxiliaryCoverage,
-  resetWorkspaceDiagnosticsCacheSession,
   settleDrainedPendingPair,
   summarizeWorkspaceEdit,
   touchCoverageGap,
   touchPrimaryAnswered,
   warmAnswerBinding,
   writeSourceFile
-} from "../chunk-YJTRZWZ2.js";
+} from "../chunk-NBZYWU4N.js";
+import {
+  clearAllSessions,
+  convertLspDiagnostics,
+  createBusPublisher,
+  createLiveBusEmitter,
+  lateFindingKey
+} from "../chunk-533LMQGJ.js";
 import {
   primePersistedMutationAttribution,
   resetMutationAttribution
-} from "../chunk-DO5X47XZ.js";
+} from "../chunk-UTNL4XWZ.js";
+import {
+  resetWorkspaceDiagnosticsCacheSession
+} from "../chunk-WDFOTZ7B.js";
 import {
   SWEEP_IDLE_SAFETY_MARGIN_MS,
   getFullScanWallClockMs,
   isWorkspaceSweepActive,
   peekOwnedLspService,
   runWhenWorkspaceSweepIdle
-} from "../chunk-MU6VGEE5.js";
-import "../chunk-BDEVUZJO.js";
+} from "../chunk-2OAMWEST.js";
 import {
   TreeSitterSymbolExtractor,
+  createImportDriftCheck,
   sweepInlineBlockerFreshness,
   symbolExtractionGrammar
-} from "../chunk-RML6DG27.js";
+} from "../chunk-QHWMX7BE.js";
 import {
   RUNTIME_CONFIG,
   exceedsExplicitQueryLimits,
   exceedsLspSyncLimits,
   resolveImportToFiles
-} from "../chunk-B6HM6BX7.js";
-import "../chunk-EXBCDFEW.js";
+} from "../chunk-WDAQFOW2.js";
+import "../chunk-PRO6XXO7.js";
 import {
   EXT_TO_LANG,
   classifyTreeSitterWasmError,
@@ -339,7 +383,7 @@ import {
   queryLoader,
   reportBundledResourceDirHealth,
   resolveTreeSitterLanguage
-} from "../chunk-ONVXUNVD.js";
+} from "../chunk-V6AC6ZVK.js";
 import "../chunk-Z54ZSOBZ.js";
 import "../chunk-6HWVI6MI.js";
 import {
@@ -348,18 +392,19 @@ import {
   getSlowFsVerdict,
   isSlowFs,
   slowFsDegradationNotice
-} from "../chunk-JHRJWYGD.js";
+} from "../chunk-FADQENSD.js";
 import {
   mapWithConcurrency
-} from "../chunk-TUFYZV7S.js";
+} from "../chunk-7TRV2U4V.js";
 import "../chunk-QMNRDEZ6.js";
-import {
-  canWriteAnalysisRoot
-} from "../chunk-RND5AUR5.js";
 import {
   emitBounded,
   resetBoundedTelemetry
-} from "../chunk-MJ3FZ5K7.js";
+} from "../chunk-T5FIYDXC.js";
+import {
+  canWriteAnalysisRoot,
+  classifyAnalysisRoot
+} from "../chunk-XU2EBPJG.js";
 import {
   LANGUAGE_DOMAINS,
   LSP_SERVERS,
@@ -391,7 +436,7 @@ import {
   resolveLspCwdForFile,
   shouldInitializeSessionRoot,
   yieldsToProject
-} from "../chunk-M5RW5HP6.js";
+} from "../chunk-U6PHM4SA.js";
 import {
   PROJECT_VENV_DIR_NAMES,
   PYTHON_DECLARATION_CONCURRENCY,
@@ -401,12 +446,12 @@ import {
   isJediCompileVerdict,
   partitionOutrankedPythonCompileVerdicts,
   recordPythonCompileVerdictDrop
-} from "../chunk-Q7LQXDWX.js";
-import "../chunk-WLEIOFSA.js";
+} from "../chunk-JIFVH6PY.js";
+import "../chunk-CFL5URUR.js";
 import {
   shouldRecurseIntoDir,
   walkTreeStackAsync
-} from "../chunk-DKUKERPP.js";
+} from "../chunk-TYFWRZAQ.js";
 import {
   PROJECT_SNAPSHOT_VERSION,
   getProjectSnapshotLegacyPath,
@@ -421,7 +466,7 @@ import {
   persistProjectSequenceSnapshotMeta,
   readProjectSnapshotMeta,
   saveRuntimeProjectSnapshot
-} from "../chunk-KT2T33TX.js";
+} from "../chunk-6L6TNA4Q.js";
 import {
   centralityFromReverseDeps,
   getWordIndexBuildStatus,
@@ -430,16 +475,16 @@ import {
   parseWordIndexQuery,
   searchWordIndex,
   triggerBackgroundWordIndexBuild
-} from "../chunk-XNFN4EDB.js";
+} from "../chunk-OSW4LYAS.js";
 import {
   getProjectDiagnosticsScannerMaxFiles
-} from "../chunk-TS32OO3U.js";
+} from "../chunk-R6GKX2KC.js";
 import {
   SCAN_LANGUAGE_PRIORITY,
   extensionsForLanguage,
   resolveLanguage,
   resolveLanguageScope
-} from "../chunk-EWQ2RVHC.js";
+} from "../chunk-NLHX62DY.js";
 import {
   createDeadline,
   yieldIfOverBudget
@@ -447,8 +492,9 @@ import {
 import {
   CacheManager,
   DEFAULT_MAX_AGE_MS,
-  MCP_TURN_STATE_OWNER_ID
-} from "../chunk-LUYQB5BU.js";
+  MCP_TURN_STATE_OWNER_ID,
+  declareNoPiHost
+} from "../chunk-PXFALOJA.js";
 import {
   WARM_TURN_END_SCHEMA_VERSION,
   boundUnixSocketKeepsIdentity,
@@ -461,29 +507,32 @@ import {
   readTurnEndStatus,
   unlinkStaleUnixSocket,
   withIpcClaimLock
-} from "../chunk-WCOSVUV6.js";
+} from "../chunk-6SEGF546.js";
 import {
+  defineSessionStore,
   getActiveSessionId,
   logScopeTransition,
   nextOrderTurn,
   retireScope,
   scopeCell
-} from "../chunk-VHFH5AT5.js";
+} from "../chunk-763B2DX2.js";
 import {
   ANY_POSITION,
   crossLaneKey,
+  displayedMessage,
   foldSpace,
   foldedFindingIdentity,
   hashText,
   normalizeMessage,
+  normalizeRuleId,
   recordedFindingsStillReported,
   stableFindingId,
   standingFindings
-} from "../chunk-XZB464RC.js";
+} from "../chunk-6PGIMRP4.js";
 import {
   resolveRunnerPath,
   toRunnerDisplayPath
-} from "../chunk-OQPG5CGS.js";
+} from "../chunk-65BRPELH.js";
 import {
   hashContentBytes,
   hashFileBytes
@@ -496,47 +545,50 @@ import {
   findingsResult,
   hasEntries,
   hasUsableResult,
+  isReportedError,
   reachedNoVerdict,
   semanticFor,
   verdictUncheckedReason
-} from "../chunk-ZUVEKKTH.js";
+} from "../chunk-XZQX7QPD.js";
 import {
+  findLocalSgconfig,
   findYamlFiles,
   getAstGrepRuleFingerprint,
   getAstGrepRuleSources,
-  getBundledAstGrepRuleSources
-} from "../chunk-5TWRIZ6X.js";
+  getBundledAstGrepRuleSources,
+  getBundledSgconfig
+} from "../chunk-UHGHNSHL.js";
 import {
   scannerReportParentDir
 } from "../chunk-QRCYDMSV.js";
 import {
   resolvePackagePath
-} from "../chunk-665SOJOD.js";
+} from "../chunk-HHLXN4WZ.js";
 import "../chunk-2BEMIWEW.js";
-import "../chunk-IJYGIDF4.js";
+import "../chunk-MIVOGGCA.js";
 import {
   resetResolvedPathCache,
   resetZizmorTokenAvailability
-} from "../chunk-LI3GJCVR.js";
-import "../chunk-AYRQRGTP.js";
+} from "../chunk-LCIOH5BN.js";
+import "../chunk-AXU5BIFE.js";
 import {
   _resetPackageManagerCache,
   findGlobalBinary,
   pmBinary,
   resolveNodePackageManager,
   runScriptArgs
-} from "../chunk-ITMC7VFF.js";
+} from "../chunk-ZRRCSX3I.js";
 import {
   readFileContent,
   resolveToolCwd
-} from "../chunk-IXVFAAG7.js";
+} from "../chunk-ITFBP6SC.js";
 import "../chunk-G3PMMTF3.js";
 import {
   getIsolatedNpxSpawnOptions,
   probeToolAsync
-} from "../chunk-USOAE3HD.js";
-import "../chunk-NDRD35HC.js";
-import "../chunk-AHFQCB2A.js";
+} from "../chunk-C5PI6DTM.js";
+import "../chunk-A5XQFQVI.js";
+import "../chunk-TDCTDGP6.js";
 import {
   classifyProbeFailure,
   createAvailabilityLatch,
@@ -544,26 +596,27 @@ import {
   logAvailabilityDecision,
   resetInstallRetryLatches,
   startHostStallSampler
-} from "../chunk-ZCQQL7ZY.js";
+} from "../chunk-KTMVA634.js";
 import {
   createSingleFlight
-} from "../chunk-26QRD73M.js";
+} from "../chunk-P2VFB4XL.js";
 import {
   DurableStoreUnreadableError,
   commitDurableStore,
   jsonObjectStore,
   readDurableStore
-} from "../chunk-X5S5TSVW.js";
+} from "../chunk-QYPZQBYD.js";
 import {
   dump
 } from "../chunk-WHH2H52H.js";
 import {
   DEFAULT_MAX_OUTPUT_BYTES,
-  HOOK_WALL_BUDGET_MS,
   bounded,
+  claimLegacyDataNotice,
   combineAbortSignals,
   createGenerationSource,
   createProjectDataDirRootProbe,
+  deadlineAfter,
   displayProjectDataPath,
   drainProjectDataDirMigrations,
   getAmbientAbortSignal,
@@ -577,6 +630,7 @@ import {
   getSubagentIdentity,
   isExcludedDirName,
   isRecordableProjectPath,
+  isSessionRepositoryPath,
   isSubagentSession,
   isTestFile,
   loadPiLensGlobalConfig,
@@ -601,31 +655,28 @@ import {
   withBudget,
   withDeadline,
   writeFileAtomic
-} from "../chunk-4EDBQ37M.js";
+} from "../chunk-MSTUA23N.js";
+import {
+  HOOK_WALL_BUDGET_MS
+} from "../chunk-SQ6P77JE.js";
 import {
   LENS_TOOL_NAMES,
   TOOL_REGISTRY,
   compareKeys,
   compareOrdinal,
   configSourcesFingerprint,
-  createSubsystemLogger,
   detectFileRole,
   escapeRegExp,
-  flushExtensionLog,
-  getDegradationLedgerGeneration,
-  getDegradationSummary,
-  incrementDegradationCount,
   loadPiLensProjectConfig,
-  logExtension,
   lspSectionOf,
   peekPiLensProjectConfig,
   provenanceFor,
   provenanceView,
+  readBoundedFile,
+  readBoundedFileAsync,
   readJsonCache,
   readProjectJsonAsync,
-  recordDegradationOnce,
-  renderDegradationLines,
-  resetDegradationLedger,
+  recordOwnJsonFault,
   resolveLensToolEnabled,
   resolveLensToolName,
   resolveOnePiLensConfigDocument,
@@ -633,18 +684,30 @@ import {
   summarizeConfigResolution,
   toolRegistryEntryForMcp,
   translateGuidanceToolNames
-} from "../chunk-SBQZ7ZAA.js";
+} from "../chunk-VSDBQ5L4.js";
+import {
+  createSubsystemLogger,
+  flushExtensionLog,
+  getDegradationLedgerGeneration,
+  getDegradationSummary,
+  incrementDegradationCount,
+  logExtension,
+  recordDegradationOnce,
+  renderDegradationLines,
+  resetDegradationLedger
+} from "../chunk-DS242SNK.js";
 import {
   detectFileKind,
   isJstsFactFile
-} from "../chunk-OCIW6LFY.js";
+} from "../chunk-SMF6QWNB.js";
 import {
   LSP_NAMESPACE_KEY,
   freshnessFromMtime,
   getPiLensGlobalConfigPath,
   holdsCanonicalProjectConfig,
-  resetWorkspaceTopology
-} from "../chunk-2VV2XW2J.js";
+  resetWorkspaceTopology,
+  statFindingPath
+} from "../chunk-R7SIJES5.js";
 import {
   UNLIMITED,
   claimPhaseOncePerSession,
@@ -654,7 +717,7 @@ import {
   getRegisteredLogFiles,
   logLatency,
   unusableLogLimitEnv
-} from "../chunk-RW372LZX.js";
+} from "../chunk-7ZI5XSNC.js";
 import {
   MAX_TIMER_DELAY_MS,
   isTestMode,
@@ -667,7 +730,7 @@ import {
 import "../chunk-LJDODBBZ.js";
 import {
   FactStore
-} from "../chunk-IXDCR2TW.js";
+} from "../chunk-WUTX4GBE.js";
 import {
   R,
   createProjectRelativePathResolver,
@@ -686,7 +749,6 @@ import {
   pathsEqual,
   realpathOrResolve,
   relativeInside,
-  resolveHostToolPath,
   rootsOverlap,
   toDisplayPath,
   toPosix,
@@ -695,15 +757,17 @@ import {
   uriToDiskPath,
   uriToPath,
   walkUpDirs
-} from "../chunk-IVMRJZ6O.js";
+} from "../chunk-5LTTHVGG.js";
 import {
   BoundedFifoMap,
   BoundedLruCache
 } from "../chunk-J3JEGRZN.js";
-import "../chunk-NXL4FFQQ.js";
+import {
+  __export
+} from "../chunk-NXL4FFQQ.js";
 
 // dist/mcp/server.js
-import * as fs24 from "node:fs";
+import * as fs25 from "node:fs";
 import * as net from "node:net";
 import * as path40 from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1395,6 +1459,20 @@ import * as path3 from "node:path";
 function buildBashRunArgs(cmd, allArgs) {
   return ["-c", '"$0" "$@"', cmd, ...allArgs];
 }
+function withShippedConfig(args) {
+  const [subcommand, ...rest] = args;
+  if (subcommand === void 0 || getProjectTrustState() !== "untrusted" || args.includes("--config"))
+    return [...args];
+  return [subcommand, "--config", getBundledSgconfig(), ...rest];
+}
+function unusedSgconfigNotice() {
+  if (getProjectTrustState() !== "untrusted")
+    return void 0;
+  const own = findLocalSgconfig(process.cwd());
+  if (own === void 0 || !isSessionRepositoryPath(own))
+    return void 0;
+  return `pi has not trusted this project, so ast-grep did not use its ${path3.basename(own)}: pi-lens ran it with its own config.`;
+}
 function sgExcludeArgsForProject(rootDir) {
   return getProjectIgnoreGlobs(rootDir).flatMap((glob) => [
     "--globs",
@@ -1727,7 +1805,7 @@ var SgRunner = class {
    */
   async probeHomebrew() {
     try {
-      const result = await safeSpawnAsync("brew", ["--prefix", "ast-grep"], {
+      const result = await probeToolAsync("brew", ["--prefix", "ast-grep"], {
         timeout: 3e3
       });
       if (result.error || result.status !== 0)
@@ -1761,6 +1839,8 @@ var SgRunner = class {
     try {
       result = cmd === "npx" ? await safeSpawnAsync(cmd, [...argsPrefix, "--version"], {
         ...getIsolatedNpxSpawnOptions(),
+        // `--no`: the cached package or nothing, never a download.
+        runsProjectCode: false,
         timeout: PROBE_TIMEOUT_MS
       }) : await probeToolAsync(cmd, [...argsPrefix, "--version"], {
         timeout: PROBE_TIMEOUT_MS
@@ -1815,10 +1895,7 @@ ${result.stderr}`)) {
    * and nowhere else, and `...this.sgSpawnOptions` isolates the npx case.
    */
   spawnResolved(command, args, options) {
-    return safeSpawnAsync(command.cmd, [...command.argsPrefix, ...args], {
-      ...this.sgSpawnOptions,
-      ...options
-    });
+    return safeSpawnAsync(command.cmd, [...command.argsPrefix, ...withShippedConfig(args)], { ...this.sgSpawnOptions, ...options, runsProjectCode: false });
   }
   failureForSpawnResult(result) {
     if (result.failure === "aborted")
@@ -1861,8 +1938,9 @@ Original error: ${stderr}`;
   }
   async execRaw(args, timeout = DEFAULT_EXEC_TIMEOUT_MS, options = {}) {
     const command = this.getSgCommand();
-    const result = await safeSpawnAsync(command.cmd, [...command.argsPrefix, ...args], {
+    const result = await safeSpawnAsync(command.cmd, [...command.argsPrefix, ...withShippedConfig(args)], {
       ...this.sgSpawnOptions,
+      runsProjectCode: false,
       timeout,
       deadlineAt: options.deadlineAt,
       signal: options.signal,
@@ -1886,12 +1964,13 @@ Original error: ${stderr}`;
    */
   async exec(args, options = {}) {
     const command = this.getSgCommand();
-    const allArgs = [...command.argsPrefix, ...args];
+    const allArgs = [...command.argsPrefix, ...withShippedConfig(args)];
     const isWindows = process.platform === "win32";
     const hasBash = Boolean(process.env.MSYSTEM || process.env.GIT_SHELL);
     const useBash = isWindows && hasBash;
     const result = await safeSpawnAsync(useBash ? "bash" : command.cmd, useBash ? buildBashRunArgs(command.cmd, allArgs) : allArgs, {
       ...this.sgSpawnOptions,
+      runsProjectCode: false,
       timeout: DEFAULT_EXEC_TIMEOUT_MS,
       deadlineAt: options.deadlineAt,
       signal: options.signal,
@@ -2211,7 +2290,7 @@ function reportAstGrepRulesHealth(bundledRuleSources) {
   reportBundledResourceDirHealth("ast-grep-rules-dir-missing", bundledRuleDir, health, "ast-grep rule descriptions");
 }
 function matchedFilePath(file) {
-  return normalizeFilePath(path4.resolve(process.cwd(), file));
+  return realpathOrResolve(file);
 }
 function recordAstGrepApply(matches, { lineage, toolCallId, sessionId } = {}) {
   const bridge = getMutationBridge();
@@ -2921,7 +3000,7 @@ import * as path6 from "node:path";
 // dist/clients/project-diagnostics/cache.js
 import * as fs6 from "node:fs";
 import * as path5 from "node:path";
-var PROJECT_DIAGNOSTICS_CACHE_VERSION = 3;
+var PROJECT_DIAGNOSTICS_CACHE_VERSION = 4;
 var SNAPSHOT_CACHE_FILE = "project-diagnostics.json";
 var DELTA_CACHE_FILE = "project-diagnostics-delta.json";
 function cachePath(cwd, fileName) {
@@ -2938,6 +3017,10 @@ function loadProjectDiagnosticsSnapshot(cwd) {
       return void 0;
     return snapshot;
   });
+}
+function hasOutdatedProjectDiagnosticsSnapshot(cwd) {
+  const outdated = readJsonCache(cachePath(cwd, SNAPSHOT_CACHE_FILE), (parsed) => parsed?.version !== PROJECT_DIAGNOSTICS_CACHE_VERSION);
+  return outdated === true;
 }
 function saveProjectDiagnosticsSnapshot(cwd, snapshot) {
   const filePath = cachePath(cwd, SNAPSHOT_CACHE_FILE);
@@ -3043,7 +3126,7 @@ async function scanFileMajorRules(cwd, files, signal) {
   const client = getSharedTreeSitterClient();
   client?.ensureTreeCacheCapacity(files.length);
   const treeSitterReady = !!client && client.isAvailable() && await client.init();
-  const queryMap = treeSitterReady ? await queryLoader.loadQueries(cwd) : void 0;
+  const queryMap = await queryLoader.loadQueries(cwd);
   const facts = new FactStore("project-diagnostics-scanner");
   const pi = { getFlag: () => void 0 };
   const treeSitter = [];
@@ -3058,8 +3141,6 @@ async function scanFileMajorRules(cwd, files, signal) {
   let wasmAborted = isTreeSitterWasmAborted();
   const ruleCoverage = /* @__PURE__ */ new Map();
   const hasTreeSitterRules = (langId) => {
-    if (!queryMap || !client)
-      return false;
     const memo = ruleCoverage.get(langId);
     if (memo !== void 0)
       return memo;
@@ -3067,12 +3148,22 @@ async function scanFileMajorRules(cwd, files, signal) {
     ruleCoverage.set(langId, covered);
     return covered;
   };
+  const partialRunners = {};
+  const markPartial = (runner) => {
+    partialRunners[runner] = (partialRunners[runner] ?? 0) + 1;
+  };
   const scanTreeSitterFile = async (filePath, langId, content) => {
-    if (!queryMap || !langId || !client || content === null)
+    if (!langId)
       return;
+    if (!client || !treeSitterReady || content === null) {
+      return markPartial("tree-sitter");
+    }
     const queries = queriesForLanguage(queryMap, langId);
     try {
-      const found = await client.runQueriesOnFile(queries, filePath, langId, { maxResults: 50 }, content);
+      const run = await client.runQueriesChecked(queries, filePath, langId, { maxResults: 50 }, content);
+      if (!run.parsed || !run.value.complete)
+        markPartial("tree-sitter");
+      const found = run.parsed ? run.value.matches : [];
       for (const { queryDef: query, match } of found) {
         treeSitter.push({
           filePath,
@@ -3088,34 +3179,46 @@ async function scanFileMajorRules(cwd, files, signal) {
         });
       }
     } catch {
+      markPartial("tree-sitter");
     }
   };
   const scanFactRulesFile = async (filePath, content) => {
     facts.dropFileFacts(filePath);
     facts.setFileFact(filePath, "file.content", content);
     const ctx = createDispatchContext(filePath, cwd, pi, facts, false);
+    if (content === null)
+      return markPartial("fact-rules");
     try {
       await runProviders(ctx);
-      for (const diagnostic of evaluateRules(ctx)) {
+      const run = runRules(ctx);
+      if (run.unevaluated.length > 0)
+        markPartial("fact-rules");
+      for (const diagnostic of run.diagnostics) {
         factRules.push(fromDispatchDiagnostic(diagnostic, "fact-rules"));
       }
     } catch {
+      markPartial("fact-rules");
     }
   };
   const scanAstGrepFile = (filePath, content, lang) => {
     const startedAt2 = Date.now();
     try {
       const rootNode = lang.parse(content).root();
+      const unevaluated = [];
       const fileDiagnostics = evaluateAstGrepRules(filePath, rootNode, cwd, detectFileKind(filePath), {
         maxMatchesPerRule: AST_GREP_SCAN_MAX_MATCHES_PER_RULE,
         maxTotalDiagnostics: AST_GREP_SCAN_MAX_DIAGNOSTICS_PER_FILE,
         content,
-        sgModule
+        sgModule,
+        unevaluated
       });
+      if (unevaluated.length > 0)
+        markPartial("ast-grep-napi");
       for (const diagnostic of fileDiagnostics) {
         astGrep.push(fromDispatchDiagnostic(diagnostic, "ast-grep-napi"));
       }
     } catch {
+      markPartial("ast-grep-napi");
     } finally {
       astGrepFilesScanned++;
       astGrepDurationMs += Date.now() - startedAt2;
@@ -3133,16 +3236,15 @@ async function scanFileMajorRules(cwd, files, signal) {
       const grammarId = TREE_SITTER_EXT_TO_LANG[ext];
       const langId = grammarId && hasTreeSitterRules(grammarId) ? grammarId : void 0;
       const factEligible = isJstsFactFile(filePath);
-      let astGrepLang;
-      if (sgModule && canHandle(filePath)) {
+      let astGrepEligible = canHandle(filePath);
+      if (astGrepEligible) {
         try {
-          if (fs7.statSync(filePath).size <= AST_GREP_MAX_FILE_BYTES) {
-            astGrepLang = getLang(filePath, sgModule);
-          }
+          astGrepEligible = fs7.statSync(filePath).size <= AST_GREP_MAX_FILE_BYTES;
         } catch {
         }
       }
-      if (!langId && !factEligible && !astGrepLang)
+      const astGrepLang = astGrepEligible && sgModule ? getLang(filePath, sgModule) : void 0;
+      if (!langId && !factEligible && !astGrepEligible)
         continue;
       if (langId || factEligible)
         phaseOneFilesScanned++;
@@ -3186,8 +3288,11 @@ async function scanFileMajorRules(cwd, files, signal) {
           astGrep.length = 0;
           break;
         }
-        if (astGrepLang && content !== null) {
-          scanAstGrepFile(filePath, content, astGrepLang);
+        if (astGrepEligible) {
+          if (astGrepLang && content !== null) {
+            scanAstGrepFile(filePath, content, astGrepLang);
+          } else
+            markPartial("ast-grep-napi");
         }
         if (signal?.aborted)
           break;
@@ -3208,7 +3313,7 @@ async function scanFileMajorRules(cwd, files, signal) {
       } finally {
         facts.dropFileFacts(filePath);
       }
-      await new Promise((resolve29) => setImmediate(resolve29));
+      await new Promise((resolve28) => setImmediate(resolve28));
     }
     if (wasmAborted) {
       astGrep.length = 0;
@@ -3222,7 +3327,8 @@ async function scanFileMajorRules(cwd, files, signal) {
       astGrep,
       filesScanned,
       wasmAborted,
-      fingerprints
+      fingerprints,
+      partialRunners
     };
   }
   const startedAt = Date.now();
@@ -3255,7 +3361,8 @@ async function scanFileMajorRules(cwd, files, signal) {
     astGrep,
     filesScanned,
     wasmAborted,
-    fingerprints
+    fingerprints,
+    partialRunners
   };
 }
 async function scanProjectDiagnostics(options) {
@@ -3287,11 +3394,13 @@ async function scanProjectDiagnostics(options) {
   let fileFingerprints = {};
   let wasmAborted = false;
   let filesScanned = files.length;
+  let partialRunners = {};
   if (!signal?.aborted) {
     const scanned = await scanFileMajorRules(cwd, files, signal);
     diagnostics.push(...scanned.treeSitter, ...scanned.factRules);
     runners.push("tree-sitter", "fact-rules");
     wasmAborted = scanned.wasmAborted;
+    partialRunners = scanned.partialRunners ?? {};
     if (wasmAborted)
       filesScanned = scanned.filesScanned;
     if (!signal?.aborted && !wasmAborted) {
@@ -3313,6 +3422,9 @@ async function scanProjectDiagnostics(options) {
   };
   if (collected.entryBudgetExceeded)
     snapshot.scanTruncated = true;
+  if (Object.keys(partialRunners).length > 0) {
+    snapshot.partialRunners = partialRunners;
+  }
   if (collected.generatedOrArtifactSkips) {
     snapshot.generatedFileSkips = collected.generatedOrArtifactSkips;
   }
@@ -3433,7 +3545,7 @@ function summarizeScan(diagnostics) {
 
 // dist/clients/mcp/session.js
 import * as crypto from "node:crypto";
-import * as fs16 from "node:fs";
+import * as fs17 from "node:fs";
 
 // dist/clients/bootstrap.js
 var residentClients = null;
@@ -3490,28 +3602,28 @@ async function buildBootstrapClients() {
     }
   }
   const [ruffClient, biomeClient, knipClient, todoScanner, jscpdClient, depChecker, testRunnerClient, complexityClient, goClient, govulncheckClient, gitleaksClient, trivyClient, opengrepClient, rustClient, agentBehaviorClient2, deadCodeClients] = await Promise.all([
-    load("ruff", async () => new (await import("../chunk-4ID3XPRU.js")).RuffClient()),
-    load("biome", async () => new (await import("../chunk-FJQXD3EC.js")).BiomeClient()),
-    load("knip", async () => new (await import("../chunk-PHJKMAO3.js")).KnipClient()),
-    load("todo", async () => new (await import("../chunk-YPMPHDAR.js")).TodoScanner()),
-    load("jscpd", async () => new (await import("../chunk-NRDXXJXF.js")).JscpdClient()),
-    load("dependency-checker", async () => new (await import("../chunk-CRSJMPQZ.js")).DependencyChecker()),
-    load("test-runner", async () => new (await import("../chunk-HUKJFIXK.js")).TestRunnerClient()),
-    load("complexity", async () => new (await import("../chunk-Q37DEA7F.js")).ComplexityClient()),
+    load("ruff", async () => new (await import("../chunk-3Z6A3N2G.js")).RuffClient()),
+    load("biome", async () => new (await import("../chunk-4J3CBJHW.js")).BiomeClient()),
+    load("knip", async () => new (await import("../chunk-HOPX3ZPM.js")).KnipClient()),
+    load("todo", async () => new (await import("../chunk-QE2G3IVY.js")).TodoScanner()),
+    load("jscpd", async () => new (await import("../chunk-MNE2SCFH.js")).JscpdClient()),
+    load("dependency-checker", async () => new (await import("../chunk-FZB54G3Q.js")).DependencyChecker()),
+    load("test-runner", async () => new (await import("../chunk-OG6YHOHN.js")).TestRunnerClient()),
+    load("complexity", async () => new (await import("../chunk-PHDZDKXO.js")).ComplexityClient()),
     // The process-wide singleton, NOT a fresh instance (#2455 fix round 4,
     // F2). `handleSessionStart` reads this object for its "Active tools"
     // line while `resetGoAvailability` re-arms the singleton's latch; a
     // second instance here meant the reset never reached the surface a
     // user actually sees.
-    load("go", async () => (await import("../chunk-PK6N2Y2N.js")).goClient),
-    load("govulncheck", async () => new (await import("../chunk-BE5PXRGI.js")).GovulncheckClient()),
-    load("gitleaks", async () => new (await import("../chunk-OON3CMZO.js")).GitleaksClient()),
-    load("trivy", async () => new (await import("../chunk-DP4BE6HJ.js")).TrivyClient()),
-    load("opengrep", async () => new (await import("../chunk-73RBH7M3.js")).OpengrepClient()),
+    load("go", async () => (await import("../chunk-LWO5FHHW.js")).goClient),
+    load("govulncheck", async () => new (await import("../chunk-6EQUMEUZ.js")).GovulncheckClient()),
+    load("gitleaks", async () => new (await import("../chunk-KHH5XXEA.js")).GitleaksClient()),
+    load("trivy", async () => new (await import("../chunk-SC7YK7DJ.js")).TrivyClient()),
+    load("opengrep", async () => new (await import("../chunk-SU53EPI2.js")).OpengrepClient()),
     // The process-wide singleton, for the same reason as "go" above.
-    load("rust", async () => (await import("../chunk-6D63J4PN.js")).rustClient),
-    load("agent-behavior", async () => (await import("../chunk-KFHTCBUD.js")).agentBehaviorClient),
-    loadList("dead-code", async () => (await import("../chunk-3JSXTE33.js")).getDeadCodeClients())
+    load("rust", async () => (await import("../chunk-WVYGEIY5.js")).rustClient),
+    load("agent-behavior", async () => (await import("../chunk-OVJN2NYC.js")).agentBehaviorClient),
+    loadList("dead-code", async () => (await import("../chunk-7QFKY5FJ.js")).getDeadCodeClients())
   ]);
   if (failures.length > 0)
     await logBootstrapFailures(failures);
@@ -3597,7 +3709,7 @@ function resetAnalyzerBootstrapSessionState() {
 }
 
 // dist/clients/formatters-lazy.js
-var lazyFormatters = createLazyImport(() => import("../chunk-XSWATCSJ.js"));
+var lazyFormatters = createLazyImport(() => import("../chunk-BFZYDQNR.js"));
 function warmFormatters() {
   return lazyFormatters.get();
 }
@@ -3746,12 +3858,12 @@ function tailReadText(filePath, maxBytes) {
   }
   try {
     const size = fs9.fstatSync(fd).size;
-    const readBytes2 = Math.min(size, maxBytes);
-    if (readBytes2 <= 0)
+    const readBytes3 = Math.min(size, maxBytes);
+    if (readBytes3 <= 0)
       return "";
-    const start = size - readBytes2;
-    const buf = Buffer.alloc(readBytes2);
-    fs9.readSync(fd, buf, 0, readBytes2, start);
+    const start = size - readBytes3;
+    const buf = Buffer.alloc(readBytes3);
+    fs9.readSync(fd, buf, 0, readBytes3, start);
     const text = buf.toString("utf8");
     if (start <= 0)
       return text;
@@ -4292,7 +4404,10 @@ async function igniteWarmFiles(cwd, warmFiles, runtime, sessionGeneration, dbg) 
         continue;
       }
       try {
-        const content = nodeFs.readFileSync(filePath, "utf-8");
+        const read = readBoundedFile(filePath);
+        if (read.kind !== "ok")
+          throw read.error;
+        const content = read.text;
         await lspService.touchFile(filePath, content, {
           diagnostics: "none",
           source: "startup-warm",
@@ -4316,8 +4431,8 @@ async function igniteDominantLanguageWarm(cwd, runtime, sessionGeneration, dbg) 
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
     const lspService = (await loadLspService()).getLSPService();
-    const { collectSourceFilesAsync } = await import("../chunk-52YZD5CT.js");
-    const { CODE_KINDS, detectFileKind: detectFileKind2 } = await import("../chunk-WPXTBOJI.js");
+    const { collectSourceFilesAsync } = await import("../chunk-QBPHDREO.js");
+    const { CODE_KINDS, detectFileKind: detectFileKind2 } = await import("../chunk-RMAAQHNL.js");
     const files = await collectSourceFilesAsync(cwd, {
       inspectGeneratedHeaders: false
     });
@@ -4342,9 +4457,12 @@ async function igniteDominantLanguageWarm(cwd, runtime, sessionGeneration, dbg) 
       const sample = files.find((f) => detectFileKind2(f) === kind && lspService.supportsLSP(f));
       if (!sample)
         continue;
-      const content = await nodeFs.promises.readFile(sample, "utf-8");
+      const read = await readBoundedFileAsync(sample);
       if (!runtime.isCurrentSession(sessionGeneration))
         return;
+      if (read.kind !== "ok")
+        throw read.error;
+      const content = read.text;
       await lspService.touchFile(sample, content, {
         diagnostics: "none",
         source: "startup-warm-dominant",
@@ -4395,7 +4513,7 @@ function scheduleManagedToolRefresh(dbg, rulePack) {
     managedToolRefreshTimer = void 0;
     void (async () => {
       try {
-        const refresh = await import("../chunk-UII7SV5K.js");
+        const refresh = await import("../chunk-6YMF7F2R.js");
         const outcome = await refresh.runManagedToolRefresh(void 0, {
           rulePack
         });
@@ -4447,7 +4565,7 @@ function scanOneTodoFile(scanner, filePath, items) {
 async function collectTodoBaselineItems(scanner, analysisRoot, stillCurrent) {
   const items = [];
   try {
-    const { getSourceFilesAsync } = await import("../chunk-X5BR62R7.js");
+    const { getSourceFilesAsync } = await import("../chunk-B4LI7GAO.js");
     const files = await getSourceFilesAsync(analysisRoot, true);
     if (!stillCurrent())
       return items;
@@ -4481,7 +4599,7 @@ async function buildOrRefreshWordIndex(args) {
   const snapshot = loadProjectSnapshot(snapshotRoot);
   const snapshotLoadMs = Date.now() - snapshotLoadStartMs;
   if (snapshot?.wordIndex) {
-    const { deserializeWordIndex, refreshWordIndexIncrementally, countWordIndexPostingEntries: countWordIndexPostingEntries2, estimateWordIndexResidentBytes: estimateWordIndexResidentBytes2, notifyWordIndexPublished: notifyWordIndexPublished2 } = await import("../chunk-7ZZTPAF7.js");
+    const { deserializeWordIndex, refreshWordIndexIncrementally, countWordIndexPostingEntries: countWordIndexPostingEntries2, estimateWordIndexResidentBytes: estimateWordIndexResidentBytes2, notifyWordIndexPublished: notifyWordIndexPublished2 } = await import("../chunk-4SGNVL7M.js");
     const deserializeStartMs = Date.now();
     const index = deserializeWordIndex(snapshot.wordIndex);
     const deserializeMs = Date.now() - deserializeStartMs;
@@ -4554,7 +4672,7 @@ async function buildOrRefreshWordIndex(args) {
       }
     }
   }
-  const { buildWordIndexAsync, collectWordIndexDocs, countWordIndexPostingEntries, estimateWordIndexResidentBytes, notifyWordIndexPublished } = await import("../chunk-7ZZTPAF7.js");
+  const { buildWordIndexAsync, collectWordIndexDocs, countWordIndexPostingEntries, estimateWordIndexResidentBytes, notifyWordIndexPublished } = await import("../chunk-4SGNVL7M.js");
   const docs = await collectWordIndexDocs(analysisRoot, () => runtime.isCurrentSession(sessionGeneration), rebuildPreflightFiles);
   if (!runtime.isCurrentSession(sessionGeneration))
     return;
@@ -4639,7 +4757,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
     const delay = STARTUP_TASK_DEFER_MS[name] ?? 0;
     dbg(`session_start task ${name}: scheduled deferMs=${delay}`);
     runtime.markStartupScanInFlight(name, sessionGeneration);
-    const completion = new Promise((resolve29) => {
+    const completion = new Promise((resolve28) => {
       const fire = () => {
         const startedAt = Date.now();
         dbg(`session_start task ${name}: start queuedMs=${startedAt - queuedAt}`);
@@ -4651,7 +4769,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
         }).finally(() => {
           runtime.clearStartupScanInFlight(name, sessionGeneration);
           dbg(`session_start task ${name}: end`);
-          resolve29();
+          resolve28();
         });
       };
       if (delay > 0) {
@@ -4683,6 +4801,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   }
   const isSubagent = isSubagentSession();
   const skipHeavyweightScans = isSlowFs(analysisRoot) || isSubagent;
+  const admission = projectCodeAdmission(deps.ctxCwd ?? process.cwd());
   const runHeavyweightTask = (name, task) => {
     const flag = `no-${name}`;
     if (name !== "opengrep" && name !== "trivy" && !analyzerEnabled(flag)) {
@@ -4696,7 +4815,10 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
     }
     if (skipHeavyweightScans)
       return;
-    void runTask(name, task);
+    void runTask(name, async () => {
+      if (await admission.run(name, analysisRoot, task))
+        dbg(`session_start ${name}: not run (project not trusted)`);
+    });
   };
   if (skipHeavyweightScans) {
     dbg(`session_start: skipping knip/jscpd/madge/dead-code/govulncheck/gitleaks/trivy/opengrep (${isSubagent ? "subagent" : "slow-fs"})`);
@@ -4933,9 +5055,9 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   });
   let callGraphIdentity;
   const callGraphTask = runTask("call-graph", async () => {
-    const { FactStore: FactStore2 } = await import("../chunk-36236BDB.js");
-    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-KSUIFN2L.js");
-    const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-7GV64RWC.js");
+    const { FactStore: FactStore2 } = await import("../chunk-XRSJP3UU.js");
+    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-PWLTCMAJ.js");
+    const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-BKAFRCG5.js");
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
     const startMs = Date.now();
@@ -4976,7 +5098,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
       return;
     if (!runtime.callGraph)
       return;
-    const { buildCodebaseModel, saveCodebaseModel, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET } = await import("../chunk-3ORJNXS2.js");
+    const { buildCodebaseModel, saveCodebaseModel, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET } = await import("../chunk-KPKADYRI.js");
     if (!callGraphIdentity)
       return;
     const model = buildCodebaseModel(runtime.callGraph, analysisRoot, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET, callGraphIdentity);
@@ -5147,8 +5269,19 @@ function renderSessionStartGuidance(options = {}) {
   return [lines.join("\n")];
 }
 var SESSION_START_GUIDANCE = renderSessionStartGuidance();
+function takeLegacyDataNotice(cwd) {
+  if (isSubagentSession() || !claimLegacyDataNotice(cwd))
+    return void 0;
+  recordDegradationOnce({
+    kind: "legacy-data-dir-ignored",
+    subject: getProjectDataDir(cwd).match(/([0-9a-f]{8})$/)?.[1] ?? "unknown",
+    reason: "data in the project's own .pi-lens folder is no longer used; marks saved there no longer apply"
+  });
+  return `pi-lens no longer uses the project's .pi-lens folder for data. It now lives in ${displayProjectDataPath(cwd)}. Marks saved in the old folder (dismissed or suppressed findings) no longer apply. You can delete the old data; keep lsp.json and other configuration files.`;
+}
 async function handleSessionStart(deps) {
   resetDegradationLedger();
+  setRequirePreExistingFixes(deps.globalConfig?.contextInjection?.requirePreExistingFixes);
   let sessionGenerationAtStart = deps.runtime.sessionGeneration;
   resetAnalyzerBootstrapSessionState();
   resetProjectDataDirSessionState();
@@ -5192,8 +5325,8 @@ async function handleSessionStart(deps) {
         try {
           warmupDbg("warmup: starting background warmup");
           const scanContextStartedAt = Date.now();
-          const startupScanModule = await import("../chunk-NU4KCFTA.js");
-          const languageProfileModule = await import("../chunk-I3WJ7MM5.js");
+          const startupScanModule = await import("../chunk-2GFWQ5JG.js");
+          const languageProfileModule = await import("../chunk-LPIE3SYZ.js");
           const warmupSnapshotRoot = resolveSnapshotRoot(warmupCwd);
           const cachedSnapshot = loadProjectSnapshot(warmupSnapshotRoot);
           warmupOwnSnapshotRead = cachedSnapshot ? {
@@ -5380,7 +5513,7 @@ async function handleSessionStart(deps) {
         if (logCleanup.invalid.length > 0) {
           notify(`\u{1F9F9} ${logCleanup.report}`, "warning");
         } else if (logCleanup.cleaned > 0 || logCleanup.rotated > 0) {
-          notify(`\u{1F9F9} ${logCleanup.report}`, "info");
+          dbg(`session_start: ${logCleanup.report}`);
         }
       } catch (err) {
         dbg(`session_start: deferred log cleanup failed: ${err}`);
@@ -5414,6 +5547,12 @@ async function handleSessionStart(deps) {
       subject: hash,
       reason: migration.outcome === "renamed" ? "using hashed directory after renaming legacy directory" : migration.outcome === "coexisting" ? "using hashed directory because legacy and hashed directories both exist" : migration.outcome === "rename-failed" ? "using legacy directory after hashed-directory rename failure" : migration.outcome === "adopted" ? "copied the data an earlier version stored under the root's link spelling into the real path's directory; the old directory is kept" : migration.outcome === "adopt-failed" ? "some data an earlier version stored under the root's link spelling could not be copied and stays in the old directory" : "using resolved directory after realpath fallback"
     });
+  }
+  const tellOnce = deps.tellOnce === void 0 ? (msg) => notify(msg, "warning") : deps.tellOnce;
+  if (tellOnce) {
+    const message = takeLegacyDataNotice(cwd);
+    if (message)
+      tellOnce(message);
   }
   const globalDir = getGlobalPiLensDir();
   void sweepAtomicWriteStages([
@@ -5655,10 +5794,15 @@ async function handleSessionStart(deps) {
     dbg("session_start: no project rules found");
   }
   if (runtime.isCurrentSession(sessionGeneration)) {
-    cacheManager2.writeCache("session-start-guidance", {
-      content: agentStartupGuidance.join("\n"),
-      sessionId: runtime.telemetrySessionId
-    }, analysisRoot);
+    cacheManager2.writeCache(
+      "session-start-guidance",
+      {
+        content: agentStartupGuidance.join("\n"),
+        sessionId: runtime.telemetrySessionId
+      },
+      // The folder pi runs in, which its reader asks for; not the project's root.
+      cwd
+    );
   }
   if (!allowBootstrapTasks) {
     dbg("session_start: skipping startup background scans (startup mode)");
@@ -5741,7 +5885,7 @@ function emitSmellsSessionStartLine(dbg, sessionStartMs) {
 }
 
 // dist/clients/runtime-turn.js
-import * as fs15 from "node:fs";
+import * as fs16 from "node:fs";
 import * as path21 from "node:path";
 
 // dist/clients/actionable-warnings.js
@@ -6114,7 +6258,7 @@ async function buildActionableWarningsReport(args) {
           }
         };
         const deferredWork = (async () => {
-          await new Promise((resolve29) => setTimeout(resolve29, 0));
+          await new Promise((resolve28) => setTimeout(resolve28, 0));
           const deferredRecords = [...carried];
           const deferredDeadline = Date.now() + ACTIONABLE_WARNINGS_DEFERRED_BUDGET_MS;
           deferredDeps.deadlineAt = deferredDeadline;
@@ -6648,23 +6792,12 @@ var TIER_BUDGET_ORDER = [
   "info",
   "hint"
 ];
-function lineInModifiedRanges2(line, ranges) {
-  if (line === void 0)
-    return true;
-  if (ranges.length === 0)
-    return true;
-  return ranges.some((range) => line >= range.start - 2 && line <= range.end + 2);
-}
 function buildCodeQualityWarningsReport(args) {
   const cwd = path13.resolve(args.cwd);
   const maxWarnings = Math.max(1, args.maxWarnings ?? 50);
   const byId = /* @__PURE__ */ new Map();
-  for (const warning of args.warnings) {
-    const ranges = args.modifiedRangesByFile.get(normalizeMapKey(warning.filePath)) ?? [];
-    if (!lineInModifiedRanges2(warning.line, ranges))
-      continue;
+  for (const warning of args.warnings)
     byId.set(warning.id, warning);
-  }
   const byDisplayOrder = (a, b) => a.displayPath.localeCompare(b.displayPath) || (a.line ?? 0) - (b.line ?? 0) || a.message.localeCompare(b.message);
   const candidates = [...byId.values()].sort(byDisplayOrder);
   const merged = [];
@@ -6925,12 +7058,21 @@ function settledRunnerObservation(pending2, verdict, recordedRows) {
 }
 function retireSettledRunnerBlockers(runtime, pending2, verdict, observation) {
   const obs = observation ?? settledRunnerObservation(pending2, verdict, runtime.blockers.getInlineBlockerDiagnostics(pending2.filePath) ?? []);
-  if (!obs.mayRetire)
+  if (!obs.mayRetire) {
+    if (!obs.recheckStillQueued)
+      runtime.blockers.endRecheckWithoutVerdict(pending2.filePath, pending2.runnerId);
     return 0;
+  }
   const bytes = readBytes(pending2.filePath);
   const retired = runtime.blockers.retireUnobservedRunnerBlockers(pending2.filePath, {
     runnerId: pending2.runnerId,
-    observed: obs.observed,
+    // The observed copy replaces the recorded row, so it names its runner and
+    // its line's text as a recorded one does: a row that lost them could
+    // never be checked again (#6560).
+    observed: stampLineHashes(obs.observed.map((d) => ({
+      ...d,
+      runnerId: d.runnerId ?? pending2.runnerId
+    })), bytes?.toString("utf-8"), (d) => !d.filePath || pathsEqual(d.filePath, pending2.filePath)),
     markedAtMs: pending2.markedAtMs,
     sha256: bytes ? hashContentBytes(bytes) : void 0,
     ...obs.answeredServerIds !== void 0 && {
@@ -6948,133 +7090,6 @@ function withoutLaneCopies(pending2, recordedRows, findings) {
     return findings;
   const standsFor = laneCopyStandsFor(recordedRows.flatMap((d) => d.runnerId === lane.runnerId && (lane.serverId === void 0 || d.serverId === lane.serverId) ? [d] : []));
   return findings.flatMap((d) => standsFor(d) ? [] : [d]);
-}
-function recordLatePrimaryBlockers(runtime, filePath, serverId, survivors, markedAtMs, bytes, sessionId) {
-  const blocking = stampLineHashes(survivors.flatMap((d) => d.semantic === "blocking" ? [
-    {
-      ...d,
-      runnerId: d.runnerId ?? serverId,
-      serverId: d.serverId ?? serverId
-    }
-  ] : []), bytes?.toString("utf-8"), (d) => !d.filePath || pathsEqual(d.filePath, filePath));
-  if (blocking.length === 0)
-    return 0;
-  const recorded = runtime.blockers.recordDeferredInlineBlockers(filePath, blocking, {
-    recordedAtMs: markedAtMs,
-    ...bytes ? {
-      contentBaseline: {
-        size: bytes.byteLength,
-        sha256: hashContentBytes(bytes)
-      }
-    } : {}
-  }, sessionId);
-  return recorded;
-}
-function latePrimaryAnswerUnsettled(pair, entry, nowMs = Date.now()) {
-  if (entry.publishPending === true)
-    return true;
-  if (entry.diags.length > 0)
-    return false;
-  if (entry.progressActive === true)
-    return true;
-  const grace = getStrategy(pair.serverId).progressBeginGraceMs;
-  if (grace !== void 0 && nowMs - pair.markedAtMs < grace)
-    return true;
-  return !isAuxBacklogPublished(pair);
-}
-function reconcileLatePrimaryAnswer(runtime, filePath, serverId, kept, markedAtMs, bytes, sessionId) {
-  const recorded = recordLatePrimaryBlockers(runtime, filePath, serverId, kept, markedAtMs, bytes, sessionId);
-  const retired = runtime.blockers.retireUnobservedRunnerBlockers(filePath, {
-    runnerId: serverId,
-    observed: kept.flatMap((d) => d.semantic === "blocking" ? [
-      {
-        ...d,
-        runnerId: d.runnerId ?? serverId,
-        serverId: d.serverId ?? serverId
-      }
-    ] : []),
-    markedAtMs,
-    sha256: bytes ? hashContentBytes(bytes) : void 0
-  });
-  return { recorded, retired };
-}
-async function absorbLatePrimaryBlockers(runtime, cwd, sessionId) {
-  const pairs = peekLatePrimaryPairsToSettle();
-  if (pairs.length === 0)
-    return { recorded: 0, retired: 0, retiredFiles: [] };
-  const service = peekOwnedLspService();
-  if (!service)
-    return { recorded: 0, retired: 0, retiredFiles: [] };
-  const sessionGeneration = runtime.sessionGeneration;
-  let recorded = 0;
-  let retired = 0;
-  const retiredFiles = [];
-  const noteRetired = (filePath, count) => {
-    if (count <= 0)
-      return;
-    retired += count;
-    if (!retiredFiles.includes(filePath))
-      retiredFiles.push(filePath);
-  };
-  const byFile = /* @__PURE__ */ new Map();
-  for (const pair of pairs) {
-    const list = byFile.get(pair.filePath);
-    if (list)
-      list.push(pair);
-    else
-      byFile.set(pair.filePath, [pair]);
-  }
-  for (const [filePath, filePairs] of byFile) {
-    let cached;
-    try {
-      cached = await service.readCachedDiagnosticsForServers(filePath, new Set(filePairs.map((p) => p.serverId)));
-    } catch (failure) {
-      recordDegradationOnce({
-        kind: "late-primary-probe-failed",
-        subject: `absorb:${toRunnerDisplayPath(cwd, filePath)}`,
-        reason: `the commit-gate absorb could not read the primary's cached diagnostics: ${failure instanceof Error ? failure.message : String(failure)}`
-      });
-      continue;
-    }
-    if (!runtime.isCurrentSession(sessionGeneration))
-      break;
-    for (const pair of filePairs) {
-      const entry = cached.get(pair.serverId);
-      if (!entry || !hasNewerLatePublication(pair, entry.publishedAt))
-        continue;
-      if (latePrimaryAnswerUnsettled(pair, entry))
-        continue;
-      const bytes = readBytes(filePath);
-      let kept = [];
-      if (entry.diags.length > 0) {
-        const converted = convertLspDiagnostics(entry.diags, filePath);
-        const { "late-primary-findings": gate3 } = gateFindingsByPathFreshness({
-          cwd,
-          quiet: true,
-          sources: {
-            "late-primary-findings": {
-              findings: converted,
-              scannedAt: pair.markedAtMs,
-              citedPath: (finding) => finding.filePath
-            }
-          }
-        });
-        if (gate3.live.length === 0)
-          continue;
-        kept = applyPushedFindingPolicy(gate3.live, {
-          cwd,
-          filePath,
-          content: bytes?.toString("utf-8")
-        }).kept;
-      }
-      const outcome = reconcileLatePrimaryAnswer(runtime, filePath, pair.serverId, kept, pair.markedAtMs, bytes, pair.sessionId ?? sessionId);
-      recorded += outcome.recorded;
-      noteRetired(filePath, outcome.retired);
-      if (entry.diags.length === 0)
-        clearPendingAuxiliaryPairIfSame(pair);
-    }
-  }
-  return { recorded, retired, retiredFiles };
 }
 function readBytes(filePath) {
   try {
@@ -7339,7 +7354,12 @@ var NO_CLAIM_FIELDS = [
   "affectedFiles",
   "affectedFilesTruncated",
   "provenance",
-  "deliverTo"
+  "deliverTo",
+  "deliveryId",
+  "resolvedFiles",
+  "blockerDeliveries",
+  "rows",
+  "skipCauses"
 ];
 function makesNoClaim(fields) {
   return !!fields && typeof fields.content === "string" && Object.keys(fields).every((key) => NO_CLAIM_FIELDS.some((field) => field === key));
@@ -7383,14 +7403,15 @@ function withoutGone(message, gone, cwd) {
   const content = live(message.content);
   if (content === message.content)
     return message;
-  const repeatBodies = message.repeatBodies?.map(live).filter(Boolean);
-  if (!content || message.repeat === true && !repeatBodies?.length)
+  if (!content)
     return void 0;
   return {
     ...message,
     content,
-    repeatBodies,
-    blockerDeliveries: message.blockerDeliveries?.filter(({ filePath }) => !gone.files.has(guardPathKey(filePath, cwd)))
+    blockerDeliveries: message.blockerDeliveries?.filter(({ filePath }) => !gone.files.has(guardPathKey(filePath, cwd))),
+    // The new text no longer holds the old rows: claiming them would tell
+    // the transcript rows the agent never received. At most one repeat.
+    rows: void 0
   };
 }
 function settleGuardRecord(runtime, cacheManager2, cwd, before, after) {
@@ -7471,12 +7492,15 @@ function retireOwnPartition(runtime, cacheManager2, cwd, stored, me) {
   logCarriedDrops(cwd, dropped);
   const fields = blockerPartitionFields(kept);
   const owner = fields.owner ?? stored.sessionId;
+  const content = [
+    fields.blockerContent,
+    testFailures ? stored.testFailureContent : void 0
+  ].filter((value) => !!value).join("\n\n");
   settleGuardRecord(runtime, cacheManager2, cwd, stored, {
     ...stored,
-    content: [
-      fields.blockerContent,
-      testFailures ? stored.testFailureContent : void 0
-    ].filter((value) => !!value).join("\n\n"),
+    content,
+    // The rewritten text does not hold the old rows: claim only what it has.
+    rows: void 0,
     blockerContent: fields.blockerContent,
     blockingFiles: fields.blockingFiles,
     carriedBlockers: fields.carriedBlockers,
@@ -7737,6 +7761,7 @@ function clearGitGuardTestFailure(cacheManager2, cwd, runtime, passedFiles = [])
   settleGuardRecord(runtime, cacheManager2, cwd, existing, {
     ...existing,
     content: blockerContent,
+    rows: void 0,
     blockerContent,
     affectedFiles,
     testFailures: remainingFiles.length > 0,
@@ -8184,7 +8209,7 @@ function stillReportedParked(parked, current, keyOf, offeredKeys) {
 }
 
 // dist/clients/knip-scan-roots.js
-import { resolve as resolve11 } from "node:path";
+import { resolve as resolve10 } from "node:path";
 var MAX_KNIP_ROOTS_PER_TURN = 3;
 function resolveKnipScanRoots(sessionCwd, modifiedFiles) {
   const session = resolveGitCheckout(sessionCwd);
@@ -8194,7 +8219,7 @@ function resolveKnipScanRoots(sessionCwd, modifiedFiles) {
   let sessionOwnsEdit = false;
   const linked = [];
   for (const file of modifiedFiles) {
-    const owner = resolveLinkedWorktreeOwner(session, resolve11(sessionCwd, file));
+    const owner = resolveLinkedWorktreeOwner(session, resolve10(sessionCwd, file));
     if (owner === null) {
       sessionOwnsEdit = true;
     } else if (!linked.some((known) => pathsEqual(known.root, owner.root))) {
@@ -8341,24 +8366,6 @@ function emitLensTurnFindings(payload) {
   });
 }
 
-// dist/clients/test-target-roots.js
-import { dirname as dirname7 } from "node:path";
-function createTurnEndTestRoots(sessionCwd) {
-  const session = resolveGitCheckout(sessionCwd);
-  const ownerByDir = /* @__PURE__ */ new Map();
-  return (absoluteFile) => {
-    if (session === null)
-      return sessionCwd;
-    const dir = dirname7(absoluteFile);
-    let owner = ownerByDir.get(dir);
-    if (owner === void 0) {
-      owner = resolveLinkedWorktreeOwner(session, absoluteFile);
-      ownerByDir.set(dir, owner);
-    }
-    return owner === null ? sessionCwd : owner.spelledRoot;
-  };
-}
-
 // dist/clients/blocker-past-eof.js
 function sweepInlineBlockerPastEof(runtime, cwd, options) {
   const counts = {
@@ -8412,20 +8419,928 @@ function sweepInlineBlockerPastEof(runtime, cwd, options) {
   return counts;
 }
 
+// dist/clients/demoted-finding-render.js
+var DEAD_LINE_ANNOTATION = "(line no longer exists)";
+var AUTHORITY_REWRITES = [
+  [
+    // `(?<![^\S\n])` starts a match only at the start of a blank run, and the
+    // optional emoji carries its own trailing blanks: two adjacent
+    // `[^\S\n]*` around it took cubic time on a long run of blanks
+    // (SonarCloud typescript:S8786, #6253). The strings it matches are the same.
+    /(?<![^\S\n])[^\S\n]*(?:(?:🔴|⛔|❌)[^\S\n]*)?STOP[^\S\n]*[—–-][^\S\n]*(\d+)[^\S\n]+issue\(s\)[^\S\n]+must be fixed:?/g,
+    // NOSONAR S5843: the guard is the fix for S8786; the pattern stays one banner line (#6253)
+    "$1 issue(s) were flagged before this file changed; the coordinates below may no longer exist:"
+  ],
+  [/(?:🔴|⛔|❌)[^\S\n]*STOP\b[^\S\n]*[—–-]?/g, "Previously flagged \u2014"],
+  [/\bSTOP\b/g, "Previously flagged"],
+  [/\bmust be fixed\b/g, "were flagged"]
+];
+var CITED_LINE_RE = /^([^\S\n]*)L(\d+)\b/;
+var PROMOTION_NOTE_ROWS = new Set(PROMOTION_NOTES.map((note) => `  \u2139\uFE0F ${note}`));
+function splitBannerRegion(lines) {
+  const firstCitedRow = lines.findIndex((line) => CITED_LINE_RE.test(line));
+  if (firstCitedRow !== -1)
+    return { bannerEnd: firstCitedRow };
+  const firstNonBlank = lines.findIndex((line) => line.trim() !== "");
+  return { bannerEnd: firstNonBlank === -1 ? 0 : firstNonBlank + 1 };
+}
+function degradeDemotedFindingBody(summary, options = {}) {
+  const deadLines = new Set(options.deadLines ?? []);
+  let authorityMarkersRemoved = 0;
+  const sourceLines = summary.split("\n");
+  const { bannerEnd } = splitBannerRegion(sourceLines);
+  const degradedLines = sourceLines.map((line, index) => {
+    if (index >= bannerEnd)
+      return line;
+    let rewritten = line;
+    for (const [pattern, replacement] of AUTHORITY_REWRITES) {
+      rewritten = rewritten.replace(pattern, (...args) => {
+        authorityMarkersRemoved += 1;
+        return replacement.replace(/\$(\d)/g, (_, digit) => String(args[Number(digit)] ?? ""));
+      });
+    }
+    return rewritten;
+  });
+  const keptLines = degradedLines.filter((line) => !PROMOTION_NOTE_ROWS.has(line));
+  let body = keptLines.join("\n");
+  const deadLinesAnnotated = [];
+  if (deadLines.size > 0) {
+    body = keptLines.map((line) => {
+      const hit = CITED_LINE_RE.exec(line);
+      if (!hit)
+        return line;
+      const cited = Number.parseInt(hit[2] ?? "", 10);
+      if (!Number.isFinite(cited) || !deadLines.has(cited))
+        return line;
+      deadLinesAnnotated.push(cited);
+      return `${hit[1] ?? ""}L${cited} ${DEAD_LINE_ANNOTATION}${line.slice(hit[0].length)}`;
+    }).join("\n");
+  }
+  return { body, authorityMarkersRemoved, deadLinesAnnotated };
+}
+function formatRetirementNote(deadLines) {
+  const cited = deadLines.length > 0 ? ` (cited ${deadLines.length === 1 ? "line" : "lines"} ${deadLines.join(", ")})` : "";
+  return `Retired after this delivery${cited}: the file no longer has these lines, so this finding cannot be re-confirmed and will not be served again.`;
+}
+function formatDeliveryCapNote(deliveryCount) {
+  return `Not shown again after ${deliveryCount} deliveries with no re-run: this finding may still be accurate, but re-serving it further adds no new information. A fresh dispatch of this file will re-confirm or clear it.`;
+}
+
+// dist/clients/inline-blocker-dispositions.js
+import * as fs13 from "node:fs";
+import * as path20 from "node:path";
+function readCurrentContent(filePath) {
+  try {
+    return fs13.readFileSync(filePath, "utf-8");
+  } catch {
+    return "";
+  }
+}
+function applyInlineBlockerPolicy(record, cwd) {
+  const { diagnostics, filePath } = record;
+  if (!diagnostics || diagnostics.length === 0) {
+    if (hasAnyDispositionMarks(cwd)) {
+      recordDegradationOnce({
+        kind: "inline-blocker-unstructured",
+        subject: `inline-blocker:${toRunnerDisplayPath(cwd, filePath)}`,
+        reason: "record carries no structured diagnostics; disposition marks cannot be applied to its rendered summary"
+      });
+    }
+    return {
+      body: record.summary,
+      candidates: 0,
+      kept: 0,
+      keptDiagnostics: [],
+      suppressed: 0,
+      unstructured: true
+    };
+  }
+  const inProject = (file) => path20.resolve(cwd, file);
+  const resolved = diagnostics.map((diagnostic) => ({
+    ...diagnostic,
+    filePath: inProject(diagnostic.filePath)
+  }));
+  const recordPath = inProject(filePath);
+  const survivors = new Set(applyFindingPolicyByOwner(resolved, {
+    cwd,
+    filePath: recordPath,
+    content: readCurrentContent(recordPath),
+    // One policy for every file: each config owner resolves once.
+    policyMap: loadProjectRulePolicy(cwd),
+    identities: inlineBlockerIdentities
+  }).kept);
+  const kept = diagnostics.filter((_, index) => {
+    const twin = resolved[index];
+    return twin !== void 0 && survivors.has(twin);
+  });
+  const dropped = diagnostics.length - kept.length;
+  return {
+    body: kept.length === 0 ? void 0 : formatDiagnostics(kept, "blocking", void 0, {
+      editedFile: filePath,
+      root: cwd
+    }).trim(),
+    candidates: diagnostics.length,
+    kept: kept.length,
+    keptDiagnostics: kept,
+    suppressed: dropped,
+    unstructured: false
+  };
+}
+var IDENTITY_CAP = 10;
+function summarizeInlineBlockerPolicy(entries) {
+  const files = [];
+  const tools = /* @__PURE__ */ new Set();
+  let stale = 0;
+  let candidates = 0;
+  let kept = 0;
+  let suppressed = 0;
+  let unstructured = 0;
+  for (const entry of entries) {
+    for (const tool of entry.sources ?? [])
+      tools.add(tool);
+    if (entry.stale)
+      stale += 1;
+    const outcome = entry.outcome;
+    if (outcome === void 0)
+      continue;
+    candidates += outcome.candidates;
+    kept += outcome.kept;
+    suppressed += outcome.suppressed;
+    if (outcome.unstructured)
+      unstructured += 1;
+    if (outcome.suppressed > 0 && files.length < IDENTITY_CAP) {
+      files.push(entry.displayPath);
+    }
+  }
+  return {
+    records: entries.length,
+    stale,
+    candidates,
+    kept,
+    dispositionSuppressed: suppressed,
+    unstructured,
+    files,
+    tools: [...tools].slice(0, IDENTITY_CAP)
+  };
+}
+
+// dist/clients/transcript-delivery.js
+var ROW_KINDS = ["error", "typo", "warn", "style"];
+var rowKind = (finding) => {
+  if (finding.tool === "typos" || (finding.rule ?? finding.id).startsWith("typos:"))
+    return "typo";
+  if (isReportedError(finding))
+    return "error";
+  return finding.severity === "warning" ? "warn" : "style";
+};
+function toldRow(finding, file, filePath) {
+  const rule = finding.rule ?? finding.id;
+  const message = finding.tool === "ast-grep-napi" ? finding.message.replace(/^\[[^\]]*\] /, "") : finding.message;
+  const facts = statFindingPath(filePath);
+  return {
+    // The path, not the shown name: two packages can name theirs alike.
+    id: `${hashText(JSON.stringify([normalizeMapKey(filePath), normalizeRuleId(rule)]))}/${hashText(message.trim())}@${finding.line ?? 1}:${finding.column ?? 1}`,
+    kind: rowKind(finding),
+    file,
+    ...facts.state === "present" ? { mtimeMs: facts.mtimeMs } : {}
+  };
+}
+function noteLateAnswer(filePath, checker, findings) {
+  const byPath = /* @__PURE__ */ new Map();
+  for (const one of findings) {
+    const path41 = one.filePath ?? filePath;
+    const list = byPath.get(path41);
+    if (list)
+      list.push(one);
+    else
+      byPath.set(path41, [one]);
+  }
+  if (!byPath.has(filePath))
+    byPath.set(filePath, []);
+  for (const [path41, rows] of byPath) {
+    const facts = statFindingPath(path41);
+    if (facts.state !== "present")
+      continue;
+    const errors = rows.filter(isReportedError);
+    noteAnsweredErrors(path41, checker, new Set(errors.map((one) => rowFinding(toldRow(one, "", path41)))), facts.mtimeMs);
+  }
+}
+function noteDroppedRun(filePath, result) {
+  const byPath = /* @__PURE__ */ new Map();
+  for (const one of result.diagnostics) {
+    if (one.lateDelta !== void 0 || isReportedError(one))
+      continue;
+    const path41 = one.filePath ?? filePath;
+    const list = byPath.get(path41);
+    if (list)
+      list.push(one);
+    else
+      byPath.set(path41, [one]);
+  }
+  for (const [path41, rows] of byPath)
+    noteDroppedWarnings(path41, rows.map((one) => toldRow(one, "", path41).id), path41 === filePath ? result.lineHashes : void 0);
+}
+var rowFinding = ({ id }) => id.split("@")[0] ?? id;
+var rowPlace = ({ id }) => id.split("@")[1] ?? "";
+var covers = (told, row) => told !== void 0 && (row.kind !== "error" || told.kind === "error");
+function findingIds(rows, owner) {
+  return rows.map((row) => {
+    const other = isCrossFileBlocker(row, owner.editedFile, owner.root);
+    return hashText(JSON.stringify([
+      row.tool,
+      row.rule,
+      row.message,
+      other ? row.filePath : ""
+    ]));
+  });
+}
+var openFindings = (rows, owner) => {
+  const ids = findingIds(rows, owner);
+  return rows.map((row, index) => {
+    const { message, rule, column } = row;
+    const at = row.line || 1;
+    return {
+      id: ids[index] ?? "",
+      line: inlineBlockerLines([row], owner.editedFile).join(""),
+      rows: [
+        `L${at}: ${message}`,
+        `L${at} ${DEAD_LINE_ANNOTATION}: ${message}`,
+        `:${row.line}:${column} [${rule}] ${message}`,
+        ...row.line ? [] : [message]
+      ].map(oneLine),
+      row
+    };
+  });
+};
+var oneLine = (text) => text.replace(/\s+/g, " ").trim();
+function splitTold(findings, shown2) {
+  const left = [...shown2];
+  const take = (admits) => {
+    const at = left.findIndex(admits);
+    return at < 0 ? void 0 : left.splice(at, 1)[0];
+  };
+  const inPlace = new Set(findings.filter(({ id, line }) => take((one) => one.id === id && one.line === line)));
+  const fresh = [];
+  const moved = [];
+  for (const finding of findings) {
+    if (inPlace.has(finding))
+      continue;
+    const before = take(({ id }) => id === finding.id);
+    if (before)
+      moved.push({ ...finding, was: before.line });
+    else
+      fresh.push(finding);
+  }
+  const still = [...inPlace].map((one) => ({ ...one, was: one.line }));
+  return {
+    fresh,
+    still: [...moved, ...still],
+    known: inPlace.size === findings.length && left.length === 0
+  };
+}
+function toldBlocker(text, told) {
+  const { file, fresh, still, stillLine } = told;
+  let seen = oneLine(text);
+  const printed = fresh.filter(({ rows }) => {
+    const row = rows.find((one) => seen.includes(one));
+    if (row !== void 0)
+      seen = seen.replace(row, () => "\n");
+    return row !== void 0;
+  });
+  if (told.cut && printed.length === 0)
+    printed.push(...fresh.slice(0, 1));
+  const lineShown = stillLine !== void 0 && text.includes(stillLine);
+  let places = 0;
+  return {
+    file,
+    id: printed.map(({ id, line }) => `${id}@${line}`).join(" "),
+    errors: Math.max(1, fresh.length + still.length),
+    still: still.map(({ id, line, was }) => {
+      const named = lineShown && (line === "" || ++places <= MAX_SHOWN_PLACES);
+      const at = named ? line : was;
+      return at === void 0 ? id : `${id}@${at}`;
+    }).join(" "),
+    ...told.stale ? { stale: true } : {}
+  };
+}
+var KIND_NAMES = {
+  error: ["error", "errors"],
+  typo: ["possible typo", "possible typos"],
+  warn: ["warning", "warnings"],
+  style: ["style note", "style notes"]
+};
+var countRows = (rows) => ROW_KINDS.flatMap((kind) => {
+  const count = rows.filter((row) => row.kind === kind).length;
+  return count ? [`${count} ${KIND_NAMES[kind][count === 1 ? 0 : 1]}`] : [];
+}).join(" and ");
+var firstSentence = (message) => oneLine(message).split(/(?<=[.!?]) (?=[A-Z])/u)[0] ?? "";
+var withoutRule = (message, rule) => message.startsWith(`[${rule}] `) ? message.slice(rule.length + "[] ".length) : message;
+var lateRowLine = (file, finding) => {
+  const rule = finding.rule ?? finding.id;
+  return `  ${file}:${finding.line ?? 1}:${finding.column ?? 1} [${rule}] ${firstSentence(withoutRule(finding.message, rule))}${inFileBeforeNote(finding)}`;
+};
+function splitLateRows(found, about) {
+  const { file, transcript } = about;
+  const fileFor = (filePath) => filePath === about.filePath ? file : about.fileOf?.(filePath) ?? filePath;
+  const rowOf = /* @__PURE__ */ new Map();
+  const seen = /* @__PURE__ */ new Map();
+  const full = /* @__PURE__ */ new Map();
+  const unread = /* @__PURE__ */ new Map();
+  const unreadOf = (filePath) => {
+    let ids = unread.get(filePath);
+    if (!ids) {
+      ids = unreadIds(filePath);
+      unread.set(filePath, ids);
+    }
+    return ids;
+  };
+  const marked = [];
+  const unknown = [];
+  let old = 0;
+  let alreadyTold = 0;
+  for (const finding of found) {
+    const rowPath = finding.filePath ?? about.filePath;
+    const row = toldRow(finding, fileFor(rowPath), rowPath);
+    if (covers(seen.get(row.id), row) || covers(about.composed?.get(row.id), row) || transcript?.showsRow(row)) {
+      alreadyTold += 1;
+      continue;
+    }
+    seen.set(row.id, row);
+    const isError = isReportedError(finding);
+    if (!isError && finding.lateDelta !== void 0 && !unreadOf(rowPath).has(row.id)) {
+      if (isOld(finding))
+        old += 1;
+      else
+        unknown.push(finding);
+      continue;
+    }
+    rowOf.set(finding, row);
+    if (!isError || finding.lateDelta === void 0)
+      continue;
+    const id = rowFinding(row);
+    const available = transcript?.shownInFull(row, errorGoneAt(rowPath, id)) ?? [];
+    if (available.length === 0)
+      continue;
+    const left = full.get(id) ?? [...available];
+    full.set(id, left);
+    marked.push({ finding, row, left });
+  }
+  const repeated = /* @__PURE__ */ new Set();
+  const repeat = (one, at) => {
+    if (at < 0 || repeated.has(one.finding))
+      return;
+    one.left.splice(at, 1);
+    repeated.add(one.finding);
+    rowOf.set(one.finding, { ...one.row, short: true });
+  };
+  for (const one of marked)
+    repeat(one, one.left.indexOf(rowPlace(one.row)));
+  for (const one of marked)
+    repeat(one, one.left.length - 1);
+  const same = [...repeated];
+  const [first] = same;
+  const single = same.length === 1;
+  const asks = asksOldErrorFixes() && same.some(isOld);
+  const more = unknown.length;
+  const named = first && rowOf.get(first)?.file || file;
+  const listed = [...rowOf.keys()].filter((one) => !repeated.has(one));
+  const toldBefore = /* @__PURE__ */ new Set();
+  for (const one of listed) {
+    const row = rowOf.get(one);
+    if (row && transcript?.toldBefore(row))
+      toldBefore.add(one);
+  }
+  const order = (one) => (toldBefore.has(one) ? 1 : 0) * ROW_KINDS.length + ROW_KINDS.indexOf(rowKind(one));
+  listed.sort((a, b) => order(a) - order(b));
+  return {
+    listed,
+    repeated: same,
+    repeatedLine: first ? `The same ${same.length} error${single ? "" : "s"} as before ${single ? "is" : "are"} still in ${named}${formatBlockerPlaces(same, first.filePath)}${asks ? `; fix ${single ? "it" : "them"} too` : ""}.` : "",
+    unknown,
+    unknownLine: more ? `pi-lens cannot tell whether ${more} more note${more === 1 ? " is" : "s are"} new; not listed.` : "",
+    old,
+    alreadyTold,
+    rowOf,
+    toldBefore
+  };
+}
+function settleWarnings(filePath, split, printed) {
+  const groups = /* @__PURE__ */ new Map();
+  const group = (path41) => {
+    let found = groups.get(path41);
+    if (!found) {
+      found = { read: [], cut: [] };
+      groups.set(path41, found);
+    }
+    return found;
+  };
+  group(filePath);
+  for (const one of split.listed) {
+    const row = split.rowOf.get(one);
+    if (!row || row.kind === "error")
+      continue;
+    const at = group(one.filePath ?? filePath);
+    (printed(one) ? at.read : at.cut).push(row.id);
+  }
+  for (const [path41, { read, cut }] of groups)
+    noteCutWarnings(path41, read, cut);
+}
+var saidRows = (split) => [
+  ...split.listed,
+  ...split.repeated,
+  ...split.unknown
+];
+function lateFindingsPart(args) {
+  const { split } = args;
+  const toolOf = (finding) => args.tool ?? (finding.tool === "lsp" ? finding.rule?.split(":")[0] ?? "the language server" : finding.tool);
+  const groups = [];
+  for (const finding of split.listed) {
+    const tool = toolOf(finding);
+    const last = groups.at(-1);
+    if (last?.tool === tool)
+      last.findings.push(finding);
+    else
+      groups.push({ tool, findings: [finding] });
+  }
+  const note = args.suppressed > 0 ? `; ${args.suppressed} hidden because you marked ${args.suppressed === 1 ? "it" : "them"}` : "";
+  const rows = [];
+  let text = "";
+  const count = (line, findings) => {
+    if (!line)
+      return;
+    const start = text.length;
+    text += line;
+    for (const finding of findings)
+      rows.push({
+        finding,
+        headEnd: text.length,
+        start,
+        end: text.length,
+        listed: false
+      });
+  };
+  const counted = [...split.repeated, ...split.unknown];
+  const countedFile = counted[0] && split.rowOf.get(counted[0])?.file || args.file;
+  if (groups.length === 0 && counted.length > 0)
+    text = `${[...new Set(counted.map(toolOf))].join(", ")}${split.repeatedLine ? "" : ` on ${countedFile}`}${note}:
+  `;
+  count(split.repeatedLine, split.repeated);
+  for (const { tool, findings } of groups) {
+    const counts = countRows(findings.map((one) => ({ kind: rowKind(one) })));
+    const before = args.carried ? ` before your last edit and has not reported since; ${findings.length === 1 ? "it" : "they"} may be fixed` : "";
+    const here = (args.shown ?? Infinity) - rows.length;
+    const more = here > 0 && here < findings.length ? ` (${here} of ${findings.length} here, the rest comes next)` : "";
+    text += `${text && "\n\n"}${tool} found ${counts}${before}${note}${more}:`;
+    for (const finding of findings) {
+      const line = lateRowLine(split.rowOf.get(finding)?.file ?? args.file, finding);
+      const head = line.indexOf("] ", line.indexOf(" [")) + 2;
+      const start = text.length;
+      text += "\n";
+      rows.push({
+        finding,
+        headEnd: text.length + head,
+        start,
+        end: text.length + line.length,
+        listed: true
+      });
+      text += line;
+    }
+  }
+  count(split.unknownLine && (rows.length > 0 ? "\n  " : "") + split.unknownLine, split.unknown);
+  return { text, rows };
+}
+
+// dist/clients/turn-end/message-cap.js
+function capTurnEndMessage(content, held = 0, keepChars) {
+  const maxLines = RUNTIME_CONFIG.turnEnd.maxLines;
+  const maxChars = RUNTIME_CONFIG.turnEnd.maxChars;
+  const marker = held > 0 ? `... (truncated; ${held} held for the next turn)` : "... (truncated)";
+  let kept = content;
+  let cut = false;
+  const lines = kept.split("\n");
+  if (lines.length > maxLines) {
+    kept = lines.slice(0, maxLines).join("\n");
+    cut = true;
+  }
+  if (kept.length > maxChars) {
+    kept = sliceAtCodePointBoundaries(kept, 0, maxChars);
+    cut = true;
+  }
+  if (keepChars !== void 0 && kept.length > keepChars) {
+    kept = sliceAtCodePointBoundaries(kept, 0, keepChars);
+    cut = true;
+  }
+  return cut ? `${kept}
+${marker}` : content;
+}
+function turnEndKeptChars(content) {
+  const maxLines = RUNTIME_CONFIG.turnEnd.maxLines;
+  const maxChars = RUNTIME_CONFIG.turnEnd.maxChars;
+  const lines = content.split("\n");
+  const kept = lines.length > maxLines ? lines.slice(0, maxLines).join("\n").length : content.length;
+  return Math.min(kept, sliceAtCodePointBoundaries(content, 0, maxChars).length);
+}
+function sliceAtCodePointBoundaries(value, start, end) {
+  if (start > 0 && start < value.length && isLowSurrogate(value.charCodeAt(start)) && isHighSurrogate(value.charCodeAt(start - 1))) {
+    start += 1;
+  }
+  if (end > 0 && end < value.length && isLowSurrogate(value.charCodeAt(end)) && isHighSurrogate(value.charCodeAt(end - 1))) {
+    end -= 1;
+  }
+  return value.slice(start, end);
+}
+function isHighSurrogate(codeUnit) {
+  return codeUnit >= 55296 && codeUnit <= 56319;
+}
+function isLowSurrogate(codeUnit) {
+  return codeUnit >= 56320 && codeUnit <= 57343;
+}
+
+// dist/clients/open-blockers.js
+function suppressedByDispositionNote(suppressed) {
+  return suppressed > 0 ? ` (suppressed by disposition: ${suppressed} finding(s))` : "";
+}
+function blockerSection(cwd, blocker, policy, host, transcript, deadLines) {
+  const file = toRunnerDisplayPath(cwd, blocker.filePath);
+  const shownPath = toDisplayPath(file);
+  const owner = { editedFile: blocker.filePath, root: cwd };
+  const noteOn = (rows) => unconfirmedBlockerNote(rows, shownPath, {
+    on: "its latest write",
+    host
+  });
+  const render3 = (body, rows) => {
+    if (deadLines)
+      return demotedBlockerSection(cwd, blocker, { ...policy, body }, deadLines);
+    const note = noteOn(rows);
+    return `Unresolved from this turn \u2014 ${shownPath}${suppressedByDispositionNote(policy.suppressed)}:
+${body}${note === void 0 ? "" : `
+  ${note}`}`;
+  };
+  const { keptDiagnostics } = policy;
+  const whole = render3(policy.body, keptDiagnostics);
+  const stale = deadLines !== void 0;
+  const shown2 = transcript?.shownFindings(file, stale) ?? [];
+  if (keptDiagnostics.length === 0) {
+    const only = { id: hashText(policy.body), line: "", rows: [""] };
+    const { fresh: fresh2, still: still2, known: known2 } = splitTold([only], shown2);
+    return {
+      whole,
+      text: known2 ? stillUnfixedLine([], blocker.filePath, void 0, ` in ${shownPath}`) : whole,
+      untold: !known2,
+      moved: false,
+      known: known2,
+      told: () => toldBlocker("", { file, fresh: fresh2, still: still2, cut: true, stale })
+    };
+  }
+  const { fresh, still, known } = splitTold(openFindings(keptDiagnostics, owner), shown2);
+  const rowsOf = (findings) => findings.map(({ row }) => row);
+  const stillLine = still.length > 0 && !deadLines ? stillUnfixedLine(rowsOf(still), blocker.filePath, noteOn(rowsOf(still)), ` in ${shownPath}`) : void 0;
+  const text = () => {
+    if (still.length === 0)
+      return whole;
+    if (stillLine !== void 0 && fresh.length === 0)
+      return stillLine;
+    const body = formatDiagnostics(rowsOf(fresh), "blocking", void 0, owner).trim();
+    const section = render3(body, rowsOf(fresh));
+    return stillLine === void 0 ? section : `${section}
+${stillLine}`;
+  };
+  const full = text();
+  const moved = stillLine !== void 0 && still.some(({ line, was }) => was !== void 0 && was !== line);
+  return {
+    whole,
+    text: full,
+    untold: fresh.length > 0,
+    moved,
+    known,
+    told: (sent) => toldBlocker(sent, {
+      file,
+      fresh,
+      still,
+      stillLine,
+      cut: sent.length < full.length,
+      stale
+    })
+  };
+}
+function demotedBlockerSection(cwd, blocker, policy, deadLines) {
+  const file = toDisplayPath(toRunnerDisplayPath(cwd, blocker.filePath));
+  const { body } = degradeDemotedFindingBody(policy.body, { deadLines });
+  return `${STALE_LINE_MARKER} ${file}${suppressedByDispositionNote(policy.suppressed)}:
+${body}`;
+}
+var BLOCKER_LEDGER_CELL = "blocker-ledger";
+var OMITTED_CELL = "open-blockers-omitted";
+var MAX_CARRIED_BLOCKERS = 64;
+var ledgerOf = (scope) => scopeCell(scope, BLOCKER_LEDGER_CELL);
+function isCarried(value) {
+  const blocker = value;
+  return typeof blocker?.filePath === "string" && typeof blocker.summary === "string" && typeof blocker.recordedAtMs === "number" && typeof blocker.recordedSize === "number" && typeof blocker.recordedHash === "string" && Array.isArray(blocker.diagnostics) && blocker.diagnostics.every((item) => isFields(item) && isText(item.filePath) && isText(item.message)) && isListOf(blocker.sources, isText) && isListOf(blocker.lines, (line) => typeof line === "number");
+}
+defineSessionStore({
+  name: "open-blockers",
+  policy: {
+    startup: "adopt",
+    new: "reset",
+    resume: "adopt",
+    fork: "adopt",
+    reload: "adopt"
+  },
+  snapshot: (scope) => ledgerOf(scope)?.getInlineBlockersSnapshot({ sessionId: void 0 }).filter((blocker) => blocker.stale !== true && blocker.policySuppressed !== true).filter(isCarried) ?? [],
+  restore: (scope, payload) => {
+    const carried = Array.isArray(payload) ? payload : [];
+    const ledger = ledgerOf(scope);
+    const readable = carried.filter(isCarried);
+    if (readable.length < carried.length)
+      recordOwnJsonFault("open-blockers hand-off", "wrong-shape", new TypeError("a carried blocker is damaged"), "the damaged blocker is dropped; every other one is restored");
+    const omitted = readable.length - MAX_CARRIED_BLOCKERS;
+    if (omitted > 0) {
+      scopeCell(scope, OMITTED_CELL, () => omitted);
+      recordDegradationOnce({
+        kind: "open-blockers-hand-off-capped",
+        subject: "open-blockers",
+        reason: `the newest ${MAX_CARRIED_BLOCKERS} open blockers were restored \u2026 and ${omitted} more were left out of this session's list; the commit gate keeps its own record`
+      });
+    }
+    let itemsKept = 0;
+    for (const blocker of readable.slice(-MAX_CARRIED_BLOCKERS)) {
+      if (!ledger)
+        break;
+      ledger.recordInlineBlockers(blocker.filePath, blocker.summary, void 0, blocker.sources, blocker.lines, { size: blocker.recordedSize, sha256: blocker.recordedHash }, blocker.diagnostics, void 0, blocker.recordedAtMs);
+      itemsKept += 1;
+    }
+    return { itemsIn: carried.length, itemsKept };
+  },
+  reason: "the blockers a conversation left open, which the agent is told again where its transcript no longer shows them"
+});
+
+// dist/clients/test-target-roots.js
+import { dirname as dirname7 } from "node:path";
+function createTurnEndTestRoots(sessionCwd) {
+  const session = resolveGitCheckout(sessionCwd);
+  const ownerByDir = /* @__PURE__ */ new Map();
+  return (absoluteFile) => {
+    if (session === null)
+      return sessionCwd;
+    const dir = dirname7(absoluteFile);
+    let owner = ownerByDir.get(dir);
+    if (owner === void 0) {
+      owner = resolveLinkedWorktreeOwner(session, absoluteFile);
+      ownerByDir.set(dir, owner);
+    }
+    return owner === null ? sessionCwd : owner.spelledRoot;
+  };
+}
+
 // dist/clients/late-answer-drain.js
-function drainLateAnswer(args) {
-  const { pair, diags: rawDiags, cwd, readContent } = args;
+import * as fs14 from "node:fs";
+
+// dist/clients/agent-nudge.js
+import { randomUUID as randomUUID2 } from "node:crypto";
+var MAX_NAMES_SHOWN = 5;
+var _touched = /* @__PURE__ */ new Map();
+var MAX_QUEUED_ADVISORIES = 8;
+var _advisories = [];
+function countDroppedAdvisory(why, scopeId) {
+  incrementDegradationCount({
+    kind: "agent-advisory-dropped",
+    subject: `${why}:${scopeId}`,
+    reason: why === "cap" ? `an agent advisory of scope ${scopeId} was dropped: ${MAX_QUEUED_ADVISORIES} were already queued` : `an agent advisory of scope ${scopeId} left this process: its session scope retired before the agent got it; a resume of the session can bring it back`
+  });
+}
+function pruneRetiredAdvisories() {
+  const live = [];
+  for (const entry of _advisories) {
+    if (entry.scope.isCurrent())
+      live.push(entry);
+    else
+      countDroppedAdvisory("scope-retired", entry.scope.scopeId);
+  }
+  _advisories.splice(0, _advisories.length, ...live);
+}
+function queueAgentAdvisory(text, scope, servers, id = randomUUID2()) {
+  pruneRetiredAdvisories();
+  if (_advisories.filter((entry) => !entry.touched && !entry.placed).length >= MAX_QUEUED_ADVISORIES) {
+    countDroppedAdvisory("cap", scope.scopeId);
+    return;
+  }
+  _advisories.push({ scope, id, text, ...servers && { servers } });
+}
+var TOLD_CELL = "late-answer-missing-told";
+var toldServers = (scope) => scopeCell(scope, TOLD_CELL, () => /* @__PURE__ */ new Set());
+defineSessionStore({
+  name: TOLD_CELL,
+  policy: {
+    startup: "adopt",
+    new: "none",
+    resume: "adopt",
+    fork: "none",
+    reload: "adopt"
+  },
+  snapshot: (scope) => [...toldServers(scope)],
+  restore: (scope, payload, ctx) => {
+    if (ctx.source === "parent-sidecar" || !Array.isArray(payload))
+      return { itemsIn: 0, itemsKept: 0 };
+    const told = toldServers(scope);
+    const before = told.size;
+    for (const serverId of payload)
+      if (typeof serverId === "string")
+        told.add(serverId);
+    return { itemsIn: payload.length, itemsKept: told.size - before };
+  },
+  reason: "the servers whose missing answer the agent was already told about, so each is named once"
+});
+function takeMissingAnswers(scope, serverIds) {
+  const at = _advisories.findIndex((entry) => entry.servers && !entry.placed && entry.scope.scopeId === scope.scopeId);
+  const queued = at === -1 ? [] : _advisories.splice(at, 1)[0]?.servers ?? [];
+  const told = /* @__PURE__ */ new Set([
+    ...toldServers(scope),
+    ...queuedBy(scope).flatMap(({ servers: servers2 }) => servers2 ?? [])
+  ]);
+  const servers = [.../* @__PURE__ */ new Set([...queued, ...serverIds])].filter((id) => !told.has(id));
+  if (servers.length === 0)
+    return void 0;
+  const line = `No current answer from ${servers.join(", ")}: diagnostics coverage of the latest edits is incomplete, not clean.`;
+  return { line, servers };
+}
+function queueMissingAnswerLine(scope, serverIds) {
+  const missing = takeMissingAnswers(scope, serverIds);
+  if (missing)
+    queueAgentAdvisory(missing.line, scope.capture(), missing.servers);
+}
+var agentAdvisoryStore = defineSessionStore({
+  name: "agent-advisories",
+  policy: {
+    startup: "adopt",
+    new: "none",
+    resume: "adopt",
+    fork: "none",
+    reload: "adopt"
+  },
+  snapshot: (scope) => {
+    const carried = queuedBy(scope).map(({ id, text: text2, servers, touched }) => ({
+      id,
+      text: text2,
+      ...servers && { servers },
+      ...touched && { touched }
+    }));
+    const held = _touched.get(scope.scopeId);
+    const text = held && touchedLine(held)?.text;
+    if (held && text)
+      carried.push({ id: held.id, text, touched: true });
+    return carried;
+  },
+  restore: (scope, payload, ctx) => {
+    if (ctx.source === "parent-sidecar" || !Array.isArray(payload))
+      return { itemsIn: 0, itemsKept: 0 };
+    const handle = scope.capture();
+    const before = queuedBy(scope).length;
+    for (const raw of payload) {
+      const item = typeof raw === "string" ? { text: raw } : raw;
+      const text = item?.text;
+      if (typeof text !== "string")
+        continue;
+      const known = typeof item?.id === "string" ? item.id : void 0;
+      if (known === void 0 && ctx.source !== "slot")
+        continue;
+      const servers = Array.isArray(item?.servers) ? item.servers : void 0;
+      const at = _advisories.findIndex((entry) => !entry.scope.isCurrent() && (known === void 0 ? entry.text === text : entry.id === known));
+      const own = {
+        scope: handle,
+        id: known ?? _advisories[at]?.id ?? randomUUID2(),
+        text,
+        ...servers && { servers },
+        ...item?.touched === true && { touched: true }
+      };
+      if (at !== -1)
+        _advisories[at] = own;
+      else if (own.touched)
+        _advisories.push(own);
+      else
+        queueAgentAdvisory(text, handle, servers, own.id);
+    }
+    return {
+      itemsIn: payload.length,
+      itemsKept: queuedBy(scope).length - before
+    };
+  },
+  reason: "the advisories a session queued and its transcript does not hold; the conversation continues, so they reach its next entry"
+});
+var queuedBy = (scope) => _advisories.filter((entry) => entry.scope.scopeId === scope.scopeId);
+var undelivered = (held) => [...held.files.values()].filter((entry) => !entry.contentDelivered);
+function touchedLine(held) {
+  const entries = undelivered(held);
+  const filesTotal = entries.length;
+  if (filesTotal === 0)
+    return void 0;
+  const names = entries.slice(0, MAX_NAMES_SHOWN).map((entry) => entry.displayPath);
+  const remaining = filesTotal - names.length;
+  const nameList = remaining > 0 ? `${names.join(", ")}, and ${remaining} more` : names.join(", ");
+  const reasons = reasonsOf(entries);
+  const verbLabel = reasons.size > 1 ? "autofixed/reformatted" : reasons.has("format") ? "reformatted" : "autofixed";
+  const crossProcess = crossProcessCount(entries);
+  const attribution = crossProcess === filesTotal ? "by an automatic run outside your turn" : crossProcess === 0 ? "after your last turn" : `after your last turn (${crossProcess} of them by an automatic run outside it)`;
+  return {
+    text: `pi-lens: ${filesTotal} file(s) were ${verbLabel} ${attribution}: ${nameList} \u2014 working-tree changes to these are expected; re-read before editing.`
+  };
+}
+var reasonsOf = (entries) => new Set(entries.flatMap((entry) => [...entry.reasons]));
+var crossProcessCount = (entries) => entries.filter((entry) => entry.origin === "cross-process").length;
+
+// dist/clients/late-answer-drain.js
+function judgeLateAnswer(args) {
+  const verdict = judgeAnswer(args);
+  if (args.quiet !== true && args.recordable !== false)
+    recordJudgedAnswer(args.pair, args.entry, verdict);
+  return verdict;
+}
+function recordJudgedAnswer(pair, entry, verdict) {
+  const published = verdict.kind === "answered" ? !verdict.carried : verdict.kind === "clean" || verdict.kind === "stale" || verdict.kind === "unconfirmed" || entry?.unconfirmed === true;
+  if (!published)
+    return;
+  const bytes = readBytes2(pair.filePath);
+  const answer = verdict.kind === "clean" ? { partial: false, aboutHash: verdict.aboutHash } : verdict.kind === "answered" && verdict.missing === 0 ? verdict : void 0;
+  const diskHash = bytes && hashContentBytes(bytes);
+  const aboutHash = verdict.kind === "answered" ? verdict.aboutHash : void 0;
+  const aboutOther = diskHash !== void 0 && aboutHash !== void 0 && aboutHash !== diskHash;
+  recordLateServerAnswer(pair.filePath, pair.serverId, verdict.kind === "answered" && !aboutOther ? verdict.kept : [], {
+    readAtMs: pair.markedAtMs,
+    proven: diskHash !== void 0 && answer !== void 0 && mayRetireRecorded(answer, diskHash)
+  });
+}
+function judgeAnswer(args) {
+  const { pair, entry } = args;
+  if (!entry)
+    return { kind: "gone" };
   const isPrimaryPair = pair.role === "primary";
+  if (entry.notifyStallDemoted) {
+    return !isPrimaryPair && entry.demotedAt !== void 0 && pair.markedAtMs <= entry.demotedAt ? { kind: "demoted" } : { kind: "gone" };
+  }
+  if (entry.notCovered === true)
+    return { kind: "clean" };
+  if (entry.answerRecoveryOwed === true)
+    return { kind: "recover" };
+  if (!hasNewerLatePublication(pair, entry.publishedAt))
+    return judgeCarriedFindings(args) ?? { kind: "waiting", partial: false };
+  const unsettled = isPrimaryPair ? latePrimaryAnswerUnsettled(pair, entry) : !isAuxBacklogPublished(pair);
+  const partial = isPrimaryPair && unsettled && entry.diags.length > 0;
+  const takesPart = partial && entry.publishPending !== true && (args.quiet === true || args.final === true);
+  if (unsettled && !takesPart)
+    return { kind: "waiting", partial };
+  if (entry.diags.length === 0)
+    return entry.confirmable === true && entry.aboutHash === void 0 ? { kind: "unconfirmed" } : { kind: "clean", aboutHash: entry.aboutHash };
+  return {
+    ...judgeLateFindings({
+      ...args,
+      diags: entry.diags,
+      partial: partial || entry.unconfirmed === true
+    }),
+    aboutHash: entry.aboutHash
+  };
+}
+function judgeCarriedFindings(args) {
+  const { pair } = args;
+  const { carried } = pair;
+  if (!carried)
+    return void 0;
+  if (!pair.noAnswerDue && args.final !== true)
+    return void 0;
+  const verdict = judgeLateFindings({
+    ...args,
+    pair: { ...pair, markedAtMs: Date.now() },
+    diags: [...carried],
+    partial: true
+  });
+  if (verdict.kind !== "answered")
+    return void 0;
+  const recorded = new Set(args.recordedBlockers?.()?.map(lateFindingKey));
+  const kept = verdict.kept.flatMap((d) => recorded.has(lateFindingKey(d)) ? [] : [{ ...d, semantic: "warning" }]);
+  return kept.length > 0 ? { ...verdict, kept, carried: true } : void 0;
+}
+function latePrimaryAnswerUnsettled(pair, entry) {
+  if (entry.publishPending === true || entry.progressActive === true)
+    return true;
+  const { progressBeginGraceMs: grace, workDoneProgress } = getStrategy(pair.serverId);
+  if (grace !== void 0 && Date.now() - pair.markedAtMs < grace)
+    return true;
+  return workDoneProgress === true && entry.diags.length === 0 && !isAuxBacklogPublished(pair);
+}
+function judgeLateFindings(args) {
+  const { pair, diags: rawDiags, cwd, readContent, partial } = args;
+  const isPrimaryPair = pair.role === "primary";
+  const nothing = (missing2, stale, auxSuppressed2) => ({
+    kind: stale > 0 ? "stale" : "answered",
+    live: 0,
+    kept: [],
+    suppressed: 0,
+    auxSuppressed: auxSuppressed2,
+    missing: missing2,
+    stale,
+    partial
+  });
   const anchored = rawDiags.filter((d) => d.range?.start?.line !== void 0);
   if (anchored.length === 0)
-    return {
-      kind: "empty",
-      missing: rawDiags.length,
-      stale: 0,
-      auxSuppressed: 0,
-      suppressed: 0,
-      kept: []
-    };
+    return nothing(rawDiags.length, 0, 0);
   const content = readContent();
   const converted = convertLspDiagnostics(anchored, pair.filePath, isPrimaryPair ? void 0 : { tool: pair.serverId });
   const retained = isPrimaryPair ? converted : retagAuxiliaryDiagnostics(converted, anchored, content ?? "", {
@@ -8434,43 +9349,22 @@ function drainLateAnswer(args) {
   });
   const auxSuppressed = converted.length - retained.length;
   if (retained.length === 0)
-    return {
-      kind: "empty",
-      missing: 0,
-      stale: 0,
-      auxSuppressed,
-      suppressed: 0,
-      kept: []
-    };
-  const gate3 = isPrimaryPair ? gateFindingsByPathFreshness({
+    return nothing(0, 0, auxSuppressed);
+  const source = isPrimaryPair ? "late-primary-findings" : "late-auxiliary-findings";
+  const gate3 = gateFindingsByPathFreshness({
     cwd,
+    quiet: args.quiet === true,
     sources: {
-      "late-primary-findings": {
+      [source]: {
         findings: retained,
         scannedAt: pair.markedAtMs,
         citedPath: () => pair.filePath
       }
     }
-  })["late-primary-findings"] : gateFindingsByPathFreshness({
-    cwd,
-    sources: {
-      "late-auxiliary-findings": {
-        findings: retained,
-        scannedAt: pair.markedAtMs,
-        citedPath: () => pair.filePath
-      }
-    }
-  })["late-auxiliary-findings"];
+  })[source];
   const missing = retained.length - gate3.live.length - gate3.stale.length;
   if (gate3.live.length === 0)
-    return {
-      kind: gate3.stale.length > 0 ? "stale" : "empty",
-      missing,
-      stale: gate3.stale.length,
-      auxSuppressed,
-      suppressed: 0,
-      kept: []
-    };
+    return nothing(missing, gate3.stale.length, auxSuppressed);
   const { kept, suppressed } = applyPushedFindingPolicy(gate3.live, {
     cwd,
     filePath: pair.filePath,
@@ -8478,16 +9372,55 @@ function drainLateAnswer(args) {
   });
   return {
     kind: "answered",
+    live: gate3.live.length,
     kept,
     suppressed,
     auxSuppressed,
     missing,
     stale: gate3.stale.length,
-    content
+    partial
   };
 }
-function lateAuxAnswerPending(pair, publishedAt) {
-  return !hasNewerLatePublication(pair, publishedAt) || !isAuxBacklogPublished(pair);
+function untoldLateFindings(pair, kept) {
+  return kept.filter((d) => !pair.toldKeys?.has(lateFindingKey(d)));
+}
+function deliveredLateAnswer(publishedAtMs, answer) {
+  return {
+    publishedAtMs: answer.partial ? void 0 : publishedAtMs,
+    keys: answer.kept.map(lateFindingKey)
+  };
+}
+var formatLateAnswerPart = (args) => lateFindingsPart({
+  tool: args.serverId,
+  file: args.displayPath,
+  split: args.split,
+  suppressed: args.suppressed,
+  carried: args.carried,
+  shown: args.shown
+});
+var LATE_GAP_DETAIL_CAP_PER_TURN = 20;
+function recordLateAnswerGap(args) {
+  settleOwedServer(args.pair, "gave up");
+  const { pair, reason } = args;
+  const filePath = normalizeMapKey(pair.filePath);
+  return emitBounded("lsp_scanner_coverage_gap", `${pair.serverId}:${filePath}:${args.sessionId}`, {
+    filePath,
+    durationMs: 0,
+    metadata: {
+      source: pair.role === "primary" ? "late-primary" : "late-auxiliary",
+      serverIds: [pair.serverId],
+      reason,
+      ...args.reRaised && { reRaised: true }
+    }
+  }, {
+    ledgerKind: "lsp-scanner-coverage-gap",
+    reason,
+    risingEdgePer: "identity",
+    capPerTurn: {
+      limit: LATE_GAP_DETAIL_CAP_PER_TURN,
+      turnIndex: args.turnIndex
+    }
+  });
 }
 async function recoverLateAnswer(args) {
   try {
@@ -8507,9 +9440,180 @@ async function recoverLateAnswer(args) {
     return { recovered: false, failed: true, error };
   }
 }
+function recordLatePrimaryBlockers(runtime, filePath, serverId, survivors, markedAtMs, bytes, sessionId) {
+  const blocking = stampLineHashes(survivors.flatMap((d) => d.semantic === "blocking" ? [
+    {
+      ...d,
+      runnerId: d.runnerId ?? serverId,
+      serverId: d.serverId ?? serverId
+    }
+  ] : []), bytes?.toString("utf-8"), (d) => !d.filePath || pathsEqual(d.filePath, filePath));
+  if (blocking.length === 0)
+    return 0;
+  const recorded = runtime.blockers.recordDeferredInlineBlockers(filePath, blocking, {
+    recordedAtMs: markedAtMs,
+    ...bytes ? {
+      contentBaseline: {
+        size: bytes.byteLength,
+        sha256: hashContentBytes(bytes)
+      }
+    } : {}
+  }, sessionId);
+  return recorded;
+}
+function holdsRecordedRow(runtime, pair, sessionId) {
+  return runtime.blockers.getInlineBlockersSnapshot({ sessionId: pair.sessionId ?? sessionId }).some((entry) => pathsEqual(entry.filePath, pair.filePath) && entry.diagnostics?.some((row) => ownsRow({ serverId: pair.serverId }, row)));
+}
+function mayRetireRecorded(answer, diskHash) {
+  return !answer.partial && answer.aboutHash === diskHash;
+}
+function reconcileLateAnswer(runtime, pair, answer, sessionId) {
+  const { filePath, serverId, markedAtMs } = pair;
+  const { kept } = answer;
+  const isPrimaryPair = pair.role === "primary";
+  const bytes = readBytes2(filePath);
+  const recorded = isPrimaryPair ? recordLatePrimaryBlockers(runtime, filePath, serverId, kept, markedAtMs, bytes, pair.sessionId ?? sessionId) : 0;
+  const diskHash = bytes ? hashContentBytes(bytes) : void 0;
+  if (!mayRetireRecorded(answer, diskHash) || !isPrimaryPair && kept.some((d) => d.semantic === "blocking"))
+    return { recorded, retired: 0 };
+  const writeOrder = runtime.blockers.getInlineBlockersSnapshot().find((entry) => pathsEqual(entry.filePath, filePath))?.writeOrder;
+  const retired = runtime.blockers.retireUnobservedRunnerBlockers(filePath, {
+    serverId,
+    observed: kept.flatMap((d) => d.semantic === "blocking" ? [
+      {
+        ...d,
+        runnerId: d.runnerId ?? serverId,
+        serverId: d.serverId ?? serverId
+      }
+    ] : []),
+    markedAtMs,
+    sha256: diskHash
+  });
+  if (retired > 0 && writeOrder !== void 0)
+    recordDeferredRunnerOutcome(filePath, "lsp", kept.map((d) => ({ ...d, runnerId: "lsp", serverId })), writeOrder, "keep", {
+      replaceRunnerRows: false,
+      answeredServerIds: [serverId],
+      finishSnapshot: false,
+      observedAt: markedAtMs
+    });
+  return { recorded, retired };
+}
+var LATE_CONFIRM_BUDGET_MS = 750;
+async function readLateAnswers(args) {
+  const { service, filePath, pairs } = args;
+  const read = (serverIds) => service.readCachedDiagnosticsForServers(filePath, new Set(serverIds));
+  const answers = await read(pairs.map((pair) => pair.serverId));
+  for (const pair of pairs) {
+    const entry = answers.get(pair.serverId);
+    if (entry?.confirmable !== true || !hasNewerLatePublication(pair, entry.publishedAt) || !holdsRecordedRow(args.runtime, pair, args.sessionId))
+      continue;
+    const confirmed = await service.confirmCachedAnswer(filePath, pair.serverId, args.confirmBy, args.signal);
+    if (!confirmed) {
+      const reread = (await read([pair.serverId])).get(pair.serverId);
+      if (reread && reread.confirmable !== true) {
+        answers.set(pair.serverId, reread);
+        continue;
+      }
+      recordDegradationOnce({
+        kind: "late-answer-unconfirmed",
+        subject: `${pair.serverId}:${normalizeMapKey(filePath)}`,
+        reason: "the server gave no proof in time for the text it holds, so the recorded error stays"
+      });
+    }
+    if (confirmed)
+      answers.set(pair.serverId, { ...entry, ...confirmed });
+    else
+      answers.set(pair.serverId, {
+        ...entry,
+        unconfirmed: true,
+        ...entry.diags.length === 0 && { publishedAt: void 0 }
+      });
+  }
+  return answers;
+}
+async function absorbLatePrimaryBlockers(runtime, cwd, sessionId) {
+  const pairs = peekLatePrimaryPairsToSettle((pair) => holdsRecordedRow(runtime, pair, sessionId));
+  if (pairs.length === 0)
+    return { recorded: 0, retired: 0, retiredFiles: [] };
+  const service = peekOwnedLspService();
+  if (!service)
+    return { recorded: 0, retired: 0, retiredFiles: [] };
+  const sessionGeneration = runtime.sessionGeneration;
+  let recorded = 0;
+  let retired = 0;
+  const retiredFiles = [];
+  const noteRetired = (filePath, count) => {
+    if (count <= 0)
+      return;
+    retired += count;
+    if (!retiredFiles.includes(filePath))
+      retiredFiles.push(filePath);
+  };
+  const confirmBy = deadlineAfter(LATE_CONFIRM_BUDGET_MS);
+  const byFile = /* @__PURE__ */ new Map();
+  for (const pair of pairs) {
+    const list = byFile.get(pair.filePath);
+    if (list)
+      list.push(pair);
+    else
+      byFile.set(pair.filePath, [pair]);
+  }
+  for (const [filePath, filePairs] of byFile) {
+    let cached;
+    try {
+      cached = await readLateAnswers({
+        service,
+        runtime,
+        filePath,
+        pairs: filePairs,
+        sessionId,
+        confirmBy
+      });
+    } catch (failure) {
+      recordDegradationOnce({
+        kind: "late-primary-probe-failed",
+        subject: `absorb:${toRunnerDisplayPath(cwd, filePath)}`,
+        reason: `the commit-gate absorb could not read the primary's cached diagnostics: ${failure instanceof Error ? failure.message : String(failure)}`
+      });
+      continue;
+    }
+    if (!runtime.isCurrentSession(sessionGeneration))
+      break;
+    for (const pair of filePairs) {
+      const verdict = judgeLateAnswer({
+        pair,
+        entry: cached.get(pair.serverId),
+        cwd,
+        readContent: () => readBytes2(filePath)?.toString("utf-8"),
+        quiet: true
+      });
+      if (verdict.kind !== "clean" && verdict.kind !== "answered")
+        continue;
+      if (verdict.kind === "answered" && verdict.live === 0)
+        continue;
+      const outcome = reconcileLateAnswer(runtime, pair, verdict.kind === "answered" ? verdict : { kept: [], partial: false, aboutHash: verdict.aboutHash }, sessionId);
+      recorded += outcome.recorded;
+      noteRetired(filePath, outcome.retired);
+      const entry = cached.get(pair.serverId);
+      if (pair.role === "primary" && verdict.kind === "clean" && keepSettledPrimaryPair(pair, {
+        publishedAtMs: entry?.publishedAt,
+        keys: []
+      }))
+        recordJudgedAnswer(pair, entry, verdict);
+    }
+  }
+  return { recorded, retired, retiredFiles };
+}
+function readBytes2(filePath) {
+  try {
+    return fs14.readFileSync(filePath);
+  } catch {
+    return void 0;
+  }
+}
 
 // dist/clients/persistent-reverify.js
-import * as fs13 from "node:fs";
+import * as fs15 from "node:fs";
 var MAX_REVERIFY_FILES = 4;
 var REVERIFY_BUDGET_MS = 3e3;
 var TOUCH_SOURCE = "persistent_reverify";
@@ -8527,7 +9631,7 @@ function selectPersistentReverifyFiles(report, nowMs = Date.now()) {
       continue;
     let mtimeMs;
     try {
-      mtimeMs = fs13.statSync(entry.filePath).mtimeMs;
+      mtimeMs = fs15.statSync(entry.filePath).mtimeMs;
     } catch {
       continue;
     }
@@ -8569,7 +9673,7 @@ async function runPersistentReverify(args) {
     processed += 1;
     let content;
     try {
-      content = fs13.readFileSync(entry.filePath, "utf-8");
+      content = fs15.readFileSync(entry.filePath, "utf-8");
     } catch {
       outcomes.push({
         filePath: entry.filePath,
@@ -8687,173 +9791,106 @@ async function runPersistentReverify(args) {
   };
 }
 
-// dist/clients/inline-blocker-dispositions.js
-import * as fs14 from "node:fs";
-import * as path20 from "node:path";
-function readCurrentContent(filePath) {
-  try {
-    return fs14.readFileSync(filePath, "utf-8");
-  } catch {
-    return "";
-  }
+// dist/clients/blocker-recheck.js
+var MAX_IMPORT_RECHECK_RUNS = 8;
+var IMPORT_RECHECK_WAIT_MS = 1500;
+function checkedAtMs(entry) {
+  return Math.max(entry.recordedAtMs ?? 0, entry.importsCheckedAtMs ?? 0);
 }
-function applyInlineBlockerPolicy(record, cwd) {
-  const { diagnostics, filePath } = record;
-  if (!diagnostics || diagnostics.length === 0) {
-    if (hasAnyDispositionMarks(cwd)) {
-      recordDegradationOnce({
-        kind: "inline-blocker-unstructured",
-        subject: `inline-blocker:${toRunnerDisplayPath(cwd, filePath)}`,
-        reason: "record carries no structured diagnostics; disposition marks cannot be applied to its rendered summary"
-      });
-    }
-    return {
-      body: record.summary,
-      candidates: 0,
-      kept: 0,
-      keptDiagnostics: [],
-      suppressed: 0,
-      unstructured: true
-    };
-  }
-  const inProject = (file) => path20.resolve(cwd, file);
-  const resolved = diagnostics.map((diagnostic) => ({
-    ...diagnostic,
-    filePath: inProject(diagnostic.filePath)
-  }));
-  const recordPath = inProject(filePath);
-  const survivors = new Set(applyFindingPolicyByOwner(resolved, {
-    cwd,
-    filePath: recordPath,
-    content: readCurrentContent(recordPath),
-    // One policy for every file: each config owner resolves once.
-    policyMap: loadProjectRulePolicy(cwd),
-    identities: inlineBlockerIdentities
-  }).kept);
-  const kept = diagnostics.filter((_, index) => {
-    const twin = resolved[index];
-    return twin !== void 0 && survivors.has(twin);
-  });
-  const dropped = diagnostics.length - kept.length;
-  return {
-    body: kept.length === 0 ? void 0 : formatDiagnostics(kept, "blocking", void 0, {
-      editedFile: filePath,
-      root: cwd
-    }).trim(),
-    candidates: diagnostics.length,
-    kept: kept.length,
-    keptDiagnostics: kept,
-    suppressed: dropped,
-    unstructured: false
-  };
-}
-var IDENTITY_CAP = 10;
-function summarizeInlineBlockerPolicy(entries) {
-  const files = [];
-  const tools = /* @__PURE__ */ new Set();
-  let stale = 0;
-  let candidates = 0;
-  let kept = 0;
-  let suppressed = 0;
-  let unstructured = 0;
-  for (const entry of entries) {
-    for (const tool of entry.sources ?? [])
-      tools.add(tool);
-    if (entry.stale)
-      stale += 1;
-    const outcome = entry.outcome;
-    if (outcome === void 0)
+function rowsByRunner(rows) {
+  const byRunner = /* @__PURE__ */ new Map();
+  for (const row of rows) {
+    const runnerId = importReaderOf(row)?.runnerId;
+    if (runnerId === void 0)
       continue;
-    candidates += outcome.candidates;
-    kept += outcome.kept;
-    suppressed += outcome.suppressed;
-    if (outcome.unstructured)
-      unstructured += 1;
-    if (outcome.suppressed > 0 && files.length < IDENTITY_CAP) {
-      files.push(entry.displayPath);
-    }
+    const owned = byRunner.get(runnerId);
+    if (owned)
+      owned.push(row);
+    else
+      byRunner.set(runnerId, [row]);
   }
-  return {
-    records: entries.length,
-    stale,
-    candidates,
-    kept,
-    dispositionSuppressed: suppressed,
-    unstructured,
-    files,
-    tools: [...tools].slice(0, IDENTITY_CAP)
-  };
+  return byRunner;
 }
-
-// dist/clients/demoted-finding-render.js
-var DEAD_LINE_ANNOTATION = "(line no longer exists)";
-var AUTHORITY_REWRITES = [
-  [
-    // `(?<![^\S\n])` starts a match only at the start of a blank run, and the
-    // optional emoji carries its own trailing blanks: two adjacent
-    // `[^\S\n]*` around it took cubic time on a long run of blanks
-    // (SonarCloud typescript:S8786, #6253). The strings it matches are the same.
-    /(?<![^\S\n])[^\S\n]*(?:(?:🔴|⛔|❌)[^\S\n]*)?STOP[^\S\n]*[—–-][^\S\n]*(\d+)[^\S\n]+issue\(s\)[^\S\n]+must be fixed:?/g,
-    // NOSONAR S5843: the guard is the fix for S8786; the pattern stays one banner line (#6253)
-    "$1 issue(s) were flagged before this file changed; the coordinates below may no longer exist:"
-  ],
-  [/(?:🔴|⛔|❌)[^\S\n]*STOP\b[^\S\n]*[—–-]?/g, "Previously flagged \u2014"],
-  [/\bSTOP\b/g, "Previously flagged"],
-  [/\bmust be fixed\b/g, "were flagged"]
-];
-var CITED_LINE_RE = /^([^\S\n]*)L(\d+)\b/;
-var PROMOTION_NOTE_ROWS = new Set(PROMOTION_NOTES.map((note) => `  \u2139\uFE0F ${note}`));
-function splitBannerRegion(lines) {
-  const firstCitedRow = lines.findIndex((line) => CITED_LINE_RE.test(line));
-  if (firstCitedRow !== -1)
-    return { bannerEnd: firstCitedRow };
-  const firstNonBlank = lines.findIndex((line) => line.trim() !== "");
-  return { bannerEnd: firstNonBlank === -1 ? 0 : firstNonBlank + 1 };
+function recordedRanges(rows) {
+  const lines = rows.flatMap((d) => d.line === void 0 || d.positionStale ? [] : [d.line]);
+  return lines.length === rows.length ? rangesOfLines(lines) : void 0;
 }
-function degradeDemotedFindingBody(summary, options = {}) {
-  const deadLines = new Set(options.deadLines ?? []);
-  let authorityMarkersRemoved = 0;
-  const sourceLines = summary.split("\n");
-  const { bannerEnd } = splitBannerRegion(sourceLines);
-  const degradedLines = sourceLines.map((line, index) => {
-    if (index >= bannerEnd)
-      return line;
-    let rewritten = line;
-    for (const [pattern, replacement] of AUTHORITY_REWRITES) {
-      rewritten = rewritten.replace(pattern, (...args) => {
-        authorityMarkersRemoved += 1;
-        return replacement.replace(/\$(\d)/g, (_, digit) => String(args[Number(digit)] ?? ""));
+async function recheck(filePath, cwd, rows, options) {
+  const { mode, root } = classifyAnalysisRoot(filePath, cwd);
+  if (mode === "none")
+    return [];
+  const { recheckRecordedRunners } = await import("../chunk-BL6KXBIO.js");
+  return recheckRecordedRunners(filePath, mode === "session" ? cwd : root ?? cwd, options.pi, {
+    runnerIds: new Set(rows.keys()),
+    ranges: recordedRanges([...rows.values()].flat()),
+    analysisRootMode: mode,
+    sessionGeneration: options.sessionGeneration,
+    sessionId: options.deliverySessionId
+  });
+}
+async function recheckBlockersOfChangedImports(runtime, cwd, options) {
+  const startedAt = Date.now();
+  const candidates = runtime.blockers.getInlineBlockersSnapshot({ sessionId: options.sessionId }).filter((entry) => !entry.stale && !entry.policySuppressed && rowsByRunner(entry.diagnostics ?? []).size > 0).sort((a, b) => checkedAtMs(a) - checkedAtMs(b));
+  if (candidates.length === 0)
+    return;
+  const importChanged = createImportDriftCheck(runtime, cwd);
+  const started = [];
+  let runs = 0;
+  let files = 0;
+  let waiting = 0;
+  let notStarted = 0;
+  for (const entry of candidates) {
+    const { filePath } = entry;
+    if (outsideChangeOf(entry) !== "fresh")
+      continue;
+    if (!await importChanged(filePath, checkedAtMs(entry)))
+      continue;
+    const rows = rowsByRunner(entry.diagnostics ?? []);
+    const runnerIds = new Set(rows.keys());
+    files += 1;
+    if (runs + runnerIds.size > MAX_IMPORT_RECHECK_RUNS) {
+      waiting += runnerIds.size;
+      runtime.blockers.markImportsChanged(filePath, { running: runnerIds });
+      continue;
+    }
+    runs += runnerIds.size;
+    runtime.blockers.markImportsChanged(filePath, {
+      running: runnerIds,
+      checkedAtMs: Date.now()
+    });
+    let running = [];
+    try {
+      running = await recheck(filePath, cwd, rows, options);
+    } catch (error) {
+      recordDegradationOnce({
+        kind: "blocker-import-recheck-failed",
+        subject: normalizeMapKey(filePath),
+        reason: `the check after an import change did not start: ${String(error).slice(0, 200)}`
       });
     }
-    return rewritten;
-  });
-  const keptLines = degradedLines.filter((line) => !PROMOTION_NOTE_ROWS.has(line));
-  let body = keptLines.join("\n");
-  const deadLinesAnnotated = [];
-  if (deadLines.size > 0) {
-    body = keptLines.map((line) => {
-      const hit = CITED_LINE_RE.exec(line);
-      if (!hit)
-        return line;
-      const cited = Number.parseInt(hit[2] ?? "", 10);
-      if (!Number.isFinite(cited) || !deadLines.has(cited))
-        return line;
-      deadLinesAnnotated.push(cited);
-      return `${hit[1] ?? ""}L${cited} ${DEAD_LINE_ANNOTATION}${line.slice(hit[0].length)}`;
-    }).join("\n");
+    for (const runnerId of runnerIds) {
+      if (running.includes(runnerId))
+        started.push({ filePath, runnerId });
+      else {
+        notStarted += 1;
+        runtime.blockers.endRecheckWithoutVerdict(filePath, runnerId);
+      }
+    }
   }
-  return { body, authorityMarkersRemoved, deadLinesAnnotated };
-}
-function formatRetirementNote(deadLines) {
-  const cited = deadLines.length > 0 ? ` (cited ${deadLines.length === 1 ? "line" : "lines"} ${deadLines.join(", ")})` : "";
-  return `Retired after this delivery${cited}: the file no longer has these lines, so this finding cannot be re-confirmed and will not be served again.`;
-}
-function formatDeliveryCapNote(deliveryCount) {
-  return `Not shown again after ${deliveryCount} deliveries with no re-run: this finding may still be accurate, but re-serving it further adds no new information. A fresh dispatch of this file will re-confirm or clear it.`;
+  if (files === 0)
+    return;
+  await whenRunnersSettle(started);
+  logLatency({
+    type: "phase",
+    toolName: "turn_end",
+    filePath: cwd,
+    phase: "blocker_import_recheck",
+    durationMs: Date.now() - startedAt,
+    metadata: { files, runs: started.length, waiting, notStarted }
+  });
 }
 
 // dist/clients/runtime-turn.js
-var LATE_AUX_COVERAGE_GAP_DETAIL_CAP_PER_TURN = 20;
 var TEST_RUNNER_BATCH_CONCURRENCY = 4;
 var TEST_RUNNER_MAX_TARGETS = 12;
 var TURN_END_SELECTION_ROOT_ROWS = 8;
@@ -8901,7 +9938,7 @@ async function runTestTargetsBounded(args) {
   });
   void pool.catch(() => {
   });
-  await new Promise((resolve29) => {
+  await new Promise((resolve28) => {
     let settled = false;
     const finish = (reason) => {
       if (settled)
@@ -8913,7 +9950,7 @@ async function runTestTargetsBounded(args) {
       batchAbort.abort();
       clearTimeout(timer);
       args.signal?.removeEventListener("abort", onAbort);
-      resolve29();
+      resolve28();
     };
     const onAbort = () => finish("abort");
     const timer = setTimeout(() => finish("budget"), budgetMs);
@@ -9105,6 +10142,8 @@ var CLEAN_NEIGHBOR = {
   reason: anyValue,
   lspTouched: anyValue,
   durationMs: anyValue,
+  // A stamp, not a finding.
+  checkedAt: anyValue,
   diagnostics: (value) => value.length === 0,
   // The "inconclusive" note is the form this exists for.
   inconclusive: anyValue,
@@ -9127,46 +10166,6 @@ function fieldsHoldCleanValues(value, table) {
 function cascadeSectionShowsNoFinding(result, ownedNeighbors) {
   const { neighbors: _rendered, ...rest } = result;
   return fieldsHoldCleanValues(rest, CLEAN_RESULT) && ownedNeighbors.every((neighbor) => fieldsHoldCleanValues(neighbor, CLEAN_NEIGHBOR));
-}
-function capTurnEndMessage(content, held = 0) {
-  const maxLines = RUNTIME_CONFIG.turnEnd.maxLines;
-  const maxChars = RUNTIME_CONFIG.turnEnd.maxChars;
-  const marker = held > 0 ? `... (truncated; ${held} held for the next turn)` : "... (truncated)";
-  let kept = content;
-  let cut = false;
-  const lines = kept.split("\n");
-  if (lines.length > maxLines) {
-    kept = lines.slice(0, maxLines).join("\n");
-    cut = true;
-  }
-  if (kept.length > maxChars) {
-    kept = sliceAtCodePointBoundaries(kept, 0, maxChars);
-    cut = true;
-  }
-  return cut ? `${kept}
-${marker}` : content;
-}
-function turnEndKeptChars(content) {
-  const maxLines = RUNTIME_CONFIG.turnEnd.maxLines;
-  const maxChars = RUNTIME_CONFIG.turnEnd.maxChars;
-  const lines = content.split("\n");
-  const kept = lines.length > maxLines ? lines.slice(0, maxLines).join("\n").length : content.length;
-  return Math.min(kept, sliceAtCodePointBoundaries(content, 0, maxChars).length);
-}
-function sliceAtCodePointBoundaries(value, start, end) {
-  if (start > 0 && start < value.length && isLowSurrogate(value.charCodeAt(start)) && isHighSurrogate(value.charCodeAt(start - 1))) {
-    start += 1;
-  }
-  if (end > 0 && end < value.length && isLowSurrogate(value.charCodeAt(end)) && isHighSurrogate(value.charCodeAt(end - 1))) {
-    end -= 1;
-  }
-  return value.slice(start, end);
-}
-function isHighSurrogate(codeUnit) {
-  return codeUnit >= 55296 && codeUnit <= 56319;
-}
-function isLowSurrogate(codeUnit) {
-  return codeUnit >= 56320 && codeUnit <= 57343;
 }
 var RESOLVED_SHARE_OF_CHARS = 0.4;
 var RESOLVED_MAX_LINES = 5;
@@ -9241,9 +10240,6 @@ function driftCapNote(blockers, bPath, axis) {
     axis,
     staleDeliveries
   }).shown === "retire-note" ? formatDeliveryCapNote(staleDeliveries + 1) : void 0;
-}
-function suppressedByDispositionNote(suppressed) {
-  return suppressed > 0 ? ` (suppressed by disposition: ${suppressed} finding(s))` : "";
 }
 async function handleTurnEnd(deps) {
   const { ctxCwd, getFlag, dbg, runtime, cacheManager: cacheManager2, knipClient, deadCodeClients, depChecker, testRunnerClient, sessionId, sessionScope, host = "pi", owner, resetLSPService: resetLSPService2, resetFormatService: resetFormatService2 } = deps;
@@ -9361,16 +10357,16 @@ async function handleTurnEnd(deps) {
   dbg(`turn_end: ${files.length} file(s) modified, cycles: ${turnState.turnCycles}/${turnState.maxCycles}, access: ${access}, owner: ${gateOwnerLabel}`);
   const settleWorklistWrites = (at) => {
     const answered = /* @__PURE__ */ new Set();
-    const carried = /* @__PURE__ */ new Set();
+    const carried2 = /* @__PURE__ */ new Set();
     for (const file of files) {
       const absolute = path21.resolve(cwd, file);
       const key = normalizeMapKey(absolute);
       if (settleCascadePendingAfterWrite(absolute, at))
         answered.add(key);
       else
-        carried.add(key);
+        carried2.add(key);
     }
-    return { answered, carried };
+    return { answered, carried: carried2 };
   };
   if (cacheManager2.isMaxCyclesExceeded(cwd, turnStateSessionId)) {
     dbg("turn_end: max cycles exceeded, clearing state and forcing through");
@@ -9384,7 +10380,6 @@ async function handleTurnEnd(deps) {
   const blockerParts = [];
   const noFindingParts = /* @__PURE__ */ new Set();
   const replayedBlockers = /* @__PURE__ */ new Map();
-  const cappedBlockerText = /* @__PURE__ */ new Map();
   const prunedReplayPaths = /* @__PURE__ */ new Set();
   const staleSecretParts = [];
   const advisoryParts = [];
@@ -9436,6 +10431,29 @@ async function handleTurnEnd(deps) {
       },
       onDropped: () => recordDropped("the cap cut a part that showed only items it had already re-offered once")
     };
+  };
+  const lateParts = /* @__PURE__ */ new Map();
+  const composedRows = /* @__PURE__ */ new Map();
+  const printedLate = /* @__PURE__ */ new Map();
+  let runnerFindingsAlreadyTold = 0;
+  const splitLate = (found, file, filePath, totals) => {
+    const split = splitLateRows(found, {
+      file,
+      filePath,
+      fileOf: (path41) => toDisplayPath(toRunnerDisplayPath(cwd, path41)),
+      transcript: deps.transcript,
+      composed: composedRows
+    });
+    totals.old += split.old;
+    totals.unknown += split.unknown.length;
+    for (const row of split.rowOf.values())
+      composedRows.set(row.id, row);
+    return split;
+  };
+  const settleLateRows = (filePath, split) => {
+    const printed = (one) => printedLate.has(one);
+    settleWarnings(filePath, split, printed);
+    return saidRows(split).filter((one) => !printed(one));
   };
   const projectDiagnosticsDelta = [];
   const projectDiagnosticsSources = /* @__PURE__ */ new Set();
@@ -9490,6 +10508,18 @@ async function handleTurnEnd(deps) {
   const deliverySessionId = sessionId ?? runtime.telemetrySessionId;
   const deliveryAddress = deps.deliveryAddress ?? deliverySessionId;
   const deliveryTurnOrder = nextOrderTurn();
+  const recheckSignal = deps.signal;
+  await bounded(recheckBlockersOfChangedImports(runtime, cwd, {
+    pi: { getFlag },
+    sessionId,
+    deliverySessionId,
+    sessionGeneration: holdScope
+  }), {
+    ms: IMPORT_RECHECK_WAIT_MS,
+    signal: recheckSignal,
+    hook: "turn_end",
+    label: "recheckBlockersOfChangedImports"
+  });
   const pendingRunnerFindings = await bounded(drainPendingRunnerFindings(
     0,
     runtime.sessionScope.capture(),
@@ -9507,6 +10537,7 @@ async function handleTurnEnd(deps) {
   let runnerFindingsStale = 0;
   let runnerFindingsFailed = 0;
   let runnerFindingsDropped = 0;
+  const runnerLate = { old: 0, unknown: 0 };
   let runnerBlockersRecorded = 0;
   let runnerBlockersRetired = 0;
   let runnerFindingsDispositionSuppressed = 0;
@@ -9553,8 +10584,14 @@ async function handleTurnEnd(deps) {
       advisoryParts.push(failedNote);
     }
     const verdict = judgeDeferredRunnerFindings(pending2, cwd);
+    if (hasUsableResult(result) && result.inconclusive !== true)
+      noteLateAnswer(pending2.filePath, pending2.runnerId, result.diagnostics);
     runnerFindingsStale += verdict.stale.length;
     if (verdict.stale.length > 0) {
+      noteDroppedRun(pending2.filePath, {
+        ...result,
+        diagnostics: verdict.stale
+      });
       dropStaleRunnerFindings(pending2);
       runnerFindingsDropped += 1;
     }
@@ -9593,25 +10630,48 @@ async function handleTurnEnd(deps) {
       }
     }
     const advisoryKept = runnerKept.flatMap((finding) => finding.semantic === "blocking" ? [] : [finding]);
-    if (!hasEntries(advisoryKept))
+    const split = splitLate(advisoryKept, toDisplayPath(displayPath), pending2.filePath, runnerLate);
+    runnerFindingsAlreadyTold += split.alreadyTold;
+    const said = saidRows(split);
+    if (!hasEntries(said))
       continue;
-    const lines = advisoryKept.map((finding) => `  ${toDisplayPath(displayPath)}:${finding.line ?? 1}:${finding.column ?? 1} [${finding.rule ?? finding.id}] ${finding.message}`);
-    const runnerSuppressedNote = verdict.suppressed > 0 ? `; suppressed by disposition: ${verdict.suppressed} finding(s)` : "";
-    const lateRunnerPart = `\u23F1\uFE0F Late runner diagnostics (${pending2.runnerId} completed after the edit${runnerSuppressedNote}):
-${lines.join("\n")}`;
-    const { failureKind: _kind, failureMessage: _message, ...findingsOnly } = result;
-    deliveryHolds.push({
-      part: lateRunnerPart,
-      onHeld: () => requeueRunnerFindings({
-        ...pending2,
-        result: findingsResult(advisoryKept, findingsOnly),
-        deliveryReplay: true
-      })
+    const renderPart = (shown2) => lateFindingsPart({
+      file: toDisplayPath(displayPath),
+      split,
+      suppressed: verdict.suppressed,
+      shown: shown2
     });
+    const lateRunnerPart = renderPart().text;
+    lateParts.set(lateRunnerPart, { split, render: renderPart });
     advisoryParts.push(lateRunnerPart);
     citePart(lateRunnerPart, [
-      ...new Set(advisoryKept.map((f) => f.filePath ?? pending2.filePath))
+      ...new Set(said.map((finding) => finding.filePath ?? pending2.filePath))
     ]);
+    const { failureKind: _kind, failureMessage: _message, ...findingsOnly } = result;
+    const requeue = (diagnostics) => {
+      if (!hasEntries(diagnostics))
+        return;
+      requeueRunnerFindings({
+        ...pending2,
+        result: findingsResult(diagnostics, findingsOnly),
+        deliveryReplay: true
+      });
+    };
+    deliveryHolds.push({
+      part: lateRunnerPart,
+      // #6623: a part that leads the message and cannot fit counts as
+      // delivered; the rows the cap cut wait. With no whole row there is
+      // nothing to advance past, so it is not offered again.
+      onDelivered: () => {
+        const cut = settleLateRows(pending2.filePath, split);
+        if (cut.length < said.length)
+          requeue(cut);
+      },
+      onHeld: () => {
+        settleLateRows(pending2.filePath, split);
+        requeue(said);
+      }
+    });
   }
   logLatency({
     type: "phase",
@@ -9622,9 +10682,12 @@ ${lines.join("\n")}`;
     metadata: {
       pending: pendingRunnerFindings.length,
       delivered: runnerFindingsDelivered,
+      alreadyTold: runnerFindingsAlreadyTold,
       stale: runnerFindingsStale,
       failed: runnerFindingsFailed,
       dropped: runnerFindingsDropped,
+      deltaOld: runnerLate.old,
+      deltaUnknown: runnerLate.unknown,
       blockersRecorded: runnerBlockersRecorded,
       blockersRetired: runnerBlockersRetired,
       dispositionSuppressed: runnerFindingsDispositionSuppressed,
@@ -9662,8 +10725,10 @@ ${lines.join("\n")}`;
       reason: `file shrank past cited line(s) ${deadLines.join(", ")}; retired after one degraded delivery`
     });
   };
+  const writtenFileSet = files.slice().sort((a, b) => compareOrdinal(a, b)).join("|");
+  const silentDriftCounts = [];
   const countDriftDeliveryOnDelivery = (bPath, displayPath, reason) => () => {
-    const deliveryCount = runtime.blockers.incrementInlineBlockerStaleDelivery(bPath);
+    const deliveryCount = runtime.blockers.incrementInlineBlockerStaleDelivery(bPath, writtenFileSet);
     if (admitBlockerReplay({
       surface: "turn-end-demoted",
       axis: reason,
@@ -9716,23 +10781,13 @@ ${lines.join("\n")}`;
     hook: "turn_end",
     label: "late-primary-absorb"
   });
-  const pushLiveReplayPart = (bPath, displayPath, policy) => {
-    const shownPath = toDisplayPath(displayPath);
-    const note = unconfirmedBlockerNote(policy.keptDiagnostics, shownPath, {
-      on: "its latest write",
-      host
-    });
-    const replayPart = `Unresolved from this turn \u2014 ${shownPath}${suppressedByDispositionNote(policy.suppressed)}:
-${policy.body}${note === void 0 ? "" : `
-  ${note}`}`;
-    blockerParts.push(replayPart);
+  const pushLiveReplayPart = (blocker, policy, at = blockerParts.length) => {
+    const { filePath: bPath } = blocker;
+    const section = blockerSection(cwd, blocker, policy, host, deps.transcript);
+    const { whole: replayPart } = section;
+    blockerParts.splice(at, 0, replayPart);
     citePart(replayPart, [bPath]);
-    replayedBlockers.set(replayPart, { filePath: bPath, displayPath });
-    if (admitBlockerReplay({
-      surface: "turn-end-replay",
-      fullDeliveries: runtime.blockers.peekBlockerFullDeliveryCount(bPath)
-    }).shown === "collapse")
-      cappedBlockerText.set(replayPart, cappedBlockerLine(shownPath));
+    replayedBlockers.set(replayPart, { filePath: bPath, ...section });
   };
   const unresolvedBlockers = runtime.blockers.getInlineBlockersSnapshot({
     sessionId
@@ -9741,7 +10796,7 @@ ${policy.body}${note === void 0 ? "" : `
   const policySuppressedPaths = [];
   const inlinePolicyStart = Date.now();
   for (const record of unresolvedBlockers) {
-    const { filePath: bPath, stale, staleReason } = record;
+    const { filePath: bPath, stale, staleReason, staleCountedFiles } = record;
     const displayPath = toRunnerDisplayPath(cwd, bPath);
     const tally = { displayPath, sources: record.sources };
     if (stale) {
@@ -9752,7 +10807,6 @@ ${policy.body}${note === void 0 ? "" : `
         continue;
       }
       const deadLines = blockerPastEof.deadLinesByPath.get(bPath) ?? [];
-      const degraded = degradeDemotedFindingBody(policy.body, { deadLines });
       const retires = runtime.blockers.wouldRetireDemotedPastEofBlocker(bPath, deadLines);
       const driftAxis = driftAxisOf(staleReason);
       let retirementNote;
@@ -9761,9 +10815,15 @@ ${policy.body}${note === void 0 ? "" : `
       } else if (driftAxis !== void 0) {
         retirementNote = driftCapNote(runtime.blockers, bPath, driftAxis);
       }
-      const advisoryPart = `${STALE_LINE_MARKER} ${toDisplayPath(displayPath)}${suppressedByDispositionNote(policy.suppressed)}:
-${degraded.body}` + (retirementNote ? `
+      const section = blockerSection(cwd, record, { ...policy, body: policy.body }, host, deps.transcript, deadLines);
+      if (!section.untold && driftAxis !== void 0) {
+        if (staleCountedFiles !== writtenFileSet)
+          silentDriftCounts.push(countDriftDeliveryOnDelivery(bPath, displayPath, driftAxis));
+        continue;
+      }
+      const advisoryPart = (driftAxis === void 0 ? section.whole : section.text) + (retirementNote ? `
 ${retirementNote}` : "");
+      replayedBlockers.set(advisoryPart, { filePath: bPath, ...section });
       advisoryParts.push(advisoryPart);
       citePart(advisoryPart, [bPath]);
       if (retires) {
@@ -9785,7 +10845,7 @@ ${retirementNote}` : "");
         policySuppressedPaths.push(bPath);
         continue;
       }
-      pushLiveReplayPart(bPath, displayPath, { ...policy, body: policy.body });
+      pushLiveReplayPart(record, { ...policy, body: policy.body });
     }
   }
   const guardLatchBefore = runtime.gitGuardHasBlockers;
@@ -9972,7 +11032,7 @@ ${carrySuffix}` : rendered.text);
           sectionObservations.push({
             filePath: n.filePath,
             diagnostics: n.diagnostics,
-            checkedAt: sectionRun?.checkedAt
+            checkedAt: n.checkedAt ?? sectionRun?.checkedAt
           });
         }
         injectedNeighborCount += ownedNeighbors.length;
@@ -10179,13 +11239,13 @@ ${lines.join("\n")}`);
   const withCarryLabel = (advisory, runs) => {
     if (advisory === void 0)
       return void 0;
-    const carried = runs.filter((r) => (r.carriedTurns ?? 0) > 0);
-    if (carried.length === 0 || carried.length !== runs.length) {
+    const carried2 = runs.filter((r) => (r.carriedTurns ?? 0) > 0);
+    if (carried2.length === 0 || carried2.length !== runs.length) {
       return advisory;
     }
-    const stamps = carried.map((r) => r.observedAt);
+    const stamps = carried2.map((r) => r.observedAt);
     const observedAt = stamps.every((s) => s !== void 0) ? Math.min(...stamps) : void 0;
-    const suffix = cascadeCarrySuffix(carried[0]?.carriedTurns, observedAt);
+    const suffix = cascadeCarrySuffix(carried2[0]?.carriedTurns, observedAt);
     if (!suffix)
       return advisory;
     labeledAdvisories += 1;
@@ -10429,6 +11489,7 @@ ${lines.join("\n")}`;
   });
   const knipCarried = knipCarriedFilesOf(turnScope);
   const knipScan = resolveKnipScanRoots(cwd, files);
+  const admission = projectCodeAdmission(cwd);
   for (const root of knipScan.overCap) {
     incrementDegradationCount({
       kind: "turn-end-knip-root-skipped",
@@ -10569,7 +11630,10 @@ ${lines.join("\n")}`;
       const previousFailedHard = prevKnip && !prevKnip.data.success && !prevKnip.data.failureKind && isHardFailureSummary(prevKnip.data.summary);
       const abandonedFailure = previousFailedHard ? null : knipClient.recentHardFailure?.(scanRoot) ?? null;
       let metadata;
-      if (previousFailedHard || abandonedFailure !== null) {
+      const refusal = await admission.refusal("knip", scanRoot);
+      if (refusal) {
+        metadata = { skipped: true, reason: refusal };
+      } else if (previousFailedHard || abandonedFailure !== null) {
         const reason = previousFailedHard ? prevKnip.data.summary : abandonedFailure ?? "";
         dbg(`turn_end: skipping knip after recent failure: ${reason}`);
         metadata = { skipped: true, reason };
@@ -10622,6 +11686,9 @@ ${lines.join("\n")}`;
     deadCodeMeta.reason = "startup_scan_in_flight";
   } else if (deadCodeClients.length === 0) {
     deadCodeMeta.reason = "no_clients";
+  } else if (await admission.refusal("dead-code", cwd)) {
+    deadCodeMeta.skipped = true;
+    deadCodeMeta.reason = "project_not_trusted";
   } else {
     let modifiedSet = null;
     const modifiedFiles = () => modifiedSet ??= new Set(files.map((f) => resolveRunnerPath(cwd, f)));
@@ -10686,7 +11753,7 @@ ${lines.join("\n")}`;
         const lateKey = lateDeadCodeScanKey(client, cwd);
         const sources = [];
         const late = lateScans.get(lateKey);
-        let carried = /* @__PURE__ */ new Set();
+        let carried2 = /* @__PURE__ */ new Set();
         if (late?.settled) {
           lateScans.delete(lateKey);
           sources.push({
@@ -10694,10 +11761,10 @@ ${lines.join("\n")}`;
             previousScan: late.previousScan,
             modified: late.files
           });
-          carried = late.carry;
+          carried2 = late.carry;
           reasons.push(`${client.id}:late_scan`);
           if (joinedEarlierScan(late.settled, late.askedAt)) {
-            carried = /* @__PURE__ */ new Set([...late.carry, ...late.files]);
+            carried2 = /* @__PURE__ */ new Set([...late.carry, ...late.files]);
             reasons.push(`${client.id}:joined`);
           }
         }
@@ -10708,7 +11775,7 @@ ${lines.join("\n")}`;
             reasons.push(`${client.id}:in_flight`);
             continue;
           }
-          const scanFiles = /* @__PURE__ */ new Set([...modifiedFiles(), ...carried]);
+          const scanFiles = /* @__PURE__ */ new Set([...modifiedFiles(), ...carried2]);
           if (![...scanFiles].some((f) => client.owns(f))) {
             reasons.push(`${client.id}:no_owned_files`);
             continue;
@@ -10958,7 +12025,7 @@ ${lines.join("\n")}`;
   const t3 = Date.now();
   let madgeStats;
   const madgeAvailabilitySignal = deps.signal;
-  if (getFlag("lens-turn-end-madge") && await bounded(depChecker.ensureAvailable(), {
+  if (getFlag("lens-turn-end-madge") && !await admission.refusal("madge", cwd) && await bounded(depChecker.ensureAvailable(), {
     ms: HOOK_WALL_BUDGET_MS.turn_end,
     signal: madgeAvailabilitySignal,
     hook: "turn_end",
@@ -11045,10 +12112,11 @@ ${lines.join("\n")}`;
     let foreignDeferred = 0;
     let redispatchedDeferred = 0;
     let retiredThisTurn = 0;
-    for (const carried of carriedDeferred) {
-      const testFile = path21.resolve(cwd, carried.testFile);
+    let untrustedTargets = 0;
+    for (const carried2 of carriedDeferred) {
+      const testFile = path21.resolve(cwd, carried2.testFile);
       const carriedKey = normalizeMapKey(testFile);
-      if (!isThisSession(carried)) {
+      if (!isThisSession(carried2)) {
         foreignDeferred++;
         continue;
       }
@@ -11056,7 +12124,7 @@ ${lines.join("\n")}`;
         resolvedDeferralKeys.add(carriedKey);
         continue;
       }
-      const attempts = carried.attempts ?? 0;
+      const attempts = carried2.attempts ?? 0;
       if (attempts >= TEST_RUNNER_MAX_DEFERRALS) {
         resolvedDeferralKeys.add(carriedKey);
         if (!retiredKeys.has(carriedKey)) {
@@ -11064,7 +12132,7 @@ ${lines.join("\n")}`;
           retiredThisTurn++;
           retiredCarry.push({
             testFile,
-            runner: carried.runner,
+            runner: carried2.runner,
             attempts,
             sessionId: turnSessionId
           });
@@ -11077,19 +12145,24 @@ ${lines.join("\n")}`;
         }
         continue;
       }
-      const config = RUNNERS[carried.runner];
+      const config = RUNNERS[carried2.runner];
       const carriedRoot = testRootFor(testFile);
-      if (!config || isExcludedTestTarget(testFile, carriedRoot) || !fs15.existsSync(testFile)) {
+      if (!config || isExcludedTestTarget(testFile, carriedRoot) || !fs16.existsSync(testFile)) {
         resolvedDeferralKeys.add(carriedKey);
         deadDeferred++;
+        continue;
+      }
+      if (await admission.refusal("tests", carriedRoot)) {
+        seen2.add(carriedKey);
+        untrustedTargets++;
         continue;
       }
       if (targets.length >= TEST_RUNNER_MAX_TARGETS) {
         heldOverCap++;
         heldDeferred.push({
           testFile,
-          runner: carried.runner,
-          sourceFile: carried.sourceFile ?? testFile,
+          runner: carried2.runner,
+          sourceFile: carried2.sourceFile ?? testFile,
           attempts,
           sessionId: turnSessionId
         });
@@ -11100,14 +12173,14 @@ ${lines.join("\n")}`;
       redispatchedDeferred++;
       targets.push({
         testFile,
-        sourceFile: carried.sourceFile ?? testFile,
-        runner: carried.runner,
+        sourceFile: carried2.sourceFile ?? testFile,
+        runner: carried2.runner,
         config,
         strategy: "deferred",
         testRoot: carriedRoot,
         deferralAttempts: attempts
       });
-      dbg(`turn_end: re-running deferred test target ${toRunnerDisplayPath(cwd, testFile)} (${carried.runner}) from the previous turn's cut batch`);
+      dbg(`turn_end: re-running deferred test target ${toRunnerDisplayPath(cwd, testFile)} (${carried2.runner}) from the previous turn's cut batch`);
     }
     if (deadDeferred > 0) {
       dbg(`turn_end: dropped ${deadDeferred} deferred test target(s) that no longer resolve (missing file, excluded, or unknown runner)`);
@@ -11159,9 +12232,13 @@ ${lines.join("\n")}`;
           dbg(`turn_end: ${display} \u2192 test target excluded by the built-in turn-end policy, skipping spawn (${toRunnerDisplayPath(cwd, target.testFile)})`);
           continue;
         }
-        if (!fs15.existsSync(target.testFile)) {
+        if (!fs16.existsSync(target.testFile)) {
           missingTargetFiles++;
           dbg(`turn_end: ${display} \u2192 test file missing, skipping spawn (${toRunnerDisplayPath(cwd, target.testFile)})`);
+          continue;
+        }
+        if (await admission.refusal("tests", testRoot)) {
+          untrustedTargets++;
           continue;
         }
         if (targets.length >= TEST_RUNNER_MAX_TARGETS) {
@@ -11214,6 +12291,7 @@ ${lines.join("\n")}`;
           missing: missingTargetFiles,
           overCap: overCapTargets,
           retired: retiredSkips,
+          ...untrustedTargets > 0 && { untrusted: untrustedTargets },
           roots: roots.slice(0, TURN_END_SELECTION_ROOT_ROWS),
           rootsOmitted: Math.max(0, roots.length - TURN_END_SELECTION_ROOT_ROWS)
         }
@@ -11568,8 +12646,8 @@ ${lines.join("\n")}`;
     } else {
       const callGraphStart = Date.now();
       try {
-        const { impact, formatImpact, parseSymbolKey } = await import("../chunk-7GV64RWC.js");
-        const { callGraphImpactToProjectDiagnostics } = await import("../chunk-OKIHR7JW.js");
+        const { impact, formatImpact, parseSymbolKey } = await import("../chunk-BKAFRCG5.js");
+        const { callGraphImpactToProjectDiagnostics } = await import("../chunk-VXSRVF27.js");
         const impactLines = [];
         let callGraphDispositionSuppressed = 0;
         const impactFindings = [];
@@ -11823,7 +12901,6 @@ ${impactLines.join("\n")}`;
       sessionId: runtime.telemetrySessionId,
       turnIndex: runtime.turnIndex,
       warnings: qualityWarnings,
-      modifiedRangesByFile,
       projectSeqStart: runtime.turnStartProjectSeq,
       projectSeqEnd: runtime.projectSeq,
       fileSeqByPath
@@ -11872,31 +12949,35 @@ ${impactLines.join("\n")}`;
   })) ?? { drainedPairs: [], lateAuxCapEvicted: 0 };
   const { drainedPairs, lateAuxCapEvicted } = lateAuxDrain;
   const drainSessionId = sessionId ?? runtime.telemetrySessionId;
-  const settleLateAux = (pair, deliveredBlockerAtMs) => settleDrainedPendingPair(pair, {
-    drainSessionId,
-    deliveredBlockerAtMs,
-    guard: isSecondarySession ? void 0 : (write) => holdScope.guardedWrite("turn-end:late-aux-rearm", write)
-  });
-  const refreshLatePrimaryReplay = (filePath) => {
-    let pruned = false;
-    for (let i = blockerParts.length - 1; i >= 0; i -= 1) {
-      const part = blockerParts[i];
-      if (part !== void 0 && replayedBlockers.get(part)?.filePath === filePath) {
-        blockerParts.splice(i, 1);
-        replayedBlockers.delete(part);
-        cappedBlockerText.delete(part);
-        pruned = true;
-      }
+  const holdsRecordedBlocker = (pair) => () => holdsRecordedRow(runtime, pair, drainSessionId);
+  const settleLateAux = (pair, delivered) => {
+    const settled2 = settleDrainedPendingPair(pair, {
+      drainSessionId,
+      delivered,
+      holdsRecordedBlocker: holdsRecordedBlocker(pair),
+      guard: isSecondarySession ? void 0 : (write) => holdScope.guardedWrite("turn-end:late-aux-rearm", write)
+    });
+    if (settled2 === "expired" || settled2 === "ceiling")
+      settleOwedServer(pair, "gave up");
+    return settled2;
+  };
+  const refreshLatePrimaryReplay = (filePath, shown2 = /* @__PURE__ */ new Set()) => {
+    const at = blockerParts.findIndex((part) => replayedBlockers.get(part)?.filePath === filePath);
+    const [replaced] = at < 0 ? [] : blockerParts.splice(at, 1);
+    if (replaced !== void 0) {
+      replayedBlockers.delete(replaced);
     }
     const held = runtime.blockers.getInlineBlockersSnapshot({ sessionId }).find((r) => !r.stale && pathsEqual(r.filePath, filePath));
-    const policy = held ? applyInlineBlockerPolicy(held, cwd) : void 0;
+    const rest = held?.diagnostics?.filter((d) => !shown2.has(lateFindingKey(d)));
+    const policy = held && rest?.length !== 0 ? applyInlineBlockerPolicy({ ...held, ...rest && { diagnostics: rest } }, cwd) : void 0;
     if (held && policy?.body !== void 0) {
-      pushLiveReplayPart(held.filePath, toRunnerDisplayPath(cwd, held.filePath), { ...policy, body: policy.body });
-    } else if (pruned && !runtime.blockers?.getInlineBlockerDiagnostics(filePath)) {
+      pushLiveReplayPart(held, { ...policy, body: policy.body }, at < 0 ? void 0 : at);
+    } else if (replaced !== void 0 && !runtime.blockers?.getInlineBlockerDiagnostics(filePath)) {
       prunedReplayPaths.add(filePath);
     }
   };
   let lateAuxDelivered = 0;
+  const auxLate = { old: 0, unknown: 0 };
   let lateAuxStale = 0;
   let lateAuxMissing = 0;
   let lateAuxRearmed = 0;
@@ -11905,6 +12986,7 @@ ${impactLines.join("\n")}`;
   let lateAuxClientGone = 0;
   let lateAuxProbeFailed = 0;
   let lateAuxCleanConfirmed = 0;
+  let lateAuxUnconfirmed = 0;
   let lateAuxExpired = 0;
   let lateAuxCeilingExhausted = 0;
   let lateAuxAnswered = 0;
@@ -11912,8 +12994,6 @@ ${impactLines.join("\n")}`;
   let lateAuxRecoveryFailed = 0;
   let lateAuxNotifyStallDemoted = 0;
   let lateAuxHoldRearmed = 0;
-  let lateAuxHoldExpired = 0;
-  let lateAuxHoldCeiling = 0;
   let lateAuxHoldKept = 0;
   const countLateAuxSettlement = (settled2) => {
     if (settled2 === "rearmed")
@@ -11933,6 +13013,7 @@ ${impactLines.join("\n")}`;
   const lateAuxStuckPairs = [];
   if (drainedPairs.length > 0) {
     const lateObserverDeadline = Date.now() + HOOK_WALL_BUDGET_MS.turn_end;
+    const lateConfirmBy = Date.now() + LATE_CONFIRM_BUDGET_MS;
     const byFile = /* @__PURE__ */ new Map();
     for (const pair of drainedPairs) {
       const list = byFile.get(pair.filePath);
@@ -11946,7 +13027,15 @@ ${impactLines.join("\n")}`;
       for (const [lateAuxPath, pairs] of byFile) {
         let cached;
         try {
-          cached = await service.readCachedDiagnosticsForServers(lateAuxPath, new Set(pairs.map((p) => p.serverId)));
+          cached = await readLateAnswers({
+            service,
+            runtime,
+            filePath: lateAuxPath,
+            pairs,
+            sessionId: drainSessionId,
+            confirmBy: lateConfirmBy,
+            signal: deps.signal
+          });
         } catch {
           lateAuxProbeFailed += pairs.length;
           for (const pair of pairs)
@@ -11962,7 +13051,7 @@ ${impactLines.join("\n")}`;
             lateAuxContentRead = true;
             lateAuxContentReadStamp = performance.now();
             try {
-              lateAuxContentValue = fs15.readFileSync(lateAuxPath, "utf-8");
+              lateAuxContentValue = fs16.readFileSync(lateAuxPath, "utf-8");
             } catch {
               lateAuxContentValue = void 0;
             }
@@ -11976,19 +13065,22 @@ ${impactLines.join("\n")}`;
             continue;
           }
           const cachedEntry = cached.get(pair.serverId);
-          if (cachedEntry === void 0) {
+          const lateVerdict = judgeLateAnswer({
+            recordable: runtime.isCurrentSession(holdScope.scopeId),
+            pair,
+            entry: cachedEntry,
+            cwd,
+            readContent: readLateAuxContent,
+            // #6471: past its re-arm bound the pair leaves with this read.
+            final: !canRearmPendingAuxiliary(pair),
+            recordedBlockers: () => runtime.blockers.getInlineBlockerDiagnostics(pair.filePath)
+          });
+          if (cachedEntry === void 0 || lateVerdict.kind === "gone") {
             lateAuxClientGone += 1;
+            settleOwedServer(pair, "gave up");
             continue;
           }
-          if (cachedEntry.notifyStallDemoted && isPrimaryPair) {
-            lateAuxClientGone += 1;
-            continue;
-          }
-          if (cachedEntry.notifyStallDemoted) {
-            if (cachedEntry.demotedAt === void 0 || pair.markedAtMs > cachedEntry.demotedAt) {
-              lateAuxClientGone += 1;
-              continue;
-            }
+          if (lateVerdict.kind === "demoted") {
             lateAuxNotifyStallDemoted += 1;
             const settled2 = settleLateAux(pair);
             countLateAuxSettlement(settled2);
@@ -12002,12 +13094,14 @@ ${impactLines.join("\n")}`;
               lateAuxCoverageGapPairs.push({
                 filePath: pair.filePath,
                 serverId: pair.serverId,
+                role: pair.role,
+                markedAtMs: pair.markedAtMs,
                 kind: "notify-stall"
               });
             }
             continue;
           }
-          if (cachedEntry.answerRecoveryOwed === true) {
+          if (lateVerdict.kind === "recover") {
             const recoveryContent = readLateAuxContent();
             const recoveryReadStamp = lateAuxContentReadStamp;
             if (recoveryContent !== void 0 && recoveryReadStamp !== void 0) {
@@ -12037,19 +13131,9 @@ ${impactLines.join("\n")}`;
               }
             }
           }
-          const rawDiags = cachedEntry.diags;
-          const backlogPending = !isAuxBacklogPublished(pair);
-          if (backlogPending)
-            lateAuxBacklogPending += 1;
-          if (
-            // #6206: newer than the mark, and than the answer a kept
-            // primary pair already delivered (Ea6Y_).
-            lateAuxAnswerPending(pair, cachedEntry.publishedAt) || // CR Jh / r3 / r13 Db3: the one predicate the commit-gate
-            // absorb reads too — active progress, the begin window, or
-            // a publish still in the client's quiet window keeps a
-            // primary pair waiting, never clean.
-            isPrimaryPair && latePrimaryAnswerUnsettled(pair, cachedEntry)
-          ) {
+          if (lateVerdict.kind === "waiting" || lateVerdict.kind === "recover") {
+            if (!isAuxBacklogPublished(pair))
+              lateAuxBacklogPending += 1;
             const settled2 = settleLateAux(pair);
             countLateAuxSettlement(settled2);
             if (settled2 === "rearmed" && lateAuxStuckPairs.length < 20)
@@ -12057,77 +13141,85 @@ ${impactLines.join("\n")}`;
                 filePath: pair.filePath,
                 serverId: pair.serverId
               });
-            if (settled2 === "ceiling" && !isPrimaryPair && pair.deliveredAnswerAtMs === void 0 && cachedEntry.publishedAt === void 0)
+            if ((settled2 === "ceiling" || isPrimaryPair && settled2 === "expired") && owesAnswer(pair) && (isPrimaryPair || cachedEntry.publishedAt === void 0))
               lateAuxCoverageGapPairs.push({
                 filePath: pair.filePath,
                 serverId: pair.serverId,
+                role: pair.role,
+                markedAtMs: pair.markedAtMs,
                 kind: "ceiling",
                 unattributed: cachedEntry.unattributed
               });
             continue;
           }
-          if (rawDiags.length === 0) {
-            if (isPrimaryPair && runtime.isCurrentSession(holdScope.scopeId)) {
-              const lateAuxContent2 = readLateAuxContent();
-              const outcome = reconcileLatePrimaryAnswer(runtime, lateAuxPath, pair.serverId, [], pair.markedAtMs, lateAuxContent2 !== void 0 ? Buffer.from(lateAuxContent2) : void 0, pair.sessionId ?? drainSessionId);
+          if (lateVerdict.kind === "clean" || lateVerdict.kind === "unconfirmed") {
+            if (lateVerdict.kind === "clean" && !isPrimaryPair)
+              noteLateAnswer(lateAuxPath, pair.serverId, []);
+            if (lateVerdict.kind === "clean" && runtime.isCurrentSession(holdScope.scopeId) && (isPrimaryPair || holdsRecordedRow(runtime, pair, drainSessionId))) {
+              const outcome = reconcileLateAnswer(runtime, pair, { kept: [], partial: false, aboutHash: lateVerdict.aboutHash }, drainSessionId);
               if (outcome.retired > 0)
                 refreshLatePrimaryReplay(lateAuxPath);
             }
-            lateAuxCleanConfirmed += 1;
+            if (lateVerdict.kind === "clean")
+              lateAuxCleanConfirmed += 1;
+            else
+              lateAuxUnconfirmed += 1;
+            if (isPrimaryPair)
+              countLateAuxSettlement(settleLateAux(pair, {
+                publishedAtMs: cachedEntry.publishedAt,
+                keys: []
+              }));
             continue;
           }
-          const answer = drainLateAnswer({
-            pair,
-            diags: rawDiags,
-            cwd,
-            readContent: readLateAuxContent
-          });
-          lateAuxAuxSuppressed += answer.auxSuppressed;
-          lateAuxStale += answer.stale;
-          lateAuxMissing += answer.missing;
-          if (answer.kind !== "answered") {
-            if (answer.kind === "stale")
-              countLateAuxSettlement(settleLateAux(pair));
+          lateAuxAuxSuppressed += lateVerdict.auxSuppressed;
+          lateAuxStale += lateVerdict.stale;
+          lateAuxMissing += lateVerdict.missing;
+          if (lateVerdict.kind === "stale") {
+            countLateAuxSettlement(settleLateAux(pair));
+            continue;
+          }
+          if (!isPrimaryPair)
+            noteLateAnswer(lateAuxPath, pair.serverId, lateVerdict.kept);
+          if (lateVerdict.live === 0) {
+            const read = isPrimaryPair && !lateVerdict.partial ? deliveredLateAnswer(cachedEntry.publishedAt, lateVerdict) : void 0;
+            if ((lateVerdict.partial || read) && settleLateAux(pair, read) === "kept")
+              lateAuxPairsKept += 1;
             else
               lateAuxAnswered += 1;
             continue;
           }
-          const lateAuxContent = answer.content;
-          const lateAuxKept = answer.kept;
-          const lateAuxSuppressedHere = answer.suppressed;
+          const lateAnswer = lateVerdict;
+          const lateAuxKept = lateAnswer.kept;
+          const lateAuxSuppressedHere = lateAnswer.suppressed;
           lateAuxDispositionSuppressed += lateAuxSuppressedHere;
-          let deliveredBlockerAtMs;
-          if (isPrimaryPair && runtime.isCurrentSession(holdScope.scopeId)) {
-            const outcome = reconcileLatePrimaryAnswer(runtime, lateAuxPath, pair.serverId, lateAuxKept, pair.markedAtMs, lateAuxContent !== void 0 ? Buffer.from(lateAuxContent) : void 0, pair.sessionId ?? drainSessionId);
+          const delivered = isPrimaryPair ? deliveredLateAnswer(cachedEntry.publishedAt, lateAnswer) : void 0;
+          if (runtime.isCurrentSession(holdScope.scopeId)) {
+            const outcome = reconcileLateAnswer(runtime, pair, lateAnswer, drainSessionId);
             if (outcome.recorded > 0 || outcome.retired > 0)
               refreshLatePrimaryReplay(lateAuxPath);
-            if (lateAuxKept.some((f) => f.semantic === "blocking"))
-              deliveredBlockerAtMs = cachedEntry.publishedAt;
           }
-          if (pair.deliveredAnswerAtMs !== void 0) {
+          const untold = untoldLateFindings(pair, lateAuxKept);
+          const advisoryKept = isPrimaryPair ? untold.filter((f) => f.semantic !== "blocking") : untold;
+          const split = splitLate(isPrimaryPair ? advisoryKept : markLateAnswerRows(lateAuxPath, advisoryKept), displayLateAuxPath, lateAuxPath, auxLate);
+          const said = saidRows(split);
+          if (said.length === 0) {
             lateAuxAnswered += 1;
-            if (deliveredBlockerAtMs !== void 0)
-              countLateAuxSettlement(settleLateAux(pair, deliveredBlockerAtMs));
+            if (delivered)
+              countLateAuxSettlement(settleLateAux(pair, delivered));
             continue;
           }
-          if (lateAuxKept.length === 0) {
-            lateAuxAnswered += 1;
-            continue;
-          }
-          const advisoryKept = isPrimaryPair ? lateAuxKept.filter((f) => f.semantic !== "blocking") : lateAuxKept;
-          if (isPrimaryPair && advisoryKept.length === 0) {
-            lateAuxAnswered += 1;
-            if (deliveredBlockerAtMs !== void 0)
-              countLateAuxSettlement(settleLateAux(pair, deliveredBlockerAtMs));
-            continue;
-          }
-          const lines = advisoryKept.map((f) => `  ${displayLateAuxPath}:${f.line}:${f.column} [${f.rule}] ${f.message}`);
-          lateAuxDelivered += lateAuxKept.length;
+          lateAuxDelivered += split.listed.length;
           lateAuxAnswered += 1;
-          const lateAuxSuppressedNote = lateAuxSuppressedHere > 0 ? `; suppressed by disposition: ${lateAuxSuppressedHere} finding(s)` : "";
-          const lateAuxPart = isPrimaryPair ? `\u{1F550} Late primary diagnostics (${pair.serverId} answered after its clean verdict${lateAuxSuppressedNote}):
-${lines.join("\n")}` : `\u{1F550} Late auxiliary diagnostics (${pair.serverId} answered after its grace window${lateAuxSuppressedNote}):
-${lines.join("\n")}`;
+          const renderPart = (shown2) => formatLateAnswerPart({
+            serverId: pair.serverId,
+            displayPath: displayLateAuxPath,
+            split,
+            suppressed: lateAuxSuppressedHere,
+            carried: lateAnswer.carried,
+            shown: shown2
+          });
+          const lateAuxPart = renderPart().text;
+          lateParts.set(lateAuxPart, { split, render: renderPart });
           if (isPrimaryPair) {
             advisoryParts.push(lateAuxPart);
             citePart(lateAuxPart, [lateAuxPath]);
@@ -12135,42 +13227,35 @@ ${lines.join("\n")}`;
             advisoryParts.push(lateAuxPart);
             citePart(lateAuxPart, [lateAuxPath]);
           }
-          const heldBlockerAtMs = deliveredBlockerAtMs;
-          let holdJudgedAtMs;
+          const keepUntold = (rows) => {
+            const left = new Set(rows.map(lateFindingKey));
+            const told = lateAuxKept.map(lateFindingKey).filter((key) => !left.has(key));
+            if (keepCutPair(pair, told))
+              lateAuxHoldRearmed += 1;
+          };
           deliveryHolds.push({
             part: lateAuxPart,
-            canHold: () => {
-              holdJudgedAtMs = Date.now();
-              return canRearmPendingAuxiliary(pair, holdJudgedAtMs);
-            },
-            ...heldBlockerAtMs !== void 0 && {
-              onDelivered: () => {
-                const settled2 = settleDrainedPendingPair(pair, {
-                  drainSessionId,
-                  deliveredBlockerAtMs: heldBlockerAtMs
-                });
-                if (settled2 === "kept")
-                  lateAuxHoldKept += 1;
+            onDelivered: () => {
+              const cut = settleLateRows(lateAuxPath, split);
+              if (cut.length > 0 && cut.length < said.length) {
+                keepUntold(cut);
+                return;
               }
-            },
-            onHeld: () => {
+              if (!delivered)
+                return;
               const settled2 = settleDrainedPendingPair(pair, {
                 drainSessionId,
-                nowMs: holdJudgedAtMs
+                delivered,
+                holdsRecordedBlocker: holdsRecordedBlocker(pair)
               });
-              if (settled2 === "rearmed")
-                lateAuxHoldRearmed += 1;
+              if (settled2 === "kept")
+                lateAuxHoldKept += 1;
             },
-            onDropped: () => {
-              if (isPendingAuxiliaryPastRearmTtl(pair))
-                lateAuxHoldExpired += 1;
-              else
-                lateAuxHoldCeiling += 1;
-              incrementDegradationCount({
-                kind: "late-auxiliary-held-dropped",
-                subject: `late-auxiliary:${pair.serverId}`,
-                reason: "cut by the turn-end cap and past its re-arm bound, so not re-armed"
-              });
+            // Every row, printed or not: the entry may not reach the
+            // transcript, and the transcript leaves out the ones it shows.
+            onHeld: () => {
+              settleLateRows(lateAuxPath, split);
+              keepUntold(said);
             }
           });
         }
@@ -12179,31 +13264,20 @@ ${lines.join("\n")}`;
       dbg(`turn_end: late-auxiliary probe failed: ${err}`);
     }
     for (const pair of lateAuxCoverageGapPairs) {
-      const normalizedPairPath = normalizeMapKey(pair.filePath);
       const isNotifyStall = pair.kind === "notify-stall";
-      const reason = isNotifyStall ? "notify-stall-replacement-unavailable" : pair.unattributed ? "late-auxiliary-unattributed-publication-at-rearm-ceiling" : "late-auxiliary-never-published-at-rearm-ceiling";
-      const emitted2 = emitBounded("lsp_scanner_coverage_gap", `${pair.serverId}:${normalizedPairPath}`, {
-        filePath: normalizedPairPath,
-        durationMs: 0,
-        metadata: {
-          source: "late-auxiliary",
-          serverIds: [pair.serverId],
-          reason,
-          ...isNotifyStall && { reRaised: true }
-        }
-      }, {
-        ledgerKind: "lsp-scanner-coverage-gap",
-        reason: isNotifyStall ? "notify-stall replacement was not available before late-coverage ceiling" : reason,
-        capPerTurn: {
-          limit: LATE_AUX_COVERAGE_GAP_DETAIL_CAP_PER_TURN,
-          turnIndex: runtime.turnIndex
-        }
+      const emitted2 = recordLateAnswerGap({
+        pair,
+        reason: isNotifyStall ? "notify-stall-replacement-unavailable" : pair.role === "primary" ? "late-primary-no-settled-answer-at-rearm-ceiling" : pair.unattributed ? "late-auxiliary-unattributed-publication-at-rearm-ceiling" : "late-auxiliary-never-published-at-rearm-ceiling",
+        turnIndex: runtime.turnIndex,
+        sessionId: drainSessionId ?? "",
+        reRaised: isNotifyStall
       });
       if (emitted2)
         lateAuxCoverageGapDetailCount += 1;
       else
         lateAuxCoverageGapDropCount += 1;
     }
+    queueMissingAnswerLine(turnScope, lateAuxCoverageGapPairs.map((pair) => pair.serverId));
     logLatency({
       type: "phase",
       toolName: "turn_end",
@@ -12215,6 +13289,8 @@ ${lines.join("\n")}`;
         pairCreated: drainedPairs.length + lateAuxCapEvicted,
         pendingAfter: pendingAuxiliaryCoverageSize(),
         delivered: lateAuxDelivered,
+        deltaOld: auxLate.old,
+        deltaUnknown: auxLate.unknown,
         stale: lateAuxStale,
         missing: lateAuxMissing,
         rearmed: lateAuxRearmed,
@@ -12223,6 +13299,7 @@ ${lines.join("\n")}`;
         clientGone: lateAuxClientGone,
         probeFailed: lateAuxProbeFailed,
         cleanConfirmed: lateAuxCleanConfirmed,
+        unconfirmed: lateAuxUnconfirmed,
         expired: lateAuxExpired,
         ceilingExhausted: lateAuxCeilingExhausted,
         answered: lateAuxAnswered,
@@ -12287,7 +13364,31 @@ ${lines.join("\n")}`;
   const resolvedParts = resolvedLines.length > 0 ? [resolvedLines.join("\n")] : [];
   if (resolvedParts[0] !== void 0)
     citePart(resolvedParts[0], resolvedBlockerFileList.map((entry) => entry.filePath));
+  const carried = [...resolvedParts, ...blockerParts].join("\n\n");
+  if (capTurnEndMessage(carried) === carried) {
+    for (const { filePath } of Array.from(replayedBlockers.values())) {
+      const cascade = lastObserver.get(normalizeMapKey(filePath))?.run.result;
+      if (!cascade?.formatted)
+        continue;
+      const shown2 = new Set(cascade.neighbors.filter((n) => pathsEqual(n.filePath, filePath)).flatMap((n) => n.diagnostics).filter((d) => displayedMessage(d.message) === d.message).map(lateFindingKey));
+      refreshLatePrimaryReplay(filePath, shown2);
+    }
+  }
   const asIs = (raw) => ({ raw, text: raw });
+  const tellsError = (raw) => {
+    const split = lateParts.get(raw)?.split;
+    return split !== void 0 && (hasEntries(split.repeated) || split.listed.some(isReportedError));
+  };
+  const latePartSlots = advisoryParts.map((raw, index) => ({ raw, index })).filter(({ raw }) => lateParts.has(raw));
+  if (latePartSlots.length > 1) {
+    const hasUntold = (raw) => {
+      const split = lateParts.get(raw)?.split;
+      return split !== void 0 && split.listed.some((one) => !split.toldBefore.has(one));
+    };
+    const ranked = [...latePartSlots].sort((a, b) => Number(hasUntold(b.raw)) - Number(hasUntold(a.raw)));
+    for (const [index, slot] of latePartSlots.entries())
+      advisoryParts[slot.index] = ranked[index].raw;
+  }
   const composedParts = [
     // #3218 criterion 2: the resolution lines ride FIRST, inside their
     // sized share, so the cap cuts neither a consumed retirement
@@ -12299,17 +13400,90 @@ ${lines.join("\n")}`;
     ...resolvedParts.map(asIs),
     ...blockerParts.map((raw) => ({
       raw,
-      text: cappedBlockerText.get(raw) ?? raw
+      text: replayedBlockers.get(raw)?.text ?? raw
     })),
     ...staleSecretParts.map(asIs),
     // #3814: a blocking late-runner finding never reaches `advisoryParts`; it
     // rides the blocker replay, so every advisory part gets the label.
     ...advisoryParts.map((raw) => ({
       raw,
-      text: `\u2139\uFE0F Advisory \u2014 no action required this turn:
+      text: `\u2139\uFE0F Advisory${tellsError(raw) ? "" : " \u2014 no action required this turn"}:
 ${raw}`
     }))
   ];
+  const fitLateParts = () => {
+    for (let shown2 = Infinity; ; ) {
+      const joined = composedParts.map(({ text }) => text).join("\n\n");
+      const capChars = turnEndKeptChars(joined);
+      let keptChars = capChars;
+      printedLate.clear();
+      let at = 0;
+      let fits = true;
+      let firstListed = true;
+      for (const part of composedParts) {
+        if (at >= keptChars)
+          break;
+        const end = at + part.text.length;
+        const late = lateParts.get(part.raw);
+        if (late) {
+          const { split, render: render3 } = late;
+          const cutPart = end > keptChars;
+          const { rows } = render3(cutPart ? shown2 : void 0);
+          const labelEnd = part.text.indexOf("\n") + 1;
+          const start = at + labelEnd;
+          const printed = [];
+          let stop = false;
+          for (const row of rows) {
+            const rowStart = start + row.start;
+            const rowHead = start + row.headEnd;
+            const rowEnd = start + row.end;
+            const isFirstListed = row.listed && firstListed;
+            if (row.listed)
+              firstListed = false;
+            if (cutPart && printed.length >= shown2) {
+              if (rowStart < keptChars)
+                keptChars = rowStart;
+              stop = true;
+              break;
+            }
+            if (rowEnd <= keptChars) {
+              printed.push(row);
+              continue;
+            }
+            if (row.listed && isFirstListed && rowHead <= keptChars) {
+              printed.push(row);
+              stop = true;
+              break;
+            }
+            stop = true;
+            break;
+          }
+          for (const row of printed) {
+            const rowTold = split.rowOf.get(row.finding);
+            printedLate.set(row.finding, rowTold && row.listed && start + row.end > keptChars ? { ...rowTold, cut: true } : rowTold);
+          }
+          if (cutPart && printed.length === 0 && at > 0) {
+            keptChars = at - "\n\n".length;
+            break;
+          }
+          if (cutPart && printed.length !== Math.min(shown2, rows.length)) {
+            shown2 = printed.length;
+            const label = part.text.slice(0, labelEnd);
+            part.text = label + render3(shown2).text;
+            fits = false;
+            break;
+          }
+          if (stop)
+            break;
+        } else if (end > keptChars) {
+          break;
+        }
+        at = end + "\n\n".length;
+      }
+      if (fits)
+        return { joined, keptChars };
+    }
+  };
   const findingParts = composedParts.map((part) => part.text);
   let heldSections = 0;
   const logTurnEndRow = (delivery) => {
@@ -12350,21 +13524,20 @@ ${raw}`
         widgetDemotedFindingsRetired,
         // #4921: a turn whose content the agent already received is not
         // re-sent; this row, the turn's only one, is where that is visible.
-        ...delivery === "duplicate" ? { deliverySuppressed: delivery } : {},
-        // #5240: the blockers were staged again for the next prompt, not
-        // suppressed: this row is where a repeat is visible.
-        ...delivery === "repeat" ? { blockerRepeat: true } : {}
+        ...delivery === "duplicate" ? { deliverySuppressed: delivery } : {}
       }
     });
   };
-  let repeatStaged = false;
+  for (const count of silentDriftCounts)
+    count();
   if (findingParts.length > 0) {
     dbg(`turn_end: ${blockerParts.length} blocker section(s), ${advisoryParts.length} advisory section(s) found, persisting for next context`);
-    const joined = findingParts.join("\n\n");
+    const { joined, keptChars } = fitLateParts();
+    const printedRows = [...printedLate.values()].flatMap((row) => row ?? []);
     const holdPlan = planDeliveryHolds({
       holds: deliveryHolds,
       parts: composedParts,
-      keptChars: turnEndKeptChars(joined),
+      keptChars,
       separatorLength: "\n\n".length
     });
     const reachedSkipCauses = holdPlan.reachedParts.flatMap((part) => {
@@ -12378,7 +13551,7 @@ ${raw}`
         onFault: (cause) => dbg(`turn_end: delivery hold failed: ${cause}`)
       });
       heldSections = outcome.held;
-      if (lateAuxHoldRearmed + lateAuxHoldExpired + lateAuxHoldCeiling + lateAuxHoldKept > 0) {
+      if (lateAuxHoldRearmed + lateAuxHoldKept > 0) {
         logLatency({
           type: "phase",
           toolName: "turn_end",
@@ -12388,8 +13561,6 @@ ${raw}`
           metadata: {
             rearmed: lateAuxHoldRearmed,
             kept: lateAuxHoldKept,
-            expired: lateAuxHoldExpired,
-            ceilingExhausted: lateAuxHoldCeiling,
             pendingAfter: pendingAuxiliaryCoverageSize()
           }
         });
@@ -12402,30 +13573,46 @@ ${raw}`
         });
       }
     };
-    const content = capTurnEndMessage(joined, holdPlan.heldCount);
-    const countDrivenFileSet = deliveryHolds.some((hold) => hold.skipOnSuppressed === true && holdPlan.reachedParts.some((part) => part.raw === hold.part)) ? files.slice().sort((a, b) => compareOrdinal(a, b)).join("|") : "";
-    const signature = `${countDrivenFileSet}::${cappedBlockerText.size === 0 ? content : capTurnEndMessage(composedParts.map((part) => cappedBlockerText.has(part.raw) ? part.raw : part.text).join("\n\n"), holdPlan.heldCount)}`;
-    const last = readDeliverySlot(cwd, deliveryAddress).last;
-    const duplicate = last?.signature === signature && last?.sessionId === deliverySessionId && // #3813: a retirement is an event, not a persisting finding. The
+    const content = capTurnEndMessage(joined, holdPlan.heldCount, keptChars);
+    const countDrivenFileSet = deliveryHolds.some((hold) => hold.skipOnSuppressed === true && holdPlan.reachedParts.some((part) => part.raw === hold.part)) ? writtenFileSet : "";
+    const signature = `${countDrivenFileSet}::${composedParts.every((part) => part.text === part.raw) ? content : capTurnEndMessage(composedParts.map((part) => replayedBlockers.has(part.raw) ? part.raw : part.text).join("\n\n"), holdPlan.heldCount)}`;
+    const { last } = readDeliverySlot(cwd, deliveryAddress);
+    const { transcript } = deps;
+    const sameAsLast = last?.signature === signature && last.sessionId === deliverySessionId;
+    const told = transcript === void 0 ? sameAsLast : (
+      // #6623: a late row it prints is news, though the words are the same:
+      // its file was written since they were told.
+      printedRows.length === 0 && (sameAsLast && last.deliveryId !== void 0 && transcript.visible(last.deliveryId) && // The cap cut that message: its rest is still to be told.
+      composedParts.every((part) => replayedBlockers.get(part.raw)?.untold !== true) || countDrivenFileSet === "" && composedParts.every((part) => replayedBlockers.get(part.raw)?.known === true))
+    );
+    const duplicate = told && // #3813: a retirement is an event, not a persisting finding. The
     // coordinator already consumed these entries, so an identical
     // second retirement on consecutive turns (same file, count and
     // ordinal) would be consumed and never shown (#3776 verify r3 F6).
     resolvedBlockerFileList.length === 0;
     const gateBlockerParts = blockerParts.flatMap((part) => noFindingParts.has(part) ? [] : [part]);
+    const emitTurnFindings = () => emitLensTurnFindings({
+      cwd,
+      filePaths: files.map((file) => resolveRunnerPath(cwd, file)),
+      sessionId: deliverySessionId,
+      turnIndex: runtime.turnIndex,
+      blockerSections: blockerParts.length,
+      advisorySections: advisoryParts.length,
+      content
+    });
     const waiting = duplicate ? waitingTurnEnd(cacheManager2, cwd, deliverySessionId, deliveryAddress) : void 0;
-    const repeatParts = [
-      ...blockerParts.flatMap((part) => cappedBlockerText.has(part) ? [] : [part]),
-      ...blockerParts.flatMap((part) => cappedBlockerText.has(part) ? [part] : [])
-    ].map((raw) => ({ raw, text: cappedBlockerText.get(raw) ?? raw }));
-    const pointerOnly = repeatParts.every((part) => part.raw !== part.text);
-    const repeatSeparator = pointerOnly ? "\n" : "\n\n";
-    const repeatJoined = repeatParts.map((part) => part.text).join(repeatSeparator);
-    const repeatContent = duplicate && blockerParts.length > 0 && deps.deliveryAddress === void 0 && !(waiting && waiting.message.repeat !== true) ? blockerRepeatContent(capTurnEndMessage(repeatJoined), pointerOnly) : void 0;
-    const repeatBodies = repeatContent === void 0 ? void 0 : blockerParts;
-    if (duplicate && repeatContent === void 0) {
+    if (duplicate) {
       dbg("turn_end: duplicate findings detected (same session), suppressing re-prompt");
+      if (!sameAsLast) {
+        updateDeliverySlot(cwd, deliveryAddress, {
+          last: { signature, sessionId: deliverySessionId }
+        });
+        emitTurnFindings();
+        runtime.clearActionableWarnings(sessionId);
+        runtime.clearCodeQualityWarnings(sessionId);
+      }
       if (getFlag("lens-guard")) {
-        const { stored: existingGuard2, carried: carried2, dropped: dropped2 } = readTurnEndGuardRecord(cacheManager2, runtime, cwd, sessionId);
+        const { stored: existingGuard2, carried: carried3, dropped: dropped2 } = readTurnEndGuardRecord(cacheManager2, runtime, cwd, sessionId);
         if (existingGuard2) {
           const own = gateBlockerParts.length > 0 ? [
             {
@@ -12435,7 +13622,7 @@ ${raw}`
               blockerWrittenAt: Date.now()
             }
           ] : [];
-          const blockers = blockerPartitionFields([...own, ...carried2]);
+          const blockers = blockerPartitionFields([...own, ...carried3]);
           writeGitGuardRecord(cacheManager2, runtime, cwd, {
             ...existingGuard2,
             sessionId: blockers.owner ?? deliverySessionId,
@@ -12469,35 +13656,34 @@ ${raw}`
       resetFormatService2();
       return;
     }
-    settleHolds(repeatContent !== void 0);
-    const reachedParts = repeatContent === void 0 ? holdPlan.reachedParts : planDeliveryHolds({
-      holds: [],
-      parts: repeatParts,
-      keptChars: turnEndKeptChars(repeatJoined),
-      separatorLength: repeatSeparator.length
-    }).reachedParts;
-    const blockerDeliveries = deps.deliveryAddress === void 0 ? reachedParts.flatMap((part) => {
+    settleHolds(false);
+    const blockerDeliveries = deps.deliveryAddress === void 0 ? holdPlan.reachedParts.flatMap((part) => {
       const replayed = replayedBlockers.get(part.raw);
-      return replayed === void 0 ? [] : [
+      if (replayed === void 0)
+        return [];
+      const told2 = replayed.told(part.text.slice(0, keptChars));
+      return [
         {
-          ...replayed,
-          shown: cappedBlockerText.has(part.raw) ? "collapsed" : "full"
+          filePath: replayed.filePath,
+          ...told2,
+          shown: told2.id === "" ? "collapsed" : "full"
         }
       ];
     }) : void 0;
-    const stagedContent = repeatContent ?? content;
-    const repeatFields = {
-      ...repeatContent === void 0 ? {} : { repeat: true, repeatBodies },
+    const messageFields = {
+      deliveryId: deliveryId(deliveryAddress, Date.now()),
+      ...printedRows.length === 0 ? {} : { rows: printedRows },
       ...blockerDeliveries === void 0 ? {} : { blockerDeliveries },
-      // A repeat carries the blockers only, so it commits no skip cause.
-      ...repeatContent === void 0 && reachedSkipCauses.length > 0 ? { skipCauses: reachedSkipCauses } : {}
+      ...resolvedBlockerFileList.length === 0 ? {} : {
+        resolvedFiles: resolvedBlockerFileList.map((entry) => toRunnerDisplayPath(cwd, entry.filePath))
+      },
+      ...reachedSkipCauses.length > 0 ? { skipCauses: reachedSkipCauses } : {}
     };
-    repeatStaged = repeatContent !== void 0;
     const fileSeqByPath2 = {};
     for (const [filePath, seq] of runtime.getFileSeqEntries()) {
       fileSeqByPath2[normalizeMapKey(path21.resolve(filePath))] = seq;
     }
-    const { stored: existingGuard, carried, dropped } = readTurnEndGuardRecord(cacheManager2, runtime, cwd, sessionId);
+    const { stored: existingGuard, carried: carried2, dropped } = readTurnEndGuardRecord(cacheManager2, runtime, cwd, sessionId);
     const deliveredCitedFiles = holdPlan.reachedParts.flatMap((part) => provenanceCitations.get(part.raw) ?? []);
     const unaccountedPartReached = holdPlan.reachedParts.some((part) => (provenanceCitations.get(part.raw)?.length ?? 0) === 0 && !filelessParts.has(part.raw));
     const carriedPartReached = holdPlan.reachedParts.some((part) => filelessParts.get(part.raw) === "carried");
@@ -12527,13 +13713,19 @@ ${raw}`
         truncated: affectedTruncated || byKey.size > stamped.length || carriedPartReached || affectedFiles.length === 0 && unaccountedPartReached
       });
     };
-    const stageOwnCopy = (staged) => updateDeliverySlot(cwd, deliveryAddress, {
-      staged,
-      // #4921: the dedupe is per turn session (`last.sessionId` above). A
-      // repeat leaves the last full delivery's key.
-      ...repeatContent === void 0 ? { last: { signature, sessionId: deliverySessionId } } : {}
-    });
-    if (getFlag("lens-guard") || carried.length > 0) {
+    const stageOwnCopy = (staged) => {
+      const noBlocker = gateBlockerParts.length === 0 && !printedRows.some(({ kind }) => kind === "error") && staged.content === content;
+      updateDeliverySlot(cwd, deliveryAddress, {
+        staged: noBlocker ? { ...staged, noBlocker } : staged,
+        // #4921: the dedupe is per turn session (`last.sessionId` above).
+        last: {
+          signature,
+          sessionId: deliverySessionId,
+          deliveryId: staged.deliveryId
+        }
+      });
+    };
+    if (getFlag("lens-guard") || carried2.length > 0) {
       const blockingContent = getFlag("lens-guard") && gateBlockerParts.length > 0 ? capTurnEndMessage(gateBlockerParts.join("\n\n")) : void 0;
       const affectedFiles = [
         ...existingGuard?.affectedFiles ?? [],
@@ -12548,11 +13740,11 @@ ${raw}`
           blockerWrittenAt: Date.now()
         }
       ] : [];
-      const blockers = blockerPartitionFields([...own, ...carried]);
+      const blockers = blockerPartitionFields([...own, ...carried2]);
       const staged = {
-        content: [stagedContent, existingGuard?.testFailureContent].filter((value) => !!value).join("\n\n"),
+        content: [content, existingGuard?.testFailureContent].filter((value) => !!value).join("\n\n"),
         provenance: stampProvenance(affectedFiles),
-        ...repeatFields
+        ...messageFields
       };
       stageOwnCopy(staged);
       writeGitGuardRecord(cacheManager2, runtime, cwd, {
@@ -12584,9 +13776,9 @@ ${raw}`
       const affectedFiles = [...new Set(allAffectedFiles)].slice(0, MAX_ADVISORY_AFFECTED_FILES);
       const affectedFilesTruncated = new Set(allAffectedFiles).size > affectedFiles.length;
       const staged = {
-        content: stagedContent,
+        content,
         provenance: stampProvenance(affectedFiles, affectedFilesTruncated),
-        ...repeatFields
+        ...messageFields
       };
       stageOwnCopy(staged);
       cacheManager2.writeCache("turn-end-findings", {
@@ -12598,19 +13790,7 @@ ${raw}`
       }, cwd);
     }
     logCarriedDrops(cwd, dropped);
-    if (repeatContent === void 0) {
-      emitLensTurnFindings({
-        cwd,
-        filePaths: files.map((file) => resolveRunnerPath(cwd, file)),
-        sessionId: deliverySessionId,
-        turnIndex: runtime.turnIndex,
-        blockerSections: blockerParts.length,
-        advisorySections: advisoryParts.length,
-        content
-      });
-    } else {
-      clearOwnedTurnState();
-    }
+    emitTurnFindings();
   }
   if (blockerParts.length === 0) {
     clearOwnedTurnState();
@@ -12627,7 +13807,7 @@ ${raw}`
   if (demotedFindingsRetired > 0) {
     updateDeliverySlot(cwd, deliveryAddress, { last: void 0 });
   }
-  logTurnEndRow(repeatStaged ? "repeat" : void 0);
+  logTurnEndRow();
   resetFormatService2();
 }
 
@@ -12786,6 +13966,9 @@ async function runSessionStartImpl(cwd) {
     startupModeOverride: "full",
     getFlag: host.getFlag,
     notify: noop,
+    // #6568: this run may be automatic or cut by its wall, so the
+    // explicit `pilens_session_start` reply claims the notice itself.
+    tellOnce: null,
     dbg: noop,
     log: noop,
     runtime: ctx.runtime,
@@ -12806,11 +13989,12 @@ async function runSessionStartImpl(cwd) {
     label: "handleSessionStart"
   });
   const baseline = ctx.runtime.errorDebtBaseline;
+  const consumed = joinMessages(consumeSessionStartGuidance(ctx.cacheManager, cwd, {
+    sessionId: ctx.runtime.telemetrySessionId,
+    coordinatorId: ctx.runtime.telemetrySessionId
+  }, "mcp"));
   return {
-    guidance: joinMessages(consumeSessionStartGuidance(ctx.cacheManager, cwd, {
-      sessionId: ctx.runtime.telemetrySessionId,
-      coordinatorId: ctx.runtime.telemetrySessionId
-    }, "mcp")),
+    guidance: consumed,
     errorDebtBaseline: baseline ? { testsPassed: baseline.testsPassed, buildPassed: baseline.buildPassed } : void 0,
     aliveLspClients: getLSPService().getAliveClientCount()
   };
@@ -12858,10 +14042,10 @@ var TurnEndQueue = class {
     if (this.pending.length >= 1) {
       return Promise.reject(new Error("turn_end queue is busy"));
     }
-    return new Promise((resolve29, reject) => {
+    return new Promise((resolve28, reject) => {
       const item = {
         work,
-        resolve: resolve29,
+        resolve: resolve28,
         reject,
         timer: setTimeout(() => {
           const index = this.pending.indexOf(item);
@@ -12914,7 +14098,7 @@ async function runTurnEndNowImpl(cwd, files, deferredDelivery, progress) {
     const abs = resolveHostToolPath(file, cwd);
     let lineCount3 = 1;
     try {
-      lineCount3 = fs16.readFileSync(abs, "utf8").split("\n").length;
+      lineCount3 = fs17.readFileSync(abs, "utf8").split("\n").length;
     } catch {
       continue;
     }
@@ -12986,16 +14170,16 @@ function hasTurnEndFindings(outcome) {
   return Boolean(outcome.turnEnd || outcome.tests);
 }
 function prunePendingTurnEndDeliveries(now = Date.now()) {
-  for (const [deliveryId, delivery] of pendingTurnEndDeliveries) {
+  for (const [deliveryId2, delivery] of pendingTurnEndDeliveries) {
     if (now - delivery.createdAt >= TURN_END_DELIVERY_TTL_MS) {
-      pendingTurnEndDeliveries.delete(deliveryId);
+      pendingTurnEndDeliveries.delete(deliveryId2);
     }
   }
 }
 function pendingForCwd(cwd) {
-  for (const [deliveryId, delivery] of pendingTurnEndDeliveries) {
+  for (const [deliveryId2, delivery] of pendingTurnEndDeliveries) {
     if (delivery.cwd === cwd)
-      return [deliveryId, delivery];
+      return [deliveryId2, delivery];
   }
   return void 0;
 }
@@ -13039,28 +14223,28 @@ function runTurnEndForIpcNow(cwd) {
     if (!hasTurnEndFindings(transaction.outcome)) {
       return { outcome: transaction.outcome };
     }
-    const deliveryId = crypto.randomUUID();
-    pendingTurnEndDeliveries.set(deliveryId, {
+    const deliveryId2 = crypto.randomUUID();
+    pendingTurnEndDeliveries.set(deliveryId2, {
       cwd,
       transaction,
       createdAt: Date.now()
     });
     prunePendingTurnEndDeliveries();
-    return { outcome: transaction.outcome, deliveryId };
+    return { outcome: transaction.outcome, deliveryId: deliveryId2 };
   });
 }
-function acknowledgeTurnEnd(cwd, deliveryId) {
+function acknowledgeTurnEnd(cwd, deliveryId2) {
   prunePendingTurnEndDeliveries();
-  const delivery = pendingTurnEndDeliveries.get(deliveryId);
+  const delivery = pendingTurnEndDeliveries.get(deliveryId2);
   if (!delivery || delivery.cwd !== cwd)
     return false;
   delivery.transaction.commit();
-  pendingTurnEndDeliveries.delete(deliveryId);
+  pendingTurnEndDeliveries.delete(deliveryId2);
   return true;
 }
 
 // dist/clients/module-report.js
-import * as fs17 from "node:fs";
+import * as fs18 from "node:fs";
 import * as path22 from "node:path";
 
 // dist/clients/middle-man-analysis.js
@@ -13638,7 +14822,7 @@ function blastReadArgs(graph, normalizedFile) {
   return { path: normalizedFile, offset: 1, limit };
 }
 async function computeBlastRadius(graph, normalizedPath, projectRoot, maxDepth) {
-  const { computeTransitiveImpact } = await import("../chunk-YEXELOTO.js");
+  const { computeTransitiveImpact } = await import("../chunk-TUL4HAC5.js");
   const result = computeTransitiveImpact(graph, normalizedPath, { maxDepth });
   const byFile = /* @__PURE__ */ new Map();
   for (const hit of result.hits) {
@@ -14232,7 +15416,7 @@ async function moduleReport(file, cwd, options) {
   const normalizedPath = normalizeMapKey(absPath);
   let content;
   try {
-    content = fs17.readFileSync(absPath, "utf-8");
+    content = fs18.readFileSync(absPath, "utf-8");
   } catch {
     return unavailableReport(toDisplayPath2(absPath, cwd));
   }
@@ -14255,7 +15439,7 @@ async function moduleReport(file, cwd, options) {
   let callGraphIdentity;
   let revisionDriftNote;
   try {
-    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-KSUIFN2L.js");
+    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-PWLTCMAJ.js");
     graph = getCachedReviewGraph(cwd);
     graphFileCap = getReviewGraphSizeSkipVerdict(cwd)?.maxFileCount;
     const drift = graph ? getReviewGraphRevisionDrift(cwd) : void 0;
@@ -14301,7 +15485,7 @@ async function moduleReport(file, cwd, options) {
     });
   }
   if (graphFileCap !== void 0) {
-    warnings.push(`who-uses-this is unavailable: review graph disabled because the project has more than ${graphFileCap} files (cap ${graphFileCap}) \u2014 raise maxProjectFiles in .pi-lens.json or set PI_LENS_REVIEW_GRAPH_MAX_FILES; for CI/cron, run npx pi-lens build-graph after configuring the cap`);
+    warnings.push(`who-uses-this is unavailable: review graph disabled because the project has more than ${graphFileCap} non-test source files (cap ${graphFileCap}) \u2014 raise maxProjectFiles in .pi-lens.json or set PI_LENS_REVIEW_GRAPH_MAX_FILES; for CI/cron, run npx pi-lens build-graph after configuring the cap`);
   }
   const warmImports = graph ? collectImports(graph, normalizedPath, cwd) : { external: [], internal: [] };
   const coldImportResult = warmImports.external.length + warmImports.internal.length > 0 || !languageId ? void 0 : coldImports(extractedImports, languageId, absPath, cwd);
@@ -14669,7 +15853,7 @@ async function readSymbol(file, symbolName, cwd, options = {}) {
   };
   let content;
   try {
-    content = fs17.readFileSync(absPath, "utf-8");
+    content = fs18.readFileSync(absPath, "utf-8");
   } catch (err) {
     log(false);
     return {
@@ -14876,7 +16060,7 @@ async function readEnclosing(file, line, cwd, options) {
   };
   let content;
   try {
-    content = fs17.readFileSync(absPath, "utf-8");
+    content = fs18.readFileSync(absPath, "utf-8");
   } catch {
     log(false);
     return { found: false, path: absPath, line: targetLine };
@@ -15176,7 +16360,7 @@ function roleFor(graph, filePath) {
   return top.length > 0 ? top.map((s) => s.name).join(", ") : void 0;
 }
 async function computeHubs(graph, degrees, cwd, limit, focusTerms) {
-  const { computeTransitiveImpact } = await import("../chunk-YEXELOTO.js");
+  const { computeTransitiveImpact } = await import("../chunk-TUL4HAC5.js");
   const ranked = [...graph.fileNodes.entries()].map(([filePath, fileNodeId]) => ({
     filePath,
     fileNodeId,
@@ -15427,7 +16611,7 @@ function triggerBackgroundGraphBuild(cwd, deps) {
 async function projectReport(cwd, options) {
   const limit = clampLimit(options?.limit);
   const focusTerms = normalizeFocus(options?.focus);
-  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-KSUIFN2L.js");
+  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-PWLTCMAJ.js");
   let graph;
   try {
     graph = getCachedReviewGraph(cwd);
@@ -15445,12 +16629,12 @@ async function projectReport(cwd, options) {
       const lastBuildAttempt3 = getLastReviewGraphBuildAttempt(cwd);
       return {
         available: false,
-        hint: `review graph disabled: project has more than ${sizeSkip.maxFileCount} files (cap ${sizeSkip.maxFileCount}) \u2014 raise maxProjectFiles in .pi-lens.json or set PI_LENS_REVIEW_GRAPH_MAX_FILES; for CI/cron, run npx pi-lens build-graph after configuring the cap`,
+        hint: `review graph disabled: project has more than ${sizeSkip.maxFileCount} non-test source files (cap ${sizeSkip.maxFileCount}) \u2014 raise maxProjectFiles in .pi-lens.json or set PI_LENS_REVIEW_GRAPH_MAX_FILES; for CI/cron, run npx pi-lens build-graph after configuring the cap`,
         ...lastBuildAttempt3 ? { lastBuildAttempt: lastBuildAttempt3 } : {}
       };
     }
     const previousAttempt = getLastReviewGraphBuildAttempt(cwd);
-    const { FactStore: FactStore2 } = await import("../chunk-36236BDB.js");
+    const { FactStore: FactStore2 } = await import("../chunk-XRSJP3UU.js");
     const trigger = triggerBackgroundGraphBuild(cwd, {
       buildOrUpdateGraph,
       isGraphBuildInFlight,
@@ -15670,19 +16854,19 @@ function redactServerSpec(entry) {
   ];
   const env = typeof record.env === "object" && record.env !== null ? Object.keys(record.env).sort(compareOrdinal) : [];
   const rawCovers = record.covers;
-  let covers;
+  let covers2;
   if (Array.isArray(rawCovers)) {
-    covers = [];
+    covers2 = [];
     for (const member of rawCovers) {
       if (typeof member === "string")
-        covers.push(member);
+        covers2.push(member);
     }
   }
   return {
     ...command === void 0 ? {} : { command },
     argvCount: (command === void 0 ? 0 : 1) + args.length,
     envNames: env,
-    ...covers === void 0 || covers.length === 0 ? {} : { covers }
+    ...covers2 === void 0 || covers2.length === 0 ? {} : { covers: covers2 }
   };
 }
 function provenanceOfSubtree(resolved, pointer) {
@@ -16015,12 +17199,16 @@ async function projectScan(cwd, maxFiles, includeGenerated) {
   };
 }
 function scanTruncationNotice(snapshot) {
+  const partial = Object.entries(snapshot.partialRunners ?? {}).map(([runner, files]) => `${runner} (${files} file(s))`);
+  const partialLine = partial.length > 0 ? `\u26A0 Partial check: ${partial.join(", ")} not fully checked; absence of findings is NOT a clean verdict.` : void 0;
   if (!snapshot.scanTruncated)
-    return void 0;
+    return partialLine;
+  const also = partialLine ? `
+${partialLine}` : "";
   if (snapshot.treeSitterStatus === "wasm_aborted_restart_required") {
-    return `\u26A0 Scan stopped after ${snapshot.filesScanned} complete file(s): the tree-sitter WASM runtime aborted. Results are partial and were not cached; restart the pi-lens extension/MCP server to restore structural analysis.`;
+    return `\u26A0 Scan stopped after ${snapshot.filesScanned} complete file(s): the tree-sitter WASM runtime aborted. Results are partial and were not cached; restart the pi-lens extension/MCP server to restore structural analysis.` + also;
   }
-  return `\u26A0 Scan truncated at ${snapshot.filesScanned} file(s) \u2014 results are partial; raise maxProjectFiles in .pi-lens.json to scan fully.`;
+  return `\u26A0 Scan truncated at ${snapshot.filesScanned} file(s) \u2014 results are partial; raise maxProjectFiles in .pi-lens.json to scan fully.` + also;
 }
 function generatedSkipNotice(snapshot, host = "pi") {
   const files = snapshot.generatedNameOnlySkips ?? 0;
@@ -16186,7 +17374,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
     warmLease.release();
   }
   const hits = results.map(toSymbolSearchHit);
-  const { getCachedReviewGraph } = await import("../chunk-KSUIFN2L.js");
+  const { getCachedReviewGraph } = await import("../chunk-PWLTCMAJ.js");
   const graph = getCachedReviewGraph(cwd);
   if (graph)
     annotateSymbolSearchHitsWithGraph(hits, centrality, graph);
@@ -16242,8 +17430,4290 @@ function renderCompactSymbolSearch(result, options) {
 // dist/tools/ast-grep-replace.js
 import * as path29 from "node:path";
 
-// dist/clients/deps/typebox.js
-import { Type } from "typebox";
+// node_modules/typebox/build/system/memory/memory.mjs
+var memory_exports = {};
+__export(memory_exports, {
+  Assign: () => Assign,
+  Clone: () => Clone,
+  Create: () => Create,
+  Discard: () => Discard,
+  Metrics: () => Metrics,
+  Update: () => Update
+});
+
+// node_modules/typebox/build/system/memory/metrics.mjs
+var Metrics = {
+  assign: 0,
+  create: 0,
+  clone: 0,
+  discard: 0,
+  update: 0
+};
+
+// node_modules/typebox/build/guard/guard.mjs
+var guard_exports = {};
+__export(guard_exports, {
+  CodePointCount: () => CodePointCount2,
+  Counted: () => Counted,
+  Entries: () => Entries,
+  EntriesRegExp: () => EntriesRegExp,
+  Every: () => Every,
+  EveryAll: () => EveryAll,
+  GraphemeCount: () => GraphemeCount2,
+  HasPropertyKey: () => HasPropertyKey,
+  IsArray: () => IsArray,
+  IsBigInt: () => IsBigInt,
+  IsBoolean: () => IsBoolean,
+  IsClassInstance: () => IsClassInstance,
+  IsConstructor: () => IsConstructor,
+  IsDeepEqual: () => IsDeepEqual,
+  IsEqual: () => IsEqual,
+  IsFunction: () => IsFunction,
+  IsGreaterEqualThan: () => IsGreaterEqualThan,
+  IsGreaterThan: () => IsGreaterThan,
+  IsInteger: () => IsInteger,
+  IsLessEqualThan: () => IsLessEqualThan,
+  IsLessThan: () => IsLessThan,
+  IsMaxLength: () => IsMaxLength2,
+  IsMinLength: () => IsMinLength2,
+  IsMultipleOf: () => IsMultipleOf,
+  IsNull: () => IsNull,
+  IsNumber: () => IsNumber,
+  IsObject: () => IsObject,
+  IsObjectNotArray: () => IsObjectNotArray,
+  IsString: () => IsString,
+  IsSymbol: () => IsSymbol,
+  IsUndefined: () => IsUndefined,
+  IsUnsafePropertyKey: () => IsUnsafePropertyKey,
+  IsValueLike: () => IsValueLike,
+  Keys: () => Keys,
+  ShiftLeft: () => ShiftLeft,
+  Some: () => Some,
+  SomeAll: () => SomeAll,
+  Symbols: () => Symbols,
+  Values: () => Values
+});
+
+// node_modules/typebox/build/guard/unicode/unicode_segment.mjs
+function IsBetween(value, min, max) {
+  return value >= min && value <= max;
+}
+function IsZeroWidthJoiner(value) {
+  return value === 8205;
+}
+function IsRegionalIndicator(value) {
+  return IsBetween(value, 127462, 127487);
+}
+function IsVariationSelector(value) {
+  return IsBetween(value, 65024, 65039);
+}
+function IsCombiningMark(value) {
+  return IsBetween(value, 768, 879) || IsBetween(value, 6832, 6911) || IsBetween(value, 7616, 7679) || IsBetween(value, 65056, 65071);
+}
+function CodePointLength(value) {
+  return value > 65535 ? 2 : 1;
+}
+function ConsumeModifiers(value, index) {
+  while (index < value.length) {
+    const point = value.codePointAt(index);
+    if (IsCombiningMark(point) || IsVariationSelector(point)) {
+      index += CodePointLength(point);
+    } else {
+      break;
+    }
+  }
+  return index;
+}
+function NextGraphemeClusterIndex(value, clusterStart) {
+  const startCP = value.codePointAt(clusterStart);
+  let clusterEnd = clusterStart + CodePointLength(startCP);
+  clusterEnd = ConsumeModifiers(value, clusterEnd);
+  while (clusterEnd < value.length - 1 && IsZeroWidthJoiner(value.codePointAt(clusterEnd))) {
+    const nextCP = value.codePointAt(clusterEnd + 1);
+    clusterEnd += 1 + CodePointLength(nextCP);
+    clusterEnd = ConsumeModifiers(value, clusterEnd);
+  }
+  if (IsRegionalIndicator(startCP) && clusterEnd < value.length && IsRegionalIndicator(value.codePointAt(clusterEnd))) {
+    clusterEnd += CodePointLength(value.codePointAt(clusterEnd));
+  }
+  return clusterEnd;
+}
+function GraphemeCount(value) {
+  let count = 0, index = 0;
+  while (index < value.length) {
+    index = NextGraphemeClusterIndex(value, index);
+    count++;
+  }
+  return count;
+}
+
+// node_modules/typebox/build/guard/unicode/unicode.mjs
+function CodePointCount(value) {
+  let result = 0, index = 0, prev = 0;
+  while (index < value.length) {
+    const next = value.charCodeAt(index++) >> 10;
+    result += +((prev << 8 | next) !== 13879);
+    prev = next;
+  }
+  return result;
+}
+function IsMaxLength(value, maxLength) {
+  return value.length <= maxLength || value.length <= maxLength << 1 && CodePointCount(value) <= maxLength;
+}
+function IsMinLength(value, minLength) {
+  return value.length >= minLength << 1 || value.length >= minLength && CodePointCount(value) >= minLength;
+}
+
+// node_modules/typebox/build/guard/guard.mjs
+function IsArray(value) {
+  return Array.isArray(value);
+}
+function IsBigInt(value) {
+  return IsEqual(typeof value, "bigint");
+}
+function IsBoolean(value) {
+  return IsEqual(typeof value, "boolean");
+}
+function IsConstructor(value) {
+  if (IsUndefined(value) || !IsFunction(value))
+    return false;
+  const result = Function.prototype.toString.call(value);
+  if (/^class\s/.test(result))
+    return true;
+  if (/\[native code\]/.test(result))
+    return true;
+  return false;
+}
+function IsFunction(value) {
+  return IsEqual(typeof value, "function");
+}
+function IsInteger(value) {
+  return Number.isInteger(value);
+}
+function IsNull(value) {
+  return IsEqual(value, null);
+}
+function IsNumber(value) {
+  return Number.isFinite(value);
+}
+function IsObjectNotArray(value) {
+  return IsObject(value) && !IsArray(value);
+}
+function IsObject(value) {
+  return IsEqual(typeof value, "object") && !IsNull(value);
+}
+function IsString(value) {
+  return IsEqual(typeof value, "string");
+}
+function IsSymbol(value) {
+  return IsEqual(typeof value, "symbol");
+}
+function IsUndefined(value) {
+  return IsEqual(value, void 0);
+}
+function IsEqual(left, right) {
+  return left === right;
+}
+function IsGreaterThan(left, right) {
+  return left > right;
+}
+function IsLessThan(left, right) {
+  return left < right;
+}
+function IsLessEqualThan(left, right) {
+  return left <= right;
+}
+function IsGreaterEqualThan(left, right) {
+  return left >= right;
+}
+function IsMultipleOf(dividend, divisor) {
+  if (IsBigInt(dividend) || IsBigInt(divisor)) {
+    return BigInt(dividend) % BigInt(divisor) === 0n;
+  }
+  if (!IsNumber(dividend))
+    return true;
+  const mod = dividend % divisor;
+  if (IsInteger(dividend))
+    return mod === 0 || 1 / divisor % 1 === 0;
+  const absMod = Math.abs(mod);
+  const distance = Math.min(absMod, Math.abs(divisor) - absMod);
+  return distance <= Number.EPSILON * Math.abs(dividend);
+}
+function IsClassInstance(value) {
+  if (!IsObject(value))
+    return false;
+  const proto = globalThis.Object.getPrototypeOf(value);
+  if (IsNull(proto))
+    return false;
+  return IsEqual(typeof proto.constructor, "function") && !(IsEqual(proto.constructor, globalThis.Object) || IsEqual(proto.constructor.name, "Object"));
+}
+function IsValueLike(value) {
+  return IsBigInt(value) || IsBoolean(value) || IsNull(value) || IsNumber(value) || IsString(value) || IsUndefined(value);
+}
+function GraphemeCount2(value) {
+  return GraphemeCount(value);
+}
+function CodePointCount2(value) {
+  return CodePointCount(value);
+}
+function IsMaxLength2(value, maxLength) {
+  return IsMaxLength(value, maxLength);
+}
+function IsMinLength2(value, minLength) {
+  return IsMinLength(value, minLength);
+}
+function Every(value, offset, callback) {
+  return value.every((item, index) => index < offset || callback(item, index));
+}
+function EveryAll(value, offset, callback) {
+  let result = true;
+  value.forEach((item, index) => {
+    if (index >= offset && !callback(item, index))
+      result = false;
+  });
+  return result;
+}
+function Some(value, callback) {
+  return value.some((value2, index) => callback(value2, index));
+}
+function SomeAll(value, callback) {
+  let result = false;
+  value.forEach((item, index) => {
+    if (callback(item, index))
+      result = true;
+  });
+  return result;
+}
+function Counted(value, callback) {
+  return value.reduce((result, value2, index) => callback(value2, index) ? ++result : result, 0);
+}
+function ShiftLeft(array, true_, false_) {
+  return IsEqual(array.length, 0) ? false_() : true_(array[0], array.slice(1));
+}
+function IsUnsafePropertyKey(key) {
+  return IsEqual(key, "__proto__") || IsEqual(key, "constructor") || IsEqual(key, "prototype");
+}
+function HasPropertyKey(value, key) {
+  return IsUnsafePropertyKey(key) ? Object.prototype.hasOwnProperty.call(value, key) : key in value;
+}
+function EntriesRegExp(value) {
+  return Keys(value).map((key) => [new RegExp(`^${key}$`), value[key]]);
+}
+function Entries(value) {
+  return Object.entries(value);
+}
+function Keys(value) {
+  return Object.getOwnPropertyNames(value);
+}
+function Symbols(value) {
+  return Object.getOwnPropertySymbols(value);
+}
+function Values(value) {
+  return Object.values(value);
+}
+function DeepEqualObject(left, right) {
+  if (!IsObject(right))
+    return false;
+  const keys = Keys(left);
+  return IsEqual(keys.length, Keys(right).length) && keys.every((key) => IsDeepEqual(left[key], right[key]));
+}
+function DeepEqualArray(left, right) {
+  return IsArray(right) && IsEqual(left.length, right.length) && left.every((_, index) => IsDeepEqual(left[index], right[index]));
+}
+function IsDeepEqual(left, right) {
+  return IsArray(left) ? DeepEqualArray(left, right) : IsObject(left) ? DeepEqualObject(left, right) : IsEqual(left, right);
+}
+
+// node_modules/typebox/build/system/settings/settings.mjs
+var settings_exports = {};
+__export(settings_exports, {
+  Get: () => Get,
+  Reset: () => Reset,
+  Set: () => Set2
+});
+var settings = {
+  immutableTypes: false,
+  maxErrors: 8,
+  maxParseErrors: 1,
+  maxInstantiationCount: 128,
+  useAcceleration: true,
+  exactOptionalPropertyTypes: false,
+  enumerableKind: false,
+  correctiveParse: false,
+  unionPrioritySort: true
+};
+function Reset() {
+  settings.immutableTypes = false;
+  settings.maxErrors = 8;
+  settings.maxParseErrors = 1;
+  settings.maxInstantiationCount = 128;
+  settings.useAcceleration = true;
+  settings.exactOptionalPropertyTypes = false;
+  settings.enumerableKind = false;
+  settings.correctiveParse = false;
+  settings.unionPrioritySort = true;
+}
+function Set2(options) {
+  for (const key of guard_exports.Keys(options)) {
+    const value = options[key];
+    if (value !== void 0) {
+      Object.defineProperty(settings, key, { value });
+    }
+  }
+}
+function Get() {
+  return settings;
+}
+
+// node_modules/typebox/build/system/memory/keys.mjs
+function Keys2(value) {
+  return [...guard_exports.Keys(value), ...guard_exports.Symbols(value)];
+}
+
+// node_modules/typebox/build/system/memory/finalize.mjs
+function Freeze(value, seen) {
+  if (seen.has(value))
+    return;
+  seen.add(value);
+  for (const key of Keys2(value)) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor || !("value" in descriptor))
+      continue;
+    if (guard_exports.IsObject(descriptor.value))
+      Freeze(descriptor.value, seen);
+  }
+  Object.freeze(value);
+}
+function Finalize(value) {
+  if (!settings_exports.Get().immutableTypes)
+    return value;
+  Freeze(value, /* @__PURE__ */ new WeakSet());
+  return value;
+}
+
+// node_modules/typebox/build/system/memory/assign.mjs
+function Assign(left, right) {
+  Metrics.assign += 1;
+  const result = {}, rightKeys = Keys2(right), leftKeys = Keys2(left);
+  for (const key of leftKeys) {
+    if (rightKeys.includes(key))
+      continue;
+    Object.defineProperty(result, key, Object.getOwnPropertyDescriptor(left, key));
+  }
+  for (const key of rightKeys) {
+    Object.defineProperty(result, key, Object.getOwnPropertyDescriptor(right, key));
+  }
+  return Finalize(result);
+}
+
+// node_modules/typebox/build/system/memory/clone.mjs
+function Clone(value) {
+  Metrics.clone += 1;
+  const result = {};
+  for (const key of Keys2(value)) {
+    if (guard_exports.IsUnsafePropertyKey(key))
+      continue;
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (guard_exports.IsEqual(descriptor.enumerable, true)) {
+      result[key] = descriptor.value;
+    } else {
+      Object.defineProperty(result, key, descriptor);
+    }
+  }
+  return result;
+}
+
+// node_modules/typebox/build/system/memory/create.mjs
+function WithEnumerable(left, right) {
+  return { ...left, ...right };
+}
+function WithHidden(left, right) {
+  for (const key of Object.keys(right)) {
+    Object.defineProperty(left, key, {
+      configurable: true,
+      writable: true,
+      enumerable: false,
+      value: right[key]
+    });
+  }
+  return left;
+}
+function Create(hidden, enumerable, options = {}) {
+  Metrics.create += 1;
+  const withEnumerable = WithEnumerable(enumerable, options);
+  const withHidden = settings_exports.Get().enumerableKind ? WithEnumerable(withEnumerable, hidden) : WithHidden(withEnumerable, hidden);
+  return Finalize(withHidden);
+}
+
+// node_modules/typebox/build/system/memory/discard.mjs
+function Discard(value, propertyKeys) {
+  Metrics.discard += 1;
+  const result = {};
+  for (const key of Keys2(value)) {
+    if (propertyKeys.includes(key))
+      continue;
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    Object.defineProperty(result, key, descriptor);
+  }
+  return Finalize(result);
+}
+
+// node_modules/typebox/build/system/memory/update.mjs
+function WithCurrent(current, hiddenKeys, enumerableKeys, result) {
+  for (const key of Keys2(current)) {
+    if (guard_exports.IsUnsafePropertyKey(key) || hiddenKeys.includes(key) || enumerableKeys.includes(key))
+      continue;
+    const descriptor = Object.getOwnPropertyDescriptor(current, key);
+    Object.defineProperty(result, key, descriptor);
+  }
+}
+function WithHidden2(hidden, keys, result) {
+  const enumerableKind = settings_exports.Get().enumerableKind;
+  for (const key of keys) {
+    if (guard_exports.IsUnsafePropertyKey(key))
+      continue;
+    Object.defineProperty(result, key, {
+      configurable: true,
+      writable: true,
+      enumerable: enumerableKind,
+      value: hidden[key]
+    });
+  }
+}
+function WithEnumerable2(enumerable, keys, result) {
+  for (const key of keys) {
+    if (guard_exports.IsUnsafePropertyKey(key))
+      continue;
+    Object.defineProperty(result, key, {
+      configurable: true,
+      enumerable: true,
+      writable: true,
+      value: enumerable[key]
+    });
+  }
+}
+function Update(current, hidden, enumerable) {
+  Metrics.update += 1;
+  const result = {}, hiddenKeys = Keys2(hidden), enumerableKeys = Keys2(enumerable);
+  WithCurrent(current, hiddenKeys, enumerableKeys, result);
+  WithHidden2(hidden, hiddenKeys, result);
+  WithEnumerable2(enumerable, enumerableKeys, result);
+  return Finalize(result);
+}
+
+// node_modules/typebox/build/type/types/schema.mjs
+function IsKind(value, kind) {
+  return guard_exports.IsObject(value) && guard_exports.HasPropertyKey(value, "~kind") && guard_exports.IsEqual(value["~kind"], kind);
+}
+function IsSchema(value) {
+  return guard_exports.IsObject(value);
+}
+
+// node_modules/typebox/build/type/types/deferred.mjs
+function Deferred(action, parameters, options) {
+  return memory_exports.Create({ "~kind": "Deferred" }, { type: "deferred", action, parameters, options }, {});
+}
+function IsDeferred(value) {
+  return IsKind(value, "Deferred");
+}
+
+// node_modules/typebox/build/type/engine/readonly/instantiate_add.mjs
+function AddReadonlyAction(type, options) {
+  const result = memory_exports.Update(type, { "~readonly": true }, options);
+  return result;
+}
+function AddReadonlyInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return AddReadonlyAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/engine/optional/instantiate_add.mjs
+function AddOptionalAction(type, options) {
+  const result = memory_exports.Update(type, { "~optional": true }, options);
+  return result;
+}
+function AddOptionalInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return AddOptionalAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/types/array.mjs
+function _Array_(items, options) {
+  return memory_exports.Create({ "~kind": "Array" }, { type: "array", items }, options);
+}
+function IsArray2(value) {
+  return IsKind(value, "Array");
+}
+function ArrayOptions(type) {
+  return memory_exports.Discard(type, ["~kind", "type", "items"]);
+}
+
+// node_modules/typebox/build/type/types/constructor.mjs
+function Constructor(parameters, instanceType, options = {}) {
+  return memory_exports.Create({ "~kind": "Constructor" }, { type: "constructor", parameters, instanceType }, options);
+}
+function IsConstructor2(value) {
+  return IsKind(value, "Constructor");
+}
+function ConstructorOptions(type) {
+  return memory_exports.Discard(type, ["~kind", "type", "parameters", "instanceType"]);
+}
+
+// node_modules/typebox/build/type/types/function.mjs
+function _Function_(parameters, returnType, options = {}) {
+  return memory_exports.Create({ ["~kind"]: "Function" }, { type: "function", parameters, returnType }, options);
+}
+function IsFunction2(value) {
+  return IsKind(value, "Function");
+}
+function FunctionOptions(type) {
+  return memory_exports.Discard(type, ["~kind", "type", "parameters", "returnType"]);
+}
+
+// node_modules/typebox/build/type/types/ref.mjs
+function Ref(ref, options) {
+  return memory_exports.Create({ ["~kind"]: "Ref" }, { $ref: ref }, options);
+}
+function IsRef(value) {
+  return IsKind(value, "Ref");
+}
+
+// node_modules/typebox/build/type/types/generic.mjs
+function Generic(parameters, expression) {
+  return memory_exports.Create({ "~kind": "Generic" }, { type: "generic", parameters, expression });
+}
+function IsGeneric(value) {
+  return IsKind(value, "Generic");
+}
+
+// node_modules/typebox/build/type/types/any.mjs
+function Any(options) {
+  return memory_exports.Create({ ["~kind"]: "Any" }, {}, options);
+}
+function IsAny(value) {
+  return IsKind(value, "Any");
+}
+
+// node_modules/typebox/build/type/types/never.mjs
+var NeverPattern = "(?!)";
+function Never(options) {
+  return memory_exports.Create({ "~kind": "Never" }, { not: {} }, options);
+}
+function IsNever(value) {
+  return IsKind(value, "Never");
+}
+
+// node_modules/typebox/build/type/action/_add_optional.mjs
+function AddOptionalDeferred(type, options = {}) {
+  return Deferred("AddOptional", [type], options);
+}
+function AddOptional(type, options = {}) {
+  return AddOptionalAction(type, options);
+}
+
+// node_modules/typebox/build/type/types/_optional.mjs
+function Optional(type) {
+  return AddOptional(type);
+}
+function IsOptional(value) {
+  return IsSchema(value) && guard_exports.HasPropertyKey(value, "~optional");
+}
+
+// node_modules/typebox/build/type/types/properties.mjs
+function RequiredArray(properties) {
+  return guard_exports.Keys(properties).filter((key) => !IsOptional(properties[key]));
+}
+function PropertyKeys(properties) {
+  return guard_exports.Keys(properties);
+}
+function PropertyValues(properties) {
+  return guard_exports.Values(properties);
+}
+
+// node_modules/typebox/build/type/types/object.mjs
+function _Object_(properties, options = {}) {
+  const requiredKeys = RequiredArray(properties);
+  const required = requiredKeys.length > 0 ? { required: requiredKeys } : {};
+  return memory_exports.Create({ "~kind": "Object" }, { type: "object", ...required, properties }, options);
+}
+function IsObject2(value) {
+  return IsKind(value, "Object");
+}
+function ObjectOptions(type) {
+  return memory_exports.Discard(type, ["~kind", "type", "properties", "required"]);
+}
+
+// node_modules/typebox/build/type/types/unknown.mjs
+function Unknown(options) {
+  return memory_exports.Create({ ["~kind"]: "Unknown" }, {}, options);
+}
+function IsUnknown(value) {
+  return IsKind(value, "Unknown");
+}
+
+// node_modules/typebox/build/type/types/cyclic.mjs
+function Cyclic($defs, $ref, options) {
+  const defs = guard_exports.Keys($defs).reduce((result, key) => {
+    return { ...result, [key]: memory_exports.Update($defs[key], {}, { $id: key }) };
+  }, {});
+  return memory_exports.Create({ ["~kind"]: "Cyclic" }, { $defs: defs, $ref }, options);
+}
+function IsCyclic(value) {
+  return IsKind(value, "Cyclic");
+}
+
+// node_modules/typebox/build/type/types/unsafe.mjs
+function Unsafe(schema) {
+  return memory_exports.Update(schema, { ["~unsafe"]: null }, {});
+}
+function IsUnsafe(value) {
+  return guard_exports.IsObjectNotArray(value) && guard_exports.HasPropertyKey(value, "~unsafe") && guard_exports.IsNull(value["~unsafe"]);
+}
+
+// node_modules/typebox/build/system/arguments/arguments.mjs
+var arguments_exports = {};
+__export(arguments_exports, {
+  Match: () => Match
+});
+function Match(args, match) {
+  return match[args.length]?.(...args) ?? (() => {
+    throw Error("Invalid Arguments");
+  })();
+}
+
+// node_modules/typebox/build/type/types/infer.mjs
+function Infer(...args) {
+  const [name, extends_] = arguments_exports.Match(args, {
+    2: (name2, extends_2) => [name2, extends_2, extends_2],
+    1: (name2) => [name2, Unknown(), Unknown()]
+  });
+  return memory_exports.Create({ ["~kind"]: "Infer" }, { type: "infer", name, extends: extends_ }, {});
+}
+function IsInfer(value) {
+  return IsKind(value, "Infer");
+}
+
+// node_modules/typebox/build/type/types/dependent.mjs
+function Dependent(if_, then_, else_, options = {}) {
+  return memory_exports.Create({ "~kind": "Dependent" }, { if: if_, then: then_, else: else_ }, options);
+}
+function IsDependent(value) {
+  return IsKind(value, "Dependent");
+}
+function DependentOptions(type) {
+  return memory_exports.Discard(type, ["~kind", "if", "then", "else"]);
+}
+
+// node_modules/typebox/build/type/engine/enum/typescript_enum_to_enum_values.mjs
+function IsTypeScriptEnumLike(value) {
+  return guard_exports.IsObjectNotArray(value);
+}
+function TypeScriptEnumToEnumValues(type) {
+  const keys = guard_exports.Keys(type).filter((key) => isNaN(key));
+  return keys.reduce((result, key) => [...result, type[key]], []);
+}
+
+// node_modules/typebox/build/type/types/enum.mjs
+function IsEnumValue(value) {
+  return guard_exports.IsString(value) || guard_exports.IsNumber(value);
+}
+function Enum(value, options) {
+  const values = IsTypeScriptEnumLike(value) ? TypeScriptEnumToEnumValues(value) : value;
+  return memory_exports.Create({ "~kind": "Enum" }, { enum: values }, options);
+}
+function IsEnum(value) {
+  return IsKind(value, "Enum");
+}
+
+// node_modules/typebox/build/type/types/intersect.mjs
+function Intersect(types, options = {}) {
+  return memory_exports.Create({ "~kind": "Intersect" }, { allOf: types }, options);
+}
+function IsIntersect(value) {
+  return IsKind(value, "Intersect");
+}
+function IntersectOptions(type) {
+  return memory_exports.Discard(type, ["~kind", "allOf"]);
+}
+
+// node_modules/typebox/build/system/unreachable/unreachable.mjs
+function Unreachable() {
+  throw new Error("Unreachable");
+}
+
+// node_modules/typebox/build/system/hashing/hash.mjs
+var F64 = new Float64Array(1);
+var F64In = new DataView(F64.buffer);
+var F64Out = new Uint8Array(F64.buffer);
+var encoder = new TextEncoder();
+
+// node_modules/typebox/build/type/types/_codec.mjs
+var EncodeBuilder = class {
+  constructor(type, decode) {
+    this.type = type;
+    this.decode = decode;
+  }
+  Encode(callback) {
+    const type = this.type;
+    const decode = IsCodec(type) ? (value) => this.decode(type["~codec"].decode(value)) : this.decode;
+    const encode = IsCodec(type) ? (value) => type["~codec"].encode(callback(value)) : callback;
+    const codec = { decode, encode };
+    return memory_exports.Update(this.type, { "~codec": codec }, {});
+  }
+};
+var DecodeBuilder = class {
+  constructor(type) {
+    this.type = type;
+  }
+  Decode(callback) {
+    return new EncodeBuilder(this.type, callback);
+  }
+};
+function Codec(type) {
+  return new DecodeBuilder(type);
+}
+function Decode(type, callback) {
+  return Codec(type).Decode(callback).Encode(() => {
+    throw Error("Encode not implemented");
+  });
+}
+function Encode(type, callback) {
+  return Codec(type).Decode(() => {
+    throw Error("Decode not implemented");
+  }).Encode(callback);
+}
+function IsCodec(value) {
+  return IsSchema(value) && guard_exports.HasPropertyKey(value, "~codec") && guard_exports.IsObject(value["~codec"]) && guard_exports.HasPropertyKey(value["~codec"], "encode") && guard_exports.HasPropertyKey(value["~codec"], "decode");
+}
+
+// node_modules/typebox/build/type/types/_immutable.mjs
+function Immutable(type) {
+  return AddImmutable(type);
+}
+function IsImmutable(value) {
+  return IsSchema(value) && guard_exports.HasPropertyKey(value, "~immutable");
+}
+
+// node_modules/typebox/build/type/action/_add_readonly.mjs
+function AddReadonlyDeferred(type, options = {}) {
+  return Deferred("AddReadonly", [type], options);
+}
+function AddReadonly(type, options = {}) {
+  return AddReadonlyAction(type, options);
+}
+
+// node_modules/typebox/build/type/types/_readonly.mjs
+function Readonly(type) {
+  return AddReadonly(type);
+}
+function IsReadonly(value) {
+  return IsSchema(value) && guard_exports.HasPropertyKey(value, "~readonly");
+}
+
+// node_modules/typebox/build/type/types/_refine.mjs
+function RefineAdd(type, refinement) {
+  const refinements = IsRefine(type) ? [...type["~refine"], refinement] : [refinement];
+  return memory_exports.Update(type, { "~refine": refinements }, {});
+}
+function Refine(...args) {
+  const [type, check, error] = arguments_exports.Match(args, {
+    3: (type2, check2, error2) => [type2, check2, error2],
+    2: (type2, check2) => [type2, check2, () => "Refine Error"]
+  });
+  return RefineAdd(type, { check, error });
+}
+function IsRefinement(value) {
+  return guard_exports.IsObjectNotArray(value) && guard_exports.HasPropertyKey(value, "check") && guard_exports.HasPropertyKey(value, "error") && guard_exports.IsFunction(value.check) && guard_exports.IsFunction(value.error);
+}
+function IsRefine(value) {
+  return IsSchema(value) && guard_exports.HasPropertyKey(value, "~refine") && guard_exports.IsArray(value["~refine"]) && guard_exports.Every(value["~refine"], 0, (value2) => IsRefinement(value2));
+}
+
+// node_modules/typebox/build/type/types/bigint.mjs
+var BigIntPattern = "-?(?:0|[1-9][0-9]*)n";
+function BigInt2(options) {
+  return memory_exports.Create({ "~kind": "BigInt" }, { type: "bigint" }, options);
+}
+function IsBigInt2(value) {
+  return IsKind(value, "BigInt");
+}
+
+// node_modules/typebox/build/type/types/boolean.mjs
+function Boolean2(options) {
+  return memory_exports.Create({ "~kind": "Boolean" }, { type: "boolean" }, options);
+}
+function IsBoolean2(value) {
+  return IsKind(value, "Boolean");
+}
+
+// node_modules/typebox/build/type/types/identifier.mjs
+function Identifier(name) {
+  return memory_exports.Create({ "~kind": "Identifier" }, { name });
+}
+function IsIdentifier(value) {
+  return IsKind(value, "Identifier");
+}
+
+// node_modules/typebox/build/type/types/integer.mjs
+var IntegerPattern = "-?(?:0|[1-9][0-9]*)";
+function Integer(options) {
+  return memory_exports.Create({ "~kind": "Integer" }, { type: "integer" }, options);
+}
+function IsInteger2(value) {
+  return IsKind(value, "Integer");
+}
+
+// node_modules/typebox/build/type/types/literal.mjs
+var InvalidLiteralValue = class extends Error {
+  constructor(value) {
+    super(`Invalid Literal value`);
+    Object.defineProperty(this, "cause", {
+      value: { value },
+      writable: false,
+      configurable: false,
+      enumerable: false
+    });
+  }
+};
+function LiteralTypeName(value) {
+  return guard_exports.IsBigInt(value) ? "bigint" : guard_exports.IsBoolean(value) ? "boolean" : guard_exports.IsNumber(value) ? "number" : guard_exports.IsString(value) ? "string" : (() => {
+    throw new InvalidLiteralValue(value);
+  })();
+}
+function Literal(value, options) {
+  return memory_exports.Create({ "~kind": "Literal" }, { type: LiteralTypeName(value), const: value }, options);
+}
+function IsLiteralValue(value) {
+  return guard_exports.IsBigInt(value) || guard_exports.IsBoolean(value) || guard_exports.IsNumber(value) || guard_exports.IsString(value);
+}
+function IsLiteralNumber(value) {
+  return IsLiteral(value) && guard_exports.IsNumber(value.const);
+}
+function IsLiteralString(value) {
+  return IsLiteral(value) && guard_exports.IsString(value.const);
+}
+function IsLiteral(value) {
+  return IsKind(value, "Literal");
+}
+
+// node_modules/typebox/build/type/types/null.mjs
+function Null(options) {
+  return memory_exports.Create({ "~kind": "Null" }, { type: "null" }, options);
+}
+function IsNull2(value) {
+  return IsKind(value, "Null");
+}
+
+// node_modules/typebox/build/type/types/number.mjs
+var NumberPattern = "-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?";
+function Number2(options) {
+  return memory_exports.Create({ "~kind": "Number" }, { type: "number" }, options);
+}
+function IsNumber2(value) {
+  return IsKind(value, "Number");
+}
+
+// node_modules/typebox/build/type/types/symbol.mjs
+function Symbol2(options) {
+  return memory_exports.Create({ "~kind": "Symbol" }, { type: "symbol" }, options);
+}
+function IsSymbol2(value) {
+  return IsKind(value, "Symbol");
+}
+
+// node_modules/typebox/build/type/types/parameter.mjs
+function Parameter(...args) {
+  const [name, extends_, equals] = arguments_exports.Match(args, {
+    3: (name2, extends_2, equals2) => [name2, extends_2, equals2],
+    2: (name2, extends_2) => [name2, extends_2, extends_2],
+    1: (name2) => [name2, Unknown(), Unknown()]
+  });
+  return memory_exports.Create({ "~kind": "Parameter" }, { name, extends: extends_, equals }, {});
+}
+function IsParameter(value) {
+  return IsKind(value, "Parameter");
+}
+
+// node_modules/typebox/build/type/types/string.mjs
+var StringPattern = ".*";
+function String2(options) {
+  return memory_exports.Create({ "~kind": "String" }, { type: "string" }, options);
+}
+function IsString2(value) {
+  return IsKind(value, "String");
+}
+
+// node_modules/typebox/build/type/types/union.mjs
+function Union(anyOf, options = {}) {
+  return memory_exports.Create({ "~kind": "Union" }, { anyOf }, options);
+}
+function IsUnion(value) {
+  return IsKind(value, "Union");
+}
+function UnionOptions(type) {
+  return memory_exports.Discard(type, ["~kind", "anyOf"]);
+}
+
+// node_modules/typebox/build/type/engine/patterns/pattern.mjs
+function ParsePatternIntoTypes(pattern) {
+  const parsed = Pattern(pattern);
+  const result = guard_exports.IsEqual(parsed.length, 2) ? parsed[0] : [];
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/template_literal/is_finite.mjs
+function FromLiteral(_value) {
+  return true;
+}
+function FromTypesReduce(types) {
+  return guard_exports.ShiftLeft(types, (left, right) => FromType(left) ? FromTypesReduce(right) : false, () => true);
+}
+function FromTypes(types) {
+  const result = guard_exports.IsEqual(types.length, 0) ? false : FromTypesReduce(types);
+  return result;
+}
+function FromType(type) {
+  return IsUnion(type) ? FromTypes(type.anyOf) : IsLiteral(type) ? FromLiteral(type.const) : false;
+}
+function IsTemplateLiteralFinite(types) {
+  const result = FromTypes(types);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/template_literal/create.mjs
+function TemplateLiteralCreate(pattern) {
+  return memory_exports.Create({ ["~kind"]: "TemplateLiteral" }, { type: "string", pattern }, {});
+}
+
+// node_modules/typebox/build/type/engine/template_literal/decode.mjs
+function FromLiteralPush(variants, value, result = []) {
+  return guard_exports.ShiftLeft(variants, (left, right) => FromLiteralPush(right, value, [...result, `${left}${value}`]), () => result);
+}
+function FromLiteral2(variants, value) {
+  return guard_exports.IsEqual(variants.length, 0) ? [`${value}`] : FromLiteralPush(variants, value);
+}
+function FromUnion(variants, types, result = []) {
+  return guard_exports.ShiftLeft(types, (left, right) => FromUnion(variants, right, [...result, ...FromType2(variants, left)]), () => result);
+}
+function FromType2(variants, type) {
+  const result = IsUnion(type) ? FromUnion(variants, type.anyOf) : IsLiteral(type) ? FromLiteral2(variants, type.const) : Unreachable();
+  return result;
+}
+function DecodeFromSpan(variants, types) {
+  return guard_exports.ShiftLeft(types, (left, right) => DecodeFromSpan(FromType2(variants, left), right), () => variants);
+}
+function VariantsToLiterals(variants) {
+  return variants.map((variant) => Literal(variant));
+}
+function DecodeTypesAsUnion(types) {
+  const variants = DecodeFromSpan([], types);
+  const literals = VariantsToLiterals(variants);
+  const result = Union(literals);
+  return result;
+}
+function DecodeTypes(types) {
+  return guard_exports.IsEqual(types.length, 0) ? Unreachable() : (
+    // Literal('') :
+    guard_exports.IsEqual(types.length, 1) && IsLiteral(types[0]) ? types[0] : DecodeTypesAsUnion(types)
+  );
+}
+function TemplateLiteralDecodeUnsafe(pattern) {
+  const types = ParsePatternIntoTypes(pattern);
+  const result = guard_exports.IsEqual(types.length, 0) ? String2() : IsTemplateLiteralFinite(types) ? DecodeTypes(types) : TemplateLiteralCreate(pattern);
+  return result;
+}
+function TemplateLiteralDecode(pattern) {
+  const decoded = TemplateLiteralDecodeUnsafe(pattern);
+  const result = IsTemplateLiteral(decoded) ? String2() : decoded;
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/record/record_create.mjs
+function CreateRecord(key, value) {
+  const type = "object";
+  const patternProperties = { [key]: value };
+  return memory_exports.Create({ ["~kind"]: "Record" }, { type, patternProperties });
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_any.mjs
+function FromAnyKey(value) {
+  return CreateRecord(StringKey, value);
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_boolean.mjs
+function FromBooleanKey(value) {
+  return _Object_({ true: value, false: value });
+}
+
+// node_modules/typebox/build/type/types/tuple.mjs
+function Tuple(types, options = {}) {
+  const [items, minItems, additionalItems] = [types, types.length, false];
+  return memory_exports.Create({ ["~kind"]: "Tuple" }, { type: "array", additionalItems, items, minItems }, options);
+}
+function IsTuple(value) {
+  return IsKind(value, "Tuple");
+}
+function TupleOptions(type) {
+  return memory_exports.Discard(type, ["~kind", "type", "items", "minItems", "additionalItems"]);
+}
+
+// node_modules/typebox/build/type/engine/tuple/to_object.mjs
+function TupleElementsToProperties(types) {
+  const result = types.reduceRight((result2, right, index) => {
+    return { [index]: right, ...result2 };
+  }, {});
+  return result;
+}
+function TupleToObject(type) {
+  const properties = TupleElementsToProperties(type.items);
+  const result = _Object_(properties);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/optional/instantiate_remove.mjs
+function RemoveOptionalOperation(type) {
+  return memory_exports.Discard(type, ["~optional"]);
+}
+function RemoveOptionalAction(type, options) {
+  const result = memory_exports.Update(RemoveOptionalOperation(type), {}, options);
+  return result;
+}
+function RemoveOptionalInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return RemoveOptionalAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/engine/readonly/instantiate_remove.mjs
+function RemoveReadonlyOperation(type) {
+  return memory_exports.Discard(type, ["~readonly"]);
+}
+function RemoveReadonlyAction(type, options) {
+  const result = memory_exports.Update(RemoveReadonlyOperation(type), {}, options);
+  return result;
+}
+function RemoveReadonlyInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return RemoveReadonlyAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/engine/evaluate/property.mjs
+function EvaluatePropertyIntersect(left, right) {
+  const isReadonly = IsReadonly(left) && IsReadonly(right);
+  const isOptional = IsOptional(left) && IsOptional(right);
+  const evaluated = EvaluateIntersect([left, right]);
+  const property = RemoveReadonlyAction(RemoveOptionalAction(evaluated, {}), {});
+  return isReadonly && isOptional ? AddReadonlyAction(AddOptionalAction(property, {}), {}) : isReadonly ? AddReadonlyAction(property, {}) : isOptional ? AddOptionalAction(property, {}) : property;
+}
+function EvaluatePropertyUnion(left, right) {
+  const isReadonly = IsReadonly(left) || IsReadonly(right);
+  const isOptional = IsOptional(left) || IsOptional(right);
+  const leftProperty = RemoveReadonlyAction(RemoveOptionalAction(left, {}), {});
+  const rightProperty = RemoveReadonlyAction(RemoveOptionalAction(right, {}), {});
+  const property = EvaluateUnion([leftProperty, rightProperty]);
+  return isReadonly && isOptional ? AddReadonlyAction(AddOptionalAction(property, {}), {}) : isReadonly ? AddReadonlyAction(property, {}) : isOptional ? AddOptionalAction(property, {}) : property;
+}
+
+// node_modules/typebox/build/type/engine/evaluate/composite.mjs
+function CompositePropertyKey(left, right, key) {
+  return key in left ? key in right ? EvaluatePropertyIntersect(left[key], right[key]) : left[key] : key in right ? right[key] : Never();
+}
+function CompositeProperties(left, right) {
+  const keys = /* @__PURE__ */ new Set([...guard_exports.Keys(left), ...guard_exports.Keys(right)]);
+  const result = [...keys].reduce((result2, key) => {
+    return { ...result2, [key]: CompositePropertyKey(left, right, key) };
+  }, {});
+  return result;
+}
+function GetProperties(type) {
+  const result = IsObject2(type) ? type.properties : IsTuple(type) ? TupleElementsToProperties(type.items) : {};
+  return result;
+}
+function Composite(left, right) {
+  const leftProperties = GetProperties(left);
+  const rightProperties = GetProperties(right);
+  const properties = CompositeProperties(leftProperties, rightProperties);
+  const result = _Object_(properties);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/evaluate/narrow.mjs
+function NarrowCompareRule(left, right) {
+  const result = Compare(left, right);
+  return guard_exports.IsEqual(result, CompareResultLeftInside) ? left : guard_exports.IsEqual(result, CompareResultRightInside) ? right : guard_exports.IsEqual(result, CompareResultEqual) ? right : Never();
+}
+function CanComposite(type) {
+  return IsObject2(type) || IsTuple(type);
+}
+function NarrowCompositeRule(left, right) {
+  const canCompositeLeft = CanComposite(left);
+  const canCompositeRight = CanComposite(right);
+  return canCompositeLeft && canCompositeRight ? Composite(left, right) : canCompositeLeft && !canCompositeRight ? left : !canCompositeLeft && canCompositeRight ? right : NarrowCompareRule(left, right);
+}
+function Narrow(left, right) {
+  return IsNever(left) ? left : IsAny(left) ? left : IsUnknown(left) ? right : IsNever(right) ? right : IsAny(right) ? right : IsUnknown(right) ? left : NarrowCompositeRule(left, right);
+}
+
+// node_modules/typebox/build/type/engine/evaluate/distribute.mjs
+function ShouldEvaluate(left, right) {
+  const result = IsUnion(left) || IsUnion(right);
+  return result;
+}
+function DistributeOperation(left, right) {
+  const evaluatedLeft = EvaluateType(left);
+  const evaluatedRight = EvaluateType(right);
+  const shouldEvaluate = ShouldEvaluate(evaluatedLeft, evaluatedRight);
+  const result = shouldEvaluate ? EvaluateIntersect([evaluatedLeft, evaluatedRight]) : Narrow(evaluatedLeft, evaluatedRight);
+  return result;
+}
+function DistributeType(type, types, result = []) {
+  return guard_exports.ShiftLeft(types, (left, right) => DistributeType(type, right, [...result, DistributeOperation(left, type)]), () => guard_exports.IsEqual(result.length, 0) ? [type] : result);
+}
+function DistributeUnion(types, distribution, result = []) {
+  return guard_exports.ShiftLeft(types, (left, right) => DistributeUnion(right, distribution, [...result, ...Distribute([left], distribution)]), () => result);
+}
+function Distribute(types, result = []) {
+  return guard_exports.ShiftLeft(types, (left, right) => IsUnion(left) ? Distribute(right, DistributeUnion(left.anyOf, result)) : Distribute(right, DistributeType(left, result)), () => result);
+}
+
+// node_modules/typebox/build/type/engine/exclude/operation.mjs
+function ExcludeType(left, right) {
+  const check = Extends({}, left, right);
+  const result = result_exports.IsExtendsTrueLike(check) ? [] : [left];
+  return result;
+}
+function ExcludeUnion(left, right, result = []) {
+  return guard_exports.ShiftLeft(left, (head, tail) => ExcludeUnion(tail, right, [...result, ...ExcludeType(head, right)]), () => result);
+}
+function ExcludeOperation(left, right) {
+  const evaluated = EvaluateType(left);
+  const canonical = IsUnion(evaluated) ? evaluated.anyOf : [evaluated];
+  const remaining = ExcludeUnion(canonical, right);
+  const result = EvaluateUnion(remaining);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/evaluate/evaluate.mjs
+function EvaluateDependent(if_, then_, else_) {
+  const intersected = EvaluateIntersect([if_, then_]);
+  const excluded = ExcludeOperation(else_, if_);
+  const result = EvaluateUnion([intersected, excluded]);
+  return result;
+}
+function EvaluateEnum(values, result = []) {
+  return guard_exports.ShiftLeft(values, (left, right) => EvaluateEnum(right, [...result, Literal(left)]), () => EvaluateUnion(result));
+}
+function EvaluateIntersect(types) {
+  const distribution = Distribute(types);
+  const broadend = Broaden(distribution);
+  const result = EvaluateUnion(broadend);
+  return result;
+}
+function EvaluateTemplateLiteral(pattern) {
+  const evaluated = TemplateLiteralDecode(pattern);
+  const result = EvaluateType(evaluated);
+  return result;
+}
+function EvaluateUnion(types) {
+  const broadend = Broaden(types);
+  const result = EvaluateUnionFast(broadend);
+  return result;
+}
+function EvaluateType(type) {
+  const result = IsDependent(type) ? EvaluateDependent(type.if, type.then, type.else) : IsEnum(type) ? EvaluateEnum(type.enum) : IsIntersect(type) ? EvaluateIntersect(type.allOf) : IsTemplateLiteral(type) ? EvaluateTemplateLiteral(type.pattern) : IsUnion(type) ? EvaluateUnion(type.anyOf) : type;
+  return result;
+}
+function EvaluateUnionFast(types) {
+  const result = guard_exports.IsEqual(types.length, 1) ? types[0] : guard_exports.IsEqual(types.length, 0) ? Never() : Union(types);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_enum.mjs
+function FromEnumKey(values, value) {
+  const unionKey = EvaluateEnum(values);
+  const result = FromKey(unionKey, value);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_integer.mjs
+function FromIntegerKey(_key, value) {
+  const result = CreateRecord(IntegerKey, value);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_intersect.mjs
+function FromIntersectKey(types, value) {
+  const evaluatedKey = EvaluateIntersect(types);
+  const result = FromKey(evaluatedKey, value);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_literal.mjs
+function FromLiteralKey(key, value) {
+  return guard_exports.IsString(key) || guard_exports.IsNumber(key) ? _Object_({ [key]: value }) : guard_exports.IsEqual(key, false) ? _Object_({ false: value }) : guard_exports.IsEqual(key, true) ? _Object_({ true: value }) : _Object_({});
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_number.mjs
+function FromNumberKey(_key, value) {
+  const result = CreateRecord(NumberKey, value);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_string.mjs
+function FromStringKey(key, value) {
+  return guard_exports.HasPropertyKey(key, "pattern") && (guard_exports.IsString(key.pattern) || key.pattern instanceof RegExp) ? CreateRecord(key.pattern.toString(), value) : CreateRecord(StringKey, value);
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_template_literal.mjs
+function FromTemplateKey(pattern, value) {
+  const types = ParsePatternIntoTypes(pattern);
+  const finite = IsTemplateLiteralFinite(types);
+  const result = finite ? FromKey(EvaluateTemplateLiteral(pattern), value) : CreateRecord(pattern, value);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/evaluate/flatten.mjs
+function FlattenType(type) {
+  const result = IsUnion(type) ? Flatten(type.anyOf) : [type];
+  return result;
+}
+function Flatten(types, result = []) {
+  return guard_exports.ShiftLeft(types, (left, right) => Flatten(right, [...result, ...FlattenType(left)]), () => result);
+}
+
+// node_modules/typebox/build/type/engine/record/from_key_union.mjs
+function StringOrNumberCheck(types) {
+  return types.some((type) => IsString2(type) || IsNumber2(type) || IsInteger2(type));
+}
+function TryBuildRecord(types, value) {
+  return guard_exports.IsEqual(StringOrNumberCheck(types), true) ? CreateRecord(StringKey, value) : void 0;
+}
+function CreateProperties(types, value) {
+  return types.reduce((result, left) => {
+    return IsLiteral(left) && (guard_exports.IsString(left.const) || guard_exports.IsNumber(left.const)) ? { ...result, [left.const]: value } : result;
+  }, {});
+}
+function CreateObject(types, value) {
+  const properties = CreateProperties(types, value);
+  const result = _Object_(properties);
+  return result;
+}
+function FromUnionKey(types, value) {
+  const flattened = Flatten(types);
+  const record = TryBuildRecord(flattened, value);
+  return IsSchema(record) ? record : CreateObject(flattened, value);
+}
+
+// node_modules/typebox/build/type/engine/record/from_key.mjs
+function FromKey(key, value) {
+  const result = IsAny(key) ? FromAnyKey(value) : IsBoolean2(key) ? FromBooleanKey(value) : IsEnum(key) ? FromEnumKey(key.enum, value) : IsInteger2(key) ? FromIntegerKey(key, value) : IsIntersect(key) ? FromIntersectKey(key.allOf, value) : IsLiteral(key) ? FromLiteralKey(key.const, value) : IsNumber2(key) ? FromNumberKey(key, value) : IsUnion(key) ? FromUnionKey(key.anyOf, value) : IsString2(key) ? FromStringKey(key, value) : IsTemplateLiteral(key) ? FromTemplateKey(key.pattern, value) : _Object_({});
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/record/instantiate.mjs
+function RecordAction(key, value, options) {
+  const result = CanInstantiate([key]) ? memory_exports.Update(FromKey(key, value), {}, options) : RecordDeferred(key, value, options);
+  return result;
+}
+function RecordInstantiate(context, state, key, value, options) {
+  const instantiatedKey = InstantiateType(context, state, key);
+  const instantiatedValue = InstantiateType(context, state, value);
+  return RecordAction(instantiatedKey, instantiatedValue, options);
+}
+
+// node_modules/typebox/build/type/types/record.mjs
+var IntegerKey = `^${IntegerPattern}$`;
+var NumberKey = `^${NumberPattern}$`;
+var StringKey = `^${StringPattern}$`;
+function RecordDeferred(key, value, options = {}) {
+  return Deferred("Record", [key, value], options);
+}
+function Record(key, value, options = {}) {
+  return RecordAction(key, value, options);
+}
+function RecordFromPattern(pattern, value) {
+  return CreateRecord(pattern, value);
+}
+function RecordPatternToType(pattern) {
+  const result = guard_exports.IsEqual(pattern, StringKey) ? String2() : guard_exports.IsEqual(pattern, IntegerKey) ? Integer() : guard_exports.IsEqual(pattern, NumberKey) ? Number2() : TemplateLiteralDecodeUnsafe(pattern);
+  return result;
+}
+function RecordPattern(type) {
+  return guard_exports.Keys(type.patternProperties)[0];
+}
+function RecordKey(type) {
+  const pattern = RecordPattern(type);
+  const result = RecordPatternToType(pattern);
+  return result;
+}
+function RecordValue(type) {
+  return type.patternProperties[RecordPattern(type)];
+}
+function IsRecord(value) {
+  return IsKind(value, "Record");
+}
+
+// node_modules/typebox/build/type/types/rest.mjs
+function Rest(type) {
+  return memory_exports.Create({ "~kind": "Rest" }, { type: "rest", items: type }, {});
+}
+function IsRest(value) {
+  return IsKind(value, "Rest");
+}
+
+// node_modules/typebox/build/type/types/this.mjs
+function This(options) {
+  return memory_exports.Create({ ["~kind"]: "This" }, { $ref: "#" }, options);
+}
+function IsThis(value) {
+  return IsKind(value, "This");
+}
+
+// node_modules/typebox/build/type/types/undefined.mjs
+function Undefined(options) {
+  return memory_exports.Create({ "~kind": "Undefined" }, { type: "undefined" }, options);
+}
+function IsUndefined2(value) {
+  return IsKind(value, "Undefined");
+}
+
+// node_modules/typebox/build/type/types/void.mjs
+function Void(options) {
+  return memory_exports.Create({ "~kind": "Void" }, { type: "void" }, options);
+}
+function IsVoid(value) {
+  return IsKind(value, "Void");
+}
+
+// node_modules/typebox/build/type/script/mapping.mjs
+function IntrinsicOrCall(ref, parameters) {
+  return guard_exports.IsEqual(ref, "Array") ? _Array_(parameters[0]) : guard_exports.IsEqual(ref, "Capitalize") ? CapitalizeDeferred(parameters[0]) : guard_exports.IsEqual(ref, "ConstructorParameters") ? ConstructorParametersDeferred(parameters[0]) : guard_exports.IsEqual(ref, "Evaluate") ? EvaluateDeferred(parameters[0]) : guard_exports.IsEqual(ref, "Exclude") ? ExcludeDeferred(parameters[0], parameters[1]) : guard_exports.IsEqual(ref, "Extract") ? ExtractDeferred(parameters[0], parameters[1]) : guard_exports.IsEqual(ref, "Index") ? IndexDeferred(parameters[0], parameters[1]) : guard_exports.IsEqual(ref, "InstanceType") ? InstanceTypeDeferred(parameters[0]) : guard_exports.IsEqual(ref, "Lowercase") ? LowercaseDeferred(parameters[0]) : guard_exports.IsEqual(ref, "NonNullable") ? NonNullableDeferred(parameters[0]) : guard_exports.IsEqual(ref, "Omit") ? OmitDeferred(parameters[0], parameters[1]) : guard_exports.IsEqual(ref, "Parameters") ? ParametersDeferred(parameters[0]) : guard_exports.IsEqual(ref, "Partial") ? PartialDeferred(parameters[0]) : guard_exports.IsEqual(ref, "Pick") ? PickDeferred(parameters[0], parameters[1]) : guard_exports.IsEqual(ref, "Readonly") ? ReadonlyObjectDeferred(parameters[0]) : guard_exports.IsEqual(ref, "KeyOf") ? KeyOfDeferred(parameters[0]) : guard_exports.IsEqual(ref, "Record") ? RecordDeferred(parameters[0], parameters[1]) : guard_exports.IsEqual(ref, "Required") ? RequiredDeferred(parameters[0]) : guard_exports.IsEqual(ref, "ReturnType") ? ReturnTypeDeferred(parameters[0]) : guard_exports.IsEqual(ref, "Uncapitalize") ? UncapitalizeDeferred(parameters[0]) : guard_exports.IsEqual(ref, "Uppercase") ? UppercaseDeferred(parameters[0]) : CallConstruct(Ref(ref), parameters);
+}
+function Unreachable2() {
+  throw Error("Unreachable");
+}
+function DelimitedDecode(input, result = []) {
+  return guard_exports.ShiftLeft(input, (left, right) => DelimitedDecode(right, [...result, left[1]]), () => result);
+}
+function Delimited(input) {
+  return guard_exports.IsEqual(input.length, 3) ? [input[0], ...DelimitedDecode(input[1])] : [];
+}
+function GenericParameterExtendsEqualsMapping(input) {
+  return Parameter(input[0], input[2], input[4]);
+}
+function GenericParameterExtendsMapping(input) {
+  return Parameter(input[0], input[2], input[2]);
+}
+function GenericParameterEqualsMapping(input) {
+  return Parameter(input[0], Unknown(), input[2]);
+}
+function GenericParameterIdentifierMapping(input) {
+  return Parameter(input, Unknown(), Unknown());
+}
+function GenericParameterMapping(input) {
+  return input;
+}
+function GenericParameterListMapping(input) {
+  return Delimited(input);
+}
+function GenericParametersMapping(input) {
+  return input[1];
+}
+function GenericCallArgumentListMapping(input) {
+  return Delimited(input);
+}
+function GenericCallArgumentsMapping(input) {
+  return input[1];
+}
+function GenericCallMapping(input) {
+  return IntrinsicOrCall(input[0], input[1]);
+}
+function OptionalSemiColonMapping(input) {
+  return null;
+}
+function KeywordStringMapping(input) {
+  return String2();
+}
+function KeywordNumberMapping(input) {
+  return Number2();
+}
+function KeywordBooleanMapping(input) {
+  return Boolean2();
+}
+function KeywordUndefinedMapping(input) {
+  return Undefined();
+}
+function KeywordNullMapping(input) {
+  return Null();
+}
+function KeywordIntegerMapping(input) {
+  return Integer();
+}
+function KeywordBigIntMapping(input) {
+  return BigInt2();
+}
+function KeywordUnknownMapping(input) {
+  return Unknown();
+}
+function KeywordAnyMapping(input) {
+  return Any();
+}
+function KeywordObjectMapping(input) {
+  return _Object_({});
+}
+function KeywordNeverMapping(input) {
+  return Never();
+}
+function KeywordSymbolMapping(input) {
+  return Symbol2();
+}
+function KeywordVoidMapping(input) {
+  return Void();
+}
+function KeywordThisMapping(input) {
+  return This();
+}
+function LiteralBigIntMapping(input) {
+  return Literal(BigInt(input));
+}
+function LiteralBooleanMapping(input) {
+  return Literal(guard_exports.IsEqual(input, "true"));
+}
+function LiteralNumberMapping(input) {
+  return Literal(parseFloat(input));
+}
+function LiteralStringMapping(input) {
+  return Literal(input);
+}
+function TemplateInterpolateMapping(input) {
+  return input[1];
+}
+function TemplateSpanMapping(input) {
+  return Literal(input);
+}
+function TemplateBodyMapping(input) {
+  return guard_exports.IsEqual(input.length, 3) ? [input[0], input[1], ...input[2]] : [input[0]];
+}
+function TemplateLiteralTypesMapping(input) {
+  return input[1];
+}
+function TemplateLiteralMapping(input) {
+  return TemplateLiteralDeferred(input);
+}
+function DependentMapping(input) {
+  return guard_exports.IsEqual(input.length, 6) ? Dependent(input[1], input[3], input[5]) : Dependent(input[1], input[3], Unknown());
+}
+function KeyOfMapping(input) {
+  return input.length > 0;
+}
+function IndexArrayMapping(input) {
+  return input.reduce((result, current) => {
+    return guard_exports.IsEqual(current.length, 3) ? [...result, [current[1]]] : [...result, []];
+  }, []);
+}
+function ExtendsMapping(input) {
+  return guard_exports.IsEqual(input.length, 6) ? [input[1], input[3], input[5]] : [];
+}
+function BaseMapping(input) {
+  return guard_exports.IsArray(input) && guard_exports.IsEqual(input.length, 3) ? input[1] : input;
+}
+function WithMapping(input) {
+  return guard_exports.IsEqual(input.length, 2) ? input[1] : [];
+}
+function FactorIndexArray(Type2, indexArray) {
+  return indexArray.reduce((result, left) => {
+    const _left = left;
+    return guard_exports.IsEqual(_left.length, 1) ? IndexDeferred(result, _left[0]) : guard_exports.IsEqual(_left.length, 0) ? _Array_(result) : Unreachable2();
+  }, Type2);
+}
+function FactorExtends(type, extend) {
+  return guard_exports.IsEqual(extend.length, 3) ? ConditionalDeferred(type, extend[0], extend[1], extend[2]) : type;
+}
+function FactorWith(type, withClause) {
+  return guard_exports.IsArray(withClause) && guard_exports.IsEqual(withClause.length, 0) ? type : WithDeferred(type, withClause);
+}
+function FactorMapping(input) {
+  const [keyOf, type, indexArray, extend, withClause] = input;
+  return FactorWith(keyOf ? FactorExtends(KeyOfDeferred(FactorIndexArray(type, indexArray)), extend) : FactorExtends(FactorIndexArray(type, indexArray), extend), withClause);
+}
+function ExprBinaryMapping(left, rest) {
+  return guard_exports.IsEqual(rest.length, 3) ? (() => {
+    const [operator, right, next] = rest;
+    const Schema = ExprBinaryMapping(right, next);
+    if (guard_exports.IsEqual(operator, "&")) {
+      return IsIntersect(Schema) ? Intersect([left, ...Schema.allOf]) : Intersect([left, Schema]);
+    }
+    if (guard_exports.IsEqual(operator, "|")) {
+      return IsUnion(Schema) ? Union([left, ...Schema.anyOf]) : Union([left, Schema]);
+    }
+    Unreachable2();
+  })() : left;
+}
+function ExprTermTailMapping(input) {
+  return input;
+}
+function ExprTermMapping(input) {
+  const [left, rest] = input;
+  return ExprBinaryMapping(left, rest);
+}
+function ExprTailMapping(input) {
+  return input;
+}
+function ExprMapping(input) {
+  const [left, rest] = input;
+  return ExprBinaryMapping(left, rest);
+}
+function ExprReadonlyMapping(input) {
+  return AddImmutableDeferred(input[1]);
+}
+function ExprPipeMapping(input) {
+  return input[1];
+}
+function GenericTypeMapping(input) {
+  return Generic(input[0], input[2]);
+}
+function InferTypeMapping(input) {
+  return guard_exports.IsEqual(input.length, 4) ? Infer(input[1], input[3]) : guard_exports.IsEqual(input.length, 2) ? Infer(input[1], Unknown()) : Unreachable2();
+}
+function TypeMapping(input) {
+  return input;
+}
+function PropertyKeyNumberMapping(input) {
+  return `${input}`;
+}
+function PropertyKeyIdentMapping(input) {
+  return input;
+}
+function PropertyKeyQuotedMapping(input) {
+  return input;
+}
+function PropertyKeyIndexMapping(input) {
+  return IsInteger2(input[3]) ? IntegerKey : IsNumber2(input[3]) ? NumberKey : IsSymbol2(input[3]) ? StringKey : IsString2(input[3]) ? StringKey : Unreachable2();
+}
+function PropertyKeyMapping(input) {
+  return input;
+}
+function ReadonlyMapping(input) {
+  return input.length > 0;
+}
+function OptionalMapping(input) {
+  return input.length > 0;
+}
+function PropertyMapping(input) {
+  const [isReadonly, key, isOptional, _colon, type] = input;
+  return {
+    [key]: isReadonly && isOptional ? AddReadonlyDeferred(AddOptionalDeferred(type)) : isReadonly && !isOptional ? AddReadonlyDeferred(type) : !isReadonly && isOptional ? AddOptionalDeferred(type) : type
+  };
+}
+function PropertyDelimiterMapping(input) {
+  return input;
+}
+function PropertyListMapping(input) {
+  return Delimited(input);
+}
+function PropertiesReduce(propertyList) {
+  return propertyList.reduce((result, left) => {
+    const isPatternProperties = guard_exports.HasPropertyKey(left, IntegerKey) || guard_exports.HasPropertyKey(left, NumberKey) || guard_exports.HasPropertyKey(left, StringKey);
+    return isPatternProperties ? [result[0], memory_exports.Assign(result[1], left)] : [memory_exports.Assign(result[0], left), result[1]];
+  }, [{}, {}]);
+}
+function PropertiesMapping(input) {
+  return PropertiesReduce(input[1]);
+}
+function _Object_Mapping(input) {
+  const [properties, patternProperties] = input;
+  const options = guard_exports.IsEqual(guard_exports.Keys(patternProperties).length, 0) ? {} : { patternProperties };
+  return _Object_(properties, options);
+}
+function ElementNamedMapping(input) {
+  return guard_exports.IsEqual(input.length, 5) ? AddReadonlyDeferred(AddOptionalDeferred(input[4])) : guard_exports.IsEqual(input.length, 3) ? input[2] : guard_exports.IsEqual(input.length, 4) ? guard_exports.IsEqual(input[2], "readonly") ? AddReadonlyDeferred(input[3]) : AddOptionalDeferred(input[3]) : Unreachable2();
+}
+function ElementBaseMapping(input) {
+  if (!guard_exports.IsArray(input) || !guard_exports.IsEqual(input.length, 3))
+    return input;
+  const [isReadonly, type, isOptional] = input;
+  return isReadonly && isOptional ? AddReadonlyDeferred(AddOptionalDeferred(type)) : isReadonly && !isOptional ? AddReadonlyDeferred(type) : !isReadonly && isOptional ? AddOptionalDeferred(type) : type;
+}
+function ElementMapping(input) {
+  return guard_exports.IsEqual(input.length, 2) ? Rest(input[1]) : guard_exports.IsEqual(input.length, 1) ? input[0] : Unreachable2();
+}
+function ElementListMapping(input) {
+  return Delimited(input);
+}
+function _Tuple_Mapping(input) {
+  return Tuple(input[1]);
+}
+function ParameterReadonlyOptionalMapping(input) {
+  return AddReadonlyDeferred(AddOptionalDeferred(input[4]));
+}
+function ParameterReadonlyMapping(input) {
+  return AddReadonlyDeferred(input[3]);
+}
+function ParameterOptionalMapping(input) {
+  return AddOptionalDeferred(input[3]);
+}
+function ParameterTypeMapping(input) {
+  return input[2];
+}
+function ParameterBaseMapping(input) {
+  return input;
+}
+function ParameterMapping(input) {
+  return guard_exports.IsEqual(input.length, 2) ? Rest(input[1]) : guard_exports.IsEqual(input.length, 1) ? input[0] : Unreachable2();
+}
+function ParameterListMapping(input) {
+  return Delimited(input);
+}
+function _Function_Mapping(input) {
+  return _Function_(input[1], input[4]);
+}
+function _Constructor_Mapping(input) {
+  return Constructor(input[2], input[5]);
+}
+function ApplyReadonly(state, type) {
+  return guard_exports.IsEqual(state, "remove") ? RemoveReadonlyDeferred(type) : guard_exports.IsEqual(state, "add") ? AddReadonlyDeferred(type) : type;
+}
+function MappedReadonlyMapping(input) {
+  return guard_exports.IsEqual(input.length, 2) && guard_exports.IsEqual(input[0], "-") ? "remove" : guard_exports.IsEqual(input.length, 2) && guard_exports.IsEqual(input[0], "+") ? "add" : guard_exports.IsEqual(input.length, 1) ? "add" : "none";
+}
+function ApplyOptional(state, type) {
+  return guard_exports.IsEqual(state, "remove") ? RemoveOptionalDeferred(type) : guard_exports.IsEqual(state, "add") ? AddOptionalDeferred(type) : type;
+}
+function MappedOptionalMapping(input) {
+  return guard_exports.IsEqual(input.length, 2) && guard_exports.IsEqual(input[0], "-") ? "remove" : guard_exports.IsEqual(input.length, 2) && guard_exports.IsEqual(input[0], "+") ? "add" : guard_exports.IsEqual(input.length, 1) ? "add" : "none";
+}
+function MappedAsMapping(input) {
+  return guard_exports.IsEqual(input.length, 2) ? [input[1]] : [];
+}
+function _Mapped_Mapping(input) {
+  return guard_exports.IsArray(input[6]) && guard_exports.IsEqual(input[6].length, 1) ? MappedDeferred(Identifier(input[3]), input[5], input[6][0], ApplyReadonly(input[1], ApplyOptional(input[8], input[10]))) : MappedDeferred(Identifier(input[3]), input[5], Ref(input[3]), ApplyReadonly(input[1], ApplyOptional(input[8], input[10])));
+}
+function ReferenceMapping(input) {
+  return Ref(input);
+}
+function WithBigIntMapping(input) {
+  return BigInt(input);
+}
+function WithNumberMapping(input) {
+  return parseFloat(input);
+}
+function WithBooleanMapping(input) {
+  return guard_exports.IsEqual(input, "true");
+}
+function WithStringMapping(input) {
+  return input;
+}
+function WithNullMapping(input) {
+  return null;
+}
+function WithUndefinedMapping(input) {
+  return void 0;
+}
+function WithPropertyMapping(input) {
+  return { [input[0]]: input[2] };
+}
+function WithPropertyListMapping(input) {
+  return Delimited(input);
+}
+function WithObjectMappingReduce(propertyList) {
+  return propertyList.reduce((result, left) => {
+    return memory_exports.Assign(result, left);
+  }, {});
+}
+function WithObjectMapping(input) {
+  return WithObjectMappingReduce(input[1]);
+}
+function WithElementListMapping(input) {
+  return Delimited(input);
+}
+function WithArrayMapping(input) {
+  return input[1];
+}
+function WithValueMapping(input) {
+  return input;
+}
+function PatternBigIntMapping(input) {
+  return BigInt2();
+}
+function PatternStringMapping(input) {
+  return String2();
+}
+function PatternNumberMapping(input) {
+  return Number2();
+}
+function PatternIntegerMapping(input) {
+  return Integer();
+}
+function PatternNeverMapping(input) {
+  return Never();
+}
+function PatternTextMapping(input) {
+  return Literal(input);
+}
+function PatternBaseMapping(input) {
+  return input;
+}
+function PatternGroupMapping(input) {
+  return Union(input[1]);
+}
+function PatternUnionMapping(input) {
+  return input.length === 3 ? [...input[0], ...input[2]] : input.length === 1 ? [...input[0]] : [];
+}
+function PatternTermMapping(input) {
+  return [input[0], ...input[1]];
+}
+function PatternBodyMapping(input) {
+  return input;
+}
+function PatternMapping(input) {
+  return input[1];
+}
+function InterfaceDeclarationHeritageListMapping(input) {
+  return Delimited(input);
+}
+function InterfaceDeclarationHeritageMapping(input) {
+  return guard_exports.IsEqual(input.length, 2) ? input[1] : [];
+}
+function InterfaceDeclarationGenericMapping(input) {
+  const parameters = input[2];
+  const heritage = input[3];
+  const [properties, patternProperties] = input[4];
+  const options = guard_exports.IsEqual(guard_exports.Keys(patternProperties).length, 0) ? {} : { patternProperties };
+  return { [input[1]]: Generic(parameters, InterfaceDeferred(heritage, properties, options)) };
+}
+function InterfaceDeclarationMapping(input) {
+  const heritage = input[2];
+  const [properties, patternProperties] = input[3];
+  const options = guard_exports.IsEqual(guard_exports.Keys(patternProperties).length, 0) ? {} : { patternProperties };
+  return { [input[1]]: InterfaceDeferred(heritage, properties, options) };
+}
+function TypeAliasDeclarationGenericMapping(input) {
+  return { [input[1]]: Generic(input[2], input[4]) };
+}
+function TypeAliasDeclarationMapping(input) {
+  return { [input[1]]: input[3] };
+}
+function ExportKeywordMapping(input) {
+  return null;
+}
+function ModuleDeclarationDelimiterMapping(input) {
+  return input;
+}
+function ModuleDeclarationListMapping(input) {
+  return Delimited(input);
+}
+function ModuleDeclarationMapping(input) {
+  return input[1];
+}
+function ModuleMapping(input) {
+  const [moduleDeclaration, moduleDeclarationList] = [input[0], input[1]];
+  return ModuleDeferred(memory_exports.Assign(moduleDeclaration, PropertiesReduce(moduleDeclarationList)[0]));
+}
+function ScriptMapping(input) {
+  return input;
+}
+
+// node_modules/typebox/build/type/script/token/internal/match.mjs
+function IsMatch(value) {
+  return IsEqual(value.length, 2);
+}
+function Match2(input, ok, fail) {
+  return IsMatch(input) ? ok(input[0], input[1]) : fail();
+}
+
+// node_modules/typebox/build/type/script/token/internal/take.mjs
+function TakeVariant(variant, input) {
+  return IsEqual(input.indexOf(variant), 0) ? [variant, input.slice(variant.length)] : [];
+}
+function Take(variants, input) {
+  for (let i = 0; i < variants.length; i++) {
+    const result = TakeVariant(variants[i], input);
+    if (IsMatch(result))
+      return result;
+  }
+  return [];
+}
+
+// node_modules/typebox/build/type/script/token/internal/char.mjs
+function Range(start, end) {
+  return Array.from({ length: end - start + 1 }, (_, i) => String.fromCharCode(start + i));
+}
+var Alpha = [
+  ...Range(97, 122),
+  // Lowercase
+  ...Range(65, 90)
+  // Uppercase
+];
+var Zero = "0";
+var NonZero = Range(49, 57);
+var Digit = [Zero, ...NonZero];
+var WhiteSpace = " ";
+var NewLine = "\n";
+var UnderScore = "_";
+var Dot = ".";
+var DollarSign = "$";
+var Hyphen = "-";
+
+// node_modules/typebox/build/type/script/token/internal/trim.mjs
+var LineComment = "//";
+var OpenComment = "/*";
+var CloseComment = "*/";
+function DiscardMultilineComment(input) {
+  const index = input.indexOf(CloseComment);
+  const result = IsEqual(index, -1) ? "" : input.slice(index + 2);
+  return result;
+}
+function DiscardLineComment(input) {
+  const index = input.indexOf(NewLine);
+  const result = IsEqual(index, -1) ? "" : input.slice(index);
+  return result;
+}
+function TrimStartUntilNewline(input) {
+  return input.replace(/^[ \t\r\f\v]+/, "");
+}
+function TrimWhitespace(input) {
+  const trimmed = TrimStartUntilNewline(input);
+  return trimmed.startsWith(OpenComment) ? TrimWhitespace(DiscardMultilineComment(trimmed.slice(2))) : trimmed.startsWith(LineComment) ? TrimWhitespace(DiscardLineComment(trimmed.slice(2))) : trimmed;
+}
+function Trim(input) {
+  const trimmed = input.trimStart();
+  return trimmed.startsWith(OpenComment) ? Trim(DiscardMultilineComment(trimmed.slice(2))) : trimmed.startsWith(LineComment) ? Trim(DiscardLineComment(trimmed.slice(2))) : trimmed;
+}
+
+// node_modules/typebox/build/type/script/token/internal/optional.mjs
+function Optional2(value, input) {
+  return Match2(Take([value], input), (Optional4, Rest2) => [Optional4, Rest2], () => ["", input]);
+}
+
+// node_modules/typebox/build/type/script/token/internal/many.mjs
+function IsDiscard(discard, input) {
+  return discard.includes(input);
+}
+function Many(allowed, discard, input, result = "") {
+  return Match2(Take(allowed, input), (Char, Rest2) => IsDiscard(discard, Char) ? Many(allowed, discard, Rest2, result) : Many(allowed, discard, Rest2, `${result}${Char}`), () => [result, input]);
+}
+
+// node_modules/typebox/build/type/script/token/unsigned_integer.mjs
+function TakeNonZero(input) {
+  return Take(NonZero, input);
+}
+var AllowedDigits = [...Digit, UnderScore];
+function TakeDigits(input) {
+  return Many(AllowedDigits, [UnderScore], input);
+}
+function TakeUnsignedInteger(input) {
+  return Match2(Take([Zero], input), (Zero2, ZeroRest) => [Zero2, ZeroRest], () => Match2(
+    TakeNonZero(input),
+    (NonZero2, NonZeroRest) => Match2(TakeDigits(NonZeroRest), (Digits, DigitsRest) => [`${NonZero2}${Digits}`, DigitsRest], () => []),
+    // fail: did not match Digits
+    () => []
+  ));
+}
+function UnsignedInteger(input) {
+  return TakeUnsignedInteger(Trim(input));
+}
+
+// node_modules/typebox/build/type/script/token/integer.mjs
+function TakeSign(input) {
+  return Optional2(Hyphen, input);
+}
+function TakeSignedInteger(input) {
+  return Match2(
+    TakeSign(input),
+    (Sign, SignRest) => Match2(UnsignedInteger(SignRest), (UnsignedInteger2, UnsignedIntegerRest) => [`${Sign}${UnsignedInteger2}`, UnsignedIntegerRest], () => []),
+    // fail: did not match unsigned integer
+    () => []
+  );
+}
+function Integer2(input) {
+  return TakeSignedInteger(Trim(input));
+}
+
+// node_modules/typebox/build/type/script/token/bigint.mjs
+function TakeBigInt(input) {
+  return Match2(
+    Integer2(input),
+    (Integer3, IntegerRest) => Match2(Take(["n"], IntegerRest), (_N, NRest) => [`${Integer3}`, NRest], () => []),
+    // fail: did not match 'n'
+    () => []
+  );
+}
+function BigInt3(input) {
+  return TakeBigInt(input);
+}
+
+// node_modules/typebox/build/type/script/token/const.mjs
+function TakeConst(const_, input) {
+  return Take([const_], input);
+}
+function Const(const_, input) {
+  return IsEqual(const_, "") ? ["", input] : const_.startsWith(NewLine) ? TakeConst(const_, TrimWhitespace(input)) : const_.startsWith(WhiteSpace) ? TakeConst(const_, input) : TakeConst(const_, Trim(input));
+}
+
+// node_modules/typebox/build/type/script/token/ident.mjs
+var Initial = [...Alpha, UnderScore, DollarSign];
+function TakeInitial(input) {
+  return Take(Initial, input);
+}
+var Remaining = [...Initial, ...Digit];
+function TakeRemaining(input, result = "") {
+  return Match2(Take(Remaining, input), (Remaining2, RemainingRest) => TakeRemaining(RemainingRest, `${result}${Remaining2}`), () => [result, input]);
+}
+function TakeIdent(input) {
+  return Match2(
+    TakeInitial(input),
+    (Initial2, InitialRest) => Match2(TakeRemaining(InitialRest), (Remaining2, RemainingRest) => [`${Initial2}${Remaining2}`, RemainingRest], () => []),
+    // fail: did not match Remaining
+    () => []
+  );
+}
+function Ident(input) {
+  return TakeIdent(Trim(input));
+}
+
+// node_modules/typebox/build/type/script/token/unsigned_number.mjs
+var AllowedDigits2 = [...Digit, UnderScore];
+function IsLeadingDot(input) {
+  return IsMatch(Take([Dot], input));
+}
+function TakeFractional(input) {
+  return Match2(Many(AllowedDigits2, [UnderScore], input), (Digits, DigitsRest) => IsEqual(Digits, "") ? [] : [Digits, DigitsRest], () => []);
+}
+function LeadingDot(input) {
+  return Match2(
+    Take([Dot], input),
+    (Dot2, DotRest) => Match2(TakeFractional(DotRest), (Fractional, FractionalRest) => [`0${Dot2}${Fractional}`, FractionalRest], () => []),
+    // fail: did not match Fractional
+    () => []
+  );
+}
+function LeadingInteger(input) {
+  return Match2(
+    UnsignedInteger(input),
+    (Integer3, IntegerRest) => Match2(
+      Take([Dot], IntegerRest),
+      (Dot2, DotRest) => Match2(TakeFractional(DotRest), (Fractional, FractionalRest) => [`${Integer3}${Dot2}${Fractional}`, FractionalRest], () => [`${Integer3}`, DotRest]),
+      // fail: did not match Fractional, use Integer
+      () => [`${Integer3}`, IntegerRest]
+    ),
+    // fail: did not match Dot, use Integer
+    () => []
+  );
+}
+function TakeUnsignedNumber(input) {
+  return IsLeadingDot(input) ? LeadingDot(input) : LeadingInteger(input);
+}
+function UnsignedNumber(input) {
+  return TakeUnsignedNumber(Trim(input));
+}
+
+// node_modules/typebox/build/type/script/token/number.mjs
+function TakeSign2(input) {
+  return Optional2(Hyphen, input);
+}
+function TakeSignedNumber(input) {
+  return Match2(
+    TakeSign2(input),
+    (Sign, SignRest) => Match2(UnsignedNumber(SignRest), (UnsignedInteger2, UnsignedIntegerRest) => [`${Sign}${UnsignedInteger2}`, UnsignedIntegerRest], () => []),
+    // fail: did not match unsigned integer
+    () => []
+  );
+}
+function Number3(input) {
+  return TakeSignedNumber(Trim(input));
+}
+
+// node_modules/typebox/build/type/script/token/until.mjs
+function TakeOne(input) {
+  const result = IsEqual(input, "") ? [] : [input.slice(0, 1), input.slice(1)];
+  return result;
+}
+function IsInputMatchSentinal(end, input) {
+  return ShiftLeft(end, (left, right) => input.startsWith(left) ? true : IsInputMatchSentinal(right, input), () => false);
+}
+function Until(end, input, result = "") {
+  return Match2(
+    TakeOne(input),
+    (One, Rest2) => IsInputMatchSentinal(end, input) ? [result, input] : Until(end, Rest2, `${result}${One}`),
+    () => []
+  );
+}
+
+// node_modules/typebox/build/type/script/token/span.mjs
+function MultiLine(start, end, input) {
+  return Match2(
+    Take([start], input),
+    (_, Rest2) => Match2(
+      Until([end], Rest2),
+      (Until2, UntilRest) => Match2(Take([end], UntilRest), (_2, Rest3) => [`${Until2}`, Rest3], () => []),
+      // fail: did not match End
+      () => []
+    ),
+    // fail: did not match Until
+    () => []
+  );
+}
+function SingleLine(start, end, input) {
+  return Match2(
+    Take([start], input),
+    (_, Rest2) => Match2(
+      Until([NewLine, end], Rest2),
+      (Until2, UntilRest) => Match2(Take([end], UntilRest), (_2, EndRest) => [`${Until2}`, EndRest], () => []),
+      // fail: did not match End
+      () => []
+    ),
+    // fail: did not match Until
+    () => []
+  );
+}
+function Span(start, end, multiLine, input) {
+  return multiLine ? MultiLine(start, end, Trim(input)) : SingleLine(start, end, Trim(input));
+}
+
+// node_modules/typebox/build/type/script/token/string.mjs
+function TakeInitial2(quotes, input) {
+  return Take(quotes, input);
+}
+function TakeSpan(quote, input) {
+  return Span(quote, quote, false, input);
+}
+function TakeString(quotes, input) {
+  return Match2(TakeInitial2(quotes, input), (Initial2, InitialRest) => TakeSpan(Initial2, `${Initial2}${InitialRest}`), () => []);
+}
+function String3(quotes, input) {
+  return TakeString(quotes, Trim(input));
+}
+
+// node_modules/typebox/build/type/script/token/until_1.mjs
+function Until_1(end, input) {
+  return Match2(Until(end, input), (Until2, UntilRest) => IsEqual(Until2, "") ? [] : [Until2, UntilRest], () => []);
+}
+
+// node_modules/typebox/build/type/script/parser.mjs
+var If = (result, left, right = () => []) => result.length === 2 ? left(result) : right();
+var GenericParameterExtendsEquals = (input) => If(If(Ident(input), ([_0, input2]) => If(Const("extends", input2), ([_1, input3]) => If(Type(input3), ([_2, input4]) => If(Const("=", input4), ([_3, input5]) => If(Type(input5), ([_4, input6]) => [[_0, _1, _2, _3, _4], input6]))))), ([_0, input2]) => [GenericParameterExtendsEqualsMapping(_0), input2]);
+var GenericParameterExtends = (input) => If(If(Ident(input), ([_0, input2]) => If(Const("extends", input2), ([_1, input3]) => If(Type(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [GenericParameterExtendsMapping(_0), input2]);
+var GenericParameterEquals = (input) => If(If(Ident(input), ([_0, input2]) => If(Const("=", input2), ([_1, input3]) => If(Type(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [GenericParameterEqualsMapping(_0), input2]);
+var GenericParameterIdentifier = (input) => If(Ident(input), ([_0, input2]) => [GenericParameterIdentifierMapping(_0), input2]);
+var GenericParameter = (input) => If(If(GenericParameterExtendsEquals(input), ([_0, input2]) => [_0, input2], () => If(GenericParameterExtends(input), ([_0, input2]) => [_0, input2], () => If(GenericParameterEquals(input), ([_0, input2]) => [_0, input2], () => If(GenericParameterIdentifier(input), ([_0, input2]) => [_0, input2], () => [])))), ([_0, input2]) => [GenericParameterMapping(_0), input2]);
+var GenericParameterList_0 = (input, result = []) => If(If(Const(",", input), ([_0, input2]) => If(GenericParameter(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => GenericParameterList_0(input2, [...result, _0]), () => [result, input]);
+var GenericParameterList = (input) => If(If(If(GenericParameter(input), ([_0, input2]) => If(GenericParameterList_0(input2), ([_1, input3]) => If(If(Const(",", input3), ([_02, input4]) => [[_02], input4], () => [[], input3]), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [GenericParameterListMapping(_0), input2]);
+var GenericParameters = (input) => If(If(Const("<", input), ([_0, input2]) => If(GenericParameterList(input2), ([_1, input3]) => If(Const(">", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [GenericParametersMapping(_0), input2]);
+var GenericCallArgumentList_0 = (input, result = []) => If(If(Const(",", input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => GenericCallArgumentList_0(input2, [...result, _0]), () => [result, input]);
+var GenericCallArgumentList = (input) => If(If(If(Type(input), ([_0, input2]) => If(GenericCallArgumentList_0(input2), ([_1, input3]) => If(If(Const(",", input3), ([_02, input4]) => [[_02], input4], () => [[], input3]), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [GenericCallArgumentListMapping(_0), input2]);
+var GenericCallArguments = (input) => If(If(Const("<", input), ([_0, input2]) => If(GenericCallArgumentList(input2), ([_1, input3]) => If(Const(">", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [GenericCallArgumentsMapping(_0), input2]);
+var GenericCall = (input) => If(If(Ident(input), ([_0, input2]) => If(GenericCallArguments(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [GenericCallMapping(_0), input2]);
+var OptionalSemiColon = (input) => If(If(If(Const(";", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [OptionalSemiColonMapping(_0), input2]);
+var KeywordString = (input) => If(Const("string", input), ([_0, input2]) => [KeywordStringMapping(_0), input2]);
+var KeywordNumber = (input) => If(Const("number", input), ([_0, input2]) => [KeywordNumberMapping(_0), input2]);
+var KeywordBoolean = (input) => If(Const("boolean", input), ([_0, input2]) => [KeywordBooleanMapping(_0), input2]);
+var KeywordUndefined = (input) => If(Const("undefined", input), ([_0, input2]) => [KeywordUndefinedMapping(_0), input2]);
+var KeywordNull = (input) => If(Const("null", input), ([_0, input2]) => [KeywordNullMapping(_0), input2]);
+var KeywordInteger = (input) => If(Const("integer", input), ([_0, input2]) => [KeywordIntegerMapping(_0), input2]);
+var KeywordBigInt = (input) => If(Const("bigint", input), ([_0, input2]) => [KeywordBigIntMapping(_0), input2]);
+var KeywordUnknown = (input) => If(Const("unknown", input), ([_0, input2]) => [KeywordUnknownMapping(_0), input2]);
+var KeywordAny = (input) => If(Const("any", input), ([_0, input2]) => [KeywordAnyMapping(_0), input2]);
+var KeywordObject = (input) => If(Const("object", input), ([_0, input2]) => [KeywordObjectMapping(_0), input2]);
+var KeywordNever = (input) => If(Const("never", input), ([_0, input2]) => [KeywordNeverMapping(_0), input2]);
+var KeywordSymbol = (input) => If(Const("symbol", input), ([_0, input2]) => [KeywordSymbolMapping(_0), input2]);
+var KeywordVoid = (input) => If(Const("void", input), ([_0, input2]) => [KeywordVoidMapping(_0), input2]);
+var KeywordThis = (input) => If(Const("this", input), ([_0, input2]) => [KeywordThisMapping(_0), input2]);
+var TemplateInterpolate = (input) => If(If(Const("${", input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => If(Const("}", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [TemplateInterpolateMapping(_0), input2]);
+var TemplateSpan = (input) => If(Until(["${", "`"], input), ([_0, input2]) => [TemplateSpanMapping(_0), input2]);
+var TemplateBody = (input) => If(If(If(TemplateSpan(input), ([_0, input2]) => If(TemplateInterpolate(input2), ([_1, input3]) => If(TemplateBody(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If(If(TemplateSpan(input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If(If(TemplateSpan(input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => []))), ([_0, input2]) => [TemplateBodyMapping(_0), input2]);
+var TemplateLiteralTypes = (input) => If(If(Const("`", input), ([_0, input2]) => If(TemplateBody(input2), ([_1, input3]) => If(Const("`", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [TemplateLiteralTypesMapping(_0), input2]);
+var TemplateLiteral = (input) => If(TemplateLiteralTypes(input), ([_0, input2]) => [TemplateLiteralMapping(_0), input2]);
+var Dependent2 = (input) => If(If(If(Const("if", input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => If(Const("then", input3), ([_2, input4]) => If(Type(input4), ([_3, input5]) => If(Const("else", input5), ([_4, input6]) => If(Type(input6), ([_5, input7]) => [[_0, _1, _2, _3, _4, _5], input7])))))), ([_0, input2]) => [_0, input2], () => If(If(Const("if", input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => If(Const("then", input3), ([_2, input4]) => If(Type(input4), ([_3, input5]) => [[_0, _1, _2, _3], input5])))), ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [DependentMapping(_0), input2]);
+var LiteralBigInt = (input) => If(BigInt3(input), ([_0, input2]) => [LiteralBigIntMapping(_0), input2]);
+var LiteralBoolean = (input) => If(If(Const("true", input), ([_0, input2]) => [_0, input2], () => If(Const("false", input), ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [LiteralBooleanMapping(_0), input2]);
+var LiteralNumber = (input) => If(Number3(input), ([_0, input2]) => [LiteralNumberMapping(_0), input2]);
+var LiteralString = (input) => If(String3(["'", '"'], input), ([_0, input2]) => [LiteralStringMapping(_0), input2]);
+var KeyOf = (input) => If(If(If(Const("keyof", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [KeyOfMapping(_0), input2]);
+var IndexArray_0 = (input, result = []) => If(If(If(Const("[", input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => If(Const("]", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If(If(Const("[", input), ([_0, input2]) => If(Const("]", input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => IndexArray_0(input2, [...result, _0]), () => [result, input]);
+var IndexArray = (input) => If(IndexArray_0(input), ([_0, input2]) => [IndexArrayMapping(_0), input2]);
+var Extends2 = (input) => If(If(If(Const("extends", input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => If(Const("?", input3), ([_2, input4]) => If(Type(input4), ([_3, input5]) => If(Const(":", input5), ([_4, input6]) => If(Type(input6), ([_5, input7]) => [[_0, _1, _2, _3, _4, _5], input7])))))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ExtendsMapping(_0), input2]);
+var Base = (input) => If(If(If(Const("(", input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => If(Const(")", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If(KeywordString(input), ([_0, input2]) => [_0, input2], () => If(KeywordNumber(input), ([_0, input2]) => [_0, input2], () => If(KeywordBoolean(input), ([_0, input2]) => [_0, input2], () => If(KeywordUndefined(input), ([_0, input2]) => [_0, input2], () => If(KeywordNull(input), ([_0, input2]) => [_0, input2], () => If(KeywordInteger(input), ([_0, input2]) => [_0, input2], () => If(KeywordBigInt(input), ([_0, input2]) => [_0, input2], () => If(KeywordUnknown(input), ([_0, input2]) => [_0, input2], () => If(KeywordAny(input), ([_0, input2]) => [_0, input2], () => If(KeywordObject(input), ([_0, input2]) => [_0, input2], () => If(KeywordNever(input), ([_0, input2]) => [_0, input2], () => If(KeywordSymbol(input), ([_0, input2]) => [_0, input2], () => If(KeywordVoid(input), ([_0, input2]) => [_0, input2], () => If(KeywordThis(input), ([_0, input2]) => [_0, input2], () => If(LiteralBigInt(input), ([_0, input2]) => [_0, input2], () => If(LiteralBoolean(input), ([_0, input2]) => [_0, input2], () => If(LiteralNumber(input), ([_0, input2]) => [_0, input2], () => If(LiteralString(input), ([_0, input2]) => [_0, input2], () => If(TemplateLiteral(input), ([_0, input2]) => [_0, input2], () => If(Dependent2(input), ([_0, input2]) => [_0, input2], () => If(_Object_2(input), ([_0, input2]) => [_0, input2], () => If(_Tuple_(input), ([_0, input2]) => [_0, input2], () => If(_Constructor_(input), ([_0, input2]) => [_0, input2], () => If(_Function_2(input), ([_0, input2]) => [_0, input2], () => If(_Mapped_(input), ([_0, input2]) => [_0, input2], () => If(GenericCall(input), ([_0, input2]) => [_0, input2], () => If(Reference(input), ([_0, input2]) => [_0, input2], () => [])))))))))))))))))))))))))))), ([_0, input2]) => [BaseMapping(_0), input2]);
+var With = (input) => If(If(If(Const("with", input), ([_0, input2]) => If(WithObject(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [WithMapping(_0), input2]);
+var Factor = (input) => If(If(KeyOf(input), ([_0, input2]) => If(Base(input2), ([_1, input3]) => If(IndexArray(input3), ([_2, input4]) => If(Extends2(input4), ([_3, input5]) => If(With(input5), ([_4, input6]) => [[_0, _1, _2, _3, _4], input6]))))), ([_0, input2]) => [FactorMapping(_0), input2]);
+var ExprTermTail = (input) => If(If(If(Const("&", input), ([_0, input2]) => If(Factor(input2), ([_1, input3]) => If(ExprTermTail(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ExprTermTailMapping(_0), input2]);
+var ExprTerm = (input) => If(If(Factor(input), ([_0, input2]) => If(ExprTermTail(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [ExprTermMapping(_0), input2]);
+var ExprTail = (input) => If(If(If(Const("|", input), ([_0, input2]) => If(ExprTerm(input2), ([_1, input3]) => If(ExprTail(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ExprTailMapping(_0), input2]);
+var Expr = (input) => If(If(ExprTerm(input), ([_0, input2]) => If(ExprTail(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [ExprMapping(_0), input2]);
+var ExprReadonly = (input) => If(If(Const("readonly", input), ([_0, input2]) => If(Expr(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [ExprReadonlyMapping(_0), input2]);
+var ExprPipe = (input) => If(If(Const("|", input), ([_0, input2]) => If(Expr(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [ExprPipeMapping(_0), input2]);
+var GenericType = (input) => If(If(GenericParameters(input), ([_0, input2]) => If(Const("=", input2), ([_1, input3]) => If(Type(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [GenericTypeMapping(_0), input2]);
+var InferType = (input) => If(If(If(Const("infer", input), ([_0, input2]) => If(Ident(input2), ([_1, input3]) => If(Const("extends", input3), ([_2, input4]) => If(Expr(input4), ([_3, input5]) => [[_0, _1, _2, _3], input5])))), ([_0, input2]) => [_0, input2], () => If(If(Const("infer", input), ([_0, input2]) => If(Ident(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [InferTypeMapping(_0), input2]);
+var Type = (input) => If(If(InferType(input), ([_0, input2]) => [_0, input2], () => If(ExprPipe(input), ([_0, input2]) => [_0, input2], () => If(ExprReadonly(input), ([_0, input2]) => [_0, input2], () => If(Expr(input), ([_0, input2]) => [_0, input2], () => [])))), ([_0, input2]) => [TypeMapping(_0), input2]);
+var PropertyKeyNumber = (input) => If(Number3(input), ([_0, input2]) => [PropertyKeyNumberMapping(_0), input2]);
+var PropertyKeyIdent = (input) => If(Ident(input), ([_0, input2]) => [PropertyKeyIdentMapping(_0), input2]);
+var PropertyKeyQuoted = (input) => If(String3(["'", '"'], input), ([_0, input2]) => [PropertyKeyQuotedMapping(_0), input2]);
+var PropertyKeyIndex = (input) => If(If(Const("[", input), ([_0, input2]) => If(Ident(input2), ([_1, input3]) => If(Const(":", input3), ([_2, input4]) => If(If(KeywordInteger(input4), ([_02, input5]) => [_02, input5], () => If(KeywordNumber(input4), ([_02, input5]) => [_02, input5], () => If(KeywordString(input4), ([_02, input5]) => [_02, input5], () => If(KeywordSymbol(input4), ([_02, input5]) => [_02, input5], () => [])))), ([_3, input5]) => If(Const("]", input5), ([_4, input6]) => [[_0, _1, _2, _3, _4], input6]))))), ([_0, input2]) => [PropertyKeyIndexMapping(_0), input2]);
+var PropertyKey = (input) => If(If(PropertyKeyNumber(input), ([_0, input2]) => [_0, input2], () => If(PropertyKeyIdent(input), ([_0, input2]) => [_0, input2], () => If(PropertyKeyQuoted(input), ([_0, input2]) => [_0, input2], () => If(PropertyKeyIndex(input), ([_0, input2]) => [_0, input2], () => [])))), ([_0, input2]) => [PropertyKeyMapping(_0), input2]);
+var Readonly2 = (input) => If(If(If(Const("readonly", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ReadonlyMapping(_0), input2]);
+var Optional3 = (input) => If(If(If(Const("?", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [OptionalMapping(_0), input2]);
+var Property = (input) => If(If(Readonly2(input), ([_0, input2]) => If(PropertyKey(input2), ([_1, input3]) => If(Optional3(input3), ([_2, input4]) => If(Const(":", input4), ([_3, input5]) => If(Type(input5), ([_4, input6]) => [[_0, _1, _2, _3, _4], input6]))))), ([_0, input2]) => [PropertyMapping(_0), input2]);
+var PropertyDelimiter = (input) => If(If(If(Const(",", input), ([_0, input2]) => If(Const("\n", input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If(If(Const(";", input), ([_0, input2]) => If(Const("\n", input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If(If(Const(",", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If(If(Const(";", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If(If(Const("\n", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => []))))), ([_0, input2]) => [PropertyDelimiterMapping(_0), input2]);
+var PropertyList_0 = (input, result = []) => If(If(PropertyDelimiter(input), ([_0, input2]) => If(Property(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => PropertyList_0(input2, [...result, _0]), () => [result, input]);
+var PropertyList = (input) => If(If(If(Property(input), ([_0, input2]) => If(PropertyList_0(input2), ([_1, input3]) => If(If(PropertyDelimiter(input3), ([_02, input4]) => [[_02], input4], () => [[], input3]), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [PropertyListMapping(_0), input2]);
+var Properties = (input) => If(If(Const("{", input), ([_0, input2]) => If(PropertyList(input2), ([_1, input3]) => If(Const("}", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [PropertiesMapping(_0), input2]);
+var _Object_2 = (input) => If(Properties(input), ([_0, input2]) => [_Object_Mapping(_0), input2]);
+var ElementNamed = (input) => If(If(If(Ident(input), ([_0, input2]) => If(Const("?", input2), ([_1, input3]) => If(Const(":", input3), ([_2, input4]) => If(Const("readonly", input4), ([_3, input5]) => If(Type(input5), ([_4, input6]) => [[_0, _1, _2, _3, _4], input6]))))), ([_0, input2]) => [_0, input2], () => If(If(Ident(input), ([_0, input2]) => If(Const(":", input2), ([_1, input3]) => If(Const("readonly", input3), ([_2, input4]) => If(Type(input4), ([_3, input5]) => [[_0, _1, _2, _3], input5])))), ([_0, input2]) => [_0, input2], () => If(If(Ident(input), ([_0, input2]) => If(Const("?", input2), ([_1, input3]) => If(Const(":", input3), ([_2, input4]) => If(Type(input4), ([_3, input5]) => [[_0, _1, _2, _3], input5])))), ([_0, input2]) => [_0, input2], () => If(If(Ident(input), ([_0, input2]) => If(Const(":", input2), ([_1, input3]) => If(Type(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => [])))), ([_0, input2]) => [ElementNamedMapping(_0), input2]);
+var ElementBase = (input) => If(If(ElementNamed(input), ([_0, input2]) => [_0, input2], () => If(If(Readonly2(input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => If(Optional3(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ElementBaseMapping(_0), input2]);
+var Element = (input) => If(If(If(Const("...", input), ([_0, input2]) => If(ElementBase(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If(If(ElementBase(input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ElementMapping(_0), input2]);
+var ElementList_0 = (input, result = []) => If(If(Const(",", input), ([_0, input2]) => If(Element(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => ElementList_0(input2, [...result, _0]), () => [result, input]);
+var ElementList = (input) => If(If(If(Element(input), ([_0, input2]) => If(ElementList_0(input2), ([_1, input3]) => If(If(Const(",", input3), ([_02, input4]) => [[_02], input4], () => [[], input3]), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ElementListMapping(_0), input2]);
+var _Tuple_ = (input) => If(If(Const("[", input), ([_0, input2]) => If(ElementList(input2), ([_1, input3]) => If(Const("]", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_Tuple_Mapping(_0), input2]);
+var ParameterReadonlyOptional = (input) => If(If(Ident(input), ([_0, input2]) => If(Const("?", input2), ([_1, input3]) => If(Const(":", input3), ([_2, input4]) => If(Const("readonly", input4), ([_3, input5]) => If(Type(input5), ([_4, input6]) => [[_0, _1, _2, _3, _4], input6]))))), ([_0, input2]) => [ParameterReadonlyOptionalMapping(_0), input2]);
+var ParameterReadonly = (input) => If(If(Ident(input), ([_0, input2]) => If(Const(":", input2), ([_1, input3]) => If(Const("readonly", input3), ([_2, input4]) => If(Type(input4), ([_3, input5]) => [[_0, _1, _2, _3], input5])))), ([_0, input2]) => [ParameterReadonlyMapping(_0), input2]);
+var ParameterOptional = (input) => If(If(Ident(input), ([_0, input2]) => If(Const("?", input2), ([_1, input3]) => If(Const(":", input3), ([_2, input4]) => If(Type(input4), ([_3, input5]) => [[_0, _1, _2, _3], input5])))), ([_0, input2]) => [ParameterOptionalMapping(_0), input2]);
+var ParameterType = (input) => If(If(Ident(input), ([_0, input2]) => If(Const(":", input2), ([_1, input3]) => If(Type(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [ParameterTypeMapping(_0), input2]);
+var ParameterBase = (input) => If(If(ParameterReadonlyOptional(input), ([_0, input2]) => [_0, input2], () => If(ParameterReadonly(input), ([_0, input2]) => [_0, input2], () => If(ParameterOptional(input), ([_0, input2]) => [_0, input2], () => If(ParameterType(input), ([_0, input2]) => [_0, input2], () => [])))), ([_0, input2]) => [ParameterBaseMapping(_0), input2]);
+var Parameter2 = (input) => If(If(If(Const("...", input), ([_0, input2]) => If(ParameterBase(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If(If(ParameterBase(input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ParameterMapping(_0), input2]);
+var ParameterList_0 = (input, result = []) => If(If(Const(",", input), ([_0, input2]) => If(Parameter2(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => ParameterList_0(input2, [...result, _0]), () => [result, input]);
+var ParameterList = (input) => If(If(If(Parameter2(input), ([_0, input2]) => If(ParameterList_0(input2), ([_1, input3]) => If(If(Const(",", input3), ([_02, input4]) => [[_02], input4], () => [[], input3]), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ParameterListMapping(_0), input2]);
+var _Function_2 = (input) => If(If(Const("(", input), ([_0, input2]) => If(ParameterList(input2), ([_1, input3]) => If(Const(")", input3), ([_2, input4]) => If(Const("=>", input4), ([_3, input5]) => If(Type(input5), ([_4, input6]) => [[_0, _1, _2, _3, _4], input6]))))), ([_0, input2]) => [_Function_Mapping(_0), input2]);
+var _Constructor_ = (input) => If(If(Const("new", input), ([_0, input2]) => If(Const("(", input2), ([_1, input3]) => If(ParameterList(input3), ([_2, input4]) => If(Const(")", input4), ([_3, input5]) => If(Const("=>", input5), ([_4, input6]) => If(Type(input6), ([_5, input7]) => [[_0, _1, _2, _3, _4, _5], input7])))))), ([_0, input2]) => [_Constructor_Mapping(_0), input2]);
+var MappedReadonly = (input) => If(If(If(Const("+", input), ([_0, input2]) => If(Const("readonly", input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If(If(Const("-", input), ([_0, input2]) => If(Const("readonly", input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If(If(Const("readonly", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])))), ([_0, input2]) => [MappedReadonlyMapping(_0), input2]);
+var MappedOptional = (input) => If(If(If(Const("+", input), ([_0, input2]) => If(Const("?", input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If(If(Const("-", input), ([_0, input2]) => If(Const("?", input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If(If(Const("?", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])))), ([_0, input2]) => [MappedOptionalMapping(_0), input2]);
+var MappedAs = (input) => If(If(If(Const("as", input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [MappedAsMapping(_0), input2]);
+var _Mapped_ = (input) => If(If(Const("{", input), ([_0, input2]) => If(MappedReadonly(input2), ([_1, input3]) => If(Const("[", input3), ([_2, input4]) => If(Ident(input4), ([_3, input5]) => If(Const("in", input5), ([_4, input6]) => If(Type(input6), ([_5, input7]) => If(MappedAs(input7), ([_6, input8]) => If(Const("]", input8), ([_7, input9]) => If(MappedOptional(input9), ([_8, input10]) => If(Const(":", input10), ([_9, input11]) => If(Type(input11), ([_10, input12]) => If(OptionalSemiColon(input12), ([_11, input13]) => If(Const("}", input13), ([_12, input14]) => [[_0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12], input14]))))))))))))), ([_0, input2]) => [_Mapped_Mapping(_0), input2]);
+var Reference = (input) => If(Ident(input), ([_0, input2]) => [ReferenceMapping(_0), input2]);
+var WithBigInt = (input) => If(BigInt3(input), ([_0, input2]) => [WithBigIntMapping(_0), input2]);
+var WithNumber = (input) => If(Number3(input), ([_0, input2]) => [WithNumberMapping(_0), input2]);
+var WithBoolean = (input) => If(If(Const("true", input), ([_0, input2]) => [_0, input2], () => If(Const("false", input), ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [WithBooleanMapping(_0), input2]);
+var WithString = (input) => If(String3(['"', "'"], input), ([_0, input2]) => [WithStringMapping(_0), input2]);
+var WithNull = (input) => If(Const("null", input), ([_0, input2]) => [WithNullMapping(_0), input2]);
+var WithUndefined = (input) => If(Const("undefined", input), ([_0, input2]) => [WithUndefinedMapping(_0), input2]);
+var WithProperty = (input) => If(If(PropertyKey(input), ([_0, input2]) => If(Const(":", input2), ([_1, input3]) => If(WithValue(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [WithPropertyMapping(_0), input2]);
+var WithPropertyList_0 = (input, result = []) => If(If(PropertyDelimiter(input), ([_0, input2]) => If(WithProperty(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => WithPropertyList_0(input2, [...result, _0]), () => [result, input]);
+var WithPropertyList = (input) => If(If(If(WithProperty(input), ([_0, input2]) => If(WithPropertyList_0(input2), ([_1, input3]) => If(If(PropertyDelimiter(input3), ([_02, input4]) => [[_02], input4], () => [[], input3]), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [WithPropertyListMapping(_0), input2]);
+var WithObject = (input) => If(If(Const("{", input), ([_0, input2]) => If(WithPropertyList(input2), ([_1, input3]) => If(Const("}", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [WithObjectMapping(_0), input2]);
+var WithElementList_0 = (input, result = []) => If(If(Const(",", input), ([_0, input2]) => If(WithValue(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => WithElementList_0(input2, [...result, _0]), () => [result, input]);
+var WithElementList = (input) => If(If(If(WithValue(input), ([_0, input2]) => If(WithElementList_0(input2), ([_1, input3]) => If(If(Const(",", input3), ([_02, input4]) => [[_02], input4], () => [[], input3]), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [WithElementListMapping(_0), input2]);
+var WithArray = (input) => If(If(Const("[", input), ([_0, input2]) => If(WithElementList(input2), ([_1, input3]) => If(Const("]", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [WithArrayMapping(_0), input2]);
+var WithValue = (input) => If(If(WithBigInt(input), ([_0, input2]) => [_0, input2], () => If(WithNumber(input), ([_0, input2]) => [_0, input2], () => If(WithBoolean(input), ([_0, input2]) => [_0, input2], () => If(WithString(input), ([_0, input2]) => [_0, input2], () => If(WithNull(input), ([_0, input2]) => [_0, input2], () => If(WithUndefined(input), ([_0, input2]) => [_0, input2], () => If(WithObject(input), ([_0, input2]) => [_0, input2], () => If(WithArray(input), ([_0, input2]) => [_0, input2], () => [])))))))), ([_0, input2]) => [WithValueMapping(_0), input2]);
+var PatternBigInt = (input) => If(Const("-?(?:0|[1-9][0-9]*)n", input), ([_0, input2]) => [PatternBigIntMapping(_0), input2]);
+var PatternString = (input) => If(Const(".*", input), ([_0, input2]) => [PatternStringMapping(_0), input2]);
+var PatternNumber = (input) => If(Const("-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?", input), ([_0, input2]) => [PatternNumberMapping(_0), input2]);
+var PatternInteger = (input) => If(Const("-?(?:0|[1-9][0-9]*)", input), ([_0, input2]) => [PatternIntegerMapping(_0), input2]);
+var PatternNever = (input) => If(Const("(?!)", input), ([_0, input2]) => [PatternNeverMapping(_0), input2]);
+var PatternText = (input) => If(Until_1(["-?(?:0|[1-9][0-9]*)n", ".*", "-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?", "-?(?:0|[1-9][0-9]*)", "(?!)", "(", ")", "$", "|"], input), ([_0, input2]) => [PatternTextMapping(_0), input2]);
+var PatternBase = (input) => If(If(PatternBigInt(input), ([_0, input2]) => [_0, input2], () => If(PatternString(input), ([_0, input2]) => [_0, input2], () => If(PatternNumber(input), ([_0, input2]) => [_0, input2], () => If(PatternInteger(input), ([_0, input2]) => [_0, input2], () => If(PatternNever(input), ([_0, input2]) => [_0, input2], () => If(PatternGroup(input), ([_0, input2]) => [_0, input2], () => If(PatternText(input), ([_0, input2]) => [_0, input2], () => []))))))), ([_0, input2]) => [PatternBaseMapping(_0), input2]);
+var PatternGroup = (input) => If(If(Const("(", input), ([_0, input2]) => If(PatternBody(input2), ([_1, input3]) => If(Const(")", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [PatternGroupMapping(_0), input2]);
+var PatternUnion = (input) => If(If(If(PatternTerm(input), ([_0, input2]) => If(Const("|", input2), ([_1, input3]) => If(PatternUnion(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If(If(PatternTerm(input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => []))), ([_0, input2]) => [PatternUnionMapping(_0), input2]);
+var PatternTerm = (input) => If(If(PatternBase(input), ([_0, input2]) => If(PatternBody(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [PatternTermMapping(_0), input2]);
+var PatternBody = (input) => If(If(PatternUnion(input), ([_0, input2]) => [_0, input2], () => If(PatternTerm(input), ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [PatternBodyMapping(_0), input2]);
+var Pattern = (input) => If(If(Const("^", input), ([_0, input2]) => If(PatternBody(input2), ([_1, input3]) => If(Const("$", input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [PatternMapping(_0), input2]);
+var InterfaceDeclarationHeritageList_0 = (input, result = []) => If(If(Const(",", input), ([_0, input2]) => If(Type(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => InterfaceDeclarationHeritageList_0(input2, [...result, _0]), () => [result, input]);
+var InterfaceDeclarationHeritageList = (input) => If(If(If(Type(input), ([_0, input2]) => If(InterfaceDeclarationHeritageList_0(input2), ([_1, input3]) => If(If(Const(",", input3), ([_02, input4]) => [[_02], input4], () => [[], input3]), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [InterfaceDeclarationHeritageListMapping(_0), input2]);
+var InterfaceDeclarationHeritage = (input) => If(If(If(Const("extends", input), ([_0, input2]) => If(InterfaceDeclarationHeritageList(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [InterfaceDeclarationHeritageMapping(_0), input2]);
+var InterfaceDeclarationGeneric = (input) => If(If(Const("interface", input), ([_0, input2]) => If(Ident(input2), ([_1, input3]) => If(GenericParameters(input3), ([_2, input4]) => If(InterfaceDeclarationHeritage(input4), ([_3, input5]) => If(Properties(input5), ([_4, input6]) => [[_0, _1, _2, _3, _4], input6]))))), ([_0, input2]) => [InterfaceDeclarationGenericMapping(_0), input2]);
+var InterfaceDeclaration = (input) => If(If(Const("interface", input), ([_0, input2]) => If(Ident(input2), ([_1, input3]) => If(InterfaceDeclarationHeritage(input3), ([_2, input4]) => If(Properties(input4), ([_3, input5]) => [[_0, _1, _2, _3], input5])))), ([_0, input2]) => [InterfaceDeclarationMapping(_0), input2]);
+var TypeAliasDeclarationGeneric = (input) => If(If(Const("type", input), ([_0, input2]) => If(Ident(input2), ([_1, input3]) => If(GenericParameters(input3), ([_2, input4]) => If(Const("=", input4), ([_3, input5]) => If(Type(input5), ([_4, input6]) => [[_0, _1, _2, _3, _4], input6]))))), ([_0, input2]) => [TypeAliasDeclarationGenericMapping(_0), input2]);
+var TypeAliasDeclaration = (input) => If(If(Const("type", input), ([_0, input2]) => If(Ident(input2), ([_1, input3]) => If(Const("=", input3), ([_2, input4]) => If(Type(input4), ([_3, input5]) => [[_0, _1, _2, _3], input5])))), ([_0, input2]) => [TypeAliasDeclarationMapping(_0), input2]);
+var ExportKeyword = (input) => If(If(If(Const("export", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ExportKeywordMapping(_0), input2]);
+var ModuleDeclarationDelimiter = (input) => If(If(If(Const(";", input), ([_0, input2]) => If(Const("\n", input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [_0, input2], () => If(If(Const(";", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => If(If(Const("\n", input), ([_0, input2]) => [[_0], input2]), ([_0, input2]) => [_0, input2], () => []))), ([_0, input2]) => [ModuleDeclarationDelimiterMapping(_0), input2]);
+var ModuleDeclarationList_0 = (input, result = []) => If(If(ModuleDeclarationDelimiter(input), ([_0, input2]) => If(ModuleDeclaration(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => ModuleDeclarationList_0(input2, [...result, _0]), () => [result, input]);
+var ModuleDeclarationList = (input) => If(If(If(ModuleDeclaration(input), ([_0, input2]) => If(ModuleDeclarationList_0(input2), ([_1, input3]) => If(If(ModuleDeclarationDelimiter(input3), ([_02, input4]) => [[_02], input4], () => [[], input3]), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [_0, input2], () => If([[], input], ([_0, input2]) => [_0, input2], () => [])), ([_0, input2]) => [ModuleDeclarationListMapping(_0), input2]);
+var ModuleDeclaration = (input) => If(If(ExportKeyword(input), ([_0, input2]) => If(If(InterfaceDeclarationGeneric(input2), ([_02, input3]) => [_02, input3], () => If(InterfaceDeclaration(input2), ([_02, input3]) => [_02, input3], () => If(TypeAliasDeclarationGeneric(input2), ([_02, input3]) => [_02, input3], () => If(TypeAliasDeclaration(input2), ([_02, input3]) => [_02, input3], () => [])))), ([_1, input3]) => If(OptionalSemiColon(input3), ([_2, input4]) => [[_0, _1, _2], input4]))), ([_0, input2]) => [ModuleDeclarationMapping(_0), input2]);
+var Module = (input) => If(If(ModuleDeclaration(input), ([_0, input2]) => If(ModuleDeclarationList(input2), ([_1, input3]) => [[_0, _1], input3])), ([_0, input2]) => [ModuleMapping(_0), input2]);
+var Script = (input) => If(If(Module(input), ([_0, input2]) => [_0, input2], () => If(GenericType(input), ([_0, input2]) => [_0, input2], () => If(Type(input), ([_0, input2]) => [_0, input2], () => []))), ([_0, input2]) => [ScriptMapping(_0), input2]);
+
+// node_modules/typebox/build/type/engine/patterns/template.mjs
+function ParseTemplateIntoTypes(template) {
+  const parsed = TemplateLiteralTypes(`\`${template}\``);
+  const result = guard_exports.IsEqual(parsed.length, 2) ? parsed[0] : Unreachable();
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/template_literal/encode.mjs
+function JoinString(input) {
+  return input.join("|");
+}
+function UnwrapTemplateLiteralPattern(pattern) {
+  return pattern.slice(1, pattern.length - 1);
+}
+function EncodeLiteral(value, right, pattern) {
+  return EncodeTypes(right, `${pattern}${value}`);
+}
+function EncodeBigInt(right, pattern) {
+  return EncodeTypes(right, `${pattern}${BigIntPattern}`);
+}
+function EncodeInteger(right, pattern) {
+  return EncodeTypes(right, `${pattern}${IntegerPattern}`);
+}
+function EncodeNumber(right, pattern) {
+  return EncodeTypes(right, `${pattern}${NumberPattern}`);
+}
+function EncodeBoolean(right, pattern) {
+  return EncodeType(Union([Literal("false"), Literal("true")]), right, pattern);
+}
+function EncodeString(right, pattern) {
+  return EncodeTypes(right, `${pattern}${StringPattern}`);
+}
+function EncodeTemplateLiteral(templatePattern, right, pattern) {
+  return EncodeTypes(right, `${pattern}${UnwrapTemplateLiteralPattern(templatePattern)}`);
+}
+function EncodeTemplateLiteralDeferred(types, right, pattern) {
+  const templateLiteral = TemplateLiteralAction(types, {});
+  const result = EncodeType(templateLiteral, right, pattern);
+  return result;
+}
+function EncodeEnum(values, right, pattern) {
+  const evaluated = EvaluateEnum(values);
+  return EncodeType(evaluated, right, pattern);
+}
+function EncodeUnion(types, right, pattern, result = []) {
+  return guard_exports.ShiftLeft(types, (head, tail) => EncodeUnion(tail, right, pattern, [...result, EncodeType(head, [], "")]), () => EncodeTypes(right, `${pattern}(${JoinString(result)})`));
+}
+function EncodeType(type, right, pattern) {
+  return IsEnum(type) ? EncodeEnum(type.enum, right, pattern) : IsInteger2(type) ? EncodeInteger(right, pattern) : IsLiteral(type) ? EncodeLiteral(type.const, right, pattern) : IsBigInt2(type) ? EncodeBigInt(right, pattern) : IsBoolean2(type) ? EncodeBoolean(right, pattern) : IsNumber2(type) ? EncodeNumber(right, pattern) : IsString2(type) ? EncodeString(right, pattern) : IsTemplateLiteral(type) ? EncodeTemplateLiteral(type.pattern, right, pattern) : IsTemplateLiteralDeferred(type) ? EncodeTemplateLiteralDeferred(type.parameters[0], right, pattern) : IsUnion(type) ? EncodeUnion(type.anyOf, right, pattern) : NeverPattern;
+}
+function EncodeTypes(types, pattern) {
+  return guard_exports.ShiftLeft(types, (left, right) => EncodeType(left, right, pattern), () => pattern);
+}
+function EncodePattern(types) {
+  const encoded = EncodeTypes(types, "");
+  const result = `^${encoded}$`;
+  return result;
+}
+function TemplateLiteralEncode(types) {
+  const pattern = EncodePattern(types);
+  const result = TemplateLiteralCreate(pattern);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/template_literal/instantiate.mjs
+function TemplateLiteralAction(types, options) {
+  const result = CanInstantiate(types) ? memory_exports.Update(TemplateLiteralEncode(types), {}, options) : TemplateLiteralDeferred(types, options);
+  return result;
+}
+function TemplateLiteralInstantiate(context, state, types, options) {
+  const instantiatedTypes = InstantiateTypes(context, state, types);
+  return TemplateLiteralAction(instantiatedTypes, options);
+}
+
+// node_modules/typebox/build/type/types/template_literal.mjs
+function TemplateLiteralDeferred(types, options = {}) {
+  return Deferred("TemplateLiteral", [types], options);
+}
+function IsTemplateLiteralDeferred(value) {
+  return IsSchema(value) && guard_exports.HasPropertyKey(value, "action") && guard_exports.IsEqual(value.action, "TemplateLiteral");
+}
+function TemplateLiteralFromTypes(types) {
+  return TemplateLiteralAction(types, {});
+}
+function TemplateLiteralFromString(template) {
+  const types = ParseTemplateIntoTypes(template);
+  return TemplateLiteralFromTypes(types);
+}
+function TemplateLiteral2(input, options = {}) {
+  const type = guard_exports.IsString(input) ? TemplateLiteralFromString(input) : TemplateLiteralFromTypes(input);
+  return memory_exports.Update(type, {}, options);
+}
+function IsTemplateLiteral(value) {
+  return IsKind(value, "TemplateLiteral");
+}
+
+// node_modules/typebox/build/type/extends/result.mjs
+var result_exports = {};
+__export(result_exports, {
+  ExtendsFalse: () => ExtendsFalse,
+  ExtendsTrue: () => ExtendsTrue,
+  ExtendsUnion: () => ExtendsUnion,
+  IsExtendsFalse: () => IsExtendsFalse,
+  IsExtendsTrue: () => IsExtendsTrue,
+  IsExtendsTrueLike: () => IsExtendsTrueLike,
+  IsExtendsUnion: () => IsExtendsUnion,
+  Match: () => Match3
+});
+function ExtendsUnion(inferred) {
+  return memory_exports.Create({ ["~kind"]: "ExtendsUnion" }, { inferred });
+}
+function IsExtendsUnion(value) {
+  return guard_exports.IsObject(value) && guard_exports.HasPropertyKey(value, "~kind") && guard_exports.HasPropertyKey(value, "inferred") && guard_exports.IsEqual(value["~kind"], "ExtendsUnion") && guard_exports.IsObject(value.inferred);
+}
+function ExtendsTrue(inferred) {
+  return memory_exports.Create({ ["~kind"]: "ExtendsTrue" }, { inferred });
+}
+function IsExtendsTrue(value) {
+  return guard_exports.IsObject(value) && guard_exports.HasPropertyKey(value, "~kind") && guard_exports.HasPropertyKey(value, "inferred") && guard_exports.IsEqual(value["~kind"], "ExtendsTrue") && guard_exports.IsObject(value.inferred);
+}
+function ExtendsFalse() {
+  return memory_exports.Create({ ["~kind"]: "ExtendsFalse" }, {});
+}
+function IsExtendsFalse(value) {
+  return guard_exports.IsObject(value) && guard_exports.HasPropertyKey(value, "~kind") && guard_exports.IsEqual(value["~kind"], "ExtendsFalse");
+}
+function IsExtendsTrueLike(value) {
+  return IsExtendsUnion(value) || IsExtendsTrue(value);
+}
+function Match3(result, true_, false_) {
+  return IsExtendsTrueLike(result) ? true_(result.inferred) : false_();
+}
+
+// node_modules/typebox/build/type/extends/extends_right.mjs
+function ExtendsRightInfer(inferred, name, left, right) {
+  return Match3(ExtendsLeft(inferred, left, right), (checkInferred) => ExtendsTrue(memory_exports.Assign(memory_exports.Assign(inferred, checkInferred), { [name]: left })), () => ExtendsFalse());
+}
+function ExtendsRightAny(inferred, _left) {
+  return ExtendsTrue(inferred);
+}
+function ExtendsRightDependent(inferred, left, if_, then_, else_) {
+  return Match3(ExtendsLeft(inferred, left, if_), (inferred2) => Match3(ExtendsLeft(inferred2, left, then_), (inferred3) => ExtendsTrue(inferred3), () => ExtendsFalse()), () => Match3(ExtendsLeft(inferred, left, else_), (inferred2) => ExtendsTrue(inferred2), () => ExtendsFalse()));
+}
+function ExtendsRightEnum(inferred, left, right) {
+  const evaluated = EvaluateEnum(right);
+  return ExtendsLeft(inferred, left, evaluated);
+}
+function ExtendsRightIntersect(inferred, left, right) {
+  return guard_exports.ShiftLeft(right, (head, tail) => Match3(ExtendsLeft(inferred, left, head), (inferred2) => ExtendsRightIntersect(inferred2, left, tail), () => ExtendsFalse()), () => ExtendsTrue(inferred));
+}
+function ExtendsRightTemplateLiteral(inferred, left, right) {
+  const evaluated = EvaluateTemplateLiteral(right);
+  return ExtendsLeft(inferred, left, evaluated);
+}
+function ExtendsRightUnion(inferred, left, right) {
+  return guard_exports.ShiftLeft(right, (head, tail) => Match3(ExtendsLeft(inferred, left, head), (inferred2) => ExtendsTrue(inferred2), () => ExtendsRightUnion(inferred, left, tail)), () => ExtendsFalse());
+}
+function ExtendsRight(inferred, left, right) {
+  return IsAny(right) ? ExtendsRightAny(inferred, left) : IsDependent(right) ? ExtendsRightDependent(inferred, left, right.if, right.then, right.else) : IsEnum(right) ? ExtendsRightEnum(inferred, left, right.enum) : IsInfer(right) ? ExtendsRightInfer(inferred, right.name, left, right.extends) : IsIntersect(right) ? ExtendsRightIntersect(inferred, left, right.allOf) : IsTemplateLiteral(right) ? ExtendsRightTemplateLiteral(inferred, left, right.pattern) : IsUnion(right) ? ExtendsRightUnion(inferred, left, right.anyOf) : IsUnknown(right) ? ExtendsTrue(inferred) : ExtendsFalse();
+}
+
+// node_modules/typebox/build/type/extends/any.mjs
+function ExtendsAny(inferred, left, right) {
+  return IsInfer(right) ? ExtendsRight(inferred, left, right) : IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : ExtendsUnion(inferred);
+}
+
+// node_modules/typebox/build/type/extends/array.mjs
+function ExtendsImmutable(left, right) {
+  const isImmutableLeft = IsImmutable(left);
+  const isImmutableRight = IsImmutable(right);
+  return isImmutableLeft && isImmutableRight ? true : !isImmutableLeft && isImmutableRight ? true : isImmutableLeft && !isImmutableRight ? false : true;
+}
+function ExtendsArray(inferred, arrayLeft, left, right) {
+  return IsArray2(right) ? ExtendsImmutable(arrayLeft, right) ? ExtendsLeft(inferred, left, right.items) : ExtendsFalse() : ExtendsRight(inferred, arrayLeft, right);
+}
+
+// node_modules/typebox/build/type/extends/bigint.mjs
+function ExtendsBigInt(inferred, left, right) {
+  return IsBigInt2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/boolean.mjs
+function ExtendsBoolean(inferred, left, right) {
+  return IsBoolean2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/parameters.mjs
+function ParameterCompare(inferred, left, leftRest, right, rightRest) {
+  const checkLeft = IsInfer(right) ? left : right;
+  const checkRight = IsInfer(right) ? right : left;
+  const isLeftOptional = IsOptional(left);
+  const isRightOptional = IsOptional(right);
+  return !isLeftOptional && isRightOptional ? ExtendsFalse() : Match3(ExtendsLeft(inferred, checkLeft, checkRight), (inferred2) => ExtendsParameters(inferred2, leftRest, rightRest), () => ExtendsFalse());
+}
+function ParameterRight(inferred, left, leftRest, rightRest) {
+  return guard_exports.ShiftLeft(rightRest, (head, tail) => ParameterCompare(inferred, left, leftRest, head, tail), () => IsOptional(left) ? ExtendsTrue(inferred) : ExtendsFalse());
+}
+function ParametersLeft(inferred, left, rightRest) {
+  return guard_exports.ShiftLeft(left, (head, tail) => ParameterRight(inferred, head, tail, rightRest), () => ExtendsTrue(inferred));
+}
+function ExtendsParameters(inferred, left, right) {
+  return ParametersLeft(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/return_type.mjs
+function ExtendsReturnType(inferred, left, right) {
+  return IsVoid(right) ? ExtendsTrue(inferred) : ExtendsLeft(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/constructor.mjs
+function ExtendsConstructor(inferred, parameters, returnType, right) {
+  return IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : IsConstructor2(right) ? Match3(ExtendsParameters(inferred, parameters, right["parameters"]), (inferred2) => ExtendsReturnType(inferred2, returnType, right["instanceType"]), () => ExtendsFalse()) : ExtendsFalse();
+}
+
+// node_modules/typebox/build/type/extends/dependent.mjs
+function ExtendsDependent(inferred, if_, then_, else_, right) {
+  return Match3(ExtendsLeft(inferred, if_, right), () => ExtendsLeft(inferred, then_, right), () => ExtendsLeft(inferred, else_, right));
+}
+
+// node_modules/typebox/build/type/extends/enum.mjs
+function ExtendsEnum(inferred, left, right) {
+  const evaluated = EvaluateEnum(left);
+  return ExtendsLeft(inferred, evaluated, right);
+}
+
+// node_modules/typebox/build/type/extends/function.mjs
+function ExtendsFunction(inferred, parameters, returnType, right) {
+  return IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : IsFunction2(right) ? Match3(ExtendsParameters(inferred, parameters, right["parameters"]), (inferred2) => ExtendsReturnType(inferred2, returnType, right["returnType"]), () => ExtendsFalse()) : ExtendsFalse();
+}
+
+// node_modules/typebox/build/type/extends/integer.mjs
+function ExtendsInteger(inferred, left, right) {
+  return IsInteger2(right) ? ExtendsTrue(inferred) : IsNumber2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/intersect.mjs
+function ExtendsIntersect(inferred, left, right) {
+  const evaluated = EvaluateIntersect(left);
+  return ExtendsLeft(inferred, evaluated, right);
+}
+
+// node_modules/typebox/build/type/extends/literal.mjs
+function ExtendsLiteralValue(inferred, left, right) {
+  return left === right ? ExtendsTrue(inferred) : ExtendsFalse();
+}
+function ExtendsLiteralBigInt(inferred, left, right) {
+  return IsLiteral(right) ? ExtendsLiteralValue(inferred, left, right.const) : IsBigInt2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, Literal(left), right);
+}
+function ExtendsLiteralBoolean(inferred, left, right) {
+  return IsLiteral(right) ? ExtendsLiteralValue(inferred, left, right.const) : IsBoolean2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, Literal(left), right);
+}
+function ExtendsLiteralNumber(inferred, left, right) {
+  return IsLiteral(right) ? ExtendsLiteralValue(inferred, left, right.const) : IsNumber2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, Literal(left), right);
+}
+function ExtendsLiteralString(inferred, left, right) {
+  return IsLiteral(right) ? ExtendsLiteralValue(inferred, left, right.const) : IsString2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, Literal(left), right);
+}
+function ExtendsLiteral(inferred, left, right) {
+  return guard_exports.IsBigInt(left.const) ? ExtendsLiteralBigInt(inferred, left.const, right) : guard_exports.IsBoolean(left.const) ? ExtendsLiteralBoolean(inferred, left.const, right) : guard_exports.IsNumber(left.const) ? ExtendsLiteralNumber(inferred, left.const, right) : guard_exports.IsString(left.const) ? ExtendsLiteralString(inferred, left.const, right) : Unreachable();
+}
+
+// node_modules/typebox/build/type/extends/never.mjs
+function ExtendsNever(inferred, left, right) {
+  return IsInfer(right) ? ExtendsRight(inferred, left, right) : ExtendsTrue(inferred);
+}
+
+// node_modules/typebox/build/type/extends/null.mjs
+function ExtendsNull(inferred, left, right) {
+  return IsNull2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/number.mjs
+function ExtendsNumber(inferred, left, right) {
+  return IsNumber2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/object.mjs
+function ExtendsPropertyOptional(inferred, left, right) {
+  return IsOptional(left) ? IsOptional(right) ? ExtendsTrue(inferred) : ExtendsFalse() : ExtendsTrue(inferred);
+}
+function ExtendsProperty(inferred, left, right) {
+  return (
+    // Right TInfer<TNever> is TExtendsFalse
+    IsInfer(right) && IsNever(right.extends) ? ExtendsFalse() : Match3(ExtendsLeft(inferred, left, right), (inferred2) => ExtendsPropertyOptional(inferred2, left, right), () => ExtendsFalse())
+  );
+}
+function ExtractInferredProperties(keys, properties) {
+  return keys.reduce((result, key) => {
+    return key in properties ? IsExtendsTrueLike(properties[key]) ? { ...result, ...properties[key].inferred } : Unreachable() : Unreachable();
+  }, {});
+}
+function ExtendsPropertiesComparer(inferred, left, right) {
+  const properties = {};
+  for (const rightKey of guard_exports.Keys(right)) {
+    properties[rightKey] = rightKey in left ? ExtendsProperty({}, left[rightKey], right[rightKey]) : IsOptional(right[rightKey]) ? IsInfer(right[rightKey]) ? ExtendsTrue(memory_exports.Assign(inferred, { [right[rightKey].name]: right[rightKey].extends })) : ExtendsTrue(inferred) : ExtendsFalse();
+  }
+  const checked = guard_exports.Values(properties).every((result) => IsExtendsTrueLike(result));
+  const extracted = checked ? ExtractInferredProperties(guard_exports.Keys(properties), properties) : {};
+  return checked ? ExtendsTrue(extracted) : ExtendsFalse();
+}
+function ExtendsProperties(inferred, left, right) {
+  const compared = ExtendsPropertiesComparer(inferred, left, right);
+  return IsExtendsTrueLike(compared) ? ExtendsTrue(memory_exports.Assign(inferred, compared.inferred)) : ExtendsFalse();
+}
+function ExtendsObjectToObject(inferred, left, right) {
+  return ExtendsProperties(inferred, left, right);
+}
+function RecordMergeInferred(left, right) {
+  return guard_exports.Keys(right).reduce((result, key) => {
+    return {
+      ...result,
+      [key]: guard_exports.HasPropertyKey(left, key) ? IsUnion(result[key]) ? Union([...result[key].anyOf, right[key]]) : Union([left[key], right[key]]) : right[key]
+    };
+  }, left);
+}
+function ExtendsRecordComparer(properties, keys, type, result) {
+  return guard_exports.ShiftLeft(keys, (left, right) => Match3(ExtendsLeft({}, properties[left], type), (inferred) => ExtendsRecordComparer(properties, right, type, RecordMergeInferred(result, inferred)), () => ExtendsFalse()), () => ExtendsTrue(result));
+}
+function ExtendsObjectToRecord(inferred, properties, _pattern, value) {
+  const keys = guard_exports.Keys(properties);
+  const result = ExtendsRecordComparer(properties, keys, value, inferred);
+  return result;
+}
+function ExtendsObject(inferred, left, right) {
+  return IsRecord(right) ? ExtendsObjectToRecord(inferred, left, RecordPattern(right), RecordValue(right)) : IsObject2(right) ? ExtendsObjectToObject(inferred, left, right.properties) : ExtendsRight(inferred, _Object_(left), right);
+}
+
+// node_modules/typebox/build/type/extends/record.mjs
+function FromObject(inferred, properties) {
+  return guard_exports.IsEqual(guard_exports.Keys(properties).length, 0) ? ExtendsTrue(inferred) : ExtendsFalse();
+}
+function FromRecord(inferred, _leftKey, leftValue, _rightKey, rightValue) {
+  return ExtendsLeft(inferred, leftValue, rightValue);
+}
+function ExtendsRecord(inferred, leftPattern, leftValue, right) {
+  return IsRecord(right) ? FromRecord(inferred, RecordPatternToType(leftPattern), leftValue, RecordPatternToType(RecordPattern(right)), RecordValue(right)) : IsObject2(right) ? FromObject(inferred, right.properties) : IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : ExtendsFalse();
+}
+
+// node_modules/typebox/build/type/extends/string.mjs
+function ExtendsString(inferred, left, right) {
+  return IsString2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/symbol.mjs
+function ExtendsSymbol(inferred, left, right) {
+  return IsSymbol2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/template_literal.mjs
+function ExtendsTemplateLiteral(inferred, left, right) {
+  const evaluated = EvaluateTemplateLiteral(left);
+  return ExtendsLeft(inferred, evaluated, right);
+}
+
+// node_modules/typebox/build/type/extends/inference.mjs
+function Inferrable(name, type) {
+  return memory_exports.Create({ "~kind": "Inferrable" }, { name, type }, {});
+}
+function IsInferable(value) {
+  return guard_exports.IsObject(value) && guard_exports.HasPropertyKey(value, "~kind") && guard_exports.HasPropertyKey(value, "name") && guard_exports.HasPropertyKey(value, "type") && guard_exports.IsEqual(value["~kind"], "Inferrable") && guard_exports.IsString(value.name) && guard_exports.IsObject(value.type);
+}
+function TryRestInferable(type) {
+  return IsRest(type) ? IsInfer(type.items) ? IsArray2(type.items.extends) ? Inferrable(type.items.name, type.items.extends.items) : IsUnknown(type.items.extends) ? Inferrable(type.items.name, type.items.extends) : void 0 : Unreachable() : void 0;
+}
+function TryInferable(type) {
+  return IsInfer(type) ? Inferrable(type.name, type.extends) : void 0;
+}
+function TryInferResults(rest, right) {
+  const result = [];
+  for (const head of rest) {
+    if (!IsExtendsTrueLike(ExtendsLeft({}, head, right)))
+      return void 0;
+    result.push(head);
+  }
+  return result;
+}
+function InferTupleResult(inferred, name, left, right) {
+  const results = TryInferResults(left, right);
+  return guard_exports.IsArray(results) ? ExtendsTrue(memory_exports.Assign(inferred, { [name]: Tuple(results) })) : ExtendsFalse();
+}
+function InferUnionResult(inferred, name, left, right) {
+  const results = TryInferResults(left, right);
+  return guard_exports.IsArray(results) ? ExtendsTrue(memory_exports.Assign(inferred, { [name]: Union(results) })) : ExtendsFalse();
+}
+
+// node_modules/typebox/build/type/extends/tuple.mjs
+function Reverse(types) {
+  return [...types].reverse();
+}
+function ApplyReverse(types, reversed) {
+  return reversed ? Reverse(types) : types;
+}
+function Reversed(types) {
+  const first = types.length > 0 ? types[0] : void 0;
+  const inferrable = IsSchema(first) ? TryRestInferable(first) : void 0;
+  return IsSchema(inferrable);
+}
+function ElementsCompare(inferred, reversed, left, leftRest, right, rightRest) {
+  return Match3(ExtendsLeft(inferred, left, right), (checkInferred) => Elements(checkInferred, reversed, leftRest, rightRest), () => ExtendsFalse());
+}
+function ElementsLeft(inferred, reversed, leftRest, right, rightRest) {
+  const inferable = TryRestInferable(right);
+  return (
+    // Rest Inferrable Right Means we delegate to TInferTupleResult to Generate a Result
+    IsInferable(inferable) ? InferTupleResult(inferred, inferable["name"], ApplyReverse(leftRest, reversed), inferable["type"]) : guard_exports.ShiftLeft(leftRest, (head, tail) => ElementsCompare(inferred, reversed, head, tail, right, rightRest), () => ExtendsFalse())
+  );
+}
+function ElementsRight(inferred, reversed, leftRest, rightRest) {
+  return guard_exports.ShiftLeft(rightRest, (head, tail) => ElementsLeft(inferred, reversed, leftRest, head, tail), () => guard_exports.IsEqual(leftRest.length, 0) ? ExtendsTrue(inferred) : ExtendsFalse());
+}
+function Elements(inferred, reversed, leftRest, rightRest) {
+  return ElementsRight(inferred, reversed, leftRest, rightRest);
+}
+function ExtendsTupleToTuple(inferred, left, right) {
+  const instantiatedRight = InstantiateElements(inferred, State([], []), right);
+  const reversed = Reversed(instantiatedRight);
+  return Elements(inferred, reversed, ApplyReverse(left, reversed), ApplyReverse(instantiatedRight, reversed));
+}
+function ExtendsTupleToArrayReduce(inferred, left, right) {
+  for (const head of left) {
+    const result = ExtendsLeft(inferred, head, right);
+    if (!IsExtendsTrueLike(result))
+      return result;
+    inferred = result.inferred;
+  }
+  return ExtendsTrue(inferred);
+}
+function ExtendsTupleToArray(inferred, left, right) {
+  const inferrable = TryInferable(right);
+  return IsInferable(inferrable) ? InferUnionResult(inferred, inferrable["name"], left, inferrable["type"]) : ExtendsTupleToArrayReduce(inferred, left, right);
+}
+function ExtendsTuple(inferred, left, right) {
+  const instantiatedLeft = InstantiateElements(inferred, State([], []), left);
+  return IsTuple(right) ? ExtendsTupleToTuple(inferred, instantiatedLeft, right.items) : IsArray2(right) ? ExtendsTupleToArray(inferred, instantiatedLeft, right.items) : ExtendsRight(inferred, Tuple(instantiatedLeft), right);
+}
+
+// node_modules/typebox/build/type/extends/undefined.mjs
+function ExtendsUndefined(inferred, left, right) {
+  return IsVoid(right) ? ExtendsTrue(inferred) : IsUndefined2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/union.mjs
+function ExtendsUnionSome(inferred, type, unionTypes) {
+  return guard_exports.ShiftLeft(unionTypes, (head, tail) => Match3(ExtendsLeft(inferred, type, head), (inferred2) => ExtendsTrue(inferred2), () => ExtendsUnionSome(inferred, type, tail)), () => ExtendsFalse());
+}
+function ExtendsUnionLeft(inferred, left, right) {
+  return guard_exports.ShiftLeft(left, (head, tail) => Match3(ExtendsUnionSome(inferred, head, right), (inferred2) => ExtendsUnionLeft(inferred2, tail, right), () => ExtendsFalse()), () => ExtendsTrue(inferred));
+}
+function ExtendsUnion2(inferred, left, right) {
+  const inferrable = TryInferable(right);
+  return IsInferable(inferrable) ? InferUnionResult(inferred, inferrable.name, left, inferrable.type) : IsUnion(right) ? ExtendsUnionLeft(inferred, left, right.anyOf) : ExtendsUnionLeft(inferred, left, [right]);
+}
+
+// node_modules/typebox/build/type/extends/unknown.mjs
+function ExtendsUnknown(inferred, left, right) {
+  return IsInfer(right) ? ExtendsRight(inferred, left, right) : IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : ExtendsFalse();
+}
+
+// node_modules/typebox/build/type/extends/void.mjs
+function ExtendsVoid(inferred, left, right) {
+  return IsVoid(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
+}
+
+// node_modules/typebox/build/type/extends/extends_left.mjs
+function ExtendsLeft(inferred, left, right) {
+  return IsAny(left) ? ExtendsAny(inferred, left, right) : IsArray2(left) ? ExtendsArray(inferred, left, left.items, right) : IsBigInt2(left) ? ExtendsBigInt(inferred, left, right) : IsBoolean2(left) ? ExtendsBoolean(inferred, left, right) : IsConstructor2(left) ? ExtendsConstructor(inferred, left.parameters, left.instanceType, right) : IsDependent(left) ? ExtendsDependent(inferred, left.if, left.then, left.else, right) : IsEnum(left) ? ExtendsEnum(inferred, left.enum, right) : IsFunction2(left) ? ExtendsFunction(inferred, left.parameters, left.returnType, right) : IsInteger2(left) ? ExtendsInteger(inferred, left, right) : IsIntersect(left) ? ExtendsIntersect(inferred, left.allOf, right) : IsLiteral(left) ? ExtendsLiteral(inferred, left, right) : IsNever(left) ? ExtendsNever(inferred, left, right) : IsNull2(left) ? ExtendsNull(inferred, left, right) : IsNumber2(left) ? ExtendsNumber(inferred, left, right) : IsObject2(left) ? ExtendsObject(inferred, left.properties, right) : IsRecord(left) ? ExtendsRecord(inferred, RecordPattern(left), RecordValue(left), right) : IsString2(left) ? ExtendsString(inferred, left, right) : IsSymbol2(left) ? ExtendsSymbol(inferred, left, right) : IsTemplateLiteral(left) ? ExtendsTemplateLiteral(inferred, left.pattern, right) : IsTuple(left) ? ExtendsTuple(inferred, left.items, right) : IsUndefined2(left) ? ExtendsUndefined(inferred, left, right) : IsUnion(left) ? ExtendsUnion2(inferred, left.anyOf, right) : IsUnknown(left) ? ExtendsUnknown(inferred, left, right) : IsVoid(left) ? ExtendsVoid(inferred, left, right) : ExtendsFalse();
+}
+
+// node_modules/typebox/build/type/engine/interface/instantiate.mjs
+function InterfaceOperation(heritage, properties) {
+  const result = EvaluateIntersect([...heritage, _Object_(properties)]);
+  return result;
+}
+function InterfaceAction(heritage, properties, options) {
+  const result = CanInstantiate(heritage) ? memory_exports.Update(InterfaceOperation(heritage, properties), {}, options) : InterfaceDeferred(heritage, properties, options);
+  return result;
+}
+function InterfaceInstantiate(context, state, heritage, properties, options) {
+  const instantiatedHeritage = InstantiateTypes(context, state, heritage);
+  const instantiatedProperties = InstantiateProperties(context, state, properties);
+  return InterfaceAction(instantiatedHeritage, instantiatedProperties, options);
+}
+
+// node_modules/typebox/build/type/action/interface.mjs
+function InterfaceDeferred(heritage, properties, options = {}) {
+  return Deferred("Interface", [heritage, properties], options);
+}
+function IsInterfaceDeferred(value) {
+  return IsSchema(value) && guard_exports.HasPropertyKey(value, "action") && guard_exports.IsEqual(value.action, "Interface");
+}
+function Interface(heritage, properties, options = {}) {
+  return InterfaceAction(heritage, properties, options);
+}
+
+// node_modules/typebox/build/type/engine/cyclic/check.mjs
+function FromRef(stack, context, ref) {
+  return stack.includes(ref) ? true : FromType3([...stack, ref], context, context[ref]);
+}
+function FromProperties(stack, context, properties) {
+  const types = PropertyValues(properties);
+  return FromTypes2(stack, context, types);
+}
+function FromTypes2(stack, context, types) {
+  return guard_exports.ShiftLeft(types, (left, right) => FromType3(stack, context, left) ? true : FromTypes2(stack, context, right), () => false);
+}
+function FromType3(stack, context, type) {
+  return IsRef(type) ? FromRef(stack, context, type.$ref) : IsArray2(type) ? FromType3(stack, context, type.items) : IsConstructor2(type) ? FromTypes2(stack, context, [...type.parameters, type.instanceType]) : IsFunction2(type) ? FromTypes2(stack, context, [...type.parameters, type.returnType]) : IsInterfaceDeferred(type) ? FromProperties(stack, context, type.parameters[1]) : IsIntersect(type) ? FromTypes2(stack, context, type.allOf) : IsObject2(type) ? FromProperties(stack, context, type.properties) : IsUnion(type) ? FromTypes2(stack, context, type.anyOf) : IsTuple(type) ? FromTypes2(stack, context, type.items) : IsRecord(type) ? FromType3(stack, context, RecordValue(type)) : false;
+}
+function CyclicCheck(stack, context, type) {
+  const result = FromType3(stack, context, type);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/cyclic/candidates.mjs
+function ResolveCandidateKeys(context, keys) {
+  return keys.reduce((result, left) => {
+    return CyclicCheck([left], context, context[left]) ? [...result, left] : result;
+  }, []);
+}
+function CyclicCandidates(context) {
+  const keys = PropertyKeys(context);
+  const result = ResolveCandidateKeys(context, keys);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/cyclic/dependencies.mjs
+function FromRef2(context, ref, result) {
+  return result.includes(ref) ? result : ref in context ? FromType4(context, context[ref], [...result, ref]) : Unreachable();
+}
+function FromProperties2(context, properties, result) {
+  const types = PropertyValues(properties);
+  return FromTypes3(context, types, result);
+}
+function FromTypes3(context, types, result) {
+  return types.reduce((result2, left) => {
+    return FromType4(context, left, result2);
+  }, result);
+}
+function FromType4(context, type, result) {
+  return IsRef(type) ? FromRef2(context, type.$ref, result) : IsArray2(type) ? FromType4(context, type.items, result) : IsConstructor2(type) ? FromTypes3(context, [...type.parameters, type.instanceType], result) : IsFunction2(type) ? FromTypes3(context, [...type.parameters, type.returnType], result) : IsInterfaceDeferred(type) ? FromProperties2(context, type.parameters[1], result) : IsIntersect(type) ? FromTypes3(context, type.allOf, result) : IsObject2(type) ? FromProperties2(context, type.properties, result) : IsUnion(type) ? FromTypes3(context, type.anyOf, result) : IsTuple(type) ? FromTypes3(context, type.items, result) : IsRecord(type) ? FromType4(context, RecordValue(type), result) : result;
+}
+function CyclicDependencies(context, key, type) {
+  const result = FromType4(context, type, [key]);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/cyclic/extends.mjs
+function FromRef3(_ref) {
+  return Any();
+}
+function FromProperties3(properties) {
+  return guard_exports.Keys(properties).reduce((result, key) => {
+    return { ...result, [key]: FromType5(properties[key]) };
+  }, {});
+}
+function FromTypes4(types) {
+  return types.reduce((result, left) => {
+    return [...result, FromType5(left)];
+  }, []);
+}
+function FromType5(type) {
+  return IsRef(type) ? FromRef3(type.$ref) : IsArray2(type) ? _Array_(FromType5(type.items), ArrayOptions(type)) : IsConstructor2(type) ? Constructor(FromTypes4(type.parameters), FromType5(type.instanceType)) : IsFunction2(type) ? _Function_(FromTypes4(type.parameters), FromType5(type.returnType)) : IsIntersect(type) ? Intersect(FromTypes4(type.allOf)) : IsObject2(type) ? _Object_(FromProperties3(type.properties)) : IsRecord(type) ? Record(RecordKey(type), FromType5(RecordValue(type))) : IsUnion(type) ? Union(FromTypes4(type.anyOf)) : IsTuple(type) ? Tuple(FromTypes4(type.items)) : type;
+}
+function CyclicAnyFromParameters(defs, ref) {
+  return ref in defs ? FromType5(defs[ref]) : Unknown();
+}
+function CyclicExtends(type) {
+  return CyclicAnyFromParameters(type.$defs, type.$ref);
+}
+
+// node_modules/typebox/build/type/engine/cyclic/instantiate.mjs
+function CyclicInterface(context, heritage, properties) {
+  const instantiatedHeritage = InstantiateTypes(context, State([], []), heritage);
+  const instantiatedProperties = InstantiateProperties({}, State([], []), properties);
+  const evaluatedInterface = EvaluateIntersect([...instantiatedHeritage, _Object_(instantiatedProperties)]);
+  return evaluatedInterface;
+}
+function CyclicDefinitions(context, dependencies) {
+  const keys = guard_exports.Keys(context).filter((key) => dependencies.includes(key));
+  return keys.reduce((result, key) => {
+    const type = context[key];
+    const instantiatedType = IsInterfaceDeferred(type) ? CyclicInterface(context, type.parameters[0], type.parameters[1]) : type;
+    return { ...result, [key]: instantiatedType };
+  }, {});
+}
+function InstantiateCyclic(context, ref, type) {
+  const dependencies = CyclicDependencies(context, ref, type);
+  const definitions = CyclicDefinitions(context, dependencies);
+  const result = Cyclic(definitions, ref);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/cyclic/target.mjs
+function Resolve(defs, ref) {
+  return ref in defs ? IsRef(defs[ref]) ? Resolve(defs, defs[ref].$ref) : defs[ref] : Never();
+}
+function CyclicTarget(defs, ref) {
+  const result = Resolve(defs, ref);
+  return result;
+}
+
+// node_modules/typebox/build/type/extends/extends.mjs
+function Canonical(type) {
+  return IsCyclic(type) ? CyclicExtends(type) : IsUnsafe(type) ? Unknown() : type;
+}
+function Extends(inferred, left, right) {
+  const canonicalLeft = Canonical(left);
+  const canonicalRight = Canonical(right);
+  return ExtendsLeft(inferred, canonicalLeft, canonicalRight);
+}
+
+// node_modules/typebox/build/type/engine/evaluate/compare.mjs
+var CompareResultEqual = 0;
+var CompareResultDisjoint = 1;
+var CompareResultLeftInside = 2;
+var CompareResultRightInside = 3;
+function Compare(left, right) {
+  const extendsCheck = [Extends({}, left, right), Extends({}, right, left)];
+  return result_exports.IsExtendsTrueLike(extendsCheck[0]) && result_exports.IsExtendsTrueLike(extendsCheck[1]) ? CompareResultEqual : result_exports.IsExtendsTrueLike(extendsCheck[0]) && result_exports.IsExtendsFalse(extendsCheck[1]) ? CompareResultLeftInside : result_exports.IsExtendsFalse(extendsCheck[0]) && result_exports.IsExtendsTrueLike(extendsCheck[1]) ? CompareResultRightInside : CompareResultDisjoint;
+}
+
+// node_modules/typebox/build/type/engine/evaluate/broaden.mjs
+function BroadenFilter(type, types, result = [], all = types) {
+  return guard_exports.ShiftLeft(types, (left, right) => {
+    const compare = Compare(type, left);
+    return guard_exports.IsEqual(compare, CompareResultLeftInside) || guard_exports.IsEqual(compare, CompareResultEqual) ? all : guard_exports.IsEqual(compare, CompareResultDisjoint) ? BroadenFilter(type, right, [...result, left], all) : BroadenFilter(type, right, result, all);
+  }, () => [...result, type]);
+}
+function BroadenType(type, types, result) {
+  const evaluated = EvaluateType(type);
+  return IsAny(evaluated) ? [evaluated] : (
+    // terminate (always the most broad)
+    IsUnknown(evaluated) ? [evaluated] : (
+      // terminate (always the most broad)
+      IsNever(evaluated) ? BroadenTypes(types, result) : (
+        // ignored: never is dropped
+        IsObject2(evaluated) ? BroadenTypes(types, [...result, evaluated]) : (
+          // objects are always considered (too expensive to compare)
+          BroadenTypes(types, BroadenFilter(evaluated, result))
+        )
+      )
+    )
+  );
+}
+function BroadenTypes(types, result = []) {
+  return guard_exports.ShiftLeft(types, (left, right) => BroadenType(left, right, result), () => result);
+}
+function Broaden(types) {
+  const broadened = BroadenTypes(types);
+  const flattened = Flatten(broadened);
+  return flattened;
+}
+
+// node_modules/typebox/build/type/engine/evaluate/instantiate.mjs
+function EvaluateAction(type, options) {
+  const result = memory_exports.Update(EvaluateType(type), {}, options);
+  return result;
+}
+function EvaluateInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return EvaluateAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/engine/call/distribute_arguments.mjs
+function CollectDistributionNames(expression, result = []) {
+  return (
+    // Conditional
+    IsDeferred(expression) && guard_exports.IsEqual(expression.action, "Conditional") ? IsRef(expression.parameters[0]) ? CollectDistributionNames(expression.parameters[2], CollectDistributionNames(expression.parameters[3], [...result, expression.parameters[0]["$ref"]])) : CollectDistributionNames(expression.parameters[2], CollectDistributionNames(expression.parameters[3], result)) : IsDeferred(expression) && guard_exports.IsEqual(expression.action, "Mapped") ? IsDeferred(expression.parameters[1]) && guard_exports.IsEqual(expression.parameters[1].action, "KeyOf") && IsRef(expression.parameters[1].parameters[0]) ? [...result, expression.parameters[1].parameters[0]["$ref"]] : result : result
+  );
+}
+function BuildDistributionArray(parameters, names) {
+  return parameters.reduce((result, left) => [...result, names.includes(left.name)], []);
+}
+function ZipDistributionArray(arguments_, distributionArray, result = []) {
+  return guard_exports.ShiftLeft(arguments_, (argumentLeft, argumentRight) => guard_exports.ShiftLeft(distributionArray, (booleanLeft, booleanRight) => ZipDistributionArray(argumentRight, booleanRight, [...result, [booleanLeft, argumentLeft]]), () => result), () => result);
+}
+function CanonicalArgument(type) {
+  return IsTemplateLiteral(type) ? EvaluateTemplateLiteral(type.pattern) : IsEnum(type) ? EvaluateEnum(type.enum) : type;
+}
+function Expand(type) {
+  const canonicalArgument = CanonicalArgument(type);
+  return IsUnion(canonicalArgument) ? [...canonicalArgument.anyOf] : [canonicalArgument];
+}
+function Append(current, type) {
+  return current.reduce((result, left) => [...result, [...left, type]], []);
+}
+function Cross(current, variants) {
+  return variants.reduce((result, left) => {
+    return [...result, ...Append(current, left)];
+  }, []);
+}
+function Distribute2(zipped) {
+  return zipped.reduce((result, left) => {
+    return guard_exports.IsEqual(left[0], true) ? Cross(result, Expand(left[1])) : Cross(result, [left[1]]);
+  }, [[]]);
+}
+function DistributeArguments(parameters, arguments_, expression) {
+  const distributionNames = CollectDistributionNames(expression);
+  const distributionArray = BuildDistributionArray(parameters, distributionNames);
+  const zippedArguments = ZipDistributionArray(arguments_, distributionArray);
+  return IsDeferred(expression) && guard_exports.IsEqual(expression.action, "Conditional") ? Distribute2(zippedArguments) : IsDeferred(expression) && guard_exports.IsEqual(expression.action, "Mapped") ? Distribute2(zippedArguments) : [arguments_];
+}
+
+// node_modules/typebox/build/type/engine/call/resolve_target.mjs
+function FromNotResolvable() {
+  return ["(not-resolvable)", Never()];
+}
+function FromNotGeneric() {
+  return ["(not-generic)", Never()];
+}
+function FromGeneric(name, parameters, expression) {
+  return [name, Generic(parameters, expression)];
+}
+function FromRef4(context, ref, arguments_) {
+  return ref in context ? FromType6(context, ref, context[ref], arguments_) : FromNotResolvable();
+}
+function FromType6(context, name, target, arguments_) {
+  return IsGeneric(target) ? FromGeneric(name, target.parameters, target.expression) : IsRef(target) ? FromRef4(context, target.$ref, arguments_) : FromNotGeneric();
+}
+function ResolveTarget(context, target, arguments_) {
+  return FromType6(context, "(anonymous)", target, arguments_);
+}
+
+// node_modules/typebox/build/type/engine/call/resolve_arguments.mjs
+function AssertArgumentExtends(name, type, extends_) {
+  if (IsInfer(type) || IsCall(type) || result_exports.IsExtendsTrueLike(Extends({}, type, extends_)))
+    return;
+  const cause = { parameter: name, expect: extends_, actual: type };
+  throw new Error(`Argument for parameter ${name} does not satisfy constraint`, { cause });
+}
+function BindArgument(context, state, name, extends_, type) {
+  const instantiatedArgument = InstantiateType(context, state, type);
+  AssertArgumentExtends(name, instantiatedArgument, extends_);
+  return memory_exports.Assign(context, { [name]: instantiatedArgument });
+}
+function BindArguments(context, state, parameterLeft, parameterRight, arguments_) {
+  const instantiatedExtends = InstantiateType(context, State(state.callstack, []), parameterLeft.extends);
+  const instantiatedEquals = InstantiateType(context, State(state.callstack, []), parameterLeft.equals);
+  return guard_exports.ShiftLeft(arguments_, (left, right) => BindParameters(BindArgument(context, state, parameterLeft["name"], instantiatedExtends, left), state, parameterRight, right), () => BindParameters(BindArgument(context, state, parameterLeft["name"], instantiatedExtends, instantiatedEquals), state, parameterRight, []));
+}
+function BindParameters(context, state, parameters, arguments_) {
+  return guard_exports.ShiftLeft(parameters, (left, right) => BindArguments(context, state, left, right, arguments_), () => context);
+}
+function ResolveArgumentsContext(context, state, parameters, arguments_) {
+  return BindParameters(context, state, parameters, arguments_);
+}
+
+// node_modules/typebox/build/type/engine/call/instantiate.mjs
+var instantiationDepth = 0;
+var instantiationCount = 0;
+function InstantiationAssert() {
+  if (guard_exports.IsLessThan(instantiationCount, settings_exports.Get().maxInstantiationCount))
+    return;
+  throw Error("Type instantiation is excessively deep and possibly infinite");
+}
+function InstantiationIncrement() {
+  InstantiationAssert();
+  instantiationCount++;
+  instantiationDepth++;
+}
+function InstantiationDecrement() {
+  instantiationDepth--;
+  if (guard_exports.IsEqual(instantiationDepth, 0))
+    instantiationCount = 0;
+}
+function Peek(state) {
+  const result = guard_exports.IsGreaterThan(state.callstack.length, 0) ? state.callstack[state.callstack.length - 1] : "";
+  return result;
+}
+function IsTailReturn(state, name) {
+  const result = guard_exports.IsEqual(Peek(state), name);
+  return result;
+}
+function IsTailCall(returnType, name) {
+  const result = IsCall(returnType) && IsRef(returnType.target) && guard_exports.IsEqual(name, returnType["target"]["$ref"]);
+  return result;
+}
+function CallDispatch(context, state, target, parameters, expression, arguments_) {
+  InstantiationIncrement();
+  try {
+    const argumentsContext = ResolveArgumentsContext(context, state, parameters, arguments_);
+    const returnType = InstantiateType(argumentsContext, State([...state["callstack"], target["$ref"]], state["visited"]), expression);
+    const tailArguments = IsCall(returnType) ? InstantiateTypes(argumentsContext, State([], []), returnType.arguments) : [];
+    return IsTailCall(returnType, target["$ref"]) ? CallDispatch(context, State([], []), target, parameters, expression, tailArguments) : InstantiateType(argumentsContext, State([], []), returnType);
+  } finally {
+    InstantiationDecrement();
+  }
+}
+function CallDistributed(context, state, target, parameters, expression, distributedArguments) {
+  return distributedArguments.reduce((result, arguments_) => {
+    const returnType = CallDispatch(context, state, target, parameters, expression, arguments_);
+    return [...result, returnType];
+  }, []);
+}
+function CallImmediate(context, state, target, parameters, expression, arguments_) {
+  const distributedArguments = DistributeArguments(parameters, arguments_, expression);
+  const returnTypes = CallDistributed(context, state, target, parameters, expression, distributedArguments);
+  const result = guard_exports.IsEqual(returnTypes.length, 1) ? returnTypes[0] : EvaluateUnion(returnTypes);
+  return result;
+}
+function CallInstantiate(context, state, target, arguments_) {
+  const instantiatedArguments = InstantiateTypes(context, state, arguments_);
+  const resolved = ResolveTarget(context, target, arguments_);
+  const name = resolved[0];
+  const type = resolved[1];
+  const result = IsGeneric(type) ? IsTailReturn(state, name) ? CallConstruct(Ref(name), instantiatedArguments) : CallImmediate(context, state, Ref(name), type.parameters, type.expression, instantiatedArguments) : CallConstruct(target, instantiatedArguments);
+  return result;
+}
+
+// node_modules/typebox/build/type/types/call.mjs
+function CallConstruct(target, arguments_) {
+  return memory_exports.Create({ ["~kind"]: "Call" }, { type: "call", target, arguments: arguments_ }, {});
+}
+function Call(target, arguments_) {
+  return CallInstantiate({}, State([], []), target, arguments_);
+}
+function IsCall(value) {
+  return IsKind(value, "Call");
+}
+
+// node_modules/typebox/build/type/engine/immutable/instantiate_remove.mjs
+function RemoveImmutableOperation(type) {
+  return memory_exports.Discard(type, ["~immutable"]);
+}
+function RemoveImmutableAction(type, options) {
+  const result = memory_exports.Update(RemoveImmutableOperation(type), {}, options);
+  return result;
+}
+function RemoveImmutableInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return RemoveImmutableAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/engine/intrinsics/mapping.mjs
+function ApplyMapping(mapping, value) {
+  return mapping(value);
+}
+
+// node_modules/typebox/build/type/engine/intrinsics/from_literal.mjs
+function FromLiteral3(mapping, value) {
+  return guard_exports.IsString(value) ? Literal(ApplyMapping(mapping, value)) : Literal(value);
+}
+
+// node_modules/typebox/build/type/engine/intrinsics/from_template_literal.mjs
+function FromTemplateLiteral(mapping, pattern) {
+  const evaluated = EvaluateTemplateLiteral(pattern);
+  const result = FromType7(mapping, evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/intrinsics/from_union.mjs
+function FromUnion2(mapping, types) {
+  const result = types.map((type) => FromType7(mapping, type));
+  return Union(result);
+}
+
+// node_modules/typebox/build/type/engine/intrinsics/from_type.mjs
+function FromType7(mapping, type) {
+  return IsLiteral(type) ? FromLiteral3(mapping, type.const) : IsTemplateLiteral(type) ? FromTemplateLiteral(mapping, type.pattern) : IsUnion(type) ? FromUnion2(mapping, type.anyOf) : type;
+}
+
+// node_modules/typebox/build/type/action/capitalize.mjs
+function CapitalizeDeferred(type, options = {}) {
+  return Deferred("Capitalize", [type], options);
+}
+function Capitalize(type, options = {}) {
+  return CapitalizeAction(type, options);
+}
+
+// node_modules/typebox/build/type/action/lowercase.mjs
+function LowercaseDeferred(type, options = {}) {
+  return Deferred("Lowercase", [type], options);
+}
+function Lowercase(type, options = {}) {
+  return LowercaseAction(type, options);
+}
+
+// node_modules/typebox/build/type/action/uncapitalize.mjs
+function UncapitalizeDeferred(type, options = {}) {
+  return Deferred("Uncapitalize", [type], options);
+}
+function Uncapitalize(type, options = {}) {
+  return UncapitalizeAction(type, options);
+}
+
+// node_modules/typebox/build/type/action/uppercase.mjs
+function UppercaseDeferred(type, options = {}) {
+  return Deferred("Uppercase", [type], options);
+}
+function Uppercase(type, options = {}) {
+  return UppercaseAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/intrinsics/instantiate.mjs
+var CapitalizeMapping = (input) => input[0].toUpperCase() + input.slice(1);
+var LowercaseMapping = (input) => input.toLowerCase();
+var UncapitalizeMapping = (input) => input[0].toLowerCase() + input.slice(1);
+var UppercaseMapping = (input) => input.toUpperCase();
+function CapitalizeAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(FromType7(CapitalizeMapping, type), {}, options) : CapitalizeDeferred(type, options);
+  return result;
+}
+function LowercaseAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(FromType7(LowercaseMapping, type), {}, options) : LowercaseDeferred(type, options);
+  return result;
+}
+function UncapitalizeAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(FromType7(UncapitalizeMapping, type), {}, options) : UncapitalizeDeferred(type, options);
+  return result;
+}
+function UppercaseAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(FromType7(UppercaseMapping, type), {}, options) : UppercaseDeferred(type, options);
+  return result;
+}
+function CapitalizeInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return CapitalizeAction(instantiatedType, options);
+}
+function LowercaseInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return LowercaseAction(instantiatedType, options);
+}
+function UncapitalizeInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return UncapitalizeAction(instantiatedType, options);
+}
+function UppercaseInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return UppercaseAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/action/conditional.mjs
+function ConditionalDeferred(left, right, true_, false_, options = {}) {
+  return Deferred("Conditional", [left, right, true_, false_], options);
+}
+function Conditional(left, right, true_, false_, options = {}) {
+  return ConditionalAction({}, State([], []), left, right, true_, false_, options);
+}
+
+// node_modules/typebox/build/type/engine/conditional/instantiate.mjs
+function ConditionalOperation(context, state, left, right, true_, false_) {
+  const extendsResult = Extends(context, left, right);
+  return result_exports.IsExtendsUnion(extendsResult) ? Union([InstantiateType(extendsResult.inferred, state, true_), InstantiateType(context, state, false_)]) : result_exports.IsExtendsTrue(extendsResult) ? InstantiateType(extendsResult.inferred, state, true_) : InstantiateType(context, state, false_);
+}
+function ConditionalAction(context, state, left, right, true_, false_, options) {
+  const result = CanInstantiate([left, right]) ? memory_exports.Update(ConditionalOperation(context, state, left, right, true_, false_), {}, options) : ConditionalDeferred(left, right, true_, false_, options);
+  return result;
+}
+function ConditionalInstantiate(context, state, left, right, true_, false_, options) {
+  const instantiatedLeft = InstantiateType(context, state, left);
+  const instantiatedRight = InstantiateType(context, state, right);
+  return ConditionalAction(context, state, instantiatedLeft, instantiatedRight, true_, false_, options);
+}
+
+// node_modules/typebox/build/type/action/constructor_parameters.mjs
+function ConstructorParametersDeferred(type, options = {}) {
+  return Deferred("ConstructorParameters", [type], options);
+}
+function ConstructorParameters(type, options = {}) {
+  return ConstructorParametersAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/constructor_parameters/instantiate.mjs
+function ConstructorParametersOperation(type) {
+  const parameters = IsConstructor2(type) ? type["parameters"] : [];
+  const instantiatedParameters = InstantiateElements({}, State([], []), parameters);
+  const result = Tuple(instantiatedParameters);
+  return result;
+}
+function ConstructorParametersAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(ConstructorParametersOperation(type), {}, options) : ConstructorParametersDeferred(type, options);
+  return result;
+}
+function ConstructorParametersInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return ConstructorParametersAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/action/exclude.mjs
+function ExcludeDeferred(left, right, options = {}) {
+  return Deferred("Exclude", [left, right], options);
+}
+function Exclude(left, right, options = {}) {
+  return ExcludeAction(left, right, options);
+}
+
+// node_modules/typebox/build/type/engine/exclude/instantiate.mjs
+function ExcludeAction(left, right, options) {
+  const result = CanInstantiate([left, right]) ? memory_exports.Update(ExcludeOperation(left, right), {}, options) : ExcludeDeferred(left, right, options);
+  return result;
+}
+function ExcludeInstantiate(context, state, left, right, options) {
+  const instantiatedLeft = InstantiateType(context, state, left);
+  const instantiatedRight = InstantiateType(context, state, right);
+  return ExcludeAction(instantiatedLeft, instantiatedRight, options);
+}
+
+// node_modules/typebox/build/type/action/extract.mjs
+function ExtractDeferred(left, right, options = {}) {
+  return Deferred("Extract", [left, right], options);
+}
+function Extract(left, right, options = {}) {
+  return ExtractAction(left, right, options);
+}
+
+// node_modules/typebox/build/type/engine/extract/operation.mjs
+function ExtractType(left, right) {
+  const check = Extends({}, left, right);
+  const result = result_exports.IsExtendsTrueLike(check) ? [left] : [];
+  return result;
+}
+function ExtractUnion(left, right, result = []) {
+  return guard_exports.ShiftLeft(left, (head, tail) => ExtractUnion(tail, right, [...result, ...ExtractType(head, right)]), () => result);
+}
+function ExtractOperation(left, right) {
+  const evaluated = EvaluateType(left);
+  const canonical = IsUnion(evaluated) ? evaluated.anyOf : [evaluated];
+  const remaining = ExtractUnion(canonical, right);
+  const result = EvaluateUnion(remaining);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/extract/instantiate.mjs
+function ExtractAction(left, right, options) {
+  const result = CanInstantiate([left, right]) ? memory_exports.Update(ExtractOperation(left, right), {}, options) : ExtractDeferred(left, right, options);
+  return result;
+}
+function ExtractInstantiate(context, state, left, right, options) {
+  const instantiatedLeft = InstantiateType(context, state, left);
+  const instantiatedRight = InstantiateType(context, state, right);
+  return ExtractAction(instantiatedLeft, instantiatedRight, options);
+}
+
+// node_modules/typebox/build/type/engine/helpers/keys_to_indexer.mjs
+function KeysToLiterals(keys) {
+  return keys.reduce((result, left) => {
+    return IsLiteralValue(left) ? [...result, Literal(left)] : result;
+  }, []);
+}
+function KeysToIndexer(keys) {
+  const literals = KeysToLiterals(keys);
+  const result = Union(literals);
+  return result;
+}
+
+// node_modules/typebox/build/type/action/indexed.mjs
+function IndexDeferred(type, indexer, options = {}) {
+  return Deferred("Index", [type, indexer], options);
+}
+function Index(type, indexer_or_keys, options = {}) {
+  const indexer = guard_exports.IsArray(indexer_or_keys) ? KeysToIndexer(indexer_or_keys) : indexer_or_keys;
+  return IndexAction(type, indexer, options);
+}
+
+// node_modules/typebox/build/type/engine/object/from_cyclic.mjs
+function FromCyclic(defs, ref) {
+  const target = CyclicTarget(defs, ref);
+  const result = FromType8(target);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/object/from_dependent.mjs
+function FromDependent(if_, then_, else_) {
+  const evaluated = EvaluateDependent(if_, then_, else_);
+  const result = FromType8(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/object/from_intersect.mjs
+function CollapseIntersectProperties(left, right) {
+  const leftKeys = guard_exports.Keys(left).filter((key) => !guard_exports.HasPropertyKey(right, key));
+  const rightKeys = guard_exports.Keys(right).filter((key) => !guard_exports.HasPropertyKey(left, key));
+  const sharedKeys = guard_exports.Keys(left).filter((key) => guard_exports.HasPropertyKey(right, key));
+  const leftProperties = leftKeys.reduce((result, key) => ({ ...result, [key]: left[key] }), {});
+  const rightProperties = rightKeys.reduce((result, key) => ({ ...result, [key]: right[key] }), {});
+  const sharedProperties = sharedKeys.reduce((result, key) => ({ ...result, [key]: EvaluatePropertyIntersect(left[key], right[key]) }), {});
+  const unique = memory_exports.Assign(leftProperties, rightProperties);
+  const shared = memory_exports.Assign(unique, sharedProperties);
+  return shared;
+}
+function FromIntersect(types) {
+  return types.reduce((result, left) => {
+    return CollapseIntersectProperties(result, FromType8(left));
+  }, {});
+}
+
+// node_modules/typebox/build/type/engine/object/from_object.mjs
+function FromObject2(properties) {
+  return properties;
+}
+
+// node_modules/typebox/build/type/engine/object/from_tuple.mjs
+function FromTuple(types) {
+  const object = TupleToObject(Tuple(types));
+  const result = FromType8(object);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/object/from_union.mjs
+function CollapseUnionProperties(left, right) {
+  const sharedKeys = guard_exports.Keys(left).filter((key) => key in right);
+  const result = sharedKeys.reduce((result2, key) => {
+    return { ...result2, [key]: EvaluatePropertyUnion(left[key], right[key]) };
+  }, {});
+  return result;
+}
+function ReduceVariants(types, result) {
+  return guard_exports.ShiftLeft(types, (left, right) => ReduceVariants(right, CollapseUnionProperties(result, FromType8(left))), () => result);
+}
+function FromUnion3(types) {
+  return guard_exports.ShiftLeft(types, (left, right) => ReduceVariants(right, FromType8(left)), () => Unreachable());
+}
+
+// node_modules/typebox/build/type/engine/object/from_type.mjs
+function FromType8(type) {
+  return IsCyclic(type) ? FromCyclic(type.$defs, type.$ref) : IsDependent(type) ? FromDependent(type.if, type.then, type.else) : IsIntersect(type) ? FromIntersect(type.allOf) : IsUnion(type) ? FromUnion3(type.anyOf) : IsTuple(type) ? FromTuple(type.items) : IsObject2(type) ? FromObject2(type.properties) : {};
+}
+
+// node_modules/typebox/build/type/engine/object/collapse.mjs
+function CollapseToObject(type) {
+  const properties = FromType8(type);
+  const result = _Object_(properties);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/helpers/keys.mjs
+var integerKeyPattern = new RegExp("^(?:0|[1-9][0-9]*)$");
+function ConvertToIntegerKey(value) {
+  const normal = `${value}`;
+  return integerKeyPattern.test(normal) ? parseInt(normal) : value;
+}
+
+// node_modules/typebox/build/type/engine/indexed/from_array.mjs
+function NormalizeLiteral(value) {
+  return Literal(ConvertToIntegerKey(value));
+}
+function NormalizeIndexerTypes(types) {
+  return types.map((type) => NormalizeIndexer(type));
+}
+function NormalizeIndexer(type) {
+  return IsIntersect(type) ? Intersect(NormalizeIndexerTypes(type.allOf)) : IsUnion(type) ? Union(NormalizeIndexerTypes(type.anyOf)) : IsLiteral(type) ? NormalizeLiteral(type.const) : type;
+}
+function FromArray(type, indexer) {
+  const normalizedIndexer = NormalizeIndexer(indexer);
+  const check = Extends({}, normalizedIndexer, Number2());
+  const result = (
+    // indexer
+    result_exports.IsExtendsTrueLike(check) ? type : IsLiteral(indexer) && guard_exports.IsEqual(indexer.const, "length") ? Number2() : Never()
+  );
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/indexable/from_cyclic.mjs
+function FromCyclic2(defs, ref) {
+  const target = CyclicTarget(defs, ref);
+  const result = FromType9(target);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/indexable/from_dependent.mjs
+function FromDependent2(if_, then_, else_) {
+  const evaluated = EvaluateDependent(if_, then_, else_);
+  const result = FromType9(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/indexable/from_enum.mjs
+function FromEnum(values) {
+  const evaluated = EvaluateEnum(values);
+  const result = FromType9(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/indexable/from_intersect.mjs
+function FromIntersect2(types) {
+  const evaluated = EvaluateIntersect(types);
+  const result = FromType9(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/indexable/from_literal.mjs
+function FromLiteral4(value) {
+  const result = [`${value}`];
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/indexable/from_template_literal.mjs
+function FromTemplateLiteral2(pattern) {
+  const evaluated = EvaluateTemplateLiteral(pattern);
+  const result = FromType9(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/indexable/from_union.mjs
+function FromUnion4(types) {
+  return types.reduce((result, left) => {
+    return [...result, ...FromType9(left)];
+  }, []);
+}
+
+// node_modules/typebox/build/type/engine/indexable/from_type.mjs
+function FromType9(type) {
+  return IsCyclic(type) ? FromCyclic2(type.$defs, type.$ref) : IsDependent(type) ? FromDependent2(type.if, type.then, type.else) : IsEnum(type) ? FromEnum(type.enum) : IsIntersect(type) ? FromIntersect2(type.allOf) : IsLiteral(type) ? FromLiteral4(type.const) : IsTemplateLiteral(type) ? FromTemplateLiteral2(type.pattern) : IsUnion(type) ? FromUnion4(type.anyOf) : [];
+}
+
+// node_modules/typebox/build/type/engine/indexable/to_indexable_keys.mjs
+function ToIndexableKeys(type) {
+  const result = FromType9(type);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/this/expand_this.mjs
+function FromTypes5(properties, types) {
+  return types.map((type) => FromType10(properties, type));
+}
+function FromType10(properties, type) {
+  return IsArray2(type) ? _Array_(FromType10(properties, type.items)) : IsConstructor2(type) ? Constructor(FromTypes5(properties, type.parameters), FromType10(properties, type.instanceType)) : IsFunction2(type) ? _Function_(FromTypes5(properties, type.parameters), FromType10(properties, type.returnType)) : IsTuple(type) ? Tuple(FromTypes5(properties, type.items)) : IsUnion(type) ? Union(FromTypes5(properties, type.anyOf)) : IsIntersect(type) ? Intersect(FromTypes5(properties, type.allOf)) : IsThis(type) ? _Object_(properties) : type;
+}
+function ExpandThis(properties, type) {
+  const result = FromType10(properties, type);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/indexed/from_object.mjs
+function IndexProperty(properties, key) {
+  const selectedType = key in properties ? properties[key] : Never();
+  const result = ExpandThis(properties, selectedType);
+  return result;
+}
+function IndexProperties(properties, keys) {
+  return keys.reduce((result, left) => {
+    return [...result, IndexProperty(properties, left)];
+  }, []);
+}
+function FromIndexer(properties, indexer) {
+  const keys = ToIndexableKeys(indexer);
+  const variants = IndexProperties(properties, keys);
+  const result = EvaluateUnion(variants);
+  return result;
+}
+var NumericKeyPattern = new RegExp(IntegerKey);
+function NumericKeys(keys) {
+  const result = keys.filter((key) => NumericKeyPattern.test(key));
+  return result;
+}
+function FromIndexerNumber(properties) {
+  const keys = PropertyKeys(properties);
+  const numericKeys = NumericKeys(keys);
+  const variants = IndexProperties(properties, numericKeys);
+  const result = EvaluateUnion(variants);
+  return result;
+}
+function FromObject3(properties, indexer) {
+  const result = IsNumber2(indexer) ? FromIndexerNumber(properties) : FromIndexer(properties, indexer);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/indexed/array_indexer.mjs
+function ConvertLiteral(value) {
+  return Literal(ConvertToIntegerKey(value));
+}
+function ArrayIndexerTypes(types) {
+  return types.map((type) => FormatArrayIndexer(type));
+}
+function FormatArrayIndexer(type) {
+  return IsIntersect(type) ? Intersect(ArrayIndexerTypes(type.allOf)) : IsUnion(type) ? Union(ArrayIndexerTypes(type.anyOf)) : IsLiteral(type) ? ConvertLiteral(type.const) : type;
+}
+
+// node_modules/typebox/build/type/engine/indexed/from_tuple.mjs
+function IndexElementsWithIndexer(types, indexer) {
+  return types.reduceRight((result, right, index) => {
+    const check = Extends({}, Literal(index), indexer);
+    return result_exports.IsExtendsTrueLike(check) ? [right, ...result] : result;
+  }, []);
+}
+function FromTupleWithIndexer(types, indexer) {
+  const formattedArrayIndexer = FormatArrayIndexer(indexer);
+  const elements = IndexElementsWithIndexer(types, formattedArrayIndexer);
+  return EvaluateUnionFast(elements);
+}
+function FromTupleWithoutIndexer(types) {
+  return EvaluateUnionFast(types);
+}
+function FromTuple2(types, indexer) {
+  return (
+    // length (intrinsic)
+    IsLiteral(indexer) && guard_exports.IsEqual(indexer.const, "length") ? Literal(types.length) : IsNumber2(indexer) || IsInteger2(indexer) ? FromTupleWithoutIndexer(types) : FromTupleWithIndexer(types, indexer)
+  );
+}
+
+// node_modules/typebox/build/type/engine/indexed/from_type.mjs
+function FromType11(type, indexer) {
+  return IsArray2(type) ? FromArray(type.items, indexer) : IsObject2(type) ? FromObject3(type.properties, indexer) : IsTuple(type) ? FromTuple2(type.items, indexer) : Never();
+}
+
+// node_modules/typebox/build/type/engine/indexed/instantiate.mjs
+function NormalizeType(type) {
+  const result = IsCyclic(type) || IsDependent(type) || IsIntersect(type) || IsUnion(type) ? CollapseToObject(type) : type;
+  return result;
+}
+function IndexAction(type, indexer, options) {
+  const result = CanInstantiate([type, indexer]) ? memory_exports.Update(FromType11(NormalizeType(type), indexer), {}, options) : IndexDeferred(type, indexer, options);
+  return result;
+}
+function IndexInstantiate(context, state, type, indexer, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  const instantiatedIndexer = InstantiateType(context, state, indexer);
+  return IndexAction(instantiatedType, instantiatedIndexer, options);
+}
+
+// node_modules/typebox/build/type/action/instance_type.mjs
+function InstanceTypeDeferred(type, options = {}) {
+  return Deferred("InstanceType", [type], options);
+}
+function InstanceType(type, options = {}) {
+  return InstanceTypeAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/instance_type/instantiate.mjs
+function InstanceTypeOperation(type) {
+  return IsConstructor2(type) ? type["instanceType"] : Never();
+}
+function InstanceTypeAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(InstanceTypeOperation(type), {}, options) : InstanceTypeDeferred(type, options);
+  return result;
+}
+function InstanceTypeInstantiate(context, state, type, options = {}) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return InstanceTypeAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/action/keyof.mjs
+function KeyOfDeferred(type, options = {}) {
+  return Deferred("KeyOf", [type], options);
+}
+function KeyOf2(type, options = {}) {
+  return KeyOfAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/keyof/from_any.mjs
+function FromAny() {
+  return Union([Number2(), String2(), Symbol2()]);
+}
+
+// node_modules/typebox/build/type/engine/keyof/from_array.mjs
+function FromArray2(_type) {
+  return Number2();
+}
+
+// node_modules/typebox/build/type/engine/keyof/from_object.mjs
+function FromPropertyKeys(keys) {
+  const result = keys.reduce((result2, left) => {
+    return IsLiteralValue(left) ? [...result2, Literal(ConvertToIntegerKey(left))] : Unreachable();
+  }, []);
+  return result;
+}
+function FromObject4(properties) {
+  const propertyKeys = guard_exports.Keys(properties);
+  const variants = FromPropertyKeys(propertyKeys);
+  const result = EvaluateUnionFast(variants);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/keyof/from_record.mjs
+function FromRecord2(type) {
+  return RecordKey(type);
+}
+
+// node_modules/typebox/build/type/engine/keyof/from_tuple.mjs
+function FromTuple3(types) {
+  const result = types.map((_, index) => Literal(index));
+  return EvaluateUnionFast(result);
+}
+
+// node_modules/typebox/build/type/engine/keyof/from_type.mjs
+function FromType12(type) {
+  return IsAny(type) ? FromAny() : IsArray2(type) ? FromArray2(type.items) : IsObject2(type) ? FromObject4(type.properties) : IsRecord(type) ? FromRecord2(type) : IsTuple(type) ? FromTuple3(type.items) : Never();
+}
+
+// node_modules/typebox/build/type/engine/keyof/instantiate.mjs
+function NormalizeType2(type) {
+  const result = IsCyclic(type) || IsDependent(type) || IsIntersect(type) || IsUnion(type) ? CollapseToObject(type) : type;
+  return result;
+}
+function KeyOfAction(type, options) {
+  return CanInstantiate([type]) ? memory_exports.Update(FromType12(NormalizeType2(type)), {}, options) : KeyOfDeferred(type, options);
+}
+function KeyOfInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return KeyOfAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/action/mapped.mjs
+function MappedDeferred(identifier, type, as, property, options = {}) {
+  return Deferred("Mapped", [identifier, type, as, property], options);
+}
+function Mapped(identifier, type, as, property, options = {}) {
+  return MappedAction({}, State([], []), identifier, type, as, property, options);
+}
+
+// node_modules/typebox/build/type/engine/mapped/mapped_variants.mjs
+function FromTemplateLiteral3(pattern) {
+  const evaluated = EvaluateTemplateLiteral(pattern);
+  const result = FromType13(evaluated);
+  return result;
+}
+function FromUnion5(types) {
+  return types.reduce((result, left) => {
+    return [...result, ...FromType13(left)];
+  }, []);
+}
+function FromEnum2(values) {
+  const evaluated = EvaluateEnum(values);
+  const result = FromType13(evaluated);
+  return result;
+}
+function FromLiteral5(value) {
+  const result = guard_exports.IsNumber(value) ? [Literal(`${value}`)] : [Literal(value)];
+  return result;
+}
+function FromType13(type) {
+  const result = IsEnum(type) ? FromEnum2(type.enum) : IsLiteral(type) ? FromLiteral5(type.const) : IsTemplateLiteral(type) ? FromTemplateLiteral3(type.pattern) : IsUnion(type) ? FromUnion5(type.anyOf) : [type];
+  return result;
+}
+function MappedVariants(type) {
+  const result = FromType13(type);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/mapped/mapped_operation.mjs
+function CanonicalAs(instantiatedAs) {
+  const result = IsTemplateLiteral(instantiatedAs) ? EvaluateTemplateLiteral(instantiatedAs.pattern) : instantiatedAs;
+  return result;
+}
+function MappedVariant(context, state, identifier, variant, as, property) {
+  const variantContext = memory_exports.Assign(context, { [identifier["name"]]: variant });
+  const instantiatedAs = InstantiateType(variantContext, state, as);
+  const canonicalAs = CanonicalAs(instantiatedAs);
+  const instantiatedProperty = InstantiateType(variantContext, state, property);
+  return IsLiteralNumber(canonicalAs) || IsLiteralString(canonicalAs) ? { [canonicalAs.const]: instantiatedProperty } : {};
+}
+function MappedProperties(context, state, identifier, variants, as, property) {
+  return variants.reduce((result, left) => {
+    return [...result, MappedVariant(context, state, identifier, left, as, property)];
+  }, []);
+}
+function MappedObjects(properties) {
+  return properties.reduce((result, left) => {
+    return [...result, _Object_(left)];
+  }, []);
+}
+function MappedOperation(context, state, identifier, type, as, property) {
+  const variants = MappedVariants(type);
+  const mappedProperties = MappedProperties(context, state, identifier, variants, as, property);
+  const mappedObjects = MappedObjects(mappedProperties);
+  const result = EvaluateIntersect(mappedObjects);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/mapped/instantiate.mjs
+function MappedAction(context, state, identifier, type, as, property, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(MappedOperation(context, state, identifier, type, as, property), {}, options) : MappedDeferred(identifier, type, as, property, options);
+  return result;
+}
+function MappedInstantiate(context, state, identifier, type, as, property, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return MappedAction(context, state, identifier, instantiatedType, as, property, options);
+}
+
+// node_modules/typebox/build/type/engine/module/instantiate.mjs
+function InstantiateCyclics(context, declarations, cyclicKeys) {
+  const declarationContext = memory_exports.Assign(context, declarations);
+  const declarationKeys = guard_exports.Keys(declarations).filter((key) => cyclicKeys.includes(key));
+  return declarationKeys.reduce((result, key) => {
+    return { ...result, [key]: InstantiateCyclic(declarationContext, key, declarations[key]) };
+  }, {});
+}
+function InstantiateNonCyclics(context, declarations, cyclicKeys) {
+  const declarationContext = memory_exports.Assign(context, declarations);
+  const declarationKeys = guard_exports.Keys(declarations).filter((key) => !cyclicKeys.includes(key));
+  return declarationKeys.reduce((result, key) => {
+    return { ...result, [key]: InstantiateType(declarationContext, State([], []), declarations[key]) };
+  }, {});
+}
+function InstantiateModule(context, declarations, options) {
+  const cyclicCandidates = CyclicCandidates(declarations);
+  const instantiatedCyclics = InstantiateCyclics(context, declarations, cyclicCandidates);
+  const instantiatedNonCyclics = InstantiateNonCyclics(context, declarations, cyclicCandidates);
+  const instantiatedModule = { ...instantiatedCyclics, ...instantiatedNonCyclics };
+  return memory_exports.Update(instantiatedModule, {}, options);
+}
+function ModuleInstantiate(context, _state, declarations, options) {
+  const instantiatedModule = InstantiateModule(context, declarations, options);
+  return instantiatedModule;
+}
+
+// node_modules/typebox/build/type/action/non_nullable.mjs
+function NonNullableDeferred(type, options = {}) {
+  return Deferred("NonNullable", [type], options);
+}
+function NonNullable(type, options = {}) {
+  return NonNullableAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/non_nullable/instantiate.mjs
+function NonNullableOperation(type) {
+  const excluded = Union([Null(), Undefined()]);
+  return ExcludeAction(type, excluded, {});
+}
+function NonNullableAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(NonNullableOperation(type), {}, options) : NonNullableDeferred(type, options);
+  return result;
+}
+function NonNullableInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return NonNullableAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/action/omit.mjs
+function OmitDeferred(type, indexer, options = {}) {
+  return Deferred("Omit", [type, indexer], options);
+}
+function Omit(type, indexer_or_keys, options = {}) {
+  const indexer = guard_exports.IsArray(indexer_or_keys) ? KeysToIndexer(indexer_or_keys) : indexer_or_keys;
+  return OmitAction(type, indexer, options);
+}
+
+// node_modules/typebox/build/type/engine/indexable/to_indexable.mjs
+function ToIndexable(type) {
+  const collapsed = CollapseToObject(type);
+  const result = IsObject2(collapsed) ? collapsed.properties : Unreachable();
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/omit/from_type.mjs
+function FromKeys(properties, keys) {
+  const result = guard_exports.Keys(properties).reduce((result2, key) => {
+    return keys.includes(key) ? result2 : { ...result2, [key]: properties[key] };
+  }, {});
+  return result;
+}
+function FromType14(type, indexer) {
+  const indexable = ToIndexable(type);
+  const indexableKeys = ToIndexableKeys(indexer);
+  const omitted = FromKeys(indexable, indexableKeys);
+  const result = _Object_(omitted);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/omit/instantiate.mjs
+function OmitAction(type, indexer, options) {
+  const result = CanInstantiate([type, indexer]) ? memory_exports.Update(FromType14(type, indexer), {}, options) : OmitDeferred(type, indexer, options);
+  return result;
+}
+function OmitInstantiate(context, state, type, indexer, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  const instantiatedIndexer = InstantiateType(context, state, indexer);
+  return OmitAction(instantiatedType, instantiatedIndexer, options);
+}
+
+// node_modules/typebox/build/type/action/parameters.mjs
+function ParametersDeferred(type, options = {}) {
+  return Deferred("Parameters", [type], options);
+}
+function Parameters(type, options = {}) {
+  return ParametersAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/parameters/instantiate.mjs
+function ParametersOperation(type) {
+  const parameters = IsFunction2(type) ? type["parameters"] : [];
+  const instantiatedParameters = InstantiateElements({}, State([], []), parameters);
+  const result = Tuple(instantiatedParameters);
+  return result;
+}
+function ParametersAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(ParametersOperation(type), {}, options) : ParametersDeferred(type, options);
+  return result;
+}
+function ParametersInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return ParametersAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/action/partial.mjs
+function PartialDeferred(type, options = {}) {
+  return Deferred("Partial", [type], options);
+}
+function Partial(type, options = {}) {
+  return PartialAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/partial/from_cyclic.mjs
+function FromCyclic3(defs, ref) {
+  const target = CyclicTarget(defs, ref);
+  const partial = FromType15(target);
+  const result = Cyclic(memory_exports.Assign(defs, { [ref]: partial }), ref);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/partial/from_dependent.mjs
+function FromDependent3(if_, then_, else_) {
+  const evaluated = EvaluateDependent(if_, then_, else_);
+  const result = FromType15(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/partial/from_intersect.mjs
+function FromIntersect3(types) {
+  const evaluated = EvaluateIntersect(types);
+  const result = FromType15(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/partial/from_union.mjs
+function FromUnion6(types) {
+  const result = types.map((type) => FromType15(type));
+  return Union(result);
+}
+
+// node_modules/typebox/build/type/engine/partial/from_object.mjs
+function FromObject5(properties) {
+  const mapped = guard_exports.Keys(properties).reduce((result2, left) => {
+    return { ...result2, [left]: AddOptional(properties[left]) };
+  }, {});
+  const result = _Object_(mapped);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/partial/from_type.mjs
+function FromType15(type) {
+  return IsCyclic(type) ? FromCyclic3(type.$defs, type.$ref) : IsDependent(type) ? FromDependent3(type.if, type.then, type.else) : IsIntersect(type) ? FromIntersect3(type.allOf) : IsUnion(type) ? FromUnion6(type.anyOf) : IsObject2(type) ? FromObject5(type.properties) : _Object_({});
+}
+
+// node_modules/typebox/build/type/engine/partial/instantiate.mjs
+function PartialAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(FromType15(type), {}, options) : PartialDeferred(type, options);
+  return result;
+}
+function PartialInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return PartialAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/action/pick.mjs
+function PickDeferred(type, indexer, options = {}) {
+  return Deferred("Pick", [type, indexer], options);
+}
+function Pick(type, indexer_or_keys, options = {}) {
+  const indexer = guard_exports.IsArray(indexer_or_keys) ? KeysToIndexer(indexer_or_keys) : indexer_or_keys;
+  return PickAction(type, indexer, options);
+}
+
+// node_modules/typebox/build/type/engine/pick/from_type.mjs
+function FromKeys2(properties, keys) {
+  const result = guard_exports.Keys(properties).reduce((result2, key) => {
+    return keys.includes(key) ? memory_exports.Assign(result2, { [key]: properties[key] }) : result2;
+  }, {});
+  return result;
+}
+function FromType16(type, indexer) {
+  const indexable = ToIndexable(type);
+  const keys = ToIndexableKeys(indexer);
+  const applied = FromKeys2(indexable, keys);
+  const result = _Object_(applied);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/pick/instantiate.mjs
+function PickAction(type, indexer, options) {
+  const result = CanInstantiate([type, indexer]) ? memory_exports.Update(FromType16(type, indexer), {}, options) : PickDeferred(type, indexer, options);
+  return result;
+}
+function PickInstantiate(context, state, type, indexer, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  const instantiatedIndexer = InstantiateType(context, state, indexer);
+  return PickAction(instantiatedType, instantiatedIndexer, options);
+}
+
+// node_modules/typebox/build/type/action/readonly_object.mjs
+function ReadonlyObjectDeferred(type, options = {}) {
+  return Deferred("ReadonlyObject", [type], options);
+}
+function ReadonlyObject(type, options = {}) {
+  return ReadonlyObjectAction(type, options);
+}
+var ReadonlyType = ReadonlyObject;
+
+// node_modules/typebox/build/type/engine/readonly_object/from_array.mjs
+function FromArray3(type) {
+  const result = AddImmutable(_Array_(type));
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/readonly_object/from_cyclic.mjs
+function FromCyclic4(defs, ref) {
+  const target = CyclicTarget(defs, ref);
+  const partial = FromType17(target);
+  const result = Cyclic(memory_exports.Assign(defs, { [ref]: partial }), ref);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/readonly_object/from_dependent.mjs
+function FromDependent4(if_, then_, else_) {
+  const evaluated = EvaluateDependent(if_, then_, else_);
+  const result = FromType17(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/readonly_object/from_intersect.mjs
+function FromIntersect4(types) {
+  const evaluated = EvaluateIntersect(types);
+  const result = FromType17(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/readonly_object/from_object.mjs
+function FromObject6(properties) {
+  const mapped = guard_exports.Keys(properties).reduce((result2, left) => {
+    return { ...result2, [left]: AddReadonly(properties[left]) };
+  }, {});
+  const result = _Object_(mapped);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/readonly_object/from_tuple.mjs
+function FromTuple4(types) {
+  const result = AddImmutable(Tuple(types));
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/readonly_object/from_union.mjs
+function FromUnion7(types) {
+  const result = types.map((type) => FromType17(type));
+  return Union(result);
+}
+
+// node_modules/typebox/build/type/engine/readonly_object/from_type.mjs
+function FromType17(type) {
+  return IsArray2(type) ? FromArray3(type.items) : IsCyclic(type) ? FromCyclic4(type.$defs, type.$ref) : IsDependent(type) ? FromDependent4(type.if, type.then, type.else) : IsIntersect(type) ? FromIntersect4(type.allOf) : IsObject2(type) ? FromObject6(type.properties) : IsTuple(type) ? FromTuple4(type.items) : IsUnion(type) ? FromUnion7(type.anyOf) : type;
+}
+
+// node_modules/typebox/build/type/engine/readonly_object/instantiate.mjs
+function ReadonlyObjectAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(FromType17(type), {}, options) : ReadonlyObjectDeferred(type);
+  return result;
+}
+function ReadonlyObjectInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return ReadonlyObjectAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/engine/ref/instantiate.mjs
+function RefInstantiate(context, state, type, ref) {
+  return state.visited.includes(ref) ? type : ref in context ? InstantiateType(context, State(state["callstack"], [...state["visited"], ref]), context[ref]) : type;
+}
+
+// node_modules/typebox/build/type/engine/required/from_cyclic.mjs
+function FromCyclic5(defs, ref) {
+  const target = CyclicTarget(defs, ref);
+  const partial = FromType18(target);
+  const result = Cyclic(memory_exports.Assign(defs, { [ref]: partial }), ref);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/required/from_dependent.mjs
+function FromDependent5(if_, then_, else_) {
+  const evaluated = EvaluateDependent(if_, then_, else_);
+  const result = FromType18(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/required/from_intersect.mjs
+function FromIntersect5(types) {
+  const evaluated = EvaluateIntersect(types);
+  const result = FromType18(evaluated);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/required/from_union.mjs
+function FromUnion8(types) {
+  const result = types.map((type) => FromType18(type));
+  return Union(result);
+}
+
+// node_modules/typebox/build/type/action/_remove_optional.mjs
+function RemoveOptionalDeferred(type, options = {}) {
+  return Deferred("RemoveOptional", [type], options);
+}
+function RemoveOptional(type, options = {}) {
+  return RemoveOptionalAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/required/from_object.mjs
+function FromObject7(properties) {
+  const mapped = guard_exports.Keys(properties).reduce((result2, left) => {
+    return { ...result2, [left]: RemoveOptional(properties[left]) };
+  }, {});
+  const result = _Object_(mapped);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/required/from_type.mjs
+function FromType18(type) {
+  return IsCyclic(type) ? FromCyclic5(type.$defs, type.$ref) : IsDependent(type) ? FromDependent5(type.if, type.then, type.else) : IsIntersect(type) ? FromIntersect5(type.allOf) : IsUnion(type) ? FromUnion8(type.anyOf) : IsObject2(type) ? FromObject7(type.properties) : _Object_({});
+}
+
+// node_modules/typebox/build/type/action/required.mjs
+function RequiredDeferred(type, options = {}) {
+  return Deferred("Required", [type], options);
+}
+function Required(type, options = {}) {
+  return RequiredAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/required/instantiate.mjs
+function RequiredAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(FromType18(type), {}, options) : RequiredDeferred(type, options);
+  return result;
+}
+function RequiredInstantiate(context, state, type, options) {
+  const instaniatedType = InstantiateType(context, state, type);
+  return RequiredAction(instaniatedType, options);
+}
+
+// node_modules/typebox/build/type/action/return_type.mjs
+function ReturnTypeDeferred(type, options = {}) {
+  return Deferred("ReturnType", [type], options);
+}
+function ReturnType(type, options = {}) {
+  return ReturnTypeAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/return_type/instantiate.mjs
+function ReturnTypeOperation(type) {
+  return IsFunction2(type) ? type["returnType"] : Never();
+}
+function ReturnTypeAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(ReturnTypeOperation(type), {}, options) : ReturnTypeDeferred(type, options);
+  return result;
+}
+function ReturnTypeInstantiate(context, state, type, options = {}) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return ReturnTypeAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/action/with.mjs
+function WithDeferred(type, options) {
+  return Deferred("With", [type, options], {});
+}
+function With2(type, options) {
+  return WithAction(type, options);
+}
+
+// node_modules/typebox/build/type/engine/with/instantiate.mjs
+function WithAction(type, options) {
+  const result = CanInstantiate([type]) ? memory_exports.Update(type, {}, options) : WithDeferred(type, options);
+  return result;
+}
+function WithInstantiate(context, state, type, options) {
+  const instaniatedType = InstantiateType(context, state, type);
+  return WithAction(instaniatedType, options);
+}
+
+// node_modules/typebox/build/type/engine/rest/spread.mjs
+function SpreadElement(type) {
+  const result = IsRest(type) ? IsTuple(type.items) ? RestSpread(type.items.items) : IsInfer(type.items) ? [type] : IsRef(type.items) ? [type] : [Never()] : [type];
+  return result;
+}
+function RestSpread(types) {
+  const result = types.reduce((result2, left) => {
+    return [...result2, ...SpreadElement(left)];
+  }, []);
+  return result;
+}
+
+// node_modules/typebox/build/type/engine/instantiate.mjs
+function State(callstack, visited) {
+  return { callstack, visited };
+}
+function CanInstantiate(types) {
+  return guard_exports.ShiftLeft(types, (left, right) => IsRef(left) ? false : CanInstantiate(right), () => true);
+}
+function InstantiateProperties(context, state, properties) {
+  return guard_exports.Keys(properties).reduce((result, key) => {
+    return { ...result, [key]: InstantiateType(context, state, properties[key]) };
+  }, {});
+}
+function InstantiateElements(context, state, types) {
+  const elements = InstantiateTypes(context, state, types);
+  const result = RestSpread(elements);
+  return result;
+}
+function InstantiateTypes(context, state, types) {
+  return types.map((type) => InstantiateType(context, state, type));
+}
+function WithModifiers(type, instantiatedType) {
+  const withOptional = IsOptional(type) ? AddOptionalAction(instantiatedType, {}) : instantiatedType;
+  const withReadonly = IsReadonly(type) ? AddReadonlyAction(withOptional, {}) : withOptional;
+  const withImmutable = IsImmutable(type) ? AddImmutableAction(withReadonly, {}) : withReadonly;
+  return withImmutable;
+}
+function InstantiateDeferred(context, state, action, parameters, options) {
+  return (
+    // Modifiers
+    guard_exports.IsEqual(action, "AddImmutable") ? AddImmutableInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "RemoveImmutable") ? RemoveImmutableInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "AddReadonly") ? AddReadonlyInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "RemoveReadonly") ? RemoveReadonlyInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "AddOptional") ? AddOptionalInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "RemoveOptional") ? RemoveOptionalInstantiate(context, state, parameters[0], options) : (
+      // Actions
+      guard_exports.IsEqual(action, "Capitalize") ? CapitalizeInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Conditional") ? ConditionalInstantiate(context, state, parameters[0], parameters[1], parameters[2], parameters[3], options) : guard_exports.IsEqual(action, "ConstructorParameters") ? ConstructorParametersInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Evaluate") ? EvaluateInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Exclude") ? ExcludeInstantiate(context, state, parameters[0], parameters[1], options) : guard_exports.IsEqual(action, "Extract") ? ExtractInstantiate(context, state, parameters[0], parameters[1], options) : guard_exports.IsEqual(action, "Index") ? IndexInstantiate(context, state, parameters[0], parameters[1], options) : guard_exports.IsEqual(action, "InstanceType") ? InstanceTypeInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Interface") ? InterfaceInstantiate(context, state, parameters[0], parameters[1], options) : guard_exports.IsEqual(action, "KeyOf") ? KeyOfInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Lowercase") ? LowercaseInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Mapped") ? MappedInstantiate(context, state, parameters[0], parameters[1], parameters[2], parameters[3], options) : guard_exports.IsEqual(action, "Module") ? ModuleInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "NonNullable") ? NonNullableInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Pick") ? PickInstantiate(context, state, parameters[0], parameters[1], options) : guard_exports.IsEqual(action, "Parameters") ? ParametersInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Partial") ? PartialInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Omit") ? OmitInstantiate(context, state, parameters[0], parameters[1], options) : guard_exports.IsEqual(action, "ReadonlyObject") ? ReadonlyObjectInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Record") ? RecordInstantiate(context, state, parameters[0], parameters[1], options) : guard_exports.IsEqual(action, "Required") ? RequiredInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "ReturnType") ? ReturnTypeInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "TemplateLiteral") ? TemplateLiteralInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Uncapitalize") ? UncapitalizeInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "Uppercase") ? UppercaseInstantiate(context, state, parameters[0], options) : guard_exports.IsEqual(action, "With") ? WithInstantiate(context, state, parameters[0], parameters[1]) : Deferred(action, parameters, options)
+    )
+  );
+}
+function InstantiateImmediate(context, state, type) {
+  const instantiatedType = IsRef(type) ? RefInstantiate(context, state, type, type.$ref) : IsArray2(type) ? _Array_(InstantiateType(context, state, type.items), ArrayOptions(type)) : IsCall(type) ? CallInstantiate(context, state, type.target, type.arguments) : IsConstructor2(type) ? Constructor(InstantiateTypes(context, state, type.parameters), InstantiateType(context, state, type.instanceType), ConstructorOptions(type)) : IsFunction2(type) ? _Function_(InstantiateTypes(context, state, type.parameters), InstantiateType(context, state, type.returnType), FunctionOptions(type)) : IsDependent(type) ? Dependent(InstantiateType(context, state, type.if), InstantiateType(context, state, type.then), InstantiateType(context, state, type.else), DependentOptions(type)) : IsIntersect(type) ? Intersect(InstantiateTypes(context, state, type.allOf), IntersectOptions(type)) : IsObject2(type) ? _Object_(InstantiateProperties(context, state, type.properties), ObjectOptions(type)) : IsRecord(type) ? RecordFromPattern(RecordPattern(type), InstantiateType(context, state, RecordValue(type))) : IsRest(type) ? Rest(InstantiateType(context, state, type.items)) : IsTuple(type) ? Tuple(InstantiateElements(context, state, type.items), TupleOptions(type)) : IsUnion(type) ? Union(InstantiateTypes(context, state, type.anyOf), UnionOptions(type)) : type;
+  const withModifiers = WithModifiers(type, instantiatedType);
+  return withModifiers;
+}
+function InstantiateType(context, state, type) {
+  const result = IsDeferred(type) ? InstantiateDeferred(context, state, type.action, type.parameters, type.options) : InstantiateImmediate(context, state, type);
+  return result;
+}
+function Instantiate(context, type) {
+  return InstantiateType(context, State([], []), type);
+}
+
+// node_modules/typebox/build/type/engine/immutable/instantiate_add.mjs
+function AddImmutableAction(type, options) {
+  const result = memory_exports.Update(type, { "~immutable": true }, options);
+  return result;
+}
+function AddImmutableInstantiate(context, state, type, options) {
+  const instantiatedType = InstantiateType(context, state, type);
+  return AddImmutableAction(instantiatedType, options);
+}
+
+// node_modules/typebox/build/type/action/_add_immutable.mjs
+function AddImmutableDeferred(type, options = {}) {
+  return Deferred("AddImmutable", [type], options);
+}
+function AddImmutable(type, options = {}) {
+  return AddImmutableAction(type, options);
+}
+
+// node_modules/typebox/build/type/action/_remove_readonly.mjs
+function RemoveReadonlyDeferred(type, options = {}) {
+  return Deferred("RemoveReadonly", [type], options);
+}
+
+// node_modules/typebox/build/type/action/evaluate.mjs
+function EvaluateDeferred(type, options = {}) {
+  return Deferred("Evaluate", [type], options);
+}
+function Evaluate(type, options = {}) {
+  return EvaluateAction(type, options);
+}
+
+// node_modules/typebox/build/type/action/module.mjs
+function ModuleDeferred(declarations, options = {}) {
+  return Deferred("Module", [declarations], options);
+}
+function Module2(declarations, options = {}) {
+  return ModuleInstantiate({}, State([], []), declarations, options);
+}
+
+// node_modules/typebox/build/type/script/script.mjs
+function Script2(...args) {
+  const [context, input, options] = arguments_exports.Match(args, {
+    2: (script, options2) => guard_exports.IsString(script) ? [{}, script, options2] : [script, options2, {}],
+    3: (context2, script, options2) => [context2, script, options2],
+    1: (script) => [{}, script, {}]
+  });
+  const result = Script(input);
+  const parsed = guard_exports.IsArray(result) && guard_exports.IsEqual(result.length, 2) ? InstantiateType(context, State([], []), result[0]) : Never();
+  return memory_exports.Update(parsed, {}, options);
+}
+
+// node_modules/typebox/build/typebox.mjs
+var typebox_exports = {};
+__export(typebox_exports, {
+  Any: () => Any,
+  Array: () => _Array_,
+  BigInt: () => BigInt2,
+  Boolean: () => Boolean2,
+  Call: () => Call,
+  Capitalize: () => Capitalize,
+  Codec: () => Codec,
+  Conditional: () => Conditional,
+  Constructor: () => Constructor,
+  ConstructorParameters: () => ConstructorParameters,
+  Cyclic: () => Cyclic,
+  Decode: () => Decode,
+  DecodeBuilder: () => DecodeBuilder,
+  Dependent: () => Dependent,
+  Encode: () => Encode,
+  EncodeBuilder: () => EncodeBuilder,
+  Enum: () => Enum,
+  Evaluate: () => Evaluate,
+  Exclude: () => Exclude,
+  Extends: () => Extends,
+  ExtendsResult: () => result_exports,
+  Extract: () => Extract,
+  Function: () => _Function_,
+  Generic: () => Generic,
+  Identifier: () => Identifier,
+  Immutable: () => Immutable,
+  Index: () => Index,
+  Infer: () => Infer,
+  InstanceType: () => InstanceType,
+  Instantiate: () => Instantiate,
+  Integer: () => Integer,
+  Interface: () => Interface,
+  Intersect: () => Intersect,
+  IsAny: () => IsAny,
+  IsArray: () => IsArray2,
+  IsBigInt: () => IsBigInt2,
+  IsBoolean: () => IsBoolean2,
+  IsCall: () => IsCall,
+  IsCodec: () => IsCodec,
+  IsConstructor: () => IsConstructor2,
+  IsCyclic: () => IsCyclic,
+  IsDependent: () => IsDependent,
+  IsEnum: () => IsEnum,
+  IsEnumValue: () => IsEnumValue,
+  IsFunction: () => IsFunction2,
+  IsGeneric: () => IsGeneric,
+  IsIdentifier: () => IsIdentifier,
+  IsImmutable: () => IsImmutable,
+  IsInfer: () => IsInfer,
+  IsInteger: () => IsInteger2,
+  IsIntersect: () => IsIntersect,
+  IsKind: () => IsKind,
+  IsLiteral: () => IsLiteral,
+  IsNever: () => IsNever,
+  IsNull: () => IsNull2,
+  IsNumber: () => IsNumber2,
+  IsObject: () => IsObject2,
+  IsOptional: () => IsOptional,
+  IsParameter: () => IsParameter,
+  IsReadonly: () => IsReadonly,
+  IsRecord: () => IsRecord,
+  IsRef: () => IsRef,
+  IsRefine: () => IsRefine,
+  IsRest: () => IsRest,
+  IsSchema: () => IsSchema,
+  IsString: () => IsString2,
+  IsSymbol: () => IsSymbol2,
+  IsTemplateLiteral: () => IsTemplateLiteral,
+  IsThis: () => IsThis,
+  IsTuple: () => IsTuple,
+  IsUndefined: () => IsUndefined2,
+  IsUnion: () => IsUnion,
+  IsUnknown: () => IsUnknown,
+  IsUnsafe: () => IsUnsafe,
+  IsVoid: () => IsVoid,
+  KeyOf: () => KeyOf2,
+  Literal: () => Literal,
+  Lowercase: () => Lowercase,
+  Mapped: () => Mapped,
+  Module: () => Module2,
+  Never: () => Never,
+  NonNullable: () => NonNullable,
+  Null: () => Null,
+  Number: () => Number2,
+  Object: () => _Object_,
+  Omit: () => Omit,
+  Optional: () => Optional,
+  Parameter: () => Parameter,
+  Parameters: () => Parameters,
+  Partial: () => Partial,
+  Pick: () => Pick,
+  Readonly: () => Readonly,
+  ReadonlyObject: () => ReadonlyObject,
+  ReadonlyType: () => ReadonlyType,
+  Record: () => Record,
+  RecordKey: () => RecordKey,
+  RecordPattern: () => RecordPattern,
+  RecordValue: () => RecordValue,
+  Ref: () => Ref,
+  Refine: () => Refine,
+  Required: () => Required,
+  Rest: () => Rest,
+  ReturnType: () => ReturnType,
+  Script: () => Script2,
+  String: () => String2,
+  Symbol: () => Symbol2,
+  TemplateLiteral: () => TemplateLiteral2,
+  This: () => This,
+  Tuple: () => Tuple,
+  Uncapitalize: () => Uncapitalize,
+  Undefined: () => Undefined,
+  Union: () => Union,
+  Unknown: () => Unknown,
+  Unsafe: () => Unsafe,
+  Uppercase: () => Uppercase,
+  Void: () => Void,
+  With: () => With2
+});
 
 // dist/clients/ast-grep-tool-logger.js
 import * as path26 from "node:path";
@@ -16431,7 +21901,7 @@ import * as os5 from "node:os";
 import * as path28 from "node:path";
 
 // dist/clients/path-globs.js
-import * as fs18 from "node:fs";
+import * as fs19 from "node:fs";
 import * as path27 from "node:path";
 function fileMatchesPathGlobs(file, cwd, globs) {
   const rel = path27.relative(cwd, file).split(path27.sep).join("/");
@@ -16453,7 +21923,7 @@ async function isGlobEntry(resolved, cwd) {
   const spelled = relativeInside(path27.resolve(cwd), resolved) ?? resolved;
   if (!hasGlobMagic(spelled))
     return false;
-  return fs18.promises.lstat(resolved).then(() => false, (refusal) => {
+  return fs19.promises.lstat(resolved).then(() => false, (refusal) => {
     return refusal.code === "ENOENT" || refusal.code === "ENOTDIR";
   });
 }
@@ -16642,21 +22112,21 @@ function defaultedCwdHomeRefusal(paths, cwd) {
 }
 function astGrepSharedParams() {
   return {
-    lang: Type.String({
+    lang: typebox_exports.String({
       description: "Language id, e.g. typescript, tsx, python, go."
     }),
-    strictness: Type.Optional(Type.String({
+    strictness: typebox_exports.Optional(typebox_exports.String({
       enum: ["smart", "relaxed", "ast", "cst", "signature", "template"],
       description: "Match strictness; default smart."
     })),
     relational: {
-      insideKind: Type.Optional(Type.String({ description: "Ancestor AST node kind filter." })),
-      hasKind: Type.Optional(Type.String({ description: "Immediate child AST node kind filter." })),
-      hasDescendantKind: Type.Optional(Type.String({
+      insideKind: typebox_exports.Optional(typebox_exports.String({ description: "Ancestor AST node kind filter." })),
+      hasKind: typebox_exports.Optional(typebox_exports.String({ description: "Immediate child AST node kind filter." })),
+      hasDescendantKind: typebox_exports.Optional(typebox_exports.String({
         description: "Recursive descendant AST node kind filter."
       })),
-      follows: Type.Optional(Type.String({ description: "Preceding sibling pattern filter." })),
-      precedes: Type.Optional(Type.String({ description: "Following sibling pattern filter." }))
+      follows: typebox_exports.Optional(typebox_exports.String({ description: "Preceding sibling pattern filter." })),
+      precedes: typebox_exports.Optional(typebox_exports.String({ description: "Following sibling pattern filter." }))
     }
   };
 }
@@ -16698,6 +22168,23 @@ function readAstGrepLang(rawArg, required) {
     return required ? { lang: "", refusal: "lang is required" } : { lang: "" };
   return { lang, refusal: `unknown lang "${lang}"; ${validIds}` };
 }
+function withSgconfigNotice(tool) {
+  const { execute } = tool;
+  return {
+    ...tool,
+    async execute(...args) {
+      const result = await execute(...args);
+      const notice = unusedSgconfigNotice();
+      const [first, ...rest] = result.content;
+      if (!notice || !first || result.isError)
+        return result;
+      const text = `${first.text}
+
+${notice}`;
+      return { ...result, content: [{ ...first, text }, ...rest] };
+    }
+  };
+}
 
 // dist/tools/ast-grep-replace.js
 function errorTextWithHint(raw) {
@@ -16718,7 +22205,7 @@ function lineCount(value) {
 }
 function createAstGrepReplaceTool(astGrepClient2, captureLineage) {
   const shared = astGrepSharedParams();
-  return {
+  return withSgconfigNotice({
     name: "ast_grep_replace",
     label: "AST Replace",
     description: 'Find and rewrite code by AST structure; preview by default. Example: `{pattern: "var $X", rewrite: "let $X", apply: false}`.',
@@ -16734,19 +22221,19 @@ function createAstGrepReplaceTool(astGrepClient2, captureLineage) {
       const state = details?.applied ? "applied" : "preview";
       return `ast_grep_replace \u2014 ${n} match${n === 1 ? "" : "es"}, ${state}`;
     }),
-    parameters: Type.Object({
-      pattern: Type.String({
+    parameters: typebox_exports.Object({
+      pattern: typebox_exports.String({
         description: "AST pattern to match (be specific with context)"
       }),
-      rewrite: Type.String({
+      rewrite: typebox_exports.String({
         description: "Replacement using meta-variables from pattern"
       }),
       lang: shared.lang,
-      paths: Type.Optional(Type.Array(Type.String(), {
+      paths: typebox_exports.Optional(typebox_exports.Array(typebox_exports.String(), {
         description: `Specific files/folders. ${PATHS_GLOB_CLAUSE}`
       })),
       ...shared.relational,
-      apply: Type.Optional(Type.Boolean({ description: "Apply changes (default: false)" })),
+      apply: typebox_exports.Optional(typebox_exports.Boolean({ description: "Apply changes (default: false)" })),
       strictness: shared.strictness
     }),
     async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
@@ -16961,7 +22448,7 @@ function createAstGrepReplaceTool(astGrepClient2, captureLineage) {
         }
       };
     }
-  };
+  });
 }
 
 // dist/tools/ast-grep-search.js
@@ -17177,7 +22664,7 @@ function astGrepDumpCompatibilityResult(params, surface) {
 }
 function createAstGrepSearchTool(astGrepClient2) {
   const shared = astGrepSharedParams();
-  return {
+  return withSgconfigNotice({
     name: "ast_grep_search",
     label: "AST Search",
     description: "Search source by AST structure rather than text. Example: find calls with `console.log($MSG)`.",
@@ -17196,38 +22683,38 @@ function createAstGrepSearchTool(astGrepClient2) {
       const applied = details?.applied ? " (applied)" : "";
       return `ast_grep_search \u2014 ${count}${ofTotal} match${count === 1 && !ofTotal ? "" : "es"}${applied}`;
     }),
-    parameters: Type.Object({
-      dump: Type.Optional(Type.Boolean()),
-      pattern: Type.Optional(Type.String({ description: "AST pattern." })),
+    parameters: typebox_exports.Object({
+      dump: typebox_exports.Optional(typebox_exports.Boolean()),
+      pattern: typebox_exports.Optional(typebox_exports.String({ description: "AST pattern." })),
       lang: shared.lang,
-      paths: Type.Optional(Type.Array(Type.String(), {
+      paths: typebox_exports.Optional(typebox_exports.Array(typebox_exports.String(), {
         maxItems: MAX_PATHS_ENTRIES,
         description: `Files or directories to search. ${PATHS_GLOB_CLAUSE}`
       })),
-      selector: Type.Optional(Type.String({
+      selector: typebox_exports.Optional(typebox_exports.String({
         description: "AST node kind filter."
       })),
-      context: Type.Optional(Type.Number({
+      context: typebox_exports.Optional(typebox_exports.Number({
         description: "Context lines around matches."
       })),
-      nodeKind: Type.Optional(Type.String({
+      nodeKind: typebox_exports.Optional(typebox_exports.String({
         description: "AST node kind without a pattern."
       })),
       ...shared.relational,
-      rule: Type.Optional(Type.String({
+      rule: typebox_exports.Optional(typebox_exports.String({
         description: "Raw ast-grep YAML rule."
       })),
-      skip: Type.Optional(Type.Number({
+      skip: typebox_exports.Optional(typebox_exports.Number({
         description: "Matches to skip for pagination."
       })),
-      maxMatches: Type.Optional(Type.Number({
+      maxMatches: typebox_exports.Optional(typebox_exports.Number({
         description: "Maximum matches to return."
       })),
-      groupByFile: Type.Optional(Type.Boolean({
+      groupByFile: typebox_exports.Optional(typebox_exports.Boolean({
         description: "Group matches by file."
       })),
       strictness: shared.strictness,
-      validateOnly: Type.Optional(Type.Boolean({
+      validateOnly: typebox_exports.Optional(typebox_exports.Boolean({
         description: "Validate without scanning."
       }))
     }),
@@ -17631,14 +23118,560 @@ ${hint}` : `${output}${paginationNote}`;
         };
       }
     }
-  };
+  });
 }
 
 // dist/tools/lens-diagnostics.js
-import { promises as fs22 } from "node:fs";
+import { promises as fs23 } from "node:fs";
 import * as fsSync from "node:fs";
 import * as os8 from "node:os";
 import * as path36 from "node:path";
+
+// dist/clients/out-of-band-changes.js
+import { accessSync, constants, promises as fsp, statSync as statSync8 } from "node:fs";
+import * as os6 from "node:os";
+import { basename as basename6, join as join16, relative as relative6 } from "node:path";
+var INSTALL_LOCKFILES = [
+  "package-lock.json",
+  "npm-shrinkwrap.json",
+  "pnpm-lock.yaml",
+  "aube-lock.yaml",
+  "yarn.lock",
+  "bun.lock",
+  "bun.lockb",
+  "uv.lock",
+  "poetry.lock",
+  "Pipfile.lock",
+  "pdm.lock",
+  "go.sum",
+  "Cargo.lock"
+];
+var VENV_LIB_DIR = "lib";
+var VENV_WINDOWS_SITE_PACKAGES = join16("Lib", "site-packages");
+var VENV_INTERPRETER_DIRS_MAX = 4;
+var DECLARATION_WALK_MAX_DIRS = 4096;
+var DECLARATION_WALK_MAX_FILES = 2048;
+var SOURCE_WALK_MAX_FILES = 2e4;
+var ANSWER_LOOK_MAX_ROOTS = 8;
+var DECLARATION_WALK_CONCURRENCY = 16;
+var DECLARATION_FILE = /(?:\.d\.[cm]?ts|\.pyi)$/i;
+var MAX_ROOTS = 64;
+function declarationLookIntervalMs() {
+  return nonNegativeIntEnv("PI_LENS_DECLARATION_LOOK_MS", 2e3);
+}
+var records = new BoundedFifoMap(MAX_ROOTS);
+var looks = createSingleFlight({ coalesceTrailing: true });
+var forwardedEvents = new BoundedFifoMap(DECLARATION_WALK_MAX_FILES);
+function takeUnsent(changes, printOf, live) {
+  const clients = new WeakSet(live);
+  return changes.filter(({ filePath, type }) => {
+    const key = normalizeMapKey(filePath);
+    const event = `${type}:${printOf(filePath) ?? ""}`;
+    const sent = forwardedEvents.get(key);
+    if (sent?.event === event && live.every((one) => sent.clients.has(one)))
+      return false;
+    forwardedEvents.set(key, { event, clients });
+    return true;
+  });
+}
+var owedWalks = new BoundedFifoMap(MAX_ROOTS);
+function oweDeclarationWalk(root, trigger, walk = "trigger") {
+  if (demandsWalk(trigger, walk))
+    owedWalks.set(normalizeMapKey(root), true);
+}
+function demandsWalk(trigger, walk) {
+  return walk === "always" || trigger === "tool_result" && walk !== "interval";
+}
+var fingerprint = (stat) => `${stat.ino}:${stat.size}:${stat.mtimeMs}`;
+var isAbsence = (err) => {
+  const code = err?.code;
+  return code === "ENOENT" || code === "ENOTDIR";
+};
+var isSealed = (dir, err) => {
+  if (err.code !== "EACCES")
+    return false;
+  try {
+    accessSync(dir, constants.X_OK);
+    return false;
+  } catch (denied) {
+    return denied.code === "EACCES";
+  }
+};
+var fingerprintChangedAt = (print) => Number(print.slice(print.lastIndexOf(":") + 1));
+var isBelowRootConfig = (filePath) => BELOW_ROOT_CONFIG_FILE_NAMES.has(basename6(filePath));
+function diffServerConfigs(root, before, after) {
+  return diffDeclarations(new Map([...before].map(([name, print]) => [join16(root, name), print])), new Map([...after].map(([name, print]) => [join16(root, name), print])));
+}
+async function readVenvInstallParts(root, listed) {
+  const targets = [];
+  for (const name of PROJECT_VENV_DIR_NAMES) {
+    if (!listed.has(name))
+      continue;
+    const venvRoot = join16(root, name);
+    targets.push({
+      label: `${name}/${VENV_WINDOWS_SITE_PACKAGES}`,
+      dir: join16(venvRoot, VENV_WINDOWS_SITE_PACKAGES)
+    });
+    let interpreters;
+    try {
+      interpreters = await fsp.readdir(join16(venvRoot, VENV_LIB_DIR), {
+        withFileTypes: true
+      });
+    } catch {
+      continue;
+    }
+    interpreters.sort((a, b) => compareOrdinal(a.name, b.name));
+    const interpreterDirs = interpreters.filter((entry) => entry.isDirectory() || entry.isSymbolicLink()).slice(0, VENV_INTERPRETER_DIRS_MAX);
+    for (const interpreter of interpreterDirs) {
+      targets.push({
+        label: `${name}/${VENV_LIB_DIR}/${interpreter.name}/site-packages`,
+        dir: join16(venvRoot, VENV_LIB_DIR, interpreter.name, "site-packages")
+      });
+    }
+  }
+  return Promise.all(targets.map(async (target) => {
+    try {
+      const stat = await fsp.stat(target.dir);
+      return {
+        part: `${target.label}=${fingerprint(stat)}`,
+        changedAt: stat.mtimeMs
+      };
+    } catch {
+      return { part: `${target.label}=-`, changedAt: 0 };
+    }
+  }));
+}
+async function readInstallStamp(root) {
+  let listed;
+  try {
+    listed = new Set(await fsp.readdir(root));
+  } catch {
+    return { stamp: "-", newestChangeMs: 0, configs: void 0 };
+  }
+  const names = [];
+  for (const name of INSTALL_LOCKFILES)
+    if (listed.has(name))
+      names.push(name);
+  let linkPrint;
+  let linkChangedAt = 0;
+  if (listed.has("node_modules")) {
+    for (const marker of INSTALL_MARKERS)
+      names.push(`node_modules/${marker}`);
+    let link;
+    try {
+      link = await fsp.lstat(join16(root, "node_modules"));
+    } catch {
+      link = void 0;
+    }
+    if (link?.isSymbolicLink()) {
+      linkPrint = `node_modules=${fingerprint(link)}`;
+      linkChangedAt = link.mtimeMs;
+    }
+  }
+  const configNames = [];
+  for (const name of SERVER_CONFIG_FILE_NAMES)
+    if (listed.has(name))
+      configNames.push(name);
+  const [statted, venvParts] = await Promise.all([
+    Promise.all([...names, ...configNames].map(async (name) => {
+      try {
+        const stat = await fsp.stat(join16(root, name));
+        return {
+          part: `${name}=${fingerprint(stat)}`,
+          changedAt: stat.mtimeMs
+        };
+      } catch {
+        return { part: `${name}=-`, changedAt: 0 };
+      }
+    })),
+    readVenvInstallParts(root, listed)
+  ]);
+  const parts = statted.slice(0, names.length);
+  const configs = /* @__PURE__ */ new Map();
+  for (const [index, name] of configNames.entries()) {
+    const print = statted[names.length + index].part.slice(name.length + 1);
+    if (print !== "-")
+      configs.set(name, print);
+  }
+  if (linkPrint !== void 0)
+    parts.push({ part: linkPrint, changedAt: linkChangedAt });
+  parts.push(...venvParts);
+  return {
+    configs,
+    stamp: parts.map((entry) => entry.part).join("|"),
+    newestChangeMs: parts.reduce((newest, entry) => Math.max(newest, entry.changedAt), 0)
+  };
+}
+var COARSE_MTIME_SLACK_MS = 1e3;
+function firstLookSawInstall(install, since) {
+  return since !== void 0 && since > 0 && install.newestChangeMs >= since - COARSE_MTIME_SLACK_MS;
+}
+async function walkDeclarations(root, watchers) {
+  const rootKey = normalizeMapKey(root);
+  let sources = [];
+  let sourcesUnreadable = false;
+  const unreadableFiles = [];
+  const addSources = (dir, entries) => {
+    const below = toPosix(relative6(root, dir));
+    const dirKey = below ? `${rootKey}/${below}` : rootKey;
+    const reading = watchers.filter((watcher) => `${dirKey}/`.startsWith(`${watcher.root}/`));
+    if (reading.length === 0)
+      return;
+    for (const entry of entries) {
+      if (!sources)
+        return;
+      const filePath = join16(dir, entry.name);
+      if (!entry.isFile() || !reading.some((w) => w.wants(filePath)))
+        continue;
+      let stat;
+      try {
+        stat = statSync8(filePath, { throwIfNoEntry: false });
+      } catch {
+        sourcesUnreadable = true;
+        unreadableFiles.push(filePath);
+      }
+      if (!stat)
+        continue;
+      sources.push({
+        filePath,
+        key: `${dirKey}/${entry.name}`,
+        size: stat.size,
+        mtimeMs: stat.mtimeMs
+      });
+      if (sources.length > SOURCE_WALK_MAX_FILES)
+        sources = void 0;
+    }
+  };
+  const found = [];
+  const unreadable = [];
+  const queue = [root];
+  let next = 0;
+  let capped = false;
+  const worker = async () => {
+    while (!capped && next < queue.length) {
+      if (next >= DECLARATION_WALK_MAX_DIRS) {
+        capped = true;
+        return;
+      }
+      const dir = queue[next++];
+      let entries;
+      try {
+        entries = await fsp.readdir(dir, { withFileTypes: true });
+      } catch (err) {
+        unreadable.push(dir);
+        if (!isAbsence(err) && !isSealed(dir, err))
+          sourcesUnreadable = true;
+        continue;
+      }
+      addSources(dir, entries);
+      for (const entry of entries) {
+        if (entry.isDirectory()) {
+          if (!isExcludedDirName(entry.name))
+            queue.push(join16(dir, entry.name));
+        } else if (entry.isFile() && (DECLARATION_FILE.test(entry.name) || // #5501 r3: a member manifest below the root. The root's own are
+        // statted with the install stamp, so the walk skips them.
+        dir !== root && BELOW_ROOT_CONFIG_FILE_NAMES.has(entry.name))) {
+          found.push(join16(dir, entry.name));
+        }
+      }
+      if (found.length > DECLARATION_WALK_MAX_FILES)
+        capped = true;
+    }
+  };
+  while (!capped && next < queue.length)
+    await Promise.all(Array.from({ length: DECLARATION_WALK_CONCURRENCY }, worker));
+  if (capped)
+    return void 0;
+  found.sort(compareOrdinal);
+  const declarations = /* @__PURE__ */ new Map();
+  const prints = await Promise.all(found.map(async (filePath) => {
+    try {
+      return [filePath, fingerprint(await fsp.stat(filePath))];
+    } catch (err) {
+      if (isAbsence(err)) {
+        return void 0;
+      }
+      return [filePath, void 0];
+    }
+  }));
+  for (const print of prints) {
+    if (print === void 0)
+      continue;
+    if (print[1] === void 0)
+      unreadableFiles.push(print[0]);
+    else
+      declarations.set(print[0], print[1]);
+  }
+  return {
+    declarations,
+    unreadable,
+    // A file both checks could not stat is one file.
+    unreadableFiles: [...new Set(unreadableFiles)],
+    sources,
+    sourcesUnreadable
+  };
+}
+function carryUnreadable(declarations, previous, walk) {
+  if (!declarations || !previous || !walk || walk.unreadable.length === 0 && walk.unreadableFiles.length === 0)
+    return { carried: 0, dropped: 0 };
+  const unreadableFiles = new Set(walk.unreadableFiles);
+  const carried = [];
+  for (const filePath of previous.keys()) {
+    if (declarations.has(filePath))
+      continue;
+    const underUnreadableDir = walk.unreadable.some((dir) => isUnderDir(filePath, dir));
+    if (!underUnreadableDir && !unreadableFiles.has(filePath))
+      continue;
+    carried.push(filePath);
+  }
+  carried.sort(compareOrdinal);
+  let dropped = 0;
+  for (const filePath of carried) {
+    if (declarations.size >= DECLARATION_WALK_MAX_FILES) {
+      dropped++;
+      continue;
+    }
+    declarations.set(filePath, previous.get(filePath));
+  }
+  return { carried: carried.length - dropped, dropped };
+}
+function diffDeclarations(before, after) {
+  const changes = [];
+  for (const [filePath, print] of after) {
+    const prior = before.get(filePath);
+    if (prior === void 0)
+      changes.push({ filePath, type: 1 });
+    else if (prior !== print)
+      changes.push({ filePath, type: 2 });
+  }
+  for (const filePath of before.keys())
+    if (!after.has(filePath))
+      changes.push({ filePath, type: 3 });
+  return changes;
+}
+function firstLookFreshConfigs(root, rootConfigs, walked, since) {
+  if (since === void 0 || since <= 0)
+    return [];
+  const floor = since - COARSE_MTIME_SLACK_MS;
+  const fresh = [];
+  for (const [name, print] of rootConfigs ?? [])
+    if (fingerprintChangedAt(print) >= floor)
+      fresh.push({ filePath: join16(root, name), type: 2 });
+  for (const [filePath, print] of walked ?? [])
+    if (isBelowRootConfig(filePath) && fingerprintChangedAt(print) >= floor)
+      fresh.push({ filePath, type: 2 });
+  return fresh;
+}
+function earliestOverlappingLaunch(root, clients) {
+  const rootKey = normalizeMapKey(root);
+  let earliest;
+  for (const client of clients)
+    if (rootsOverlap(normalizeMapKey(client.root), rootKey))
+      earliest = earliest === void 0 ? client.spawnedAt : Math.min(earliest, client.spawnedAt);
+  return earliest ?? 0;
+}
+function lookForOutOfBandChanges(root, trigger, runtime, options = {}) {
+  if (options.signal?.aborted)
+    return Promise.resolve();
+  const homeRoot = isAtOrAboveHomeDir(realpathOrResolve(root), realpathOrResolve(os6.homedir()));
+  if (homeRoot)
+    recordDegradationOnce({
+      kind: "lsp-declaration-look-capped",
+      subject: "home-root",
+      reason: "a session root that is the home folder or above it is not walked for declaration files changed outside pi-lens; such a change under it is not looked for (a dependency install still is)"
+    });
+  const key = normalizeMapKey(root);
+  oweDeclarationWalk(root, trigger, options.walk);
+  const look = looks.run(key, () => lookOnce(root, key, trigger, runtime, options, homeRoot));
+  return untilAborted(look, options.signal);
+}
+async function lookBeforeAnswer(cwd, targets, service, signal) {
+  const stamp = signal?.aborted ? void 0 : await untilAborted(readProjectDiskStamp(cwd), signal);
+  const cwdKey = normalizeMapKey(cwd);
+  const targetKeys = targets.map(normalizeMapKey);
+  const asked = (service.livePrimaryClientRoots?.() ?? []).filter(({ root }) => root !== cwdKey && targetKeys.some((target) => rootsOverlap(target, root)));
+  const watchers = service.closedFileWatchers?.() ?? [];
+  const unlooked = new Set(asked.slice(ANSWER_LOOK_MAX_ROOTS).map(({ root }) => root));
+  const beyond = unlooked.size;
+  const options = {
+    walk: "always",
+    signal,
+    // #5501: a server may have started before a root's first look. Never
+    // `since`: a server that writes its own lockfile as it starts
+    // (rust-analyzer) would read as an install and be started again.
+    liveClients: () => service.livePrimaryClientRoots?.() ?? []
+  };
+  await Promise.all([
+    lookForOutOfBandChanges(cwd, "tool_call", void 0, options),
+    ...asked.slice(0, ANSWER_LOOK_MAX_ROOTS).map(({ root }) => lookForOutOfBandChanges(root, "tool_call", void 0, options).catch((cause) => {
+      unlooked.add(root);
+      recordDegradationOnce({
+        kind: "lsp-client-root-look-failed",
+        subject: root,
+        reason: `the look at a live client root failed: ${cause instanceof Error ? cause.message : String(cause)}`
+      });
+    }))
+  ]);
+  if (beyond > 0)
+    recordDegradationOnce({
+      kind: "lsp-source-look-capped",
+      subject: "roots",
+      reason: `one diagnostics call covered ${asked.length} live server roots and looked at ${ANSWER_LOOK_MAX_ROOTS}; files under the others read unconfirmed, not clean`
+    });
+  if (!signal?.aborted)
+    await service.sweepDocumentDrift?.({ force: true, full: true });
+  const unseen = watchers.filter(({ root }) => unlooked.has(root) || !records.get(root)?.sourcesSeen);
+  return {
+    mayBeStale: (filePath) => unseen.some((watcher) => isUnderDir(filePath, watcher.root) && watcher.serves(filePath)),
+    diskStamp: stamp && unseen.some(({ root }) => isUnderDir(root, stamp.root) || isUnderDir(stamp.root, root)) ? void 0 : stamp
+  };
+}
+var CONFIG_SOURCE = "config";
+var CHANGE_TYPE = {
+  1: "created",
+  2: "changed",
+  3: "deleted"
+};
+function outOfBandChange(root, installed, changes, configChanges, unsent, at) {
+  const sources = [
+    ...installed ? ["install"] : [],
+    ...changes.length > 0 ? ["declarations"] : [],
+    ...configChanges.length > 0 ? [CONFIG_SOURCE] : []
+  ];
+  const pathChanges = unsent.map((change) => ({
+    filePath: change.filePath,
+    type: CHANGE_TYPE[change.type]
+  }));
+  return {
+    root,
+    origin: "out-of-band",
+    sources,
+    // A stat fingerprint, not the bytes: an `inferred` change may never by
+    // itself confirm that a finding was not reproduced.
+    kind: "inferred",
+    // A config file changes the analysis of every file under its root, so it
+    // cannot be enumerated any more than an install can: the cache refuses
+    // everything scanned before it (`"unknown"`), never just the config path.
+    paths: configChanges.length > 0 ? "unknown" : changes.length > 0 ? changes.map((change) => normalizeMapKey(change.filePath)) : installed ? "unknown" : [],
+    ...pathChanges.length > 0 ? { pathChanges } : {},
+    at
+  };
+}
+async function lookOnce(root, key, trigger, runtime, options, skipWalk) {
+  const walkOwed = owedWalks.delete(key);
+  const started = Date.now();
+  const prior = records.get(key);
+  const walkDue = !skipWalk && (walkOwed || prior === void 0 || started - prior.walkedAt >= declarationLookIntervalMs());
+  const service = peekLSPService();
+  const watchers = (service?.closedFileWatchers?.() ?? []).filter((watcher) => rootsOverlap(watcher.root, key));
+  const [install, walked] = await Promise.all([
+    readInstallStamp(root),
+    walkDue ? walkDeclarations(root, watchers) : Promise.resolve(void 0)
+  ]);
+  const observed = walkDue ? walked : void 0;
+  const carry = carryUnreadable(observed?.declarations, prior?.declarations, observed);
+  const incomplete = carry.dropped > 0;
+  const declarations = incomplete ? prior?.declarations : observed?.declarations ?? prior?.declarations;
+  records.set(key, {
+    stamp: install.stamp,
+    // An unlistable root keeps the previous baseline: reading it as "no
+    // config files" would publish every one as created on the next look.
+    configs: install.configs ?? prior?.configs,
+    declarations,
+    walkedAt: walkDue && !incomplete ? started : prior?.walkedAt ?? started,
+    sourcesSeen: walkDue ? walked?.sources !== void 0 && !walked.sourcesUnreadable : prior?.sourcesSeen ?? false
+  });
+  if (walkDue && watchers.length > 0 && !walked?.sources)
+    recordDegradationOnce({
+      kind: "lsp-source-look-capped",
+      subject: key,
+      reason: `the look for source files another program changed passed ${DECLARATION_WALK_MAX_DIRS} directories or ${SOURCE_WALK_MAX_FILES} files; such a change under this root may reach no language server, so its files read unconfirmed, not clean`
+    });
+  if (walkDue && walked === void 0)
+    recordDegradationOnce({
+      kind: "lsp-declaration-look-capped",
+      subject: key,
+      reason: `the declaration-file walk passed ${DECLARATION_WALK_MAX_DIRS} directories or ${DECLARATION_WALK_MAX_FILES} files; declaration files created, edited or deleted outside pi-lens under this root reach no language server and no diagnostics-cache entry is refused for them`
+    });
+  const unreadableFiles = observed?.unreadableFiles ?? [];
+  if (observed && (observed.unreadable.length > 0 || unreadableFiles.length > 0)) {
+    const firstUnreadable = observed.unreadable[0] ?? unreadableFiles[0];
+    incrementDegradationCount({
+      kind: "lsp-declaration-walk-unreadable",
+      subject: key,
+      reason: `${incomplete ? `${carry.dropped} declaration file(s) could not be carried past the ${DECLARATION_WALK_MAX_FILES}-file cap, so the previous walk's map stands; ` : ""}${observed.unreadable.length} unreadable dir(s) and ${unreadableFiles.length} unreadable file(s) under this root, first \`${firstUnreadable}\`; ${carry.carried} declaration file(s) kept their previous fingerprint, so a change there is not read as a deletion`,
+      metadata: {
+        unreadableDirs: observed.unreadable.length,
+        firstUnreadableDir: observed.unreadable[0],
+        unreadableFiles: unreadableFiles.length,
+        firstUnreadableFile: unreadableFiles[0],
+        heldBackDeclarations: carry.carried,
+        carriedDropped: carry.dropped
+      }
+    });
+  }
+  const installed = prior === void 0 ? firstLookSawInstall(install, options.since) : install.stamp !== prior.stamp;
+  const firstLookConfigs = prior === void 0 ? firstLookFreshConfigs(root, install.configs, observed?.declarations, options.since ?? (options.liveClients ? earliestOverlappingLaunch(root, options.liveClients()) : void 0)) : [];
+  const syncSources = async () => {
+    service?.sendGoneDocuments?.(key);
+    if (service && walked?.sources && watchers.length > 0)
+      await service.syncClosedFiles(key, walked.sources, watchers);
+  };
+  if (prior === void 0 && !installed && firstLookConfigs.length === 0)
+    return syncSources();
+  const walkChanges = walkDue && !incomplete && declarations && prior?.declarations ? diffDeclarations(prior.declarations, declarations) : [];
+  const changes = [];
+  const configChanges = [
+    ...install.configs && prior?.configs ? diffServerConfigs(root, prior.configs, install.configs) : [],
+    ...firstLookConfigs
+  ];
+  for (const change of walkChanges)
+    (isBelowRootConfig(change.filePath) ? configChanges : changes).push(change);
+  if (!installed && changes.length === 0 && configChanges.length === 0)
+    return syncSources();
+  const at = Date.now();
+  ensureDiskChangeSubscribers();
+  const found = [...changes, ...configChanges];
+  const unsent = takeUnsent(found, (filePath) => declarations?.get(filePath) ?? install.configs?.get(basename6(filePath)), service?.liveClients?.() ?? []);
+  const { results, failedSubscribers } = await publishDiskChange(outOfBandChange(root, installed, changes, configChanges, unsent, at), runtime);
+  await syncSources();
+  const restarted = failedSubscribers.has(LSP_CONSUMER) ? -1 : results.get(LSP_CONSUMER)?.restarted ?? 0;
+  const count = (type) => changes.reduce((n, change) => n + (change.type === type ? 1 : 0), 0);
+  logLatency({
+    type: "phase",
+    phase: "lsp_out_of_band_change",
+    filePath: root,
+    durationMs: Date.now() - started,
+    result: [
+      ...installed ? ["install"] : [],
+      ...changes.length > 0 ? ["declarations"] : [],
+      ...configChanges.length > 0 ? [CONFIG_SOURCE] : []
+    ].join("+"),
+    metadata: {
+      trigger,
+      restarted,
+      // Which look produced this row: the root's FIRST look (no record yet,
+      // so only a live-client epoch can make it publish: `since`, #4532, or
+      // `liveClients` for configs, #5501)
+      // or a later look compared against the recorded stamp. Both the
+      // session-cwd root and a live client's root write the same record,
+      // so this names the look, not the caller.
+      scope: prior === void 0 ? "first-look" : "recorded",
+      // #4532 gap 6: the walk served a demand this row's own trigger did not
+      // make: a bash result that joined this flight (`owedWalks`).
+      joinedWalk: walkOwed && !demandsWalk(trigger, options.walk),
+      created: count(1),
+      changed: count(2),
+      deleted: count(3),
+      // #4535: found here, and already sent by the look at another root.
+      sentByOtherRoot: found.length - unsent.length,
+      // The server config files this look forwarded (#4532), by path from the
+      // root: a member manifest below it (#5501 r3) is told apart by its
+      // directory.
+      configs: configChanges.map((change) => `${CHANGE_TYPE[change.type]}:${toPosix(relative6(root, change.filePath))}`)
+    }
+  });
+}
 
 // dist/clients/project-diagnostics/extractors.js
 var WARM_TRIGGER = {
@@ -17696,8 +23729,8 @@ function reasonFromAvailabilityVerdict(tool, verdict) {
 }
 
 // dist/clients/project-diagnostics/fresh-fetch.js
-import * as fs20 from "node:fs";
-import * as os6 from "node:os";
+import * as fs21 from "node:fs";
+import * as os7 from "node:os";
 import * as path34 from "node:path";
 
 // dist/clients/project-diagnostics/runner-adapters/jscpd.js
@@ -17800,7 +23833,7 @@ function opengrepResultToProjectDiagnostics(cwd, result) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/runner-findings.js
-import * as fs19 from "node:fs";
+import * as fs20 from "node:fs";
 import * as path33 from "node:path";
 function failureMessage(failure) {
   const firstLine2 = failure.message.split("\n")[0]?.slice(0, 300) ?? "";
@@ -17867,7 +23900,7 @@ function testRunnerFindingsToProjectDiagnostics(cache, cwd, runtime) {
     return [];
   const validation = cwd ? validateAdvisoryProvenance(cache, cwd, runtime) : { status: "unknown", reasons: ["validation-context-missing"] };
   const root = cwd ?? process.cwd();
-  const missingKeys = new Set((cache.provenance?.files ?? []).filter((file) => !fs19.existsSync(path33.resolve(root, file.path))).map((file) => advisoryPathKey(file.path, root)));
+  const missingKeys = new Set((cache.provenance?.files ?? []).filter((file) => !fs20.existsSync(path33.resolve(root, file.path))).map((file) => advisoryPathKey(file.path, root)));
   const historical = cache.superseded === true || cache.stale === true || validation.status !== "current";
   return cache.results.filter((result) => !missingKeys.has(advisoryPathKey(result.file, root))).flatMap((result) => testResultToProjectDiagnostics(result, historical)).map((diagnostic) => historical ? {
     ...diagnostic,
@@ -17902,7 +23935,7 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
   let analysisRootValidation;
   if (options.analysisRoot !== void 0) {
     try {
-      if (!fs20.statSync(requestedRoot).isDirectory()) {
+      if (!fs21.statSync(requestedRoot).isDirectory()) {
         throw new Error("is not a directory");
       }
       analysisRoot = realpathOrResolve(requestedRoot);
@@ -17936,7 +23969,7 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
     analysisRoot = realpathOrResolve(cwd);
   }
   const unsafeRootReason = "the analysis root resolves at or above the home directory; heavyweight analyzers refuse to walk from there (#747)";
-  const homeRoot = realpathOrResolve(options.homeDir ?? os6.homedir());
+  const homeRoot = realpathOrResolve(options.homeDir ?? os7.homedir());
   if (options.analysisRoot !== void 0) {
     const unsafeExplicitRoot = !isSameOrWithin(homeRoot, analysisRoot) || isSameOrWithin(analysisRoot, homeRoot);
     analysisRootValidation = unsafeExplicitRoot ? {
@@ -18035,8 +24068,15 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
       summary: "summary" in result && typeof result.summary === "string" ? result.summary : "analyzer reported an unsuccessful run"
     });
   }
-  function task(id, run) {
-    return run().finally(() => settledIds.add(id));
+  const admission = projectCodeAdmission(cwd);
+  async function task(id, run) {
+    try {
+      const refusal = await admission.run(id, analysisRoot, run);
+      if (refusal)
+        markCold(id, refusal);
+    } finally {
+      settledIds.add(id);
+    }
   }
   const tasks = [
     // knip — always applicable to probe (KnipClient.analyze itself no-ops
@@ -18064,7 +24104,7 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
         markCold("jscpd", reasonFromAvailabilityVerdict("jscpd", clients.jscpdClient.getAvailabilityVerdict?.()));
         return;
       }
-      const isTsProject = fs20.existsSync(path34.join(analysisRoot, "tsconfig.json"));
+      const isTsProject = fs21.existsSync(path34.join(analysisRoot, "tsconfig.json"));
       const scannerKey = isTsProject ? "jscpd-ts" : "jscpd";
       const startMs = Date.now();
       const result = await clients.jscpdClient.scan(analysisRoot, void 0, void 0, isTsProject);
@@ -18093,6 +24133,8 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
         cacheManager2.writeCache("madge", result, analysisRoot, {
           scanDurationMs: Date.now() - startMs
         });
+      } else if (!result.notApplicable) {
+        markCold("madge", "madge did not analyse this root");
       }
       record("madge", circularDepsToProjectDiagnostics(analysisRoot, result.circular ?? []), Date.now() - startMs, result.analyzed === true, result, laneObservedAtMs(result.scannedAt, startMs));
     }),
@@ -18122,6 +24164,10 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
         recordFailed("gitleaks", result);
         return;
       }
+      if (result.analyzed !== true) {
+        markCold("gitleaks", result.summary ?? "gitleaks did not analyse this root");
+        return;
+      }
       cacheManager2.writeCache("gitleaks", result, analysisRoot, {
         scanDurationMs: Date.now() - startMs
       });
@@ -18141,6 +24187,10 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
       const result = await clients.govulncheckClient.analyze(analysisRoot);
       if (!result.success) {
         recordFailed("govulncheck", result);
+        return;
+      }
+      if (result.analyzed !== true) {
+        markCold("govulncheck", result.summary ?? "govulncheck did not analyse this root");
         return;
       }
       cacheManager2.writeCache("govulncheck", result, analysisRoot, {
@@ -18208,6 +24258,10 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
         recordFailed("trivy", result);
         return;
       }
+      if (result.analyzed !== true) {
+        markCold("trivy", result.summary ?? "trivy did not analyse this root");
+        return;
+      }
       cacheManager2.writeCache("trivy", result, analysisRoot, {
         scanDurationMs: Date.now() - startMs
       });
@@ -18234,6 +24288,8 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
           cacheManager2.writeCache(cacheKey, result, analysisRoot, {
             scanDurationMs: Date.now() - startMs
           });
+        } else {
+          markCold("dead-code", result.summary || "dead-code did not analyse this root");
         }
         const adapted = deadCodeResultToProjectDiagnostics(analysisRoot, result);
         record("dead-code", adapted, Date.now() - startMs, result.analyzed === true, result, laneObservedAtMs(result.scannedAt, startMs));
@@ -18371,429 +24427,8 @@ function makeProgressReporter(onUpdate, label, throttleMs = 250) {
 }
 
 // dist/tools/lsp-diagnostics.js
-import * as fs21 from "node:fs";
+import * as fs22 from "node:fs";
 import * as path35 from "node:path";
-
-// dist/clients/out-of-band-changes.js
-import { promises as fsp } from "node:fs";
-import * as os7 from "node:os";
-import { basename as basename7, join as join17, relative as relative7 } from "node:path";
-var INSTALL_LOCKFILES = [
-  "package-lock.json",
-  "npm-shrinkwrap.json",
-  "pnpm-lock.yaml",
-  "yarn.lock",
-  "bun.lock",
-  "bun.lockb",
-  "uv.lock",
-  "poetry.lock",
-  "Pipfile.lock",
-  "pdm.lock",
-  "go.sum",
-  "Cargo.lock"
-];
-var INSTALL_MARKERS = [
-  ".package-lock.json",
-  ".modules.yaml",
-  ".yarn-state.yml",
-  ".yarn-integrity"
-];
-var VENV_LIB_DIR = "lib";
-var VENV_WINDOWS_SITE_PACKAGES = join17("Lib", "site-packages");
-var VENV_INTERPRETER_DIRS_MAX = 4;
-var DECLARATION_WALK_MAX_DIRS = 4096;
-var DECLARATION_WALK_MAX_FILES = 2048;
-var DECLARATION_WALK_CONCURRENCY = 16;
-var DECLARATION_FILE = /(?:\.d\.[cm]?ts|\.pyi)$/i;
-var MAX_ROOTS = 64;
-function declarationLookIntervalMs() {
-  return nonNegativeIntEnv("PI_LENS_DECLARATION_LOOK_MS", 2e3);
-}
-var records = new BoundedFifoMap(MAX_ROOTS);
-var looks = createSingleFlight({ coalesceTrailing: true });
-var owedWalks = new BoundedFifoMap(MAX_ROOTS);
-function oweDeclarationWalk(root, trigger, walk = "trigger") {
-  if (demandsWalk(trigger, walk))
-    owedWalks.set(normalizeMapKey(root), true);
-}
-function demandsWalk(trigger, walk) {
-  return walk === "always" || trigger === "tool_result" && walk !== "interval";
-}
-var fingerprint = (stat) => `${stat.ino}:${stat.size}:${stat.mtimeMs}`;
-var fingerprintChangedAt = (print) => Number(print.slice(print.lastIndexOf(":") + 1));
-var isBelowRootConfig = (filePath) => BELOW_ROOT_CONFIG_FILE_NAMES.has(basename7(filePath));
-function diffServerConfigs(root, before, after) {
-  return diffDeclarations(new Map([...before].map(([name, print]) => [join17(root, name), print])), new Map([...after].map(([name, print]) => [join17(root, name), print])));
-}
-async function readVenvInstallParts(root, listed) {
-  const targets = [];
-  for (const name of PROJECT_VENV_DIR_NAMES) {
-    if (!listed.has(name))
-      continue;
-    const venvRoot = join17(root, name);
-    targets.push({
-      label: `${name}/${VENV_WINDOWS_SITE_PACKAGES}`,
-      dir: join17(venvRoot, VENV_WINDOWS_SITE_PACKAGES)
-    });
-    let interpreters;
-    try {
-      interpreters = await fsp.readdir(join17(venvRoot, VENV_LIB_DIR), {
-        withFileTypes: true
-      });
-    } catch {
-      continue;
-    }
-    interpreters.sort((a, b) => compareOrdinal(a.name, b.name));
-    const interpreterDirs = interpreters.filter((entry) => entry.isDirectory() || entry.isSymbolicLink()).slice(0, VENV_INTERPRETER_DIRS_MAX);
-    for (const interpreter of interpreterDirs) {
-      targets.push({
-        label: `${name}/${VENV_LIB_DIR}/${interpreter.name}/site-packages`,
-        dir: join17(venvRoot, VENV_LIB_DIR, interpreter.name, "site-packages")
-      });
-    }
-  }
-  return Promise.all(targets.map(async (target) => {
-    try {
-      const stat = await fsp.stat(target.dir);
-      return {
-        part: `${target.label}=${fingerprint(stat)}`,
-        changedAt: stat.mtimeMs
-      };
-    } catch {
-      return { part: `${target.label}=-`, changedAt: 0 };
-    }
-  }));
-}
-async function readInstallStamp(root) {
-  let listed;
-  try {
-    listed = new Set(await fsp.readdir(root));
-  } catch {
-    return { stamp: "-", newestChangeMs: 0, configs: void 0 };
-  }
-  const names = [];
-  for (const name of INSTALL_LOCKFILES)
-    if (listed.has(name))
-      names.push(name);
-  let linkPrint;
-  let linkChangedAt = 0;
-  if (listed.has("node_modules")) {
-    for (const marker of INSTALL_MARKERS)
-      names.push(`node_modules/${marker}`);
-    let link;
-    try {
-      link = await fsp.lstat(join17(root, "node_modules"));
-    } catch {
-      link = void 0;
-    }
-    if (link?.isSymbolicLink()) {
-      linkPrint = `node_modules=${fingerprint(link)}`;
-      linkChangedAt = link.mtimeMs;
-    }
-  }
-  const configNames = [];
-  for (const name of SERVER_CONFIG_FILE_NAMES)
-    if (listed.has(name))
-      configNames.push(name);
-  const [statted, venvParts] = await Promise.all([
-    Promise.all([...names, ...configNames].map(async (name) => {
-      try {
-        const stat = await fsp.stat(join17(root, name));
-        return {
-          part: `${name}=${fingerprint(stat)}`,
-          changedAt: stat.mtimeMs
-        };
-      } catch {
-        return { part: `${name}=-`, changedAt: 0 };
-      }
-    })),
-    readVenvInstallParts(root, listed)
-  ]);
-  const parts = statted.slice(0, names.length);
-  const configs = /* @__PURE__ */ new Map();
-  for (const [index, name] of configNames.entries()) {
-    const print = statted[names.length + index].part.slice(name.length + 1);
-    if (print !== "-")
-      configs.set(name, print);
-  }
-  if (linkPrint !== void 0)
-    parts.push({ part: linkPrint, changedAt: linkChangedAt });
-  parts.push(...venvParts);
-  return {
-    configs,
-    stamp: parts.map((entry) => entry.part).join("|"),
-    newestChangeMs: parts.reduce((newest, entry) => Math.max(newest, entry.changedAt), 0)
-  };
-}
-var COARSE_MTIME_SLACK_MS = 1e3;
-function firstLookSawInstall(install, since) {
-  return since !== void 0 && since > 0 && install.newestChangeMs >= since - COARSE_MTIME_SLACK_MS;
-}
-async function walkDeclarations(root) {
-  const found = [];
-  const unreadable = [];
-  const unreadableFiles = [];
-  const queue = [root];
-  let next = 0;
-  let capped = false;
-  const worker = async () => {
-    while (!capped && next < queue.length) {
-      if (next >= DECLARATION_WALK_MAX_DIRS) {
-        capped = true;
-        return;
-      }
-      const dir = queue[next++];
-      let entries;
-      try {
-        entries = await fsp.readdir(dir, { withFileTypes: true });
-      } catch {
-        unreadable.push(dir);
-        continue;
-      }
-      for (const entry of entries) {
-        if (entry.isDirectory()) {
-          if (!isExcludedDirName(entry.name))
-            queue.push(join17(dir, entry.name));
-        } else if (entry.isFile() && (DECLARATION_FILE.test(entry.name) || // #5501 r3: a member manifest below the root. The root's own are
-        // statted with the install stamp, so the walk skips them.
-        dir !== root && BELOW_ROOT_CONFIG_FILE_NAMES.has(entry.name))) {
-          found.push(join17(dir, entry.name));
-        }
-      }
-      if (found.length > DECLARATION_WALK_MAX_FILES)
-        capped = true;
-    }
-  };
-  while (!capped && next < queue.length)
-    await Promise.all(Array.from({ length: DECLARATION_WALK_CONCURRENCY }, worker));
-  if (capped)
-    return void 0;
-  found.sort(compareOrdinal);
-  const declarations = /* @__PURE__ */ new Map();
-  const prints = await Promise.all(found.map(async (filePath) => {
-    try {
-      return [filePath, fingerprint(await fsp.stat(filePath))];
-    } catch (err) {
-      const code = err?.code;
-      if (code === "ENOENT" || code === "ENOTDIR") {
-        return void 0;
-      }
-      return [filePath, void 0];
-    }
-  }));
-  for (const print of prints) {
-    if (print === void 0)
-      continue;
-    if (print[1] === void 0)
-      unreadableFiles.push(print[0]);
-    else
-      declarations.set(print[0], print[1]);
-  }
-  return { declarations, unreadable, unreadableFiles };
-}
-function carryUnreadable(declarations, previous, walk) {
-  if (!declarations || !previous || !walk || walk.unreadable.length === 0 && walk.unreadableFiles.length === 0)
-    return { carried: 0, dropped: 0 };
-  const unreadableFiles = new Set(walk.unreadableFiles);
-  const carried = [];
-  for (const filePath of previous.keys()) {
-    if (declarations.has(filePath))
-      continue;
-    const underUnreadableDir = walk.unreadable.some((dir) => isUnderDir(filePath, dir));
-    if (!underUnreadableDir && !unreadableFiles.has(filePath))
-      continue;
-    carried.push(filePath);
-  }
-  carried.sort(compareOrdinal);
-  let dropped = 0;
-  for (const filePath of carried) {
-    if (declarations.size >= DECLARATION_WALK_MAX_FILES) {
-      dropped++;
-      continue;
-    }
-    declarations.set(filePath, previous.get(filePath));
-  }
-  return { carried: carried.length - dropped, dropped };
-}
-function diffDeclarations(before, after) {
-  const changes = [];
-  for (const [filePath, print] of after) {
-    const prior = before.get(filePath);
-    if (prior === void 0)
-      changes.push({ filePath, type: 1 });
-    else if (prior !== print)
-      changes.push({ filePath, type: 2 });
-  }
-  for (const filePath of before.keys())
-    if (!after.has(filePath))
-      changes.push({ filePath, type: 3 });
-  return changes;
-}
-function firstLookFreshConfigs(root, rootConfigs, walked, since) {
-  if (since === void 0 || since <= 0)
-    return [];
-  const floor = since - COARSE_MTIME_SLACK_MS;
-  const fresh = [];
-  for (const [name, print] of rootConfigs ?? [])
-    if (fingerprintChangedAt(print) >= floor)
-      fresh.push({ filePath: join17(root, name), type: 2 });
-  for (const [filePath, print] of walked ?? [])
-    if (isBelowRootConfig(filePath) && fingerprintChangedAt(print) >= floor)
-      fresh.push({ filePath, type: 2 });
-  return fresh;
-}
-function earliestOverlappingLaunch(root, clients) {
-  const rootKey = normalizeMapKey(root);
-  let earliest;
-  for (const client of clients)
-    if (rootsOverlap(normalizeMapKey(client.root), rootKey))
-      earliest = earliest === void 0 ? client.spawnedAt : Math.min(earliest, client.spawnedAt);
-  return earliest ?? 0;
-}
-function lookForOutOfBandChanges(root, trigger, runtime, options = {}) {
-  if (options.signal?.aborted)
-    return Promise.resolve();
-  const homeRoot = isAtOrAboveHomeDir(realpathOrResolve(root), realpathOrResolve(os7.homedir()));
-  if (homeRoot)
-    recordDegradationOnce({
-      kind: "lsp-declaration-look-capped",
-      subject: "home-root",
-      reason: "a session root that is the home folder or above it is not walked for declaration files changed outside pi-lens; such a change under it is not looked for (a dependency install still is)"
-    });
-  const key = normalizeMapKey(root);
-  oweDeclarationWalk(root, trigger, options.walk);
-  const look = looks.run(key, () => lookOnce(root, key, trigger, runtime, options, homeRoot));
-  return untilAborted(look, options.signal);
-}
-var CONFIG_SOURCE = "config";
-var CHANGE_TYPE = {
-  1: "created",
-  2: "changed",
-  3: "deleted"
-};
-function outOfBandChange(root, installed, changes, configChanges, at) {
-  const sources = [
-    ...installed ? ["install"] : [],
-    ...changes.length > 0 ? ["declarations"] : [],
-    ...configChanges.length > 0 ? [CONFIG_SOURCE] : []
-  ];
-  const pathChanges = [...changes, ...configChanges].map((change) => ({
-    filePath: change.filePath,
-    type: CHANGE_TYPE[change.type]
-  }));
-  return {
-    root,
-    origin: "out-of-band",
-    sources,
-    // A stat fingerprint, not the bytes: an `inferred` change may never by
-    // itself confirm that a finding was not reproduced.
-    kind: "inferred",
-    // A config file changes the analysis of every file under its root, so it
-    // cannot be enumerated any more than an install can: the cache refuses
-    // everything scanned before it (`"unknown"`), never just the config path.
-    paths: configChanges.length > 0 ? "unknown" : changes.length > 0 ? changes.map((change) => normalizeMapKey(change.filePath)) : installed ? "unknown" : [],
-    ...pathChanges.length > 0 ? { pathChanges } : {},
-    at
-  };
-}
-async function lookOnce(root, key, trigger, runtime, options, skipWalk) {
-  const walkOwed = owedWalks.delete(key);
-  const started = Date.now();
-  const prior = records.get(key);
-  const walkDue = !skipWalk && (walkOwed || prior === void 0 || started - prior.walkedAt >= declarationLookIntervalMs());
-  const [install, walked] = await Promise.all([
-    readInstallStamp(root),
-    walkDue ? walkDeclarations(root) : Promise.resolve(void 0)
-  ]);
-  const observed = walkDue ? walked : void 0;
-  const carry = carryUnreadable(observed?.declarations, prior?.declarations, observed);
-  const incomplete = carry.dropped > 0;
-  const declarations = incomplete ? prior?.declarations : observed?.declarations ?? prior?.declarations;
-  records.set(key, {
-    stamp: install.stamp,
-    // An unlistable root keeps the previous baseline: reading it as "no
-    // config files" would publish every one as created on the next look.
-    configs: install.configs ?? prior?.configs,
-    declarations,
-    walkedAt: walkDue && !incomplete ? started : prior?.walkedAt ?? started
-  });
-  if (walkDue && walked === void 0)
-    recordDegradationOnce({
-      kind: "lsp-declaration-look-capped",
-      subject: key,
-      reason: `the declaration-file walk passed ${DECLARATION_WALK_MAX_DIRS} directories or ${DECLARATION_WALK_MAX_FILES} files; declaration files created, edited or deleted outside pi-lens under this root reach no language server and no diagnostics-cache entry is refused for them`
-    });
-  const unreadableFiles = observed?.unreadableFiles ?? [];
-  if (observed && (observed.unreadable.length > 0 || unreadableFiles.length > 0)) {
-    const firstUnreadable = observed.unreadable[0] ?? unreadableFiles[0];
-    incrementDegradationCount({
-      kind: "lsp-declaration-walk-unreadable",
-      subject: key,
-      reason: `${incomplete ? `${carry.dropped} declaration file(s) could not be carried past the ${DECLARATION_WALK_MAX_FILES}-file cap, so the previous walk's map stands; ` : ""}${observed.unreadable.length} unreadable dir(s) and ${unreadableFiles.length} unreadable file(s) under this root, first \`${firstUnreadable}\`; ${carry.carried} declaration file(s) kept their previous fingerprint, so a change there is not read as a deletion`,
-      metadata: {
-        unreadableDirs: observed.unreadable.length,
-        firstUnreadableDir: observed.unreadable[0],
-        unreadableFiles: unreadableFiles.length,
-        firstUnreadableFile: unreadableFiles[0],
-        heldBackDeclarations: carry.carried,
-        carriedDropped: carry.dropped
-      }
-    });
-  }
-  const installed = prior === void 0 ? firstLookSawInstall(install, options.since) : install.stamp !== prior.stamp;
-  const firstLookConfigs = prior === void 0 ? firstLookFreshConfigs(root, install.configs, observed?.declarations, options.since ?? (options.liveClients ? earliestOverlappingLaunch(root, options.liveClients()) : void 0)) : [];
-  if (prior === void 0 && !installed && firstLookConfigs.length === 0)
-    return;
-  const walkChanges = walkDue && !incomplete && declarations && prior?.declarations ? diffDeclarations(prior.declarations, declarations) : [];
-  const changes = [];
-  const configChanges = [
-    ...install.configs && prior?.configs ? diffServerConfigs(root, prior.configs, install.configs) : [],
-    ...firstLookConfigs
-  ];
-  for (const change of walkChanges)
-    (isBelowRootConfig(change.filePath) ? configChanges : changes).push(change);
-  if (!installed && changes.length === 0 && configChanges.length === 0)
-    return;
-  const at = Date.now();
-  ensureDiskChangeSubscribers();
-  const { results, failedSubscribers } = await publishDiskChange(outOfBandChange(root, installed, changes, configChanges, at), runtime);
-  const restarted = failedSubscribers.has(LSP_CONSUMER) ? -1 : results.get(LSP_CONSUMER)?.restarted ?? 0;
-  const count = (type) => changes.reduce((n, change) => n + (change.type === type ? 1 : 0), 0);
-  logLatency({
-    type: "phase",
-    phase: "lsp_out_of_band_change",
-    filePath: root,
-    durationMs: Date.now() - started,
-    result: [
-      ...installed ? ["install"] : [],
-      ...changes.length > 0 ? ["declarations"] : [],
-      ...configChanges.length > 0 ? [CONFIG_SOURCE] : []
-    ].join("+"),
-    metadata: {
-      trigger,
-      restarted,
-      // Which look produced this row: the root's FIRST look (no record yet,
-      // so only a live-client epoch can make it publish: `since`, #4532, or
-      // `liveClients` for configs, #5501)
-      // or a later look compared against the recorded stamp. Both the
-      // session-cwd root and a live client's root write the same record,
-      // so this names the look, not the caller.
-      scope: prior === void 0 ? "first-look" : "recorded",
-      // #4532 gap 6: the walk served a demand this row's own trigger did not
-      // make: a bash result that joined this flight (`owedWalks`).
-      joinedWalk: walkOwed && !demandsWalk(trigger, options.walk),
-      created: count(1),
-      changed: count(2),
-      deleted: count(3),
-      // The server config files this look forwarded (#4532), by path from the
-      // root: a member manifest below it (#5501 r3) is told apart by its
-      // directory.
-      configs: configChanges.map((change) => `${CHANGE_TYPE[change.type]}:${toPosix(relative7(root, change.filePath))}`)
-    }
-  });
-}
-
-// dist/tools/lsp-diagnostics.js
 var MAX_FILES = 100;
 var MAX_BATCH_FILES = 100;
 var MAX_DIAGNOSTICS = 200;
@@ -18914,7 +24549,7 @@ async function collectFiles(dir, extensions, maxFiles, isIgnored = () => false) 
       return;
     let entries;
     try {
-      entries = await fs21.promises.readdir(current, { withFileTypes: true });
+      entries = await fs22.promises.readdir(current, { withFileTypes: true });
     } catch {
       return;
     }
@@ -18962,12 +24597,7 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
           details: {}
         };
       }
-      await lookForOutOfBandChanges(cwd, "tool_call", void 0, {
-        walk: "always",
-        signal,
-        liveClients: () => lspService.livePrimaryClientRoots?.() ?? []
-      });
-      await lspService.sweepDocumentDrift({ force: true, full: true });
+      let rawPaths = [];
       if (Array.isArray(typedParams.paths) && typedParams.paths.length > 0) {
         if (typedParams.paths.length > MAX_BATCH_FILES) {
           return {
@@ -18981,7 +24611,7 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
             details: { mode: "batch", filesChecked: 0 }
           };
         }
-        const rawPaths = typedParams.paths.filter((entry) => typeof entry === "string" && entry.trim().length > 0);
+        rawPaths = typedParams.paths.filter((entry) => typeof entry === "string" && entry.trim().length > 0);
         if (rawPaths.length !== typedParams.paths.length) {
           return {
             content: [
@@ -18994,6 +24624,11 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
             details: { mode: "batch", filesChecked: 0 }
           };
         }
+      }
+      const named = Array.isArray(typedParams.paths) ? typedParams.paths : [typedParams.path];
+      const resolved = typedParams.pathAlreadyResolved === true || typedParams.pathsAlreadyResolved === true;
+      const { mayBeStale, diskStamp } = await lookBeforeAnswer(cwd, named.flatMap((entry) => typeof entry === "string" && entry.trim().length > 0 ? [resolved ? entry : resolveHostToolPath(entry, cwd)] : []), lspService, signal);
+      if (rawPaths.length > 0) {
         const expanded = await expandPathsToFiles(cwd, rawPaths, typedParams.pathsAlreadyResolved === true);
         if (expanded.files.length === 0) {
           const { listed, text } = describeDirectoriesWithoutFiles(expanded.directoriesWithoutFiles);
@@ -19016,7 +24651,9 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
           serverScope,
           cwd,
           onConfirmedNoBlockers,
-          excludeServerIdsForFile
+          excludeServerIdsForFile,
+          mayBeStale,
+          diskStamp
         }, expanded);
       }
       const rawPath = typedParams.path;
@@ -19035,7 +24672,7 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
       const absPath = normalizeMapKey(typedParams.pathAlreadyResolved === true ? rawPath : resolveHostToolPath(rawPath, cwd));
       let stat;
       try {
-        stat = fs21.statSync(absPath);
+        stat = fs22.statSync(absPath);
       } catch {
         return {
           content: [
@@ -19058,16 +24695,18 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
           serverScope,
           cwd,
           onConfirmedNoBlockers,
-          excludeServerIdsForFile
+          excludeServerIdsForFile,
+          mayBeStale,
+          diskStamp
         });
       }
-      return runFileDiagnostics(absPath, severity, lspService, waitMs, nextWriteIndex, serverScope, cwd, onConfirmedNoBlockers, excludeServerIdsForFile?.(absPath));
+      return runFileDiagnostics(absPath, severity, lspService, waitMs, nextWriteIndex, serverScope, cwd, onConfirmedNoBlockers, excludeServerIdsForFile?.(absPath), mayBeStale(absPath), ctx.sessionManager?.getSessionId?.());
     }
   };
 }
 function serverNotReadyOf(touched) {
   const reason = touched?.inconclusiveReason;
-  if (reason !== "server-loading" && reason !== "server-load-failed") {
+  if (reason !== "server-loading" && reason !== "server-load-failed" && reason !== "missing-module") {
     return void 0;
   }
   return {
@@ -19077,21 +24716,32 @@ function serverNotReadyOf(touched) {
     }
   };
 }
+function touchWaitLapsed(touched) {
+  const reason = touched?.inconclusiveReason;
+  return reason === "diagnostics-wait" || reason === "notify-write" || reason === "mixed";
+}
 function serverNotReadyText(notReady) {
   if (notReady.reason === "server-loading") {
     return "server still loading the workspace; retry shortly";
   }
   const detail = notReady.detail;
+  if (notReady.reason === "missing-module") {
+    return `a deleted module is still declared${detail ? ` (${detail})` : ""}, and the compiler leaves out the errors that follow from it; remove its \`mod\` line or restore the file`;
+  }
   return `workspace failed to load${detail ? ` (${detail})` : ""}; fix the project manifest`;
 }
 var NO_ANSWER_REASON = "no language server answer for this file's current content arrived";
-async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, serverScope = "all", excludeServerIds, explicitQuery = false) {
+function primaryNoAnswerLine(primaryId) {
+  return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${NO_ANSWER_REASON}. NOT the same as 0 diagnostics; re-check after the next edit.`;
+}
+var STALE_RISK_REASON = "a file it reads may have been changed by another program, and the project is too large to check for that (or the check failed)";
+async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, serverScope = "all", excludeServerIds, explicitQuery) {
   let timedOut = false;
   let serverNotReady;
   let content;
   let touched;
   try {
-    content = fs21.readFileSync(absPath, "utf-8");
+    content = fs22.readFileSync(absPath, "utf-8");
     const contentLimit = explicitQuery ? exceedsExplicitQueryLimits(content) : exceedsLspSyncLimits(content);
     if (contentLimit.tooLarge) {
       const reason = `file too large for LSP diagnostics (${contentLimit.reason})`;
@@ -19180,13 +24830,16 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
       diagnostics: "document",
       collectDiagnostics: true,
       maxClientWaitMs: waitMs,
-      ...explicitQuery && { explicitQuery },
+      ...explicitQuery && {
+        explicitQuery: true,
+        sessionId: explicitQuery.sessionId
+      },
       // #6094 r5: every route waits out a trait primary's
       // progress-begin window inside its wait budget (#6094 r4);
       // the #5306 `explicitQuery` wait floor above stays
       // single-file only, so a batch `waitMs` never widens its touch.
       waitOutProgressBeginWindow: true,
-      source: "lsp_diagnostics",
+      source: explicitQuery?.source ?? "lsp_diagnostics",
       clientScope: serverScope,
       excludeServerIds,
       // #3405: the caller asked whether THIS file is clean right now, and the
@@ -19214,6 +24867,7 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
   return {
     diagnostics: filtered,
     timedOut,
+    ...timedOut && { waitLapsed: touchWaitLapsed(touched) },
     ...serverNotReady !== void 0 && { serverNotReady },
     skipReason: touched?.skipReason,
     answer,
@@ -19335,6 +24989,20 @@ async function resolvePrimaryVerdict(file, severity, collected, lspService) {
       return assertNever("primary answer", collected.answer);
   }
 }
+async function settlePrimaryVerdict(file, severity, cwd, collected, lspService, mayBeStale) {
+  const verdict = await resolvePrimaryVerdict(file, severity, collected, lspService);
+  let confirmation = verdict.confirmation;
+  const boundMismatch = collected.binding?.boundToCurrentDisk === false;
+  if (boundMismatch)
+    confirmation = "unconfirmed";
+  const rootFallback = confirmation === "clean" || collected.primaryUnavailable !== void 0 ? await primaryRootFallback(file, cwd) : void 0;
+  if (rootFallback)
+    confirmation = "unconfirmed";
+  const staleRisk = mayBeStale && confirmation !== "unconfirmed";
+  if (staleRisk)
+    confirmation = "unconfirmed";
+  return { ...verdict, confirmation, boundMismatch, rootFallback, staleRisk };
+}
 async function primaryRootFallback(file, cwd) {
   const seen = [];
   await resolveLspCwdForFile(file, cwd, (fallback) => seen.push(fallback));
@@ -19416,7 +25084,7 @@ function applyProbeFindingPolicy(file, diagnostics, cwd, content, severity, tool
 function replayContentForStrictMarks(file, cwd) {
   return hasStrictDispositionMarks(cwd) ? readFileContent(file) : void 0;
 }
-function reconcileWidgetFromLspResult(file, rawDiags, confirmation, writeIndex, cwd, content, boundMismatch = false, observedAt, auxiliariesOnly = false) {
+function reconcileWidgetFromLspResult(file, rawDiags, confirmation, writeIndex, cwd, content, boundMismatch = false, observedAt, auxiliariesOnly = false, check = { serverScope: "all" }) {
   if (auxiliariesOnly || boundMismatch) {
     return { confirmed: false, blocking: true };
   }
@@ -19428,7 +25096,11 @@ function reconcileWidgetFromLspResult(file, rawDiags, confirmation, writeIndex, 
       scanOrigin: "lsp_diagnostics"
     });
     const retagged = retagAuxiliaryDiagnostics(diagnostics, rawDiags, content ?? "", { cwd, fileRole: detectFileRole(file, content) });
-    const reconciled = reconcileScanDiagnostics(file, retagged, true, writeIndex, observedAt, incomplete);
+    const keep = /* @__PURE__ */ new Set([
+      ...unaskedServerIds(file, check.excludeServerIds, check.serverScope === "primary" ? getServersForFileWithConfig(file).filter(isAuxiliary).map((server) => server.id) : []),
+      ...(check.unconfirmedServerIds ?? []).filter((id) => !retagged.some((d) => d.serverId === id))
+    ]);
+    const reconciled = reconcileScanDiagnostics(file, retagged, true, writeIndex, observedAt, incomplete, keep);
     if (!reconciled)
       return { confirmed: false, blocking: true };
     return { confirmed: true, blocking: retagged.some(isBlocking) };
@@ -19436,12 +25108,12 @@ function reconcileWidgetFromLspResult(file, rawDiags, confirmation, writeIndex, 
     return { confirmed: false, blocking: true };
   }
 }
-async function collectFileDiagnosticResult(file, severity, lspService, waitMs, nextWriteIndex, serverScope = "all", cacheCtx, scopeKey, cwd = process.cwd(), onConfirmedNoBlockers, excludeServerIds) {
+async function collectFileDiagnosticResult(file, severity, lspService, waitMs, nextWriteIndex, serverScope = "all", cacheCtx, scopeKey, cwd = process.cwd(), onConfirmedNoBlockers, excludeServerIds, mayBeStale = false) {
   const writeIndex = nextWriteIndex?.();
   const scannedAt = Date.now();
   let stat;
   try {
-    stat = fs21.statSync(file);
+    stat = fs22.statSync(file);
     if (!stat.isFile()) {
       return {
         file,
@@ -19457,7 +25129,7 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
     };
   }
   const pythonCompileTarget = await detectPythonTargetVersion(file);
-  if (cacheCtx && scopeKey !== void 0) {
+  if (cacheCtx && scopeKey !== void 0 && !mayBeStale) {
     const cached = cacheCtx.lookup(file, scopeKey);
     if (cached && cached.binding.boundToCurrentDisk !== false) {
       const confirmation2 = cached.diagnostics.length === 0 ? "clean" : void 0;
@@ -19480,7 +25152,9 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
         // (guarded above), so boundMismatch is false; #1093's observedAt is
         // the cache entry's original scan time.
         false,
-        cached.scannedAt
+        cached.scannedAt,
+        false,
+        { serverScope, excludeServerIds }
       );
       return {
         file,
@@ -19497,20 +25171,15 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
     }
   }
   const collected = await collectDiagnosticsForFile(file, lspService, cwd, waitMs, serverScope, excludeServerIds);
-  const { timedOut, serverNotReady, unconfirmedServerIds, primaryAnswered, primaryDiagnosticsUnsupported, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, primaryUnavailableCause: primaryUnavailableCause2, noClientAnswered, projectIdentity } = collected;
+  const { timedOut, serverNotReady, unconfirmedServerIds, primaryAnswered, primaryDiagnosticsUnsupported, content: collectedContent, tooLargeReason, skipReason, primaryUnavailable, primaryUnavailableCause: primaryUnavailableCause2, noClientAnswered, projectIdentity } = collected;
   if (tooLargeReason !== void 0) {
     return { file, diagnostics: [], outcome: "too_large", tooLargeReason };
   }
   const health = lspService.getDiagnosticsHealth?.(file);
-  const primaryVerdict = await resolvePrimaryVerdict(file, severity, collected, lspService);
+  const primaryVerdict = await settlePrimaryVerdict(file, severity, cwd, collected, lspService, mayBeStale);
+  const { boundMismatch, rootFallback, staleRisk } = primaryVerdict;
   let effectiveRawDiags = primaryVerdict.diagnostics;
   let confirmation = primaryVerdict.confirmation;
-  const boundMismatch = binding?.boundToCurrentDisk === false;
-  if (boundMismatch)
-    confirmation = "unconfirmed";
-  const rootFallback = confirmation === "clean" || primaryUnavailable !== void 0 ? await primaryRootFallback(file, cwd) : void 0;
-  if (rootFallback)
-    confirmation = "unconfirmed";
   const auxiliaryUnconfirmedOnly = unconfirmedServerIds.length > 0 && confirmation === "clean";
   if (auxiliaryUnconfirmedOnly) {
     confirmation = "unconfirmed";
@@ -19541,7 +25210,8 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
     // entry recorded below is.
     scannedAt,
     // #5258: an unanswered read is not the file's current view either.
-    primaryUnavailable !== void 0 || primaryVerdict.unanswered
+    primaryUnavailable !== void 0 || primaryVerdict.unanswered,
+    { serverScope, excludeServerIds, unconfirmedServerIds }
   );
   if (verdict.confirmed && !verdict.blocking) {
     onConfirmedNoBlockers?.({
@@ -19578,6 +25248,10 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
       unanswered: true,
       inconclusiveReason: NO_ANSWER_REASON
     },
+    ...staleRisk && {
+      staleRisk: true,
+      inconclusiveReason: STALE_RISK_REASON
+    },
     ...rootFallback && { rootFallback },
     ...auxiliaryUnconfirmedOnly && {
       unconfirmedAuxiliaryServerIds: [...unconfirmedServerIds]
@@ -19597,13 +25271,71 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
     }
   };
 }
-async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWriteIndex, serverScope = "all", cwd = process.cwd(), onConfirmedNoBlockers, excludeServerIds) {
-  const writeIndex = nextWriteIndex?.();
+async function checkFile(absPath, lspService, options) {
   const pythonCompileTarget = await detectPythonTargetVersion(absPath);
-  lspService.announceCreatedFiles(goPackageFilesToAnnounce([absPath]), await importTargetsToAnnounce(cwd, [absPath]));
+  lspService.announceCreatedFiles(goPackageFilesToAnnounce([absPath]), await importTargetsToAnnounce(options.cwd, [absPath]));
   const observedAt = Date.now();
-  const collected = await collectDiagnosticsForFile(absPath, lspService, cwd, waitMs, serverScope, excludeServerIds, true);
-  const { timedOut, serverNotReady, unconfirmedServerIds, primaryDiagnosticsUnsupported, content: collectedContent, binding, tooLargeReason, skipReason, primaryUnavailable, projectIdentity } = collected;
+  const collected = await collectDiagnosticsForFile(absPath, lspService, options.cwd, options.waitMs, options.serverScope, options.excludeServerIds, { sessionId: options.sessionId, source: options.source });
+  const verdict = await settlePrimaryVerdict(absPath, options.severity, options.cwd, collected, lspService, options.mayBeStale ?? false);
+  return { verdict, collected, pythonCompileTarget, observedAt };
+}
+function primaryVerdictLine(absPath, { verdict, collected }, primaryRows, takesWaitMs = true) {
+  const primaryId = primaryServerId(absPath);
+  const { rootFallback, staleRisk } = verdict;
+  const { timedOut, serverNotReady, primaryDiagnosticsUnsupported, skipReason, primaryUnavailable } = collected;
+  const noAnswerLine = primaryNoAnswerLine(primaryId);
+  const unconfirmed = verdict.confirmation === "unconfirmed";
+  if (primaryUnavailable !== void 0) {
+    const why = describeUnavailableReason(primaryId, rootFallback);
+    return why ? `${primaryUnavailable} ${why}.` : primaryUnavailable;
+  }
+  if (skipReason !== void 0) {
+    return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${SKIP_REASON_PHRASE[skipReason]}. NOT the same as 0 diagnostics.`;
+  }
+  if (primaryDiagnosticsUnsupported) {
+    return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 a custom server with no pull provider has not published diagnostics yet. NOT the same as 0 diagnostics; it is checked again once the server publishes.`;
+  }
+  if (timedOut && serverNotReady !== void 0) {
+    return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${serverNotReadyText(serverNotReady)}. NOT the same as 0 diagnostics.`;
+  }
+  if (timedOut) {
+    return `Primary LSP: check timed out \u2014 NOT the same as 0 diagnostics; the file may still have errors that just hadn't been reported yet. Re-check after the server settles${takesWaitMs ? `, or pass a larger waitMs (this single-file query honours it up to ${RUNTIME_CONFIG.pipeline.lspExplicitQueryMaxWaitMs} ms)` : ""}.`;
+  }
+  if (rootFallback) {
+    return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${describeRootFallback(rootFallback)}. NOT the same as 0 diagnostics; check the file from inside its project and re-run.`;
+  }
+  if (verdict.unanswered)
+    return noAnswerLine;
+  if (staleRisk) {
+    const listed = primaryRows.length > 0 ? `${primaryRows.length} diagnostic${primaryRows.length === 1 ? "" : "s"}, ` : "";
+    return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: ${listed}unconfirmed \u2014 ${STALE_RISK_REASON}. NOT the same as 0 diagnostics.`;
+  }
+  const primaryClean = cleanVerdict({
+    // A file no primary handles has no primary verdict to prove.
+    scope: primaryId ? 1 : 0,
+    proven: unconfirmed ? 0 : 1,
+    findings: primaryRows.length
+  });
+  const notCleanLine = unconfirmed ? `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 cannot confirm clean (push-only, silent-on-clean, e.g. classic typescript-language-server never publishes on a clean re-check). NOT the same as 0 diagnostics; re-check after an edit${takesWaitMs ? ", or use waitMs to wait longer" : ""}.` : primaryRows.length > 0 ? `Primary LSP${primaryId ? ` (${primaryId})` : ""}: ${primaryRows.length} diagnostic${primaryRows.length === 1 ? "" : "s"}.` : noAnswerLine;
+  return primaryClean ? `Primary LSP${primaryId ? ` (${primaryId})` : ""}: confirmed clean.` : notCleanLine;
+}
+function auxiliaryCoverageLine(unconfirmedServerIds, takesWaitMs = true) {
+  return unconfirmedServerIds.length > 0 ? `Auxiliary coverage INCOMPLETE \u2014 ${[...unconfirmedServerIds].join(", ")} did not answer within the wait budget, so ${unconfirmedServerIds.length === 1 ? "its findings are" : "their findings are"} NOT included here. This is not a clean bill of health for ${unconfirmedServerIds.length === 1 ? "that scanner" : "those scanners"}; re-check after the next edit.${takesWaitMs ? " waitMs can extend an ordinary wait, but it cannot override a session-demoted scanner." : ""}` : void 0;
+}
+async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWriteIndex, serverScope = "all", cwd = process.cwd(), onConfirmedNoBlockers, excludeServerIds, mayBeStale = false, sessionId) {
+  const writeIndex = nextWriteIndex?.();
+  const check = await checkFile(absPath, lspService, {
+    cwd,
+    severity,
+    source: "lsp_diagnostics",
+    sessionId,
+    waitMs,
+    serverScope,
+    excludeServerIds,
+    mayBeStale
+  });
+  const { collected, verdict: primaryVerdict, pythonCompileTarget, observedAt } = check;
+  const { timedOut, unconfirmedServerIds, content: collectedContent, tooLargeReason, skipReason, primaryUnavailable, projectIdentity } = collected;
   if (tooLargeReason !== void 0) {
     return {
       content: [{ type: "text", text: tooLargeReason }],
@@ -19621,15 +25353,9 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
   }
   const lspHealth = lspService.getDiagnosticsHealth?.(absPath);
   const unavailable = lspUnavailableMessage(absPath, lspHealth);
-  const primaryVerdict = await resolvePrimaryVerdict(absPath, severity, collected, lspService);
+  const { boundMismatch, rootFallback } = primaryVerdict;
   let effectiveRawDiags = primaryVerdict.diagnostics;
   let confirmation = primaryVerdict.confirmation;
-  const boundMismatch = binding?.boundToCurrentDisk === false;
-  if (boundMismatch)
-    confirmation = "unconfirmed";
-  const rootFallback = confirmation === "clean" || primaryUnavailable !== void 0 ? await primaryRootFallback(absPath, cwd) : void 0;
-  if (rootFallback)
-    confirmation = "unconfirmed";
   const primaryCoverageGapOnly = unconfirmedServerIds.length > 0 && confirmation === "clean";
   if (primaryCoverageGapOnly)
     confirmation = "unconfirmed";
@@ -19663,7 +25389,8 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
     boundMismatch,
     observedAt,
     // #5258: an unanswered read is not the file's current view either.
-    primaryUnavailable !== void 0 || primaryVerdict.unanswered
+    primaryUnavailable !== void 0 || primaryVerdict.unanswered,
+    { serverScope, excludeServerIds, unconfirmedServerIds }
   );
   if (verdict.confirmed && !verdict.blocking) {
     onConfirmedNoBlockers?.({
@@ -19674,39 +25401,8 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
       observedAt
     });
   }
-  const noAnswerLine = `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${NO_ANSWER_REASON}. NOT the same as 0 diagnostics; re-check after the next edit.`;
-  const primaryLine = (() => {
-    if (primaryUnavailable !== void 0) {
-      const why = describeUnavailableReason(primaryId, rootFallback);
-      return why ? `${primaryUnavailable} ${why}.` : primaryUnavailable;
-    }
-    if (skipReason !== void 0) {
-      return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${SKIP_REASON_PHRASE[skipReason]}. NOT the same as 0 diagnostics.`;
-    }
-    if (primaryDiagnosticsUnsupported) {
-      return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 a custom server with no pull provider has not published diagnostics yet. NOT the same as 0 diagnostics; it is checked again once the server publishes.`;
-    }
-    if (timedOut && serverNotReady !== void 0) {
-      return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${serverNotReadyText(serverNotReady)}. NOT the same as 0 diagnostics.`;
-    }
-    if (timedOut) {
-      return `Primary LSP: check timed out \u2014 NOT the same as 0 diagnostics; the file may still have errors that just hadn't been reported yet. Re-check after the server settles, or pass a larger waitMs (this single-file query honours it up to ${RUNTIME_CONFIG.pipeline.lspExplicitQueryMaxWaitMs} ms).`;
-    }
-    if (rootFallback) {
-      return `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 ${describeRootFallback(rootFallback)}. NOT the same as 0 diagnostics; check the file from inside its project and re-run.`;
-    }
-    if (primaryVerdict.unanswered)
-      return noAnswerLine;
-    const primaryClean = cleanVerdict({
-      // A file no primary handles has no primary verdict to prove.
-      scope: primaryId ? 1 : 0,
-      proven: !unconfirmed || primaryCoverageGapOnly ? 1 : 0,
-      findings: primaryRows.length
-    });
-    const notCleanLine = unconfirmed && !primaryCoverageGapOnly ? `Primary LSP${primaryId ? ` (${primaryId})` : ""}: unconfirmed \u2014 cannot confirm clean (push-only, silent-on-clean, e.g. classic typescript-language-server never publishes on a clean re-check). NOT the same as 0 diagnostics; re-check after an edit, or use waitMs to wait longer.` : primaryRows.length > 0 ? `Primary LSP${primaryId ? ` (${primaryId})` : ""}: ${primaryRows.length} diagnostic${primaryRows.length === 1 ? "" : "s"}.` : noAnswerLine;
-    return primaryClean ? `Primary LSP${primaryId ? ` (${primaryId})` : ""}: confirmed clean.` : notCleanLine;
-  })();
-  const coverageLine2 = unconfirmedServerIds.length > 0 ? `Auxiliary coverage INCOMPLETE \u2014 ${[...unconfirmedServerIds].join(", ")} did not answer within the wait budget, so ${unconfirmedServerIds.length === 1 ? "its findings are" : "their findings are"} NOT included here. This is not a clean bill of health for ${unconfirmedServerIds.length === 1 ? "that scanner" : "those scanners"}; re-check after the next edit. waitMs can extend an ordinary wait, but it cannot override a session-demoted scanner.` : void 0;
+  const primaryLine = primaryVerdictLine(absPath, check, primaryRows);
+  const coverageLine2 = auxiliaryCoverageLine(unconfirmedServerIds);
   const suppressedLine = dispositionSuppressedLine(policy.suppressed);
   const withheldLine = withheldCompileNote(policy.withheld);
   const notRunServerIds = serverScope === "all" && excludeServerIds && excludeServerIds.size > 0 ? [...excludeServerIds].filter((id) => auxiliaryServerAppliesToFile(id, absPath)).sort() : [];
@@ -19818,6 +25514,8 @@ function tallyConfirmation(results) {
         notChecked.push(serverNotReadyText(result.serverNotReady));
       else if (result.unanswered)
         notChecked.push(NO_ANSWER_REASON);
+      else if (result.staleRisk)
+        notChecked.push(STALE_RISK_REASON);
       else if (result.skipReason)
         notChecked.push(SKIP_REASON_PHRASE[result.skipReason]);
       else if (result.timedOut)
@@ -19955,7 +25653,7 @@ function unconfirmedReasonClause(unconfirmed, timedOut, rootFallbackReasons = []
 }
 async function collectBatchDiagnostics(files, severity, lspService, options) {
   const resolvedCwd = options.cwd ?? process.cwd();
-  const cacheCtx = createWorkspaceDiagnosticsCacheContext(resolvedCwd);
+  const cacheCtx = createWorkspaceDiagnosticsCacheContext(resolvedCwd, options.diskStamp);
   const serverScope = options.serverScope ?? "all";
   const excludeForFile = (file) => options.excludeServerIdsForFile ? options.excludeServerIdsForFile(file) : options.excludeServerIds;
   const scopeKeyFor = (file) => buildProbeScopeKey(serverScope, excludeForFile(file));
@@ -19969,17 +25667,14 @@ async function collectBatchDiagnostics(files, severity, lspService, options) {
     else
       pendingIndices.set(file, [index]);
   });
-  const servedClean = [];
-  const unanswered = files.filter((file) => {
-    if (!cacheCtx.servesClean(file, scopeKeyFor(file)))
-      return true;
-    servedClean.push(file);
-    return false;
-  });
+  const wasClean = [];
+  const others = [];
+  for (const file of files)
+    (cacheCtx.wasClean(file, scopeKeyFor(file)) ? wasClean : others).push(file);
   const noteScope = (file, scope) => cacheCtx.noteImportScope(file, scope);
   lspService.announceCreatedFiles([...files, ...goPackageFilesToAnnounce(files)], [
-    ...await importTargetsToAnnounce(resolvedCwd, unanswered, noteScope),
-    ...await importTargetsToAnnounce(resolvedCwd, servedClean, noteScope)
+    ...await importTargetsToAnnounce(resolvedCwd, others, noteScope),
+    ...await importTargetsToAnnounce(resolvedCwd, wasClean, noteScope)
   ]);
   const groups = groupFilesByPrimaryServer(files);
   await runPerServerGroups(groups, options.concurrency, async (group) => {
@@ -19995,7 +25690,7 @@ async function collectBatchDiagnostics(files, severity, lspService, options) {
     }
     await mapWithConcurrency(group.files, 1, async (file) => {
       const index = pendingIndices.get(file).shift();
-      const work = collectFileDiagnosticResult(file, severity, lspService, options.waitMs, options.nextWriteIndex, options.serverScope, cacheCtx, scopeKeyFor(file), resolvedCwd, options.onConfirmedNoBlockers, excludeForFile(file));
+      const work = collectFileDiagnosticResult(file, severity, lspService, options.waitMs, options.nextWriteIndex, options.serverScope, cacheCtx, scopeKeyFor(file), resolvedCwd, options.onConfirmedNoBlockers, excludeForFile(file), options.mayBeStale?.(file));
       const bounded2 = withDeadline(work, {
         ms: batchFileDeadlineMs(),
         onTimeout: "undefined",
@@ -20062,7 +25757,7 @@ async function expandPathsToFiles(cwd, rawPaths, pathsAlreadyResolved = false) {
     const abs = normalizeMapKey(pathsAlreadyResolved ? entry : resolveHostToolPath(entry, cwd));
     let stat;
     try {
-      stat = fs21.statSync(abs);
+      stat = fs22.statSync(abs);
     } catch {
     }
     if (stat?.isDirectory()) {
@@ -20420,7 +26115,7 @@ async function findFullScanBindingMismatches(results) {
       result.boundToCurrentDisk !== true && result.contentHash !== void 0
     ) {
       try {
-        const content = await fs22.readFile(result.filePath, "utf-8");
+        const content = await fs23.readFile(result.filePath, "utf-8");
         if (hashDiagnosticContent(content) !== result.contentHash) {
           mismatched.add(result);
         }
@@ -20430,7 +26125,7 @@ async function findFullScanBindingMismatches(results) {
     sinceYield += 1;
     if (sinceYield >= FULL_SCAN_BINDING_YIELD_EVERY) {
       sinceYield = 0;
-      await new Promise((resolve29) => setImmediate(resolve29));
+      await new Promise((resolve28) => setImmediate(resolve28));
     }
   }
   return mismatched;
@@ -20543,12 +26238,12 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
       parts.push(`${w} warnings`);
       return `lens_diagnostics ${mode} \u2014 ${parts.join(" \xB7 ")}${cacheVerdict === "inconclusive" || cacheVerdict === "unverified" ? ` \xB7 ${cacheVerdict}` : ""}${uncheckedSuffix} (${files} files)${coldSuffix}${failedSuffix}`;
     }),
-    parameters: Type.Object({
-      source: Type.Optional(Type.String({
+    parameters: typebox_exports.Object({
+      source: typebox_exports.Optional(typebox_exports.String({
         enum: ["session", "lsp"],
         description: "Evidence source: session cache (empty cache is not proof of a clean file \u2014 use source=lsp for changed files) or an active LSP probe."
       })),
-      scope: Type.Optional(Type.String({
+      scope: typebox_exports.Optional(typebox_exports.String({
         enum: ["paths", "workspace"],
         description: (
           // #2860: no schema value maps to "current turn's delta" — the
@@ -20559,48 +26254,48 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
           "Coverage scope: explicit paths, or workspace (default: current turn's delta for source=session)."
         )
       })),
-      mode: Type.Optional(Type.String({
+      mode: typebox_exports.Optional(typebox_exports.String({
         enum: ["delta", "all", "full"],
         description: "delta = current turn; all = cache-only; full = active LSP scan of paths. Empty cache is not proof of clean."
       })),
-      path: Type.Optional(Type.String({
+      path: typebox_exports.Optional(typebox_exports.String({
         description: "One file or directory for source=lsp checks."
       })),
-      file: Type.Optional(Type.String({ description: "Alias for `path`." })),
-      filePath: Type.Optional(Type.String({ description: "Alias for `path`." })),
-      concurrency: Type.Optional(Type.Number({
+      file: typebox_exports.Optional(typebox_exports.String({ description: "Alias for `path`." })),
+      filePath: typebox_exports.Optional(typebox_exports.String({ description: "Alias for `path`." })),
+      concurrency: typebox_exports.Optional(typebox_exports.Number({
         description: "Source=lsp batch concurrency (maximum 16)."
       })),
-      waitMs: Type.Optional(Type.Number({
+      waitMs: typebox_exports.Optional(typebox_exports.Number({
         description: "Source=lsp per-file wait budget in milliseconds."
       })),
-      serverScope: Type.Optional(Type.String({
+      serverScope: typebox_exports.Optional(typebox_exports.String({
         enum: ["primary", "all"],
         description: "Source=lsp server coverage: primary or all."
       })),
-      refreshRunners: Type.Optional(Type.Union([
-        Type.Boolean(),
-        Type.String({ enum: ["cached", "cheap", "all", "none"] })
+      refreshRunners: typebox_exports.Optional(typebox_exports.Union([
+        typebox_exports.Boolean(),
+        typebox_exports.String({ enum: ["cached", "cheap", "all", "none"] })
       ], {
         description: "Analyzer refresh mode for full view."
       })),
-      maxProjectFiles: Type.Optional(Type.Number({
+      maxProjectFiles: typebox_exports.Optional(typebox_exports.Number({
         description: "Project-file limit for cheap runners."
       })),
-      maxLspFiles: Type.Optional(Type.Number({
+      maxLspFiles: typebox_exports.Optional(typebox_exports.Number({
         description: "File limit for the LSP sweep."
       })),
-      includeGenerated: Type.Optional(Type.Boolean({
+      includeGenerated: typebox_exports.Optional(typebox_exports.Boolean({
         description: "Include generated-name paths in full scans."
       })),
-      analysisRoot: Type.Optional(Type.String({
+      analysisRoot: typebox_exports.Optional(typebox_exports.String({
         description: "Explicit project directory for heavyweight analyzers; it must exist and resolve strictly below the home directory."
       })),
-      severity: Type.Optional(Type.String({
+      severity: typebox_exports.Optional(typebox_exports.String({
         enum: [...LSP_SEVERITY_FILTERS],
         description: "Filter by severity threshold (default: all): error shows errors; warning includes errors and warnings; information includes errors, warnings, and information; hint and all show every known tier."
       })),
-      paths: Type.Optional(Type.Array(Type.String(), {
+      paths: typebox_exports.Optional(typebox_exports.Array(typebox_exports.String(), {
         maxItems: MAX_PATHS_ENTRIES,
         description: `Files or directories to filter. ${PATHS_GLOB_CLAUSE}`
       }))
@@ -20657,7 +26352,11 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
           lspParams.pathAlreadyResolved = true;
         }
         const lspStart = Date.now();
-        const result = await lspProbe.execute(_toolCallId, lspParams, signal, onUpdate, ctx.signal ? { cwd, signal: ctx.signal } : { cwd });
+        const result = await lspProbe.execute(_toolCallId, lspParams, signal, onUpdate, {
+          cwd,
+          ...ctx.signal && { signal: ctx.signal },
+          ...ctx.sessionManager && { sessionManager: ctx.sessionManager }
+        });
         logLatency({
           type: "phase",
           toolName: "lens_diagnostics",
@@ -20698,7 +26397,7 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
       const abortSignal = combineAbortSignals(signal, ctx.signal);
       await flushPending();
       const stalePaths = [];
-      await reconcileStaleWidgetFiles((file) => stalePaths.push(file));
+      await reconcileStaleWidgetFiles((file) => stalePaths.push(file), getFlag);
       const sessionRuntime = getRuntime?.();
       if (sessionRuntime) {
         for (const retired of sessionRuntime.blockers.retireInlineBlockersChangedOnDisk({
@@ -21418,7 +27117,7 @@ function tallyLspPrimaryVsAuxiliary(results) {
   }
   return { primary, auxiliary };
 }
-function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projectSnapshot, projectDelta, authoritativeLspFiles, authoritativeRunnerIds, authoritativeRunnerCoverage) {
+function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projectSnapshot, projectDelta, authoritativeLspFiles, authoritativeRunnerIds, authoritativeRunnerCoverage, unaskedFor) {
   const byFile = /* @__PURE__ */ new Map();
   const candidates = [];
   const addDiagnostic = (filePath, widgetDiagnostic) => {
@@ -21439,9 +27138,13 @@ function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projec
   for (const summary of widgetSummaries) {
     const filePath = path36.resolve(summary.filePath);
     const fileKey = normalizeMapKey(summary.filePath);
-    if (authoritativeLspFiles?.has(fileKey))
-      continue;
-    const retained = summary.diagnostics ?? [];
+    let retained = summary.diagnostics ?? [];
+    if (authoritativeLspFiles?.has(fileKey)) {
+      const unasked = unaskedFor?.(filePath);
+      retained = retained.filter((d) => d.serverId !== void 0 && unasked?.has(d.serverId));
+      if (retained.length === 0)
+        continue;
+    }
     const diagnostics = retained.filter((diagnostic) => runnerRetirementDecision(diagnostic, filePath, authoritativeRunnerIds, authoritativeRunnerCoverage) !== "retire").map((d) => ({ ...d }));
     const prior = byFile.get(fileKey);
     if (prior) {
@@ -21459,7 +27162,7 @@ function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projec
       // diagnostics that are no longer delivered — full mode rendered
       // `main.go 1W … 1 warning` with no row under it. Recompute from what
       // survived, and only then (an untouched file keeps its own counts).
-      diagnostics.length === retained.length ? { ...summary, filePath, diagnostics } : summarizeDiagnostics(filePath, diagnostics, summary.hasFinalSnapshot ?? true, summary)
+      diagnostics.length === (summary.diagnostics ?? []).length ? { ...summary, filePath, diagnostics } : summarizeDiagnostics(filePath, diagnostics, summary.hasFinalSnapshot ?? true, summary)
     );
     for (const diagnostic of diagnostics)
       candidates.push({
@@ -21524,7 +27227,7 @@ async function applyInlineSuppressionsToSummaries(summaries, cwd, policyMap, dis
       return summary;
     let content;
     try {
-      content = await fs22.readFile(summary.filePath, "utf8");
+      content = await fs23.readFile(summary.filePath, "utf8");
     } catch {
       const policyKept2 = applyRulePolicy(summary.diagnostics, policyMap, {
         root: cwd,
@@ -21590,7 +27293,12 @@ function foldExtraDiagnosticsIntoSnapshot(snapshot, extra, runners, cwd) {
 }
 async function getProjectDiagnosticsSnapshotForFullMode(cwd, options) {
   let loaded;
-  if (shouldRefreshProjectDiagnostics(options.refreshRunners)) {
+  let rescan = shouldRefreshProjectDiagnostics(options.refreshRunners);
+  if (!rescan && shouldUseCachedProjectDiagnostics(options.refreshRunners)) {
+    loaded = loadProjectDiagnosticsSnapshot(cwd);
+    rescan = !loaded && hasOutdatedProjectDiagnosticsSnapshot(cwd);
+  }
+  if (rescan) {
     loaded = await scanProjectDiagnostics({
       cwd,
       tier: "cheap",
@@ -21599,8 +27307,6 @@ async function getProjectDiagnosticsSnapshotForFullMode(cwd, options) {
       files: options.files,
       includeGenerated: options.includeGenerated
     });
-  } else if (shouldUseCachedProjectDiagnostics(options.refreshRunners)) {
-    loaded = loadProjectDiagnosticsSnapshot(cwd);
   }
   if (!loaded)
     return void 0;
@@ -21617,11 +27323,11 @@ async function getProjectDiagnosticsSnapshotForFullMode(cwd, options) {
         rows: loaded.diagnostics.length - reconciled.snapshot.diagnostics.length,
         scannedAt: loaded.scannedAt,
         // #3573: which arm retired them, now that both are reconciled.
-        arm: shouldRefreshProjectDiagnostics(options.refreshRunners) ? "fresh" : "cached"
+        arm: rescan ? "fresh" : "cached"
       }
     });
   }
-  return reconciled.snapshot;
+  return { result: reconciled.snapshot, scannedNow: rescan };
 }
 async function formatFullMode(cwd, severity, lspService, cacheManager2, options = {}) {
   const runWorkspaceDiagnostics = lspService.runWorkspaceDiagnostics;
@@ -21640,6 +27346,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
   const host = options.host ?? "pi";
   const includeFile = createScopedFileFilter(cwd, pathsScope);
   const explicitFiles = pathsScope && !pathsScope.hasDirectoryEntries ? pathsScope.existingEntries : void 0;
+  const { diskStamp } = await lookBeforeAnswer(cwd, pathsScope?.existingEntries ?? [cwd], lspService, signal);
   const projectRunnersRequested = shouldIncludeProjectRunners(options.refreshRunners);
   const analyzersPromise = projectRunnersRequested ? loadBootstrapClients().then((clients) => fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal, {
     runtime: options.runtime,
@@ -21673,7 +27380,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
     }
     return ids;
   } : void 0;
-  const [rawLspResults, rawProjectSnapshot, extracted] = await Promise.all([
+  const [rawLspResults, projectScan2, extracted] = await Promise.all([
     runWorkspaceDiagnostics.call(lspService, cwd, {
       maxFiles: options.maxLspFiles,
       signal,
@@ -21681,6 +27388,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
       onServerReady: options.onServerReady,
       nextWriteIndex: options.nextWriteIndex,
       files: explicitFiles,
+      diskStamp,
       ...excludeServerIdsForFile ? { excludeServerIdsForFile } : { excludeServerIds: options.excludeServerIds }
     }),
     getProjectDiagnosticsSnapshotForFullMode(cwd, {
@@ -21689,6 +27397,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
     }),
     analyzersPromise
   ]);
+  const rawProjectSnapshot = projectScan2?.result;
   if (extracted.analysisRootError) {
     return {
       content: [{ type: "text", text: extracted.analysisRootError }],
@@ -21731,6 +27440,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
   const authoritativeLspFiles = /* @__PURE__ */ new Set();
   const unreconciledFiles = /* @__PURE__ */ new Set();
   const policyMap = loadProjectRulePolicy(cwd);
+  const unaskedFor = (filePath) => unaskedServerIds(filePath, options.excludeServerIdsForFile?.(filePath) ?? options.excludeServerIds, WORKSPACE_SWEEP_EXCLUDED_SERVER_IDS);
   for (const result2 of fullyCoveredLspResults) {
     const fileKey = normalizeMapKey(result2.filePath);
     try {
@@ -21756,7 +27466,9 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
         // that only re-serves the cache can't keep a resolved finding on
         // screen by re-arming the mtime gate. #3573: for a fresh result it
         // is the sweep's read of the file.
-        result2.observedAt
+        result2.observedAt,
+        false,
+        unaskedFor(result2.filePath)
       );
       if (retired === true) {
         authoritativeLspFiles.add(fileKey);
@@ -21837,7 +27549,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
     });
   }
   const dispositionDropped = [];
-  let summaries = await applyInlineSuppressionsToSummaries(mergeDiagnosticsWithWidgetSummaries(getFileDiagnosticSummaries().filter((summary) => includeFile(summary.filePath)), confirmedLspResults, projectSnapshot, projectDelta, authoritativeLspFiles, authoritativeRunnerIds, authoritativeRunnerCoverage), cwd, policyMap, dispositionDropped);
+  let summaries = await applyInlineSuppressionsToSummaries(mergeDiagnosticsWithWidgetSummaries(getFileDiagnosticSummaries().filter((summary) => includeFile(summary.filePath)), confirmedLspResults, projectSnapshot, projectDelta, authoritativeLspFiles, authoritativeRunnerIds, authoritativeRunnerCoverage, unaskedFor), cwd, policyMap, dispositionDropped);
   if (unreconciledFiles.size > 0) {
     summaries = summaries.map((summary) => unreconciledFiles.has(normalizeMapKey(summary.filePath)) ? summarizeDiagnostics(summary.filePath, markUnreconciledFindings(summary.diagnostics), summary.hasFinalSnapshot, summary) : summary);
   }
@@ -21894,8 +27606,11 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
       incompleteLanes: [
         ...(extracted.failed ?? []).map((item) => item.id),
         ...extracted.partial ?? [],
+        ...Object.keys(projectSnapshot?.partialRunners ?? {}),
         ...extracted.abortedIds ?? [],
-        ...extracted.aborted ? ["aborted"] : []
+        ...extracted.aborted ? ["aborted"] : [],
+        // #6536: a capped project scan never looked at the rest.
+        ...projectSnapshot?.scanTruncated ? ["scan-truncated"] : []
       ]
     },
     blockerRecordsFor(options.runtime?.blockers, {
@@ -21931,6 +27646,25 @@ ${withheldText}`
   const auxiliaryCoverageNote = uncoveredScannerIds.length > 0 ? `
 
 \u26A0 Auxiliary coverage incomplete: ${uncoveredScannerIds.join(", ")} did not answer for ${partiallyCoveredLspResults.length} file(s). Findings from answering servers are included; this is not a clean verdict for the named scanner lane(s).` : "";
+  const keptIds = /* @__PURE__ */ new Set();
+  let keptRows = 0;
+  const sweptKeys = new Set(lspResults.map((result2) => normalizeMapKey(result2.filePath)));
+  for (const summary of summaries) {
+    if (!sweptKeys.has(normalizeMapKey(summary.filePath)))
+      continue;
+    const unasked = unaskedFor(path36.resolve(summary.filePath));
+    for (const d of summary.diagnostics) {
+      if (d.serverId === void 0 || !unasked.has(d.serverId))
+        continue;
+      if (!matchesSeverity(d, severity))
+        continue;
+      keptIds.add(d.serverId);
+      keptRows++;
+    }
+  }
+  const keptNote = keptRows > 0 ? `
+
+\u26A0 Not checked again by this run: ${keptRows} stored finding(s) from ${[...keptIds].sort((a, b) => Number(a > b) - Number(a < b)).join(", ")}, shown from an earlier check.` : "";
   const summaryExcludedServerIds = sweptExcludedServerIds ?? (options.excludeServerIdsForFile ? options.excludeServerIdsForFile(explicitFiles?.[0] ?? cwd) : options.excludeServerIds);
   const notRunSentences = auxiliaryNotRunSentences([...summaryExcludedServerIds ?? []].sort((a, b) => Number(a > b) - Number(a < b)), "Switched off, not run (auxiliary LSP)");
   const switchedOffNote = notRunSentences.length > 0 ? `
@@ -21992,7 +27726,7 @@ ${generatedSkipNoticeText}` : "";
   const cheapScanScannedAtMs = rawProjectSnapshot?.scannedAt ? Date.parse(rawProjectSnapshot.scannedAt) : void 0;
   const cheapScanStatusNote = !projectRunnersRequested ? `
 
-cheap project scan (tree-sitter/fact-rules/ast-grep): not run this call (${notRequestedReason(host)}).` : options.refreshRunners === "cached" ? cheapScanScannedAtMs !== void 0 && Number.isFinite(cheapScanScannedAtMs) ? `
+cheap project scan (tree-sitter/fact-rules/ast-grep): not run this call (${notRequestedReason(host)}).` : options.refreshRunners === "cached" ? projectScan2?.scannedNow ? "\n\ncheap project scan (tree-sitter/fact-rules/ast-grep): run this call \u2014 the stored scan came from another pi-lens version." : cheapScanScannedAtMs !== void 0 && Number.isFinite(cheapScanScannedAtMs) ? `
 
 cheap project scan (tree-sitter/fact-rules/ast-grep): served from cache, ${formatCacheAgeOld(Date.now() - cheapScanScannedAtMs)} \u2014 not re-run this call.` : `
 
@@ -22016,7 +27750,12 @@ served from cache this call (not re-run): ${cachedAgeEntries.map(([id, ms]) => `
     details: {
       ...result.details,
       coldRunners: extracted.cold,
-      partialRunners: partialIds,
+      partialRunners: [
+        .../* @__PURE__ */ new Set([
+          ...partialIds,
+          ...Object.keys(projectSnapshot?.partialRunners ?? {})
+        ])
+      ],
       // #1623: the specific reason each cold id was skipped (single source
       // of truth: extractors.ts's `formatNotRunEntry` renders the same map
       // into the text note above) — lets a caller check WHY without parsing
@@ -22081,18 +27820,18 @@ served from cache this call (not re-run): ${cachedAgeEntries.map(([id, ms]) => `
       content: [
         {
           type: "text",
-          text: result.content[0].text + note + unconfirmedLspNote + auxiliaryCoverageNote + switchedOffNote + lspPrimaryVsAuxiliaryNote + partialNote + coldNote + testRunnerEditScopedNote + failedNote + walkUnsafeRootNote + scanTruncatedNote + generatedSkipNote + abortedNote + freshNote + cachedAgeNote + cheapScanStatusNote + missingNote
+          text: result.content[0].text + note + unconfirmedLspNote + auxiliaryCoverageNote + keptNote + switchedOffNote + lspPrimaryVsAuxiliaryNote + partialNote + coldNote + testRunnerEditScopedNote + failedNote + walkUnsafeRootNote + scanTruncatedNote + generatedSkipNote + abortedNote + freshNote + cachedAgeNote + cheapScanStatusNote + missingNote
         }
       ],
       details: { ...resultWithCold.details, timedOut }
     };
   }
-  if (missingNote || coldNote || partialNote || testRunnerEditScopedNote || failedNote || walkUnsafeRootNote || scanTruncatedNote || generatedSkipNote || abortedNote || freshNote || cachedAgeNote || cheapScanStatusNote || unconfirmedLspNote || auxiliaryCoverageNote || switchedOffNote || lspPrimaryVsAuxiliaryNote) {
+  if (missingNote || coldNote || partialNote || testRunnerEditScopedNote || failedNote || walkUnsafeRootNote || scanTruncatedNote || generatedSkipNote || abortedNote || freshNote || cachedAgeNote || cheapScanStatusNote || unconfirmedLspNote || auxiliaryCoverageNote || keptNote || switchedOffNote || lspPrimaryVsAuxiliaryNote) {
     return {
       content: [
         {
           type: "text",
-          text: result.content[0].text + unconfirmedLspNote + auxiliaryCoverageNote + switchedOffNote + lspPrimaryVsAuxiliaryNote + partialNote + coldNote + testRunnerEditScopedNote + failedNote + walkUnsafeRootNote + scanTruncatedNote + generatedSkipNote + abortedNote + freshNote + cachedAgeNote + cheapScanStatusNote + missingNote
+          text: result.content[0].text + unconfirmedLspNote + auxiliaryCoverageNote + keptNote + switchedOffNote + lspPrimaryVsAuxiliaryNote + partialNote + coldNote + testRunnerEditScopedNote + failedNote + walkUnsafeRootNote + scanTruncatedNote + generatedSkipNote + abortedNote + freshNote + cachedAgeNote + cheapScanStatusNote + missingNote
         }
       ],
       details: resultWithCold.details
@@ -22183,11 +27922,13 @@ async function formatAllMode(cwd, severity, summaries = getFileDiagnosticSummari
   const footerCapped = visibleDiagnostics.filter((d) => d.footerRetired === true).length;
   const staleNote = (dependencyDemoted > 0 ? ` (${dependencyDemoted} blocking finding${dependencyDemoted === 1 ? "" : "s"} demoted to [stale] \u2014 an imported file changed since; re-run to confirm)` : "") + (footerCapped > 0 ? ` (${footerCapped} demoted finding${footerCapped === 1 ? "" : "s"} capped after ${DEPENDENCY_DRIFT_MAX_DELIVERIES} unconfirmed deliveries \u2014 no longer shown in the pi-lens footer, still listed here; re-run to confirm)` : "");
   const withIssues = visibleSummaries.filter((s) => {
+    if ((s.diagnostics ?? []).some((d) => d.stale && matchesSeverity(d, severity)))
+      return true;
     if (severity === "error")
       return s.blocking > 0 || s.errors > 0;
     if (severity === "warning")
       return s.blocking > 0 || s.errors > 0 || s.warnings > 0;
-    return s.blocking > 0 || s.errors > 0 || s.warnings > 0 || s.advisories > 0 || (s.diagnostics ?? []).some((d) => d.stale);
+    return s.blocking > 0 || s.errors > 0 || s.warnings > 0 || s.advisories > 0;
   });
   const uncheckedLine = uncheckedFilesLine(visibleSummaries, cwd, sessionEvidence?.host);
   const uncheckedNote = uncheckedLine ? `
@@ -22429,14 +28170,14 @@ function createProjectReportTool(getProjectRoot) {
       const view = details?.view && details.view !== "default" ? ` [${details.view}]` : "";
       return `project_report  ${parts.join(" \xB7 ")}${view}`;
     }),
-    parameters: Type.Object({
-      limit: Type.Optional(Type.Number({
+    parameters: typebox_exports.Object({
+      limit: typebox_exports.Optional(typebox_exports.Number({
         description: "Scales every ranked section's cap (default 10) \u2014 a single knob for all sections."
       })),
-      focus: Type.Optional(Type.String({
+      focus: typebox_exports.Optional(typebox_exports.String({
         description: "Optional task hint used only to re-rank sections toward relevant subsystems (does not expand scope or trigger scans)."
       })),
-      view: Type.Optional(Type.String({
+      view: typebox_exports.Optional(typebox_exports.String({
         // Plain string, no enum: "json" (or any "*-json" preset name,
         // #5372) is the JSON hatch; anything else is text.
         description: 'Payload tier. "json" (or any "*-json" preset name) returns the full JSON report; any other value (or omitting view) returns the default line-oriented TEXT rendering.'
@@ -22511,8 +28252,8 @@ function createEffectiveConfigTool(getProjectRoot, getNoTools) {
     description: "Explain resolved configuration and provenance. Response is redacted by construction: it contains no environment values, no command arguments beyond the binary, and home-relative paths; a tier-denied LSP decision cannot be lifted by a nearer config. Example: pass `path` to see why its LSP server is selected.",
     promptSnippet: "Explain resolved configuration",
     renderResult: compactRenderResult(({ details, isError }) => isError ? "effective_config \u2014 failed" : details?.summary ?? "effective_config"),
-    parameters: Type.Object({
-      path: Type.Optional(Type.String({
+    parameters: typebox_exports.Object({
+      path: typebox_exports.Optional(typebox_exports.String({
         description: "Path to explain: adds the resolved language plus the per-server and per-runner selection decisions for it. Must resolve inside `cwd` (a sibling package in the same monorepo does not count) \u2014 a file outside it is rejected with the `cwd` it was measured against; re-query with `cwd` set to that file's own workspace instead."
       }))
     }),
@@ -22587,29 +28328,29 @@ function createModuleReportTool(getProjectRoot) {
       const view = details?.view && details.view !== "summary-text" ? ` [${details.view}]` : "";
       return `module_report ${base}  ${parts.join(" \xB7 ")}${view}`;
     }),
-    parameters: Type.Object({
-      path: Type.String({
+    parameters: typebox_exports.Object({
+      path: typebox_exports.String({
         description: "Source file, e.g. `src/app.ts`."
       }),
-      maxRefsPerSymbol: Type.Optional(Type.Number({
+      maxRefsPerSymbol: typebox_exports.Optional(typebox_exports.Number({
         description: "Cap on who-uses-this entries per symbol (default 10)."
       })),
-      focus: Type.Optional(Type.String({
+      focus: typebox_exports.Optional(typebox_exports.String({
         description: "Optional task hint used only to rank recommendedReads (does not expand scope or trigger scans)."
       })),
-      view: Type.Optional(Type.String({
+      view: typebox_exports.Optional(typebox_exports.String({
         description: 'Output preset: projection \xD7 format. "summary-text" (default) = metric fields off (no usedBy/fanout/complexity fields), text. "summary-json" = same fields, JSON. "full-text" = every field, text. "full-json" = every field, JSON (byte-identical to the pre-#5137 default). Metrics render as a cx:/fan: suffix and flags as [flag]; every field appears in the text cell, `kind` prints raw so it can be reused as read_symbol\'s kind filter, and an unavailable module still renders its callbacks and recommended reads. A summary cell states the omission in its PROVENANCE footer. A maxRefsPerSymbol argument promotes the projection to full and keeps the format.'
       })),
-      blastRadius: Type.Optional(Type.Boolean({
+      blastRadius: typebox_exports.Optional(typebox_exports.Boolean({
         description: "Include the cross-file blast-radius section: transitive dependents aggregated to ranked file reads. Read-only over the cached graph (omitted when cold)."
       })),
-      blastRadiusDepth: Type.Optional(Type.Number({
+      blastRadiusDepth: typebox_exports.Optional(typebox_exports.Number({
         description: "Max hops for the blast-radius walk (default 3). Only used with blastRadius."
       })),
-      callGraph: Type.Optional(Type.Boolean({
+      callGraph: typebox_exports.Optional(typebox_exports.Boolean({
         description: "Include bounded derived callers/callees from the cached FunctionCallGraph; cold or stale cache state is explicit."
       })),
-      maxCallGraphEntries: Type.Optional(Type.Number({
+      maxCallGraphEntries: typebox_exports.Optional(typebox_exports.Number({
         description: "Per-direction cap for call-graph relations (default 20)."
       }))
     }),
@@ -22696,14 +28437,14 @@ function createReadSymbolTool(getProjectRoot, recordSymbolRead) {
       const range = details?.startLine && details?.endLine ? `:${details.startLine}-${details.endLine} (${details.endLine - details.startLine + 1} lines)` : ` (${lineCount3} lines)`;
       return `read_symbol ${details?.kind ?? ""} ${details?.name ?? ""}  ${base}${range}`.replace(/\s+/g, " ");
     }),
-    parameters: Type.Object({
-      path: Type.String({
+    parameters: typebox_exports.Object({
+      path: typebox_exports.String({
         description: "Absolute or workspace-relative path to the source file."
       }),
-      symbol: Type.String({
+      symbol: typebox_exports.String({
         description: "Exact symbol name or callback handle to read (e.g. a function, class, type, or module_report callbacks[].name). Accepts a dotted `Class.method` name to resolve a member."
       }),
-      kind: Type.Optional(Type.String({
+      kind: typebox_exports.Optional(typebox_exports.String({
         description: "Optional kind filter (e.g. function, interface, class) to disambiguate when multiple same-file symbols share the requested name. Omitting it returns the first match, same as today."
       }))
     }),
@@ -22783,24 +28524,24 @@ function createReadEnclosingTool(getProjectRoot, recordSymbolRead) {
       const range = details?.startLine && details?.endLine ? `:${details.startLine}-${details.endLine}` : "";
       return `read_enclosing ${details?.kind ?? ""} ${details?.name ?? ""}  ${base}${range}`.replace(/\s+/g, " ");
     }),
-    parameters: Type.Object({
-      path: Type.String({
+    parameters: typebox_exports.Object({
+      path: typebox_exports.String({
         description: "Absolute or workspace-relative path to the source file."
       }),
-      line: Type.Number({
+      line: typebox_exports.Number({
         description: "1-based line number inside the desired symbol/callback."
       }),
-      kinds: Type.Optional(Type.Array(Type.String(), {
+      kinds: typebox_exports.Optional(typebox_exports.Array(typebox_exports.String(), {
         description: "Optional kind filter, e.g. function, method, callback, class, object_property_callback."
       })),
-      maxLines: Type.Optional(Type.Number({
+      maxLines: typebox_exports.Optional(typebox_exports.Number({
         description: "Optional maximum body size to return. Oversized matches obey onOversize."
       })),
-      onOversize: Type.Optional(Type.String({
+      onOversize: typebox_exports.Optional(typebox_exports.String({
         enum: ["error", "slice", "outline"],
         description: "Behavior when the enclosing body exceeds maxLines. error (default) returns metadata only; slice returns a bounded partial read around line; outline returns nested symbols/callbacks with read handles."
       })),
-      aroundLine: Type.Optional(Type.Number({
+      aroundLine: typebox_exports.Optional(typebox_exports.Number({
         description: "Maximum lines for onOversize=slice; defaults to maxLines, then 80."
       }))
     }),
@@ -22899,17 +28640,17 @@ function createSymbolSearchTool(getProjectRoot) {
       }
       return `symbol_search "${details?.query ?? ""}"  ${details?.count ?? 0} file(s)`;
     }),
-    parameters: Type.Object({
-      query: Type.String({
+    parameters: typebox_exports.Object({
+      query: typebox_exports.String({
         description: "Identifier-ish query, e.g. 'authenticate user'. Scope hits before ranking with composable prefix filters: lang:<kind|id> (e.g. lang:jsts, lang:typescript), file:<substr> (path substring), ext:<ext> (e.g. ext:ts or ext:.ts), each optionally negated with a leading '-' (-file:test). An unknown key: prefix is a literal search term, not an error; an unknown lang value refuses with the supported list. A scope with no terms lists the scoped files."
       }),
-      limit: Type.Optional(Type.Number({
+      limit: typebox_exports.Optional(typebox_exports.Number({
         description: "Max files to return (default 20)."
       })),
-      paths: Type.Optional(Type.Array(Type.String(), {
+      paths: typebox_exports.Optional(typebox_exports.Array(typebox_exports.String(), {
         description: `Files, directories or globs scoping hits to matching files (a bare directory entry scopes its whole subtree). ${PATHS_GLOB_CLAUSE} Filters before ranking, so scores within the scoped set are unaffected.`
       })),
-      lang: Type.Optional(Type.String({
+      lang: typebox_exports.Optional(typebox_exports.String({
         description: "Restrict hits to one language, using the same identifiers as ast_grep_search's `lang` param (e.g. 'typescript', 'python', 'go')."
       }))
     }),
@@ -23628,7 +29369,8 @@ function renderWorkspaceDiagnostics(result, display) {
     const diagnostics = arr(file.diagnostics);
     const lag = str(file.lag);
     if (diagnostics.length === 0) {
-      empty.push(`${lag ? `${where} (${lag})` : where}: 0 diagnostics`);
+      const verdict = file.unconfirmed === true ? "unconfirmed" : "0 diagnostics";
+      empty.push(`${lag ? `${where} (${lag})` : where}: ${verdict}`);
       continue;
     }
     if (lag)
@@ -23719,7 +29461,7 @@ var VALID_OPERATIONS = [
   "workspaceDiagnostics",
   "capabilities"
 ];
-var LSP_ANY_SCHEMA = Type.Unsafe({});
+var LSP_ANY_SCHEMA = typebox_exports.Unsafe({});
 var NAVIGABLE_SYMBOL_KINDS = /* @__PURE__ */ new Set([
   5,
   // Class
@@ -24224,7 +29966,7 @@ function classifyCodeActions(actions) {
   }
   return { quickfix, refactor, other };
 }
-async function openFileBestEffort(lspService, filePath, waitForDiagnostics = false, excludeServerIds) {
+async function openFileBestEffort(lspService, filePath, waitForDiagnostics = false) {
   let fileContent;
   try {
     fileContent = nodeFs3.readFileSync(filePath, "utf-8");
@@ -24237,8 +29979,7 @@ async function openFileBestEffort(lspService, filePath, waitForDiagnostics = fal
     await lspService.touchFile(filePath, fileContent, {
       diagnostics: waitForDiagnostics ? "document" : "none",
       source: "lsp_navigation",
-      clientScope: waitForDiagnostics ? "all" : "primary",
-      ...excludeServerIds !== void 0 && { excludeServerIds }
+      clientScope: waitForDiagnostics ? "all" : "primary"
     });
   } catch {
   }
@@ -24261,67 +30002,67 @@ function createLspNavigationTool(getFlag, mutationDeps) {
       }
       return `lsp_navigation ${op} \u2014 ${n} result${n === 1 ? "" : "s"}`;
     }),
-    parameters: Type.Object({
-      operation: Type.String({
+    parameters: typebox_exports.Object({
+      operation: typebox_exports.String({
         enum: [...VALID_OPERATIONS],
         description: "LSP operation."
       }),
-      path: Type.Optional(Type.String({
+      path: typebox_exports.Optional(typebox_exports.String({
         description: "Target file path."
       })),
-      file: Type.Optional(Type.String({ description: "Alias for `path`." })),
-      filePath: Type.Optional(Type.String({ description: "Alias for `path`." })),
-      line: Type.Optional(Type.Number({
+      file: typebox_exports.Optional(typebox_exports.String({ description: "Alias for `path`." })),
+      filePath: typebox_exports.Optional(typebox_exports.String({ description: "Alias for `path`." })),
+      line: typebox_exports.Optional(typebox_exports.Number({
         description: "1-based line number."
       })),
-      character: Type.Optional(Type.Number({
+      character: typebox_exports.Optional(typebox_exports.Number({
         description: "1-based character offset."
       })),
-      symbol: Type.Optional(Type.String({
+      symbol: typebox_exports.Optional(typebox_exports.String({
         description: "Symbol for automatic character resolution."
       })),
-      endLine: Type.Optional(Type.Number({
+      endLine: typebox_exports.Optional(typebox_exports.Number({
         description: "1-based range end line."
       })),
-      endCharacter: Type.Optional(Type.Number({
+      endCharacter: typebox_exports.Optional(typebox_exports.Number({
         description: "1-based range end character."
       })),
-      newName: Type.Optional(Type.String({
+      newName: typebox_exports.Optional(typebox_exports.String({
         description: "New symbol name."
       })),
-      newFilePath: Type.Optional(Type.String({
+      newFilePath: typebox_exports.Optional(typebox_exports.String({
         description: "New file path."
       })),
-      apply: Type.Optional(Type.Boolean({
+      apply: typebox_exports.Optional(typebox_exports.Boolean({
         description: "Apply a mutation instead of previewing it."
       })),
-      command: Type.Optional(Type.String({
+      command: typebox_exports.Optional(typebox_exports.String({
         description: "Server command identifier."
       })),
-      commandArguments: Type.Optional(Type.Array(LSP_ANY_SCHEMA, {
+      commandArguments: typebox_exports.Optional(typebox_exports.Array(LSP_ANY_SCHEMA, {
         description: "Arguments for the server command."
       })),
-      query: Type.Optional(Type.String({
+      query: typebox_exports.Optional(typebox_exports.String({
         description: "Symbol search query."
       })),
-      kinds: Type.Optional(Type.Array(Type.String(), {
+      kinds: typebox_exports.Optional(typebox_exports.Array(typebox_exports.String(), {
         description: "Symbol-kind filters."
       })),
-      exactMatch: Type.Optional(Type.Boolean({
+      exactMatch: typebox_exports.Optional(typebox_exports.Boolean({
         description: "Require an exact symbol match."
       })),
-      topLevelOnly: Type.Optional(Type.Boolean({
+      topLevelOnly: typebox_exports.Optional(typebox_exports.Boolean({
         description: "Exclude nested symbols."
       })),
-      maxResults: Type.Optional(Type.Number({
+      maxResults: typebox_exports.Optional(typebox_exports.Number({
         description: "Maximum symbol matches."
       })),
       // #4687: opaque on the wire (the nested schema was 817 bytes per
       // request); `checkCallHierarchyItem` checks the shape at execute.
-      callHierarchyItem: Type.Optional(Type.Object({}, {
+      callHierarchyItem: typebox_exports.Optional(typebox_exports.Object({}, {
         description: "An item prepareCallHierarchy returned, passed back unchanged."
       })),
-      view: Type.Optional(Type.String({
+      view: typebox_exports.Optional(typebox_exports.String({
         // Plain string, no enum: "json" is the JSON hatch; anything else is text.
         description: 'Output format. "json" returns the structured envelope (machine-readable, byte-identical to the pre-text default); any other value (or omitting view) returns the default Neovim-style TEXT rendering (path:line:col locations, symbol trees, diagnostics).'
       }))
@@ -24569,20 +30310,38 @@ function createLspNavigationTool(getFlag, mutationDeps) {
           }
           const excludeServerIds = configDisabledAuxiliaryLspServerIds((name, path41) => getFlag(name, ctx.cwd, path41), filePath);
           await lspService.sweepDocumentDrift({ force: true, full: true });
-          const openedContent = await openFileBestEffort(lspService, filePath, true, excludeServerIds);
-          const pythonCompileTarget = await detectPythonTargetVersion(filePath);
-          const policy = applyProbeFindingPolicy(filePath, await lspService.getDiagnostics(filePath, void 0, excludeServerIds), policyCwd, openedContent, "all", "lsp_navigation", pythonCompileTarget);
+          const check = await checkFile(filePath, lspService, {
+            cwd: policyCwd,
+            severity: "all",
+            source: "lsp_navigation",
+            sessionId: ctx.sessionManager?.getSessionId?.(),
+            excludeServerIds
+          });
+          const { collected, verdict } = check;
+          const policy = applyProbeFindingPolicy(
+            filePath,
+            verdict.diagnostics,
+            policyCwd,
+            // #1634: the content the rows answer for, for the policy's inline
+            // and strict-anchor checks.
+            collected.content,
+            "all",
+            "lsp_navigation",
+            // #4638: so jedi's own `compile` verdict cannot outrank it.
+            check.pythonCompileTarget
+          );
           const diagnostics = policy.kept;
-          const diagnosticsTimedOut = lspService.getDiagnosticsHealth(filePath)?.failureKind === "timeout";
-          const diagnosticsPartialTimeout = lspService.getDiagnosticsHealth(filePath)?.partialTimeout === true;
+          const diagnosticsTimedOut = collected.waitLapsed === true;
           const suppressedLine = dispositionSuppressedLine(policy.suppressed);
           const withheldLine = withheldCompileNote(policy.withheld);
-          const primaryUnavailable = describePrimaryUnavailable(void 0, lspService.getDiagnosticsHealth(filePath))?.text;
+          const { primaryUnavailable } = collected;
+          const unconfirmed = verdict.confirmation === "unconfirmed";
           const result3 = [
             {
               filePath,
               diagnostics,
-              count: diagnostics.length
+              count: diagnostics.length,
+              ...unconfirmed && { unconfirmed }
             }
           ];
           const noteMap = {
@@ -24591,20 +30350,23 @@ function createLspNavigationTool(getFlag, mutationDeps) {
           };
           const note2 = noteMap[diagnosticsMode] ?? "Note: workspace diagnostics mode unknown (no active capability snapshot)";
           const resultCount2 = diagnostics.length;
-          const unavailableNote = primaryUnavailable ? `
-Note: ${primaryUnavailable}` : "";
+          const unconfirmedNote = unconfirmed && !diagnosticsTimedOut ? `
+Note: ${collected.tooLargeReason ?? primaryVerdictLine(filePath, check, diagnostics, false)}` : "";
+          const coverageLine2 = auxiliaryCoverageLine(collected.unconfirmedServerIds, false);
+          const coverageNote = coverageLine2 ? `
+Note: ${coverageLine2}` : "";
           const suppressedNote = suppressedLine ? `
 Note: ${suppressedLine}` : "";
           const withheldNote = withheldLine ? `
 Note: ${withheldLine}` : "";
-          const timedOutNote = diagnosticsTimedOut || diagnosticsPartialTimeout ? `
+          const timedOutNote = diagnosticsTimedOut ? `
 Note: LSP diagnostics timed out for ${toDisplayPath(filePath)}` : "";
           return finalize({
             content: [
               {
                 type: "text",
                 text: `${note2}
-${JSON.stringify(result3)}${timedOutNote}${unavailableNote}${suppressedNote}${withheldNote}`
+${JSON.stringify(result3)}${timedOutNote}${unconfirmedNote}${coverageNote}${suppressedNote}${withheldNote}`
               }
             ],
             ...diagnosticsTimedOut && resultCount2 === 0 ? { isError: true } : {},
@@ -24619,8 +30381,8 @@ ${JSON.stringify(result3)}${timedOutNote}${unavailableNote}${suppressedNote}${wi
               ...policy.withheld && {
                 withheldCompile: policy.withheld
               },
+              ...unconfirmed && { unconfirmed },
               ...primaryUnavailable !== void 0 && {
-                unconfirmed: true,
                 primaryUnavailable
               }
             }
@@ -24801,7 +30563,7 @@ Note: ${snapshotClosedLine}` : ""}`
           const msg = err instanceof Error ? err.message : String(err);
           if (rawPath && /No Project/i.test(msg)) {
             await openFileBestEffort(lspService, filePath);
-            await new Promise((resolve29) => setTimeout(resolve29, 120));
+            await new Promise((resolve28) => setTimeout(resolve28, 120));
             const retryRaw = await lspService.workspaceSymbol(query ?? "", filePath);
             const retrySymbols = (Array.isArray(retryRaw) ? retryRaw : [retryRaw]).filter((s) => typeof s === "object" && s !== null);
             return dedupeWorkspaceSymbols(retrySymbols);
@@ -25246,10 +31008,10 @@ Not run: ${reasons.join("; ")}.`
 }
 
 // dist/mcp/build-staleness.js
-import * as fs23 from "node:fs";
+import * as fs24 from "node:fs";
 var realStat = (targetPath) => {
   try {
-    return fs23.statSync(targetPath);
+    return fs24.statSync(targetPath);
   } catch {
     return void 0;
   }
@@ -25396,9 +31158,9 @@ function isWarmBuildStale() {
 function findRepoRoot(start) {
   for (const dir of walkUpDirs(start, { maxDepth: 6 })) {
     const pkgPath = path40.join(dir, "package.json");
-    if (fs24.existsSync(pkgPath)) {
+    if (fs25.existsSync(pkgPath)) {
       try {
-        const pkg = JSON.parse(fs24.readFileSync(pkgPath, "utf8"));
+        const pkg = JSON.parse(fs25.readFileSync(pkgPath, "utf8"));
         if (pkg.name === "pi-lens")
           return dir;
       } catch {
@@ -25574,14 +31336,14 @@ function startIpcServer() {
     });
   });
   const namedPipe = process.platform === "win32";
-  const listenOnce = () => new Promise((resolve29) => {
+  const listenOnce = () => new Promise((resolve28) => {
     const onError = (err) => {
       ipc.off("listening", onListening);
-      resolve29(err);
+      resolve28(err);
     };
     const onListening = () => {
       ipc.off("error", onError);
-      resolve29(void 0);
+      resolve28(void 0);
     };
     ipc.once("error", onError);
     ipc.once("listening", onListening);
@@ -25623,7 +31385,7 @@ function startIpcServer() {
       return;
     if (!namedPipe) {
       try {
-        const stat = fs24.lstatSync(bound, { bigint: true });
+        const stat = fs25.lstatSync(bound, { bigint: true });
         ownFile = { dev: stat.dev, ino: stat.ino };
       } catch {
       }
@@ -25660,9 +31422,9 @@ function startIpcServer() {
     if (!ownFile)
       return;
     try {
-      const stat = fs24.lstatSync(bound, { bigint: true });
+      const stat = fs25.lstatSync(bound, { bigint: true });
       if (stat.dev === ownFile.dev && stat.ino === ownFile.ino)
-        fs24.unlinkSync(bound);
+        fs25.unlinkSync(bound);
     } catch {
     }
   };
@@ -25700,6 +31462,7 @@ function graphStalenessNote(builtAtIso, label) {
   return `${label} last updated ${formatRelativeAge(ageMs)}; run pilens_analyze on recently-changed files, pilens_session_start, or pilens_rebuild to refresh it.`;
 }
 setProjectTrustState("trusted");
+declareNoPiHost();
 logExtension({
   subsystem: "project-trust",
   level: "debug",
@@ -26065,6 +31828,7 @@ ${outcome.output}`, {
       topFiles,
       sample: deduped.slice(0, 40),
       ...snapshot.scanTruncated ? { scanTruncated: true } : {},
+      ...snapshot.partialRunners ? { partialRunners: snapshot.partialRunners } : {},
       ...snapshot.treeSitterStatus ? { treeSitterStatus: snapshot.treeSitterStatus } : {},
       ...snapshot.generatedFileSkips ? { generatedFileSkips: snapshot.generatedFileSkips } : {},
       ...snapshot.generatedNameOnlySkips ? { generatedNameOnlySkips: snapshot.generatedNameOnlySkips } : {},
@@ -26369,11 +32133,14 @@ ${result.source ?? ""}`
     await ensureReady(cwd);
     const outcome = await runSessionStart(cwd);
     recordWarmSocketHeld();
+    const notice = takeLegacyDataNotice(cwd);
     const lines = [
       `Session started for ${cwd}.`,
       `LSP: ${outcome.aliveLspClients} alive client(s) (warming continues in background).`,
       outcome.errorDebtBaseline ? `Error-debt baseline: tests ${outcome.errorDebtBaseline.testsPassed ? "pass" : "FAIL"}, build ${outcome.errorDebtBaseline.buildPassed ? "pass" : "FAIL"}.` : "Error-debt baseline: computing in background.",
       "knip/jscpd/type-coverage/dep scans run in background \u2014 query pilens_diagnostics shortly.",
+      notice ? `
+${notice}` : "",
       outcome.guidance ? `
 ${outcome.guidance}` : ""
     ];

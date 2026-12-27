@@ -4,6 +4,7 @@ import {
   TOOLS,
   _peekEnsureInFlightForTesting,
   acquireManagedInstallGate,
+  assertManagedToolsDirInsidePinnedHome,
   checkAllTools,
   checkProbeCache,
   ensureTool,
@@ -21,6 +22,7 @@ import {
   getToolPath,
   getToolVerificationTimeout,
   installTool,
+  installedFileStamp,
   invalidateManagedToolResolution,
   isCommandAvailable,
   isKnownToolId,
@@ -53,26 +55,28 @@ import {
   verifyNpmPackageEntry,
   verifyToolBinary,
   wasLastResolveTransient
-} from "../chunk-LI3GJCVR.js";
-import "../chunk-AYRQRGTP.js";
-import "../chunk-ITMC7VFF.js";
-import "../chunk-IXVFAAG7.js";
+} from "../chunk-LCIOH5BN.js";
+import "../chunk-AXU5BIFE.js";
+import "../chunk-ZRRCSX3I.js";
+import "../chunk-ITFBP6SC.js";
 import "../chunk-G3PMMTF3.js";
-import "../chunk-USOAE3HD.js";
-import "../chunk-NDRD35HC.js";
-import "../chunk-AHFQCB2A.js";
-import "../chunk-ZCQQL7ZY.js";
-import "../chunk-26QRD73M.js";
-import "../chunk-X5S5TSVW.js";
+import "../chunk-C5PI6DTM.js";
+import "../chunk-A5XQFQVI.js";
+import "../chunk-TDCTDGP6.js";
+import "../chunk-KTMVA634.js";
+import "../chunk-P2VFB4XL.js";
+import "../chunk-QYPZQBYD.js";
 import "../chunk-WHH2H52H.js";
-import "../chunk-4EDBQ37M.js";
-import "../chunk-SBQZ7ZAA.js";
-import "../chunk-OCIW6LFY.js";
-import "../chunk-2VV2XW2J.js";
-import "../chunk-RW372LZX.js";
+import "../chunk-MSTUA23N.js";
+import "../chunk-SQ6P77JE.js";
+import "../chunk-VSDBQ5L4.js";
+import "../chunk-DS242SNK.js";
+import "../chunk-SMF6QWNB.js";
+import "../chunk-R7SIJES5.js";
+import "../chunk-7ZI5XSNC.js";
 import "../chunk-IUOGRQO4.js";
 import "../chunk-LJDODBBZ.js";
-import "../chunk-IVMRJZ6O.js";
+import "../chunk-5LTTHVGG.js";
 import "../chunk-J3JEGRZN.js";
 import "../chunk-NXL4FFQQ.js";
 export {
@@ -80,6 +84,7 @@ export {
   TOOLS,
   _peekEnsureInFlightForTesting,
   acquireManagedInstallGate,
+  assertManagedToolsDirInsidePinnedHome,
   checkAllTools,
   checkProbeCache,
   ensureTool,
@@ -97,6 +102,7 @@ export {
   getToolPath,
   getToolVerificationTimeout,
   installTool,
+  installedFileStamp,
   invalidateManagedToolResolution,
   isCommandAvailable,
   isKnownToolId,
