@@ -2,45 +2,43 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   AUTOMATION_FRAMING
-} from "../chunk-VRYLJGI5.js";
+} from "../chunk-LGUDN3CJ.js";
 import {
   declareNoPiHost
-} from "../chunk-PXFALOJA.js";
+} from "../chunk-FDQAECPU.js";
 import {
   recordTurnEndOutcome,
   requestWarmAnalyze,
   requestWarmTurnEnd
-} from "../chunk-6SEGF546.js";
-import "../chunk-763B2DX2.js";
-import "../chunk-6PGIMRP4.js";
-import "../chunk-65BRPELH.js";
-import "../chunk-CIA7X2PZ.js";
+} from "../chunk-E3CVQW7M.js";
+import "../chunk-KA3X5C2X.js";
+import "../chunk-SIF2NEGD.js";
+import "../chunk-OD5CCSIY.js";
 import {
   verdictUncheckedReason
 } from "../chunk-XZQX7QPD.js";
-import "../chunk-UHGHNSHL.js";
+import "../chunk-B4S27HJM.js";
 import "../chunk-QRCYDMSV.js";
-import "../chunk-HHLXN4WZ.js";
-import "../chunk-QYPZQBYD.js";
+import "../chunk-PCII4YFG.js";
+import "../chunk-RGZVJ7X6.js";
 import "../chunk-WHH2H52H.js";
+import "../chunk-LXWVPSRW.js";
 import {
   setProjectTrustState,
   withBudget
-} from "../chunk-MSTUA23N.js";
-import "../chunk-SQ6P77JE.js";
-import "../chunk-VSDBQ5L4.js";
+} from "../chunk-532IIGQB.js";
 import {
   flushExtensionLog,
   logExtension
-} from "../chunk-DS242SNK.js";
-import "../chunk-SMF6QWNB.js";
-import "../chunk-R7SIJES5.js";
+} from "../chunk-2K3MBIZS.js";
+import "../chunk-MODSN5ZX.js";
+import "../chunk-TJKH47KH.js";
 import {
   redactSecrets
-} from "../chunk-7ZI5XSNC.js";
+} from "../chunk-NNAUY4RR.js";
 import "../chunk-IUOGRQO4.js";
 import "../chunk-LJDODBBZ.js";
-import "../chunk-5LTTHVGG.js";
+import "../chunk-VKQI3QBW.js";
 import "../chunk-J3JEGRZN.js";
 import "../chunk-NXL4FFQQ.js";
 
@@ -216,7 +214,7 @@ async function main() {
       process.exit(0);
     let result = await requestWarmAnalyze(cwd, file);
     if (!result) {
-      const { analyzeFile } = await import("../chunk-5SMZFGOI.js");
+      const { analyzeFile } = await import("../chunk-KBPAUHS6.js");
       result = await analyzeFile(file, cwd, {
         flags: withLsp ? {} : { "no-lsp": true },
         record: false
